@@ -1,0 +1,529 @@
+package com.perfect.scoreconnect.Activity
+
+import android.app.ProgressDialog
+import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentManager
+import android.support.v4.app.FragmentPagerAdapter
+import android.support.v7.app.AppCompatActivity
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.Window
+import android.view.WindowManager
+import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.perfect.bizcorelite.Api.ApiInterface
+import com.perfect.scoreconnect.Adapter.UserListViewAdapter
+import com.perfect.scoreconnect.Database.DBHandler
+import com.perfect.scoreconnect.Fragment.HigherAuthFragment
+import com.perfect.scoreconnect.Fragment.UserListFragment
+import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Model.UserDetailsListItem
+import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_notification.*
+import okhttp3.OkHttpClient
+import okhttp3.RequestBody
+import org.json.JSONArray
+import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.scalars.ScalarsConverterFactory
+import java.io.IOException
+import java.security.KeyManagementException
+import java.security.KeyStore
+import java.security.KeyStoreException
+import java.security.NoSuchAlgorithmException
+import java.security.cert.CertificateException
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
+import java.text.SimpleDateFormat
+import java.util.*
+import javax.net.ssl.*
+
+class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
+
+    val TAG : String ="NotificationActivity"
+    private var mYear:Int = 0
+    private var mMonth: Int = 0
+    private var mDay: Int = 0
+    private var progressDialog: ProgressDialog? = null
+    lateinit var dbHelper : DBHandler
+    private var strUserName:String?=""
+    private var strUserId:String?=""
+    private var list_view: ListView?=null
+    var jsonObject1 = JSONObject()
+    var jsonObj = JsonObject()
+    var jsArray = JSONArray()
+    val jsonArray2= JsonArray()
+    private var array_sort1 = java.util.ArrayList<UserDetailsListItem>()
+    private var dataList = java.util.ArrayList<String>()
+    private var userList = java.util.ArrayList<String>()
+    var Useradapter:UserListViewAdapter?=null
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
+        this.window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        setContentView(R.layout.activity_notification)
+
+        Log.e(TAG,"Start    82");
+        setRegView()
+        getTabData()
+    }
+
+    private fun getTabData() {
+        val pagerAdapter = PageAdapter(supportFragmentManager,this@NotificationActivity)
+        viewpager.adapter=pagerAdapter
+        tab_layout.setupWithViewPager(viewpager)
+        // Iterate over all tabs and set the custom view
+
+        // Iterate over all tabs and set the custom view
+        for (i in 0 until tab_layout.getTabCount()) {
+            val tab = tab_layout.getTabAt(i)
+            tab!!.setCustomView(pagerAdapter.getTabView(i))
+        }
+
+
+    }
+
+
+    private fun setRegView() {
+        btnSubmit.setOnClickListener(this)
+        imback.setOnClickListener(this)
+        imHome.setOnClickListener(this)
+        tvSendNotification.setOnClickListener(this)
+        tvNotificationlist.setOnClickListener(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+    }
+
+    private fun CheckValidation() {
+        val jsUserList  = this.getSharedPreferences(Config.SHARED_PREF22,0)
+        val jsData = jsUserList.getString("jsData",null)
+        if(tv_agentnote.text.toString().isEmpty()){
+            tv_agentnote.setError("Please Enter notification note")
+        }else if(jsData==null){
+            val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+            dialogBuilder.setMessage("Please select recipient.")
+                .setCancelable(false)
+                .setPositiveButton("OK", DialogInterface.OnClickListener {
+                        dialog, id -> dialog.dismiss()
+                })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
+        }else{
+            getNotificationResult(jsData)
+        }
+    }
+
+   /* private fun CheckValidation() {
+        val jsUserList  = applicationContext.getSharedPreferences(Config.SHARED_PREF21,0)
+        val jsData = jsUserList.getString("jsData",null)
+        if(tv_agentnote.text.toString().isEmpty()){
+            tv_agentnote.setError("Please Enter noticifation note")
+        }else if(jsData==null){
+            Toast.makeText(this,"Not select recipient",Toast.LENGTH_LONG).show()
+        }else{
+            getNotificationResult(jsData)
+        }
+    }*/
+
+    private fun getNotificationResult(jsData: String?) {
+        val userListData = this.getSharedPreferences(Config.SHARED_PREF22, 0)
+        userListData.edit().clear().apply()
+        when(ConnectivityUtils.isConnected(this@NotificationActivity)) {
+            true -> {
+                try {
+                    progressDialog = ProgressDialog(this@NotificationActivity, R.style.Progress)
+                    progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                    progressDialog!!.setCancelable(false)
+                    progressDialog!!.setIndeterminate(true)
+                    progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                    progressDialog!!.show()
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        jsArray = JSONArray()
+                        val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val strDate = Calendar.getInstance().time
+                        val df = SimpleDateFormat("yyyy-MM-dd")
+                        val formattedDate = df.format(strDate)
+                        jsArray = JSONArray(jsData)
+                        /* val sdf1 = SimpleDateFormat("dd-MM-yyyy")
+                         val DtDate = sdf1.parse(strDate)
+                         val sdf2 = SimpleDateFormat("yyyy-MM-dd")
+                         strDate = sdf2.format(DtDate)*/
+
+                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("TransDate", formattedDate )
+                        requestObject1.put("List",jsArray)
+                        requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"jsArray   193   "+jsArray);
+
+                    }catch (e:java.lang.Exception){
+                        e.printStackTrace()
+                    }
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call  = apiService.getNotificationData(body)
+                    call.enqueue(object:retrofit2.Callback<String>{
+
+                        override fun onResponse(call: Call<String>?, response: Response<String>?) {
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response!!.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
+                                    //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setIcon(R.drawable.applogo)
+                                    dialogBuilder.setTitle(R.string.app_name)
+                                    dialogBuilder.setMessage(jsonObj.getString("Message"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                // finish()
+                                                dialog.dismiss()
+                                                val intent =
+                                                    Intent(this@NotificationActivity, HomeActivity::class.java)
+                                                startActivity(intent)
+
+                                            })
+                                    val alert= dialogBuilder.create()
+                                    alert.show()
+
+
+                                }else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Token Mismatch.")
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@NotificationActivity, LoginActivity::class.java))
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                                else {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Data Synchronization Failed.")
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert= dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.BLUE)
+                                }
+
+                            }catch (e:java.lang.Exception){
+                                progressDialog!!.dismiss()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: Call<String>?, t: Throwable?) {
+                            progressDialog!!.dismiss()
+                            TODO("Not yet implemented")
+                        }
+
+                    })
+
+                }catch (e:Exception){
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                }
+            }
+            false -> {
+                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                dialogBuilder.setMessage("No Internet Connection, Please try later.")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", DialogInterface.OnClickListener {
+                            dialog, id -> dialog.dismiss()
+                    })
+                val alert = dialogBuilder.create()
+                alert.show()
+                val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                nbutton.setTextColor(Color.MAGENTA)
+            }
+        }
+    }
+
+
+    private fun dologoutchanges() {
+
+
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val loginEditer = loginSP.edit()
+        loginEditer.putString("loginsession", "No")
+        loginEditer.commit()
+
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
+        val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
+        FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
+        FK_OdMonUsersEditer.commit()
+
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
+        val FK_CustomerEditer = FK_CustomerSP.edit()
+        FK_CustomerEditer.putString("FK_Customer", "")
+        FK_CustomerEditer.commit()
+
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+        val TokenEditer = TokenSP.edit()
+        TokenEditer.putString("Token", "")
+        TokenEditer.commit()
+
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
+        val CustomerNameEditer = CustomerNameSP.edit()
+        CustomerNameEditer.putString("CustomerName", "")
+        CustomerNameEditer.commit()
+
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
+        val ID_AreaEditer = ID_AreaSP.edit()
+        ID_AreaEditer.putString("ID_Area", "")
+        ID_AreaEditer.commit()
+
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
+        val AreaNameEditer = AreaNameSP.edit()
+        AreaNameEditer.putString("AreaName", "")
+        AreaNameEditer.commit()
+
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
+        val TypeCodeEditer = TypeCodeSP.edit()
+        TypeCodeEditer.putString("TypeCode", "")
+        TypeCodeEditer.commit()
+
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
+        val TypeNameEditer = TypeNameSP.edit()
+        TypeNameEditer.putString("TypeName", "")
+        TypeNameEditer.commit()
+
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
+        val SubModuleEditer = SubModuleSP.edit()
+        SubModuleEditer.putString("SubModule", "")
+        SubModuleEditer.commit()
+
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
+        val BranchEditer = BranchSP.edit()
+        BranchEditer.putString("Branch", "")
+        BranchEditer.commit()
+
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
+        val DesignationEditer = DesignationEditerSP.edit()
+        DesignationEditer.putString("Designation", "")
+        DesignationEditer.commit()
+
+
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val CusImageEditer = CusImageSP.edit()
+        CusImageEditer.putString("CusImage", "")
+        CusImageEditer.commit()
+
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+        val MpinEditer = MpinSP.edit()
+        MpinEditer.putString("Mpin", "")
+        MpinEditer.commit()
+
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+        val FromEditer = FromSP.edit()
+        FromEditer.putString("From", "")
+        FromEditer.commit()
+
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+        val LastSyncEditer = LastSyncSP.edit()
+        LastSyncEditer.putString("LastSync", "")
+        LastSyncEditer.commit()
+
+        dbHelper = DBHandler(this)
+        dbHelper.deleteOfflineData()
+        dbHelper.deleteSiteVisitData()
+        dbHelper.deleteArchSiteVisitData()
+    }
+    private fun getHostnameVerifier(): HostnameVerifier {
+        return HostnameVerifier { hostname, session -> true }
+    }
+
+    private fun getWrappedTrustManagers(trustManagers: Array<TrustManager>): Array<TrustManager> {
+        val originalTrustManager = trustManagers[0] as X509TrustManager
+        return arrayOf(object : X509TrustManager {
+            override fun getAcceptedIssuers(): Array<X509Certificate> {
+                return originalTrustManager.acceptedIssuers
+            }
+
+            override fun checkClientTrusted(certs: Array<X509Certificate>?, authType: String) {
+                try {
+                    if (certs != null && certs.size > 0) {
+                        certs[0].checkValidity()
+                    } else {
+                        originalTrustManager.checkClientTrusted(certs, authType)
+                    }
+                } catch (e: CertificateException) {
+                    Log.w("checkClientTrusted", e.toString())
+                }
+
+            }
+
+            override fun checkServerTrusted(certs: Array<X509Certificate>?, authType: String) {
+                try {
+                    if (certs != null && certs.size > 0) {
+                        certs[0].checkValidity()
+                    } else {
+                        originalTrustManager.checkServerTrusted(certs, authType)
+                    }
+                } catch (e: CertificateException) {
+                    Log.w("checkServerTrusted", e.toString())
+                }
+
+            }
+        })
+    }
+
+    @Throws(
+        CertificateException::class,
+        KeyStoreException::class,
+        IOException::class,
+        NoSuchAlgorithmException::class,
+        KeyManagementException::class
+    )
+    private fun getSSLSocketFactory(): SSLSocketFactory {
+        val cf = CertificateFactory.getInstance("X.509")
+        //  InputStream caInput = getResources().openRawResource(Common.getCertificateAssetName());
+        // File path: app\src\main\res\raw\your_cert.cer
+        val caInput =
+            applicationContext.assets.open(Config.CERT_NAME)
+        val ca = cf.generateCertificate(caInput)
+        caInput.close()
+        val keyStore = KeyStore.getInstance("BKS")
+        keyStore.load(null, null)
+        keyStore.setCertificateEntry("ca", ca)
+        val tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm()
+        val tmf = TrustManagerFactory.getInstance(tmfAlgorithm)
+        tmf.init(keyStore)
+        val wrappedTrustManagers = getWrappedTrustManagers(tmf.trustManagers)
+        val sslContext = SSLContext.getInstance("TLS")
+        sslContext.init(null, wrappedTrustManagers, null)
+        return sslContext.socketFactory
+    }
+
+    override fun onClick(v: View?) {
+        when(v?.id){
+
+            R.id.btnSubmit ->{
+                CheckValidation()
+            }
+            R.id.imHome -> {
+                intent = Intent(applicationContext, HomeActivity::class.java)
+                startActivity(intent)
+            }
+            R.id.tvNotificationlist -> {
+                intent = Intent(applicationContext, NotificationStatusActivity::class.java)
+                startActivity(intent)
+            }
+            R.id.tvSendNotification -> {
+                intent = Intent(applicationContext, NotificationPostInboxActivity::class.java)
+                startActivity(intent)
+
+            }
+            R.id.imback -> {
+                onBackPressed()
+            }
+            R.id.tv_date ->{
+                Config.Utils.hideSoftKeyBoard(this@NotificationActivity,v)
+                //dateSelector2()
+            }
+
+
+        }
+    }
+
+    class PageAdapter(fm: FragmentManager?, var context: Context) : FragmentPagerAdapter(fm) {
+        var tabTitles = arrayOf(/*"UserList", */"Higher Authority")
+
+        override fun getCount(): Int {
+            return tabTitles.size
+        }
+
+        override fun getItem(position: Int): Fragment? {
+            when (position) {
+             //   0 -> return UserListFragment()
+            //    1 -> return HigherAuthFragment()
+                0 -> return HigherAuthFragment()
+            }
+            return null
+        }
+
+        override fun getPageTitle(position: Int): CharSequence? {
+            // Generate title based on item position
+            return tabTitles[position]
+        }
+
+        fun getTabView(position: Int): View {
+            val tab =
+                LayoutInflater.from(context).inflate(R.layout.custom_tab, null)
+            val tv = tab.findViewById<View>(R.id.custom_text) as TextView
+            tv.text = tabTitles[position]
+            return tab
+        }
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

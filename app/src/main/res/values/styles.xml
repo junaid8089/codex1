@@ -1,0 +1,142 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="AppTheme.StatusBar" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimaryDark">@color/colorViolet</item>
+    </style>
+
+    <style name="key_pad_right_aligned">
+        <item name="android:layout_width">50dp</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:textColor">@color/colorWhite</item>
+        <item name="android:layout_marginRight">25dp</item>
+        <item name="android:background">@drawable/circle_key_pad</item>
+    </style>
+
+    <style name="key_pad_right_aligned1">
+        <item name="android:layout_width">50dp</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:textColor">@color/colorWhite</item>
+        <item name="android:layout_marginRight">25dp</item>
+        <item name="android:background">@drawable/square_keypad</item>
+    </style>
+
+    <style name="key_pad">
+        <item name="android:layout_width">50dp</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:textColor">@color/colorWhite</item>
+        <item name="android:background">@drawable/circle_key_pad</item>
+    </style>
+
+    <style name="empty_show_password_righ_aligned">
+        <item name="android:layout_marginRight">10dp</item>
+        <item name="android:background">@drawable/empty_password</item>
+    </style>
+
+    <style name="empty_show_password">
+        <item name="android:background">@drawable/empty_password</item>
+    </style>
+
+    <style name="ProgressBarLoanStatus" parent="android:Widget.ProgressBar.Horizontal">
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:progressDrawable">@drawable/progress_bar_loan_status</item>
+        <item name="android:minHeight">10dip</item>
+        <item name="android:maxHeight">20dip</item>
+    </style>
+    <style name="ProgressBarLoanHike" parent="android:Widget.ProgressBar.Horizontal">
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:progressDrawable">@drawable/progress_bar_loan_hike</item>
+        <item name="android:minHeight">10dip</item>
+        <item name="android:maxHeight">20dip</item>
+    </style>
+    <style name="ProgressBarDecreaseInTime" parent="android:Widget.ProgressBar.Horizontal">
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:progressDrawable">@drawable/progress_bar_loan_decrease_in_time</item>
+        <item name="android:minHeight">10dip</item>
+        <item name="android:maxHeight">20dip</item>
+    </style>
+    <style name="ProgressBarLoanCashFlow" parent="android:Widget.ProgressBar.Horizontal">
+        <item name="android:indeterminateOnly">false</item>
+        <item name="android:progressDrawable">@drawable/progress_bar_loan_cash_flow</item>
+        <item name="android:minHeight">10dip</item>
+        <item name="android:maxHeight">20dip</item>
+    </style>
+    <style name="Progress" parent="android:Theme.Holo.Dialog">
+        <item name="android:alertDialogStyle">@style/CustomAlertDialogStyle</item>
+        <item name="android:windowBackground">@color/color_activity_transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="CustomAlertDialogStyle">
+        <item name="android:bottomBright">@color/color_activity_transparent</item>
+        <item name="android:bottomDark">@color/color_activity_transparent</item>
+        <item name="android:bottomMedium">@color/color_activity_transparent</item>
+        <item name="android:centerBright">@color/color_activity_transparent</item>
+        <item name="android:centerDark">@color/color_activity_transparent</item>
+        <item name="android:centerMedium">@color/color_activity_transparent</item>
+        <item name="android:fullBright">@color/color_activity_transparent</item>
+        <item name="android:fullDark">@color/color_activity_transparent</item>
+        <item name="android:topBright">@color/color_activity_transparent</item>
+        <item name="android:topDark">@color/color_activity_transparent</item>
+    </style>
+
+
+    <style name="MyDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:background">@color/colorWhite</item>
+    </style>
+
+
+
+    <style name="TextInputLayoutStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxStrokeColor">@color/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="hintTextAppearance">@style/TextFloatingLabelApperarance</item>
+    </style>
+
+    <style name="TextFloatingLabelApperarance" parent="TextAppearance.Design.Hint">
+        <item name="android:textColorHint">@color/colorPrimary</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="TextInputLayoutStyle1" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxStrokeColor">@color/colorWhite</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="hintTextAppearance">@style/TextFloatingLabelApperarance</item>
+    </style>
+
+    <style name="TextFloatingLabelApperarance1" parent="TextAppearance.Design.Hint">
+        <item name="android:textColorHint">@color/colorWhite</item>
+        <item name="android:textColor">@color/colorWhite</item>
+    </style>
+
+    <style name="SCBSwitch" parent="Theme.AppCompat.Light">
+        <!-- active thumb & track color (30% transparency)  #FF0000 -->
+        <item name="colorControlActivated">#ffb3b3</item>
+        <!-- inactive thumb color -->
+        <item name="colorSwitchThumbNormal">#90EE90
+        </item>
+        <!-- inactive track color (30% transparency) -->
+        <item name="android:colorForeground">#42221f1f
+        </item>
+    </style>
+
+
+
+
+</resources>

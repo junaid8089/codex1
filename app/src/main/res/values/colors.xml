@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!--  <color name="colorPrimary">#c4302b</color>
+    <color name="colorPrimaryDark">#7E231F</color>
+    <color name="colorAccent">#8F0300</color> -->
+    <color name="colorPrimary">#039BE5</color>
+    <color name="colorPrimaryDark">#03659A</color>
+    <color name="colorPrimaryExtraDark">#0277BD</color>
+    <color name="colorAccent">#5d99c6</color>
+    <color name="bluelight">#BBE0FF</color>
+    <color name="colorViolet">#305577</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="grey">#DADEDF</color>
+    <color name="greydark">#858585</color>
+    <color name="greylight">#F0F0F0</color>
+    <color name="greyred">#FFDCDC</color>
+    <color name="red">#A71500</color>
+    <color name="green">#146543</color>
+    <color name="lightred">#F5553F</color>
+    <color name="colorRed">#A71500</color>
+    <color name="colorRedlight">#FDD9D6</color>
+    <color name="mtrl_textinput_default_box_stroke_color">#616161</color>
+
+
+    <color name="purple_500">#9C27B0</color>
+    <color name="deep_purple_500">#673AB7</color>
+    <color name="indigo_500">#3F51B5</color>
+    <color name="blue_500">#2196F3</color>
+    <color name="cyan_500">#00BCD4</color>
+    <color name="light_blue_500">#03A9F4</color>
+    <color name="yellow">#FFEB00</color>
+    <color name="yellowlight">#F2FAD1</color>
+    <color name="blue">#A1EAFF</color>
+
+
+    <color name="color_activity_transparent">#00000000</color>
+    <color name="color_transparent">#00FFFFFF</color>
+
+<!--  <color name="color_dash1">#c12552</color>-->
+  <color name="color_dash1">#BFBFBF</color>
+  <color name="color_dash2">#ff6600</color>
+  <color name="color_dash3">#f5c700</color>
+  <color name="color_dash4">#6a961f</color>
+  <color name="color_dash5">#b36435</color>
+
+  <color name="color_poptop">#26A9E0</color>
+  <color name="color_home">#F1F1F2</color>
+
+</resources>
+

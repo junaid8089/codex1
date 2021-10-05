@@ -1,0 +1,711 @@
+package com.perfect.scoreconnect.Activity
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.DatePickerDialog
+import android.app.ProgressDialog
+import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.location.Location
+import android.location.LocationManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
+import android.provider.Settings
+import android.support.annotation.RequiresApi
+import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
+import android.support.v7.app.AlertDialog
+import android.support.v7.app.AppCompatActivity
+import android.text.Editable
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.WindowManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.ListView
+import android.widget.Toast
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient
+import com.google.android.gms.location.LocationRequest
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.maps.model.LatLng
+import com.perfect.scoreconnect.Database.DBHandler
+import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.RoundedImageView
+import com.perfect.scoreconnect.Model.SiteVisitModel
+import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_addremark.*
+import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
+import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
+import kotlinx.android.synthetic.main.activity_addremark.imHome
+import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
+import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_date
+import kotlinx.android.synthetic.main.activity_addremark.tv_time
+import kotlinx.android.synthetic.main.activity_addremark.tvaccno
+import kotlinx.android.synthetic.main.activity_addremark.tvcustname
+import kotlinx.android.synthetic.main.activity_loan_listing.*
+import java.io.*
+import java.text.SimpleDateFormat
+import java.util.*
+
+class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks,
+    GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
+
+    private var progressDialog      : ProgressDialog?        = null
+    private var mGoogleApiClient    : GoogleApiClient?       = null
+    private var mLocation           : Location?              = null
+    private var mLocationManager    : LocationManager?       = null
+    private var destination         : File?                  = null
+    private var mLocationRequest    : LocationRequest?       = null
+    private val UPDATE_INTERVAL     = (2 * 1000).toLong()  /* 10 secs */
+    private val FASTEST_INTERVAL    : Long                   = 2000 /* 2 sec */
+    private var submodule           : String?                = null
+    private var fkaccount           : String?                = null
+    private var strImage            : String?                = null
+    private var cusname           : String?                = null
+    private var membernumb           : String?                = null
+    private var loannumber            : String?                = null
+    private var odmonuseradmin            : String?                = null
+    private var strRisktype         : String?                = ""
+    private var locationManager     : LocationManager?       = null
+    private var lat                 = ""
+    private var longi               = ""
+    private var mYear               : Int   = 0
+    private var mMonth              : Int   = 0
+    private val mHour               : Int   = 0
+    private var mDay                : Int   = 0
+    private var location            = ""
+    private val mMinute             : Int   = 0
+    private var encode1             = ""
+    private var encode2             = ""
+    private val GALLERY             = 1
+    private val CAMERA              = 2
+    private var image1              = ""
+    private var image2              = ""
+    private val MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE       = 1
+    private val MY_PERMISSIONS_REQUEST_LOCATION             = 1
+    var gps_enabled                 : Boolean               = false
+    var network_enabled             : Boolean               = false
+
+
+
+    lateinit var dbHelper : DBHandler
+    private var result:Boolean? = null
+
+    internal var transactionlist = ArrayList<SiteVisitModel>()
+
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    public override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        setContentView(R.layout.activity_addremark)
+
+
+        dbHelper = DBHandler(this)
+
+        setRegViews()
+
+        val sdf = SimpleDateFormat("dd-MM-yyyy")
+        val currentDate = sdf.format(Date())
+            tv_date.setText(currentDate)
+        val sdf1 = SimpleDateFormat("hh:mm a")
+        val currentTime = sdf1.format(Date())
+            tv_time.setText(currentTime)
+        if (getIntent().hasExtra("SubModule")) {
+            submodule = intent.getStringExtra("SubModule")
+        }
+        if (getIntent().hasExtra("FK_Account")) {
+            fkaccount = intent.getStringExtra("FK_Account")
+        }
+        if (getIntent().hasExtra("cusname")) {
+            cusname = intent.getStringExtra("cusname")
+        }
+        if (getIntent().hasExtra("membernumb")) {
+            membernumb = intent.getStringExtra("membernumb")
+        }
+        if (getIntent().hasExtra("loannumber")) {
+            loannumber = intent.getStringExtra("loannumber")
+        }
+
+        mGoogleApiClient = GoogleApiClient.Builder(this)
+            .addConnectionCallbacks(this)
+            .addOnConnectionFailedListener(this)
+            .addApi(LocationServices.API)
+            .build()
+        mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        checkGPSStatus()
+        tvcustname!!.text = cusname + "\n("+ membernumb +")"
+        tvaccno!!.text = loannumber
+
+        checkLocationPermission()
+
+    }
+
+    private fun setRegViews() {
+
+        pers_info_detail.visibility = View.GONE
+        tvcustname.visibility=View.VISIBLE
+        imback.setOnClickListener(this)
+        imHome.setOnClickListener(this)
+        imHome.visibility=View.INVISIBLE
+        tv_custdate.setOnClickListener(this)
+        tv_custdate.keyListener=null
+
+        tv_date.keyListener=null
+        tv_time.keyListener=null
+        edt_txt_risktype.setOnClickListener(this)
+        edt_txt_risktype.keyListener=null
+
+        imgv_fileupload.setOnClickListener(this)
+        imgv_fileupload2.setOnClickListener(this)
+        ll_location!!.setOnClickListener(this)
+        llReset.setOnClickListener(this)
+        btnSubmit.setOnClickListener(this)
+
+    }
+
+    @SuppressLint("MissingPermission")
+    override fun onConnected(p0: Bundle?) {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            return
+        }
+        startLocationUpdates()
+        mLocation = LocationServices.FusedLocationApi.getLastLocation(mGoogleApiClient)
+        if (mLocation == null) {
+            startLocationUpdates()
+        }
+        if (mLocation != null) {
+
+        }
+        else {
+           Toast.makeText(this, "Location not Detected.", Toast.LENGTH_SHORT).show()
+       }
+    }
+
+    override fun onConnectionSuspended(i: Int) {
+        Log.i(TAG, "Connection Suspended")
+        mGoogleApiClient!!.connect()
+    }
+
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
+        Log.i(TAG, "Connection failed. Error: " + connectionResult.getErrorCode())
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (mGoogleApiClient != null) {
+            mGoogleApiClient!!.connect()
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (mGoogleApiClient!!.isConnected()) {
+            mGoogleApiClient!!.disconnect()
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    protected fun startLocationUpdates() {
+        mLocationRequest = LocationRequest.create()
+            .setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY)
+            .setInterval(UPDATE_INTERVAL)
+            .setFastestInterval(FASTEST_INTERVAL)
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            return
+        }
+        LocationServices.FusedLocationApi.requestLocationUpdates(mGoogleApiClient, mLocationRequest, this)
+    }
+
+    override fun onLocationChanged(location: Location) {
+        val msg = "Updated Location: " + java.lang.Double.toString(location.latitude) + "," + java.lang.Double.toString(location.longitude)
+        // You can now create a LatLng Object for use with maps
+        val latLng = LatLng(location.latitude, location.longitude)
+        lat = location.latitude.toString()
+        longi = location.longitude.toString()
+//        getAddress()
+    }
+
+//    private fun getAddress() {
+//        val geocoder: Geocoder
+//        val addresses: List<Address>
+//            geocoder            = Geocoder(this, Locale.getDefault())
+//        val latitude: Double    = lat.toDouble()//here lat is string
+//        val longitude: Double   = longi.toDouble()//here long is string
+//            addresses           = geocoder.getFromLocation(latitude, longitude, 1)
+//        val address     = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+//        val city        = addresses.get(0).getLocality()
+//        location                = address + "." + city
+//    }
+
+    companion object {
+        private val TAG = "MainActivity"
+    }
+
+    override fun onClick(v: View) {
+        when(v.id) {
+            R.id.ll_location -> {
+                checkLocationPermission()
+                if (lat!=null && longi !=null) {
+                    ll_loc.visibility       = View.VISIBLE
+                    etxt_lat.text           = Editable.Factory.getInstance().newEditable(lat)
+
+                    etxt_long.text          = Editable.Factory.getInstance().newEditable(longi)
+                }
+                if (!etxt_lat.text!!.equals("") || !etxt_lat.text!!.equals("")) {
+                    etxt_lat.keyListener    = null
+                    etxt_long.keyListener   = null
+                }
+
+            }
+            R.id.imgv_fileupload -> {
+                strImage="1"
+                showPictureDialog()
+            }
+            R.id.imgv_fileupload2 -> {
+                strImage="2"
+                showPictureDialog()
+            }
+            R.id.tv_custdate -> {
+                dateSelector1()
+            }
+            R.id.edt_txt_risktype -> {
+                getRisk()
+            }
+            R.id.llReset -> {
+                resetAll()
+            }
+            R.id.btnSubmit -> {
+                if(tv_agentnote.text.toString().trim().isEmpty()){
+                    tv_agentnote.error = "Please Enter Agent Note"
+                }
+                else{
+                    getAddRemark()
+                }
+
+            }
+            R.id.imHome->{
+                intent = Intent(applicationContext, HomeActivity::class.java)
+                startActivity(intent)
+            }
+            R.id.imback->{
+                onBackPressed()
+            }
+        }
+    }
+
+    private fun getRisk() {
+        try {
+            val builder = android.app.AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
+            val listView  = layout.findViewById<ListView>(R.id.listView)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            val listItem = resources.getStringArray(R.array.risk_type)
+            val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem
+            )
+            listView.setAdapter(adapter)
+            listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
+                // TODO Auto-generated method stub
+                val value = adapter.getItem(position)
+                edt_txt_risktype.setText(value)
+                if (position == 0) {
+                    strRisktype = "1"
+                }
+                if (position == 1) {
+                    strRisktype = "2"
+                }
+                if (position == 2) {
+                    strRisktype = "3"
+                }
+                alertDialog.dismiss()
+            })
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun checkGPSStatus() {
+
+        gps_enabled = mLocationManager!!.isProviderEnabled(LocationManager.GPS_PROVIDER)
+        network_enabled = mLocationManager!!.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        if(!gps_enabled && !network_enabled) {
+            // notify user
+            showLocationIsDisabledAlert()
+        }
+
+
+    }
+
+    private fun showLocationIsDisabledAlert() {
+
+        val dialog = AlertDialog.Builder(this)
+        dialog.setTitle("Allow Permissions")
+            .setMessage("This app wants to change your device settings.")
+            .setPositiveButton("Location Settings") { paramDialogInterface, paramInt ->
+                val myIntent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                startActivity(myIntent)
+            }
+            .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
+
+
+                val intent = Intent(this,HomeActivity::class.java)
+                startActivity(intent)
+            }
+        dialog.show()
+    }
+
+    private fun dateSelector1() {
+        val c = Calendar.getInstance()
+        mYear = c.get(Calendar.YEAR)
+        mMonth = c.get(Calendar.MONTH)
+        mDay = c.get(Calendar.DAY_OF_MONTH)
+        val datePickerDialog = DatePickerDialog(this@OfflineSitevisitRemarkActivity,
+            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                tv_custdate.setText(
+                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                )
+            }, mYear, mMonth, mDay
+        )
+        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        val maxDate = Calendar.getInstance()
+        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
+        maxDate.set(Calendar.MONTH, mMonth)
+        maxDate.set(Calendar.YEAR, mYear)
+        datePickerDialog.show()
+    }
+
+
+    private fun getAddRemark() {
+
+        progressDialog = ProgressDialog(this@OfflineSitevisitRemarkActivity, R.style.Progress)
+        progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+        progressDialog!!.setCancelable(false)
+        progressDialog!!.isIndeterminate = true
+        progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+        progressDialog!!.show()
+
+        val d= Date()
+        val  sdf= SimpleDateFormat("hh:mm a")
+        var currentDateTimeString = sdf.format(d)
+
+      /*  val sharedPref: SharedPreferences =
+            getSharedPreferences(Config.SHARED_PREF1, 0)
+        var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
+*/
+        val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
+        val sharedPrefadmin: SharedPreferences = getSharedPreferences(Config.SHARED_PREF20, 0)
+        val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+        if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "1" ) {
+            odmonuseradmin = sharedPrefadmin.getString("FK_OdMonUsersAdmin", null)
+        }
+        else if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "2" ) {
+            odmonuseradmin = sharedPrefadmin.getString("FK_OdMonUsersAdmin", null)
+        }else {
+            odmonuseradmin = sharedPref.getString("FK_OdMonUsers", null)
+        }
+
+        result = dbHelper.insertCusSiteVisit(SiteVisitModel(
+            cusname             = cusname.toString(),
+            loannumber          = loannumber.toString(),
+            fkodmonusers        = odmonuseradmin!!,
+            transdate           = tv_date.text.toString(),
+            submodule           = submodule.toString(),
+            fkaccount           = fkaccount.toString(),
+            remarksbyparty      = tv_agentnote.text.toString(),
+            remarksbyuser       = tv_custnote.text.toString(),
+            nextactiondate      = tv_custdate.text.toString(),
+            actionmode          = "2",
+            actionreqnotice     = "0",
+            actionreqsitevisit  = "0",
+            actiontime          = currentDateTimeString,
+            actionduration      = "0",
+            callstatus          = "0",
+            landmarkimg         = null.toString(),
+            voicenote           = "0",
+            accountrisktype     = strRisktype.toString(),
+            collectionamount    = tv_custamt.text.toString(),
+            cusloclongitude     = etxt_long.text.toString(),
+            cusloclatitude      = etxt_lat.text.toString(),
+            cuslocname          = location,
+            cusloclandmark1     = encode1,
+            cusloclandmark2     = encode2,
+            sendackno           = "",
+            customermessage     = ""
+        ))
+
+        if (result!!.equals(true)){
+            progressDialog!!.dismiss()
+            val dialogBuilder = android.app.AlertDialog.Builder(
+                this@OfflineSitevisitRemarkActivity,
+                R.style.MyDialogTheme
+            )
+            dialogBuilder.setMessage("Site visit details added successfully.")
+                .setCancelable(false)
+                .setPositiveButton(
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        val intent= Intent(this, OfflineModeActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                        dialog.dismiss()
+                    })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
+        }
+        else{
+            progressDialog!!.dismiss()
+            val dialogBuilder = android.app.AlertDialog.Builder(
+                this@OfflineSitevisitRemarkActivity,
+                R.style.MyDialogTheme
+            )
+            dialogBuilder.setMessage("Failed to add Site visit details.")
+                .setCancelable(false)
+                .setPositiveButton(
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
+        }
+
+    }
+
+    private fun showPictureDialog() {
+
+        val pictureDialog = AlertDialog.Builder(this)
+        pictureDialog.setTitle("Select From")
+        val pictureDialogItems = arrayOf("Gallery", "Camera")
+        pictureDialog.setItems(pictureDialogItems
+        ) { dialog, which ->
+            when (which) {
+                0 -> choosePhotoFromGallary()
+                1 -> takePhotoFromCamera()
+            }
+        }
+        pictureDialog.show()
+
+    }
+
+    private fun takePhotoFromCamera() {
+      val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        startActivityForResult(photo, CAMERA)
+    }
+
+    private fun choosePhotoFromGallary() {
+        val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        startActivityForResult(galleryIntent, GALLERY)
+    }
+
+    public override fun onActivityResult(requestCode:Int, resultCode:Int, data: Intent?) {
+
+        super.onActivityResult(requestCode, resultCode, data)
+
+        val bitmap: Bitmap
+        if (requestCode == GALLERY) {
+            if (data != null) {
+                val contentURI = data!!.data
+                try {
+                    var selectedImageUri: Uri = data.getData()
+                    data.getData()
+                    if(strImage.equals("1")) {
+
+                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+                        img_image1.setImageURI(contentURI)
+
+                        image1 = getRealPathFromURI(selectedImageUri)
+                        if (image1 != null) {
+
+                        }
+                    }
+                    if(strImage.equals("2")) {
+
+                        val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
+                        img_image2.setImageURI(contentURI)
+                        image2 = getRealPathFromURI(selectedImageUri)
+                        if (image2 != null) {
+
+                        }
+                    }
+                } catch (e: IOException) {
+                    e.printStackTrace()
+                    Toast.makeText(this@OfflineSitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
+                }
+
+            }
+
+        } else if (requestCode == CAMERA) {
+
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
+            {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE))
+                {
+                    // Show an explanation to the user *asynchronously* -- don't block
+                    // this thread waiting for the user's response! After the user
+                    // sees the explanation, try again to request the permission.
+
+                }
+                else
+                {
+                    // No explanation needed; request the permission
+                    ActivityCompat.requestPermissions(this,
+                        arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                        MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE)
+                }
+            }
+            else {
+
+                val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
+                val bytes = ByteArrayOutputStream()
+                thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
+                destination = File(
+                    (Environment.getExternalStorageDirectory()).toString() + "/" +
+                            getString(R.string.app_name), "IMG_" + System.currentTimeMillis() + ".jpg"
+                )
+                val fo: FileOutputStream
+
+                try {
+                    if (!destination!!.getParentFile().exists()) {
+                        destination!!.getParentFile().mkdirs()
+                    }
+                    if (!destination!!.exists()) {
+                        destination!!.createNewFile()
+                    }
+                    fo = FileOutputStream(destination)
+                    fo.write(bytes.toByteArray())
+                    fo.close()
+                } catch (e: FileNotFoundException) {
+                    e.printStackTrace()
+                } catch (e: IOException) {
+                    e.printStackTrace()
+                }
+                if(strImage.equals("1")){
+                    image1 = destination!!.getAbsolutePath()
+                    destination = File(image1)
+                    val myBitmap = BitmapFactory.decodeFile(destination.toString())
+                    val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+                    if (img_image1 != null) {
+                        img_image1!!.setImageBitmap(myBitmap)
+                    }
+                    img_image1!!.setImageBitmap(myBitmap)
+                    if (image1 != null) {
+                    }
+                }
+                if(strImage.equals("2")){
+                    image2 = destination!!.getAbsolutePath()
+                    destination = File(image2)
+                    val myBitmap = BitmapFactory.decodeFile(destination.toString())
+                    val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
+                    if (img_image2 != null) {
+                        img_image2!!.setImageBitmap(myBitmap)
+                    }
+                    img_image2!!.setImageBitmap(myBitmap)
+                    if (image2 != null) {
+                    }
+                }
+            }
+        }
+    }
+
+    fun getRealPathFromURI(uri: Uri): String {
+        var path = ""
+        if (getContentResolver() != null) {
+            val cursor = getContentResolver().query(uri, null, null, null, null)
+            if (cursor != null) {
+                cursor!!.moveToFirst()
+                val idx = cursor!!.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
+                path = cursor!!.getString(idx)
+                cursor!!.close()
+            }
+        }
+        return path
+    }
+
+    private fun checkLocationPermission():Boolean  {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION
+            ) !== PackageManager.PERMISSION_GRANTED)
+        {
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION)) {
+                val dialog = AlertDialog.Builder(this)
+                dialog.setTitle("Allow application to access permissions")
+                    .setMessage("This app wants to change your app permissions.")
+                    .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
+                        //  val myIntent = Intent(Settings.Intent.ACTION_CALL)
+                        // val callIntent =  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        //startActivity(callIntent)
+                        startActivity( Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:com.perfect.scoreconnect")));
+                    }
+                    .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
+
+                        val intent = Intent(applicationContext, HomeActivity::class.java)
+                        startActivity(intent)
+                    }
+                dialog.show()
+            }
+            else {
+                // No explanation needed, we can request the permission.
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
+                    MY_PERMISSIONS_REQUEST_LOCATION
+                )
+            }
+            return false
+        } else {
+            return true
+        }
+    }
+
+    private fun resetAll() {
+        edt_txt_risktype.text   = null
+        strRisktype             = ""
+        tv_agentnote.text       = null
+        tv_custnote.text        = null
+        tv_custdate.text        = null
+        tv_custamt.text         = null
+        ll_loc.visibility       = View.GONE
+        etxt_lat.text           = null
+        etxt_long.text          = null
+        location                = ""
+        encode1                 = ""
+        encode2                 = ""
+        img_image1.setImageResource(R.drawable.placeholderimage)
+        img_image2.setImageResource(R.drawable.placeholderimage)
+    }
+
+}
+
+

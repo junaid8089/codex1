@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+    android:id="@+id/rl_main"
+        android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:background="@drawable/headertoolbar"
+        android:layout_height="60dp">
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="@color/colorWhite"
+            android:textSize="18dp"
+            android:padding="10dp"
+            android:text="Email Message"/>
+
+    </LinearLayout>
+
+    <TextView
+            android:id="@+id/txtsubMsg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+            android:padding="5dp"
+        android:textStyle="bold"
+        android:textSize="15dp"
+            android:text="Select Your Subject : "/>
+    <RadioGroup
+            android:id="@+id/rgSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+        android:layout_marginLeft="2dp"
+        android:layout_marginRight="2dp"
+            android:layout_gravity="center"
+            android:orientation="horizontal">
+        <RadioButton
+                android:id="@+id/rbIntimation"
+                android:checked="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Intimation"
+                android:layout_gravity="center"
+                android:layout_weight="1"/>
+        <RadioButton
+                android:id="@+id/rbReminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reminder"
+                android:layout_gravity="center"
+                android:layout_weight="1"/>
+        <RadioButton
+                android:id="@+id/rbOthers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Others"
+                android:layout_gravity="center"
+                android:layout_weight="1"/>
+
+    </RadioGroup>
+
+
+    <EditText
+            android:id="@+id/txtMsg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:inputType="textEmailAddress|textMultiLine"
+            android:padding="5dp"
+            android:minLines="5"
+            android:lines="20"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+            android:gravity="top|left"
+            android:scrollHorizontally="false"
+            android:scrollbars="vertical"
+            android:background="@drawable/dashboard_bggrey"
+            android:hint="Enter Your Message"
+            tools:ignore="Autofill" />
+    <Button
+            android:id="@+id/btn_send"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_above="@+id/btncancel"
+        android:layout_marginLeft="80dp"
+        android:layout_marginBottom="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="80dp"
+        android:background="@drawable/bhnpressed"
+        android:text="Send"
+        android:textAllCaps="false"
+        android:textColor="@color/colorWhite"
+        android:textSize="15dp"
+        android:textStyle="bold" />
+</LinearLayout>
