@@ -124,6 +124,11 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         strModule = "Group Deposit Scheme"
                         strSubModule = "ODGD"
                     }
+                    if (position == 3) {
+                        strModule = "Daily Deposit"
+                        strSubModule = "PDDD"
+                    }
+
                     alertDialog.dismiss()
                 }
             alertDialog.show()
@@ -347,6 +352,8 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1  356  "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
