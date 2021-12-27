@@ -12,11 +12,16 @@ object Config {
 
   /*val CERT_NAME = "client-demo.pem"  //QA
     val BASE_URL = "https://202.21.32.35:14001/ScoreConnectAPI/api/"*/  //QAdddwwwufffffr rr6**/
-
-    // DEMO
-   /* val CERT_NAME = "perfectdemo.pem"  //QA
+//
+//    // DEMO
+    val CERT_NAME = "perfectdemo.pem"  //QA
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
-*/
+
+
+    // DEMO NEW
+//    val CERT_NAME = "perfectdemo.pem"  //QA
+//    val BASE_URL = "https://202.164.150.65:14262/ScoreconnectAPIQA/api/"
+
 
 //    // CAlicut City Bank
 //    val CERT_NAME = "calicutcitybank.pem"  //QA
@@ -65,8 +70,8 @@ object Config {
     val BASE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/api/"*/
 
     //Kunnamangalam
-     val CERT_NAME = "scoreconnectserver.pem"
-      val BASE_URL = "https://59.96.23.239:14090/ScoreConnect/api/"
+//     val CERT_NAME = "scoreconnectserver.pem"
+//      val BASE_URL = "https://59.96.23.239:14090/ScoreConnect/api/"
 
 
     const val SHARED_PREF25 = "personalDet"

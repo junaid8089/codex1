@@ -248,7 +248,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             requestObject1.put("IMEI", strIMEI)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-                            Log.e(TAG,"requestObject1   "+requestObject1)
+                            Log.e(TAG,"requestObject1  251  "+requestObject1)
 
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
@@ -260,14 +260,14 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                         }
 
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                        Log.e("BODY_LOGIN","BODY_LOGIN    "+body.toString())
+                        Log.e(TAG,"BODY_LOGIN 263    "+body.toString())
                         val call = apiService.getLogin(body)
                         call.enqueue(object: retrofit2.Callback<String> {
                             override fun onResponse(call: retrofit2.Call<String>, response:
                             Response<String>
                             ) {
 
-                                Log.e(TAG,"RESPONSE      "+response.body())
+                                Log.e(TAG,"RESPONSE  270     "+response.body())
                                 try {
                                     progressDialog!!.dismiss()
                                     val jObject = JSONObject(response.body())
@@ -612,7 +612,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     }
 
     companion object {
-        private val TAG = "MainActivity"
+        private val TAG = "LoginActivity"
     }
     private fun storagePermission(): Boolean {
 

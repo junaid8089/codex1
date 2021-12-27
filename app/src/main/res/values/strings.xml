@@ -249,8 +249,9 @@
     </string-array>
 
     // DEMO
-<!--    <string name="BankKey">-500</string>-->
-<!--    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
+    <string name="BankKey">-500</string>
+    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
+
     <!-- <string name="BankKey">P.922</string>-->
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -275,9 +276,9 @@
  <!--   Kayanna-->
 
    <!-- <string name="BankKey">F.761</string>-->
-    <string name="BankName"></string>
+<!--    <string name="BankName"></string>-->
 
    <!-- KUNNAMANGALAM-->
-    <string name="BankKey">F.1246</string>
+<!--    <string name="BankKey">F.1246</string>-->
 
 </resources>
