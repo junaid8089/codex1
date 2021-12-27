@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Adapter
 
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.Dialog
@@ -66,7 +67,7 @@ class SuretyListAdapter(internal var context: Context, internal var jsonArray: J
         return vh
     }
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
@@ -566,8 +567,10 @@ class SuretyListAdapter(internal var context: Context, internal var jsonArray: J
         internal var tvmsg            : TextView
         internal var tvlocation       : TextView
         internal var tvlocation1       : TextView
+        internal var txtv_cusid       : TextView
 
         init {
+            txtv_cusid        = v.findViewById<View>(R.id.txtv_cusid) as TextView
             tvsuretyname        = v.findViewById<View>(R.id.tvsuretyname) as TextView
             tvsuretyaddress     = v.findViewById<View>(R.id.tvsuretyaddress) as TextView
             tvsuretyphonenumber = v.findViewById<View>(R.id.tvsuretyphonenumber) as TextView
