@@ -20,10 +20,7 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.widget.*
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
@@ -86,6 +83,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     var strCallStatusname : String = ""
     var strPendingInstname : String = ""
     var PendingInstcriteria : String = ""
+    var strCustname : String = ""
     lateinit var dbHelper : DBHandler
     var lstChk = ArrayList<String>()
     var sharedPreferences: SharedPreferences? =null
@@ -96,6 +94,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var strUserId:String?=""
     private var strUserName:String?=""
     private var strMemberNo:String?=""
+    private var etxt_custname:EditText?=null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,7 +168,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             strMemberNo = intent.getStringExtra("MemberNumber")
         }
 
-        Log.e(TAG,"MEMBER_NO  168  "+strMemberNo)
+        if (getIntent().hasExtra("CustomerName")) {
+            strCustname = intent.getStringExtra("CustomerName")
+        }
+
+
+        Log.e(TAG,"CUST_NAME  168  "+strCustname)
 
 
         if(strUserName!!.isEmpty()||strUserName!!.equals("null")){
@@ -242,6 +246,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun setRegViews() {
+
+        etxt_custname = findViewById<EditText>(R.id.etxt_custname)
+
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
         FilterData.setOnClickListener(this)
@@ -739,6 +746,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("PendingInstcriteria",PendingInstcriteria)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber",  strMemberNo)
+                        requestObject1.put("CustomerName",  strCustname)
 
                         Log.e(TAG,"requestObject1  739 "+requestObject1)
 

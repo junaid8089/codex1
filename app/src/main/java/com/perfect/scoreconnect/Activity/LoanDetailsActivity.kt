@@ -99,6 +99,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var CusMobile : String = ""
     var Email : String = ""
     var ShaNumber : String = ""
+    private var txtv_custno: TextView? = null
 
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -152,6 +153,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         tvtracker.setOnClickListener(this)
         swtrecCall.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
+        txtv_custno= findViewById(R.id.txtv_custno)
 
 
     }
@@ -689,6 +691,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                                     Custname = personalJobjArrayList.getJSONObject(0).getString("CusName")
                                     CusNumber = personalJobjArrayList.getJSONObject(0).getString("CusNumber")
+
                                     address = personalJobjArrayList.getJSONObject(0).getString("ParentName")
                                     cusAddress1 = personalJobjArrayList.getJSONObject(0).getString("CusAddress1")
                                     Place = personalJobjArrayList.getJSONObject(0).getString("Place")
@@ -697,6 +700,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     CusMobile  = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
                                     Email  = personalJobjArrayList.getJSONObject(0).getString("Email")
                                     ShaNumber  = personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
+
+                                    txtv_custno!!.text = CusNumber
 
 
 

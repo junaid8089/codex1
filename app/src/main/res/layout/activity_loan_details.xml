@@ -395,6 +395,38 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
                                 <LinearLayout
+                                    android:orientation="horizontal"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <TextView
+                                        android:text="Customer No"
+                                        android:layout_weight="1"
+                                        android:textSize="15sp"
+                                        android:layout_gravity="center"
+                                        android:gravity="left"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:text=":"
+                                        android:textSize="15sp"
+                                        android:textColor="@color/black"
+                                        android:textStyle="bold"
+                                        android:layout_gravity="center"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content" />
+                                    <TextView
+                                        android:id="@+id/txtv_custno"
+                                        android:text=" "
+                                        android:layout_weight="1"
+                                        android:textSize="15sp"
+                                        android:padding="5dp"
+                                        android:gravity="right"
+                                        android:layout_gravity="center"
+                                        android:textColor="@color/black"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+                                </LinearLayout>
+                                <LinearLayout
                                         android:orientation="horizontal"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
@@ -431,7 +463,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
                                     <TextView
-                                            android:text="Loan Type"
+                                            android:text="Account Type"
                                             android:layout_weight="1"
                                             android:textSize="15sp"
                                             android:layout_gravity="center"
@@ -463,7 +495,7 @@
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
                                     <TextView
-                                            android:text="Loan Account"
+                                            android:text="Account No"
                                             android:layout_weight="1"
                                             android:textSize="15sp"
                                             android:layout_gravity="center"
@@ -1151,20 +1183,21 @@
         android:layout_alignParentBottom="true"
         android:layout_weight="1"
         android:background="@color/colorWhite">
+
         <TextView
             android:id="@+id/tvSurety"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginRight=".5dp"
-            android:textStyle="bold"
-            android:textColor="@color/colorWhite"
-            android:layout_weight="1"
+            android:layout_height="41dp"
             android:layout_gravity="center"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:layout_marginRight=".5dp"
+            android:layout_weight="1"
             android:background="@color/colorPrimaryDark"
             android:gravity="center"
-            android:text="Surety Info" />
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:text="Surety Info"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold" />
         <TextView
             android:id="@+id/tvNotices"
             android:layout_width="match_parent"

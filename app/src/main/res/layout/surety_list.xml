@@ -66,6 +66,16 @@
                         android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/txtv_cusid"
+                        android:text=" "
+                        android:layout_weight="1"
+                        android:textSize="13sp"
+                        android:layout_gravity="center"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
                             android:id="@+id/tvsuretyaddress"
                             android:text=" "
                             android:layout_weight="1"
