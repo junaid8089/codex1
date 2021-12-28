@@ -51,10 +51,23 @@ import java.security.cert.X509Certificate
 import javax.net.ssl.*
 
 
-class SuretyListAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var mainLayout: RelativeLayout, internal var SubModule: String, internal var FK_Account: String, internal var FK_OdMonUsers: Int, internal var custname: String, internal var memberNo: String, internal var accountNo: String, internal var listString: String) :
+class SuretyListAdapter(
+    internal var context: Context,
+    internal var jsonArray: JSONArray,
+    internal var personalJobjArrayList: JSONArray,
+    internal var mainLayout: RelativeLayout,
+    internal var SubModule: String,
+    internal var FK_Account: String,
+    internal var FK_OdMonUsers: Int,
+    internal var custname: String,
+    internal var memberNo: String,
+    internal var accountNo: String,
+    internal var listString: String
+) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
     internal var jsonObject: JSONObject? = null
+    internal var jsonObject1: JSONObject? = null
     private var progressDialog: ProgressDialog? = null
     var subjectStr : String ="Intimation"
 
@@ -70,7 +83,10 @@ class SuretyListAdapter(internal var context: Context, internal var jsonArray: J
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
             jsonObject = jsonArray.getJSONObject(position)
+            jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
+
+                holder.txtv_cusid.text        = "Customer Id :"+jsonObject1!!.getString("CusNumber")
                 holder.tvsuretyname.text        = jsonObject!!.getString("Sec_CusName")
                 holder.tvsuretyaddress.text     = jsonObject!!.getString("Sec_ParentName")
                 holder.tv_CusAddress1.text      = jsonObject!!.getString("Sec_Cusaddress") + ", "+

@@ -78,11 +78,14 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         tvmemberno!!.text = "[ "+MemberNo+" ]"
 
         val suretyJobjArrayList = JSONArray(listString)
+        val personalJobjArrayList = JSONArray(listString1)
+
+
         if(suretyJobjArrayList.length()>0){
                 val lLayout = GridLayoutManager(this@LoanDetailsSuretyActivity, 1)
                 rvsuretylist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                 rvsuretylist!!.setHasFixedSize(true)
-                val adapter = SuretyListAdapter(this@LoanDetailsSuretyActivity, suretyJobjArrayList,findViewById(R.id.rl_main),SubModule,FK_Account, FK_OdMonUsers!!,Custname,MemberNo,AccountNo,listString)
+                val adapter = SuretyListAdapter(this@LoanDetailsSuretyActivity, suretyJobjArrayList,personalJobjArrayList,findViewById(R.id.rl_main),SubModule,FK_Account, FK_OdMonUsers!!,Custname,MemberNo,AccountNo,listString)
                 rvsuretylist!!.adapter = adapter
             }
         else{

@@ -432,7 +432,6 @@
                                 android:background="@drawable/custom_edt_txt_account_border"
                                 android:hint="Customer Name"
                                 android:inputType="text"
-                                android:maxLength="10"
                                 android:padding="10dp" />
                         </android.support.design.widget.TextInputLayout>
 
