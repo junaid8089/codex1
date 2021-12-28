@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Activity
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.Context
@@ -101,6 +102,23 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ShaNumber : String = ""
     private var txtv_custno: TextView? = null
 
+    var rad_last_month: RadioButton? = null
+    var rad_last_3_month: RadioButton? = null
+    var rad_last_6_month: RadioButton? = null
+    var rad_last_12_month: RadioButton? = null
+    var edt_fromDate: EditText? = null
+    var edt_toDate: EditText? = null
+
+    var ll_cancel: LinearLayout? = null
+    var ll_download: LinearLayout? = null
+    var ll_view: LinearLayout? = null
+
+    var FromDate: String = ""
+    var ToDate: String = ""
+    var docType: String = ""
+    val sdf = SimpleDateFormat("yyyy-MM-dd")
+
+
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,11 +150,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        i.putExtra("Custname",customername)
 //        startService(i)
 
+
         setRegViews()
         getPersonalDetail()
         gettrackerListcount()
 
     }
+
 
     private fun setRegViews() {
         imback.setOnClickListener(this)
@@ -146,14 +166,19 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         add_callremark.setOnClickListener(this)
         btn_loan_info.setOnClickListener(this)
         btn_due_info.setOnClickListener(this)
+        btn_more.setOnClickListener(this)
         tvSurety.setOnClickListener(this)
         tvMsg.setOnClickListener(this)
         tvLoc.setOnClickListener(this)
         tvNotices.setOnClickListener(this)
         tvtracker.setOnClickListener(this)
         swtrecCall.setOnClickListener(this)
+        llstatement.setOnClickListener(this)
+        llacountshare.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
         txtv_custno= findViewById(R.id.txtv_custno)
+
+
 
 
     }
@@ -221,23 +246,42 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             R.id.btn_loan_info ->{
                 btn_loan_info.setBackgroundResource(R.color.colorWhite)
                 btn_due_info.setBackgroundResource(0)
+                btn_more.setBackgroundResource(0)
 
                 btn_loan_info.setTextColor(resources.getColor(R.color.black))
                 btn_due_info.setTextColor(resources.getColor(R.color.colorWhite))
+                btn_more.setTextColor(resources.getColor(R.color.colorWhite))
 
                 ln_info.visibility = View.VISIBLE
                 overdue_info.visibility = View.GONE
+                more_infotab.visibility = View.GONE
             }
             R.id.btn_due_info ->{
 
                 btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
                 btn_due_info.setTextColor(resources.getColor(R.color.black))
+                btn_more.setTextColor(resources.getColor(R.color.colorWhite))
 
                 btn_loan_info.setBackgroundResource(0)
+                btn_more.setBackgroundResource(0)
                 btn_due_info.setBackgroundResource(R.color.colorWhite)
 
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.VISIBLE
+                more_infotab.visibility = View.GONE
+            } R.id.btn_more ->{
+
+                btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
+                btn_due_info.setTextColor(resources.getColor(R.color.colorWhite))
+                btn_more.setTextColor(resources.getColor(R.color.black))
+
+                btn_loan_info.setBackgroundResource(0)
+                btn_due_info.setBackgroundResource(0)
+                btn_more.setBackgroundResource(R.color.colorWhite)
+
+                ln_info.visibility = View.GONE
+                overdue_info.visibility = View.GONE
+                more_infotab.visibility = View.VISIBLE
             }
             R.id.call_lonee -> {
                /* if(mobileno.isEmpty()){
@@ -586,6 +630,308 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                    Toast.makeText(this,"UnCheked",Toast.LENGTH_LONG).show()
 //                }
             }
+            R.id.llstatement->{
+                Log.e(TAG,"llstatement  ")
+                StatementPopup()
+            } R.id.llacountshare->{
+            Log.e(TAG,"llacountshare  ")
+            }
+
+            R.id.rad_last_month ->{
+
+                FromDate = ""
+                ToDate = ""
+                edt_fromDate!!.setText("")
+                edt_toDate!!.setText("")
+
+                val calendar: Calendar = Calendar.getInstance()
+                calendar.add(Calendar.MONTH, -1)
+                calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
+                val FirstDay: Date = calendar.getTime()
+
+                calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
+                val LastDay: Date = calendar.getTime()
+
+                rad_last_month!!.isChecked =true
+                rad_last_3_month!!.isChecked =false
+                rad_last_6_month!!.isChecked =false
+                rad_last_12_month!!.isChecked =false
+
+                FromDate = sdf.format(FirstDay)
+                ToDate = sdf.format(LastDay)
+
+                Log.e(TAG,"nextMonthFirstDay    1061   "+FirstDay+ "  "+FromDate)
+                Log.e(TAG,"nextMonthLastDay    1061   "+LastDay+"   "+ToDate)
+            }
+            R.id.rad_last_3_month ->{
+
+                FromDate = ""
+                ToDate = ""
+                edt_fromDate!!.setText("")
+                edt_toDate!!.setText("")
+
+                val calendar: Calendar = Calendar.getInstance()
+                calendar.add(Calendar.MONTH, -3)
+                calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
+                val FirstDay: Date = calendar.getTime()
+
+                val calendar1: Calendar = Calendar.getInstance()
+                calendar1.add(Calendar.MONTH, -1)
+                calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
+                val LastDay: Date = calendar1.getTime()
+
+                rad_last_month!!.isChecked =false
+                rad_last_3_month!!.isChecked =true
+                rad_last_6_month!!.isChecked =false
+                rad_last_12_month!!.isChecked =false
+
+
+                FromDate = sdf.format(FirstDay)
+                ToDate = sdf.format(LastDay)
+
+                Log.e(TAG,"nextMonthFirstDay    1063   "+FirstDay+ "  "+FromDate)
+                Log.e(TAG,"nextMonthLastDay    1063   "+LastDay+"   "+ToDate)
+            }
+            R.id.rad_last_6_month ->{
+
+
+                FromDate = ""
+                ToDate = ""
+                edt_fromDate!!.setText("")
+                edt_toDate!!.setText("")
+
+                val calendar: Calendar = Calendar.getInstance()
+                calendar.add(Calendar.MONTH, -6)
+                calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
+                val FirstDay: Date = calendar.getTime()
+
+                val calendar1: Calendar = Calendar.getInstance()
+                calendar1.add(Calendar.MONTH, -1)
+                calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
+                val LastDay: Date = calendar1.getTime()
+
+                rad_last_month!!.isChecked =false
+                rad_last_3_month!!.isChecked =false
+                rad_last_6_month!!.isChecked =true
+                rad_last_12_month!!.isChecked =false
+
+                FromDate = sdf.format(FirstDay)
+                ToDate = sdf.format(LastDay)
+
+                Log.e(TAG,"nextMonthFirstDay    1066   "+FirstDay+ "  "+FromDate)
+                Log.e(TAG,"nextMonthLastDay    1066   "+LastDay+"   "+ToDate)
+            }
+            R.id.rad_last_12_month ->{
+
+                FromDate = ""
+                ToDate = ""
+                edt_fromDate!!.setText("")
+                edt_toDate!!.setText("")
+
+                val calendar: Calendar = Calendar.getInstance()
+                calendar.add(Calendar.MONTH, -12)
+                calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
+                val FirstDay: Date = calendar.getTime()
+
+                val calendar1: Calendar = Calendar.getInstance()
+                calendar1.add(Calendar.MONTH, -1)
+                calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
+                val LastDay: Date = calendar1.getTime()
+
+                rad_last_month!!.isChecked =false
+                rad_last_3_month!!.isChecked =false
+                rad_last_6_month!!.isChecked =false
+                rad_last_12_month!!.isChecked =true
+
+                FromDate = sdf.format(FirstDay)
+                ToDate = sdf.format(LastDay)
+
+                Log.e(TAG,"nextMonthFirstDay    10612   "+FirstDay+ "  "+FromDate)
+                Log.e(TAG,"nextMonthLastDay    10612   "+LastDay+"   "+ToDate)
+            }
+
+            R.id.edt_fromDate ->{
+                rad_last_month!!.isChecked =false
+                rad_last_3_month!!.isChecked =false
+                rad_last_6_month!!.isChecked =false
+                rad_last_12_month!!.isChecked =false
+
+                fromDatePicker()
+            }
+            R.id.edt_toDate ->{
+
+                rad_last_month!!.isChecked =false
+                rad_last_3_month!!.isChecked =false
+                rad_last_6_month!!.isChecked =false
+                rad_last_12_month!!.isChecked =false
+
+                toDatePicker()
+            }
+
+
+        }
+
+
+    }
+
+    private fun StatementPopup() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.statement_popup, null)
+            builder.setCancelable(false)
+
+            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
+            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
+            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
+            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
+
+            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
+            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
+
+            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
+            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
+            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
+
+            rad_last_month!!.setOnClickListener(this)
+            rad_last_3_month!!.setOnClickListener(this)
+            rad_last_6_month!!.setOnClickListener(this)
+            rad_last_12_month!!.setOnClickListener(this)
+
+            edt_fromDate!!.setOnClickListener(this)
+            edt_toDate!!.setOnClickListener(this)
+
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            ll_cancel!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+
+                }})
+            ll_download!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "1"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+            ll_view!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "2"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+//            llTextMsg.setOnClickListener(object : View.OnClickListener{
+//                override fun onClick(v: View?) {
+//                    alertDialog.dismiss()
+//                    locIntent()
+//                }})
+            alertDialog.show()
+        }
+        catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun fromDatePicker() {
+        val c = Calendar.getInstance()
+        val year = c.get(Calendar.YEAR)
+        val month = c.get(Calendar.MONTH)
+        val day = c.get(Calendar.DAY_OF_MONTH)
+
+        val dpd = DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+            // Display Selected date in TextView
+            val mnt = monthOfYear+1
+            edt_fromDate!!.setText("" + dayOfMonth + "-" + mnt + "-" + year)
+            FromDate = year.toString()+"-"+mnt.toString()+"-"+dayOfMonth.toString()
+        }, year, month, day)
+        dpd.show()
+    }
+    private fun toDatePicker() {
+        val c = Calendar.getInstance()
+        val year = c.get(Calendar.YEAR)
+        val month = c.get(Calendar.MONTH)
+        val day = c.get(Calendar.DAY_OF_MONTH)
+
+        val dpd = DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+            // Display Selected date in TextView
+            val mnt = monthOfYear+1
+            edt_toDate!!.setText("" + dayOfMonth + "-" + mnt + "-" + year)
+            ToDate = year.toString()+"-"+mnt.toString()+"-"+dayOfMonth.toString()
+        }, year, month, day)
+        dpd.show()
+    }
+
+    private fun validation1() {
+        if (rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked){
+            validation()
+        }
+        else if (edt_fromDate!!.text.toString().equals("")){
+
+        Toast.makeText(applicationContext,"Select From Date",Toast.LENGTH_SHORT).show()
+
+            // CustomBottomSheeet.Show(this@StatementActivity,"Select From Date","0")
+        }
+        else if (edt_toDate!!.text.toString().equals("")){
+
+            Toast.makeText(applicationContext,"Select End Date",Toast.LENGTH_SHORT).show()
+
+        }
+        else {
+            validation()
+        }
+    }
+
+    private fun validation() {
+
+        var FromNo = accno
+
+        val sdf = SimpleDateFormat("yyyy-MM-dd")
+
+        if (FromNo.equals("")){
+            Toast.makeText(applicationContext,"Select Account",Toast.LENGTH_SHORT).show()
+
+        }
+        else if (FromDate.equals("") || ToDate.equals("")){
+            Toast.makeText(applicationContext,"Select a Period OR Date",Toast.LENGTH_SHORT).show()
+
+        }
+        else if(sdf.parse(FromDate).after(sdf.parse(ToDate)))
+        {
+            Toast.makeText(applicationContext,"Check Date",Toast.LENGTH_SHORT).show()
+
+        }
+        else if(sdf.parse(FromDate).equals(sdf.parse(ToDate)))
+        {
+            Toast.makeText(applicationContext,"Check Date",Toast.LENGTH_SHORT).show()
+        }
+        else{
+            Log.e(TAG,"VALIDATION   405"
+                    +"\n"+"SubModule   "+SubModule
+                    +"\n"+"FromNo   "+accno
+                    +"\n"+"FromDate   "+FromDate
+                    +"\n"+"ToDate   "+ToDate)
+
+            if (docType.equals("1")){
+                // download
+            }
+
+            if (docType.equals("2")){
+                // View
+                val i = Intent(this@LoanDetailsActivity, StatementViewActivity::class.java)
+                i.putExtra("SubModule",SubModule)
+                i.putExtra("accno",accno)
+                i.putExtra("FromDate",FromDate)
+                i.putExtra("ToDate",ToDate)
+                startActivity(i)
+            }
+
+          //  getStatementOfAccountDocs(FromNo)
+
         }
     }
 

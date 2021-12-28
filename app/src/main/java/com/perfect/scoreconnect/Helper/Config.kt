@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Helper
 import android.content.Context
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import java.text.DecimalFormat
 
 
 object Config {
@@ -115,5 +116,14 @@ object Config {
             }
 
         }
+    }
+
+    fun getDecimelFormate(amount: Double): String? {
+        val fmt = DecimalFormat("#,##,##,##,###.00")
+        var amt = fmt.format(amount)
+        if (amt.substring(0, 1) == ".") {
+            amt = "0$amt"
+        }
+        return amt
     }
 }

@@ -369,6 +369,11 @@
                                 android:background="@color/colorWhite"
                                 android:layout_gravity="center"
                                 android:gravity="center"/>
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:background="@color/colorWhite"/>
                             <TextView
                                 android:id="@+id/btn_due_info"
                                 android:layout_width="match_parent"
@@ -376,6 +381,24 @@
                                 android:layout_margin="1dp"
                                 android:layout_weight="1"
                                 android:text="Over Due Info"
+                                android:textColor="@color/colorWhite"
+                                android:textStyle="bold"
+                                android:padding="5dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"/>
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="match_parent"
+                                android:background="@color/colorWhite"/>
+
+                            <TextView
+                                android:id="@+id/btn_more"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="1dp"
+                                android:layout_weight="1"
+                                android:text="More"
                                 android:textColor="@color/colorWhite"
                                 android:textStyle="bold"
                                 android:padding="5dp"
@@ -1171,6 +1194,114 @@
                                         android:layout_height="wrap_content" />
                                 </LinearLayout>
                             </LinearLayout>
+                            <LinearLayout
+                                android:id="@+id/more_infotab"
+                                android:orientation="vertical"
+                                android:background="@color/colorWhite"
+                                android:padding="10dp"
+                                android:visibility="gone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                
+                                <android.support.v7.widget.CardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    app:cardCornerRadius="5dp"
+                                    app:cardElevation="1dp"
+                                    app:cardUseCompatPadding="true">
+
+                                    <LinearLayout
+                                        android:id="@+id/llstatement"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:gravity="left"
+                                        android:padding="10dp"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:layout_width="40dp"
+                                            android:layout_height="40dp"
+                                            android:layout_marginTop="5dp"
+                                            android:layout_marginLeft="5dp"
+                                            android:layout_marginRight="5dp"
+                                            android:padding="10dp"
+                                            android:layout_gravity="center_horizontal"
+                                            android:src="@drawable/mystatement" />
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:layout_marginLeft="5dp"
+                                            android:layout_marginRight="5dp"
+                                            android:layout_marginBottom="5dp"
+                                            android:text="Statement"
+                                            android:layout_gravity="center"
+                                            android:gravity="left|center"
+                                            android:textColor="@color/black"
+                                            android:drawableRight="@drawable/arrowright"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"/>
+
+                                    </LinearLayout>
+
+                                </android.support.v7.widget.CardView>
+
+                                <android.support.v7.widget.CardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    app:cardCornerRadius="5dp"
+                                    app:cardElevation="1dp"
+                                    app:cardUseCompatPadding="true">
+
+                                    <LinearLayout
+                                        android:id="@+id/llacountshare"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:gravity="left"
+                                        android:padding="10dp"
+                                        android:orientation="horizontal">
+
+                                        <ImageView
+                                            android:layout_width="40dp"
+                                            android:layout_height="40dp"
+                                            android:layout_marginTop="5dp"
+                                            android:layout_marginLeft="5dp"
+                                            android:layout_marginRight="5dp"
+                                            android:padding="10dp"
+                                            android:layout_gravity="center_horizontal"
+                                            android:src="@drawable/ic_menu_share"
+                                            android:tint="@color/colorPrimary"/>
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="5dp"
+                                            android:layout_marginLeft="5dp"
+                                            android:layout_marginRight="5dp"
+                                            android:layout_marginBottom="5dp"
+                                            android:text="Share Account Details"
+                                            android:layout_gravity="center"
+                                            android:gravity="left|center"
+                                            android:textColor="@color/black"
+                                            android:drawableRight="@drawable/arrowright"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"/>
+
+                                    </LinearLayout>
+
+                                </android.support.v7.widget.CardView>
+
+
+
+
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
                 </android.support.v7.widget.CardView>
@@ -1187,7 +1318,7 @@
         <TextView
             android:id="@+id/tvSurety"
             android:layout_width="match_parent"
-            android:layout_height="41dp"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
             android:layout_marginRight=".5dp"
             android:layout_weight="1"
