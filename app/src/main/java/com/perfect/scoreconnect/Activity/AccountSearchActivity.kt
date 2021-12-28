@@ -315,7 +315,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
 
     private fun accountSearchList() {
-
+        rvSearchlist.adapter = null
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@AccountSearchActivity, R.style.Progress)
@@ -376,9 +376,10 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                                 Log.e(TAG,"response  363   "+response.body())
 
-                                val jobj = jObject.getJSONObject("AccountSearchDetails")
+
 
                                 if (jObject.getInt("StatusCode").equals(0)){
+                                    val jobj = jObject.getJSONObject("AccountSearchDetails")
                                     val jarray = jobj.getJSONArray("AccountSearchDetailsList")
 
 
@@ -393,7 +394,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                     progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
@@ -409,7 +410,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                                 else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
+                                        dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                     dialog, id -> dialog.dismiss()
