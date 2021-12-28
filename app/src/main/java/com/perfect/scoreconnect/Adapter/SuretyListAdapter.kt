@@ -86,7 +86,7 @@ class SuretyListAdapter(
             jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
 
-                holder.txtv_cusid.text        = "Customer Id :"+jsonObject1!!.getString("CusNumber")
+                holder.txtv_cusid.text        = "Customer Id : "+jsonObject1!!.getString("CusNumber")
                 holder.tvsuretyname.text        = jsonObject!!.getString("Sec_CusName")
                 holder.tvsuretyaddress.text     = jsonObject!!.getString("Sec_ParentName")
                 holder.tv_CusAddress1.text      = jsonObject!!.getString("Sec_Cusaddress") + ", "+
