@@ -140,5 +140,9 @@ interface ApiInterface {
 
     @POST("User/GetCustomerLoactionDets")
     fun getDashBoardcustlocationdets(@Body body: RequestBody):Call<String>
+
+    @POST("Report/StatementOfAccount")
+    fun getStatementOfAccount(@Body body: RequestBody):Call<String>
+
 }
 
