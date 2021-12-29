@@ -366,7 +366,6 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
                         requestObject1.put("User_ID", strUserId.getString("strUserId", null))
 
-                        Log.i("TAG", requestObject1.toString())
 
                     } catch (e: Exception) {
                         progressDialogm!!.dismiss()

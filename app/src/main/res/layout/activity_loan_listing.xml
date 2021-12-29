@@ -38,6 +38,17 @@
                 android:textColor="@color/colorWhite"
                 android:layout_weight="1"/>
         <ImageView
+            android:id="@+id/imSort"
+            android:src="@drawable/sort"
+            android:layout_margin="10dp"
+            android:layout_gravity="right|center_vertical"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_weight="3"
+            android:layout_height="match_parent"
+            android:visibility="visible"/>
+
+        <ImageView
                 android:id="@+id/imHome"
                 android:src="@drawable/ic_menu_home"
                 android:layout_margin="10dp"

@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
 import android.app.AlertDialog
+import android.app.DatePickerDialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -94,6 +95,17 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var strUserName:String?=""
     private var strMemberNo:String?=""
     private var etxt_custname:EditText?=null
+    private var imSort: ImageView?=null
+
+    private var strDemandDate:String?=""
+    private var strMinAmnt:String?=""
+    private var strMaxAmnt:String?=""
+    private var strCriteria:String?="1"
+    private var strMode:String?=""
+
+    private var mYear:Int = 0
+    private var mMonth: Int = 0
+    private var mDay: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -252,7 +264,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private fun setRegViews() {
 
         etxt_custname = findViewById<EditText>(R.id.etxt_custname)
+        imSort= findViewById<ImageView>(R.id.imSort)
 
+        imSort!!.setOnClickListener(this)
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
         FilterData.setOnClickListener(this)
@@ -274,6 +288,11 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
+            R.id.imSort ->{
+                SortData()
+            }
+
+
             R.id.imback -> {
                 onBackPressed()
             }
@@ -307,6 +326,201 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
             }
         }
+    }
+
+    private fun SortData() {
+
+            strDemandDate=""
+            strMinAmnt =""
+            strMaxAmnt = ""
+
+            try {
+                val builder1 = AlertDialog.Builder(this)
+                val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                val layout1 = inflater1.inflate(R.layout.defaulter_sort_popup, null)
+
+                val tv_sortDemanddate  = layout1.findViewById<EditText>(R.id.tv_sortDemanddate)
+                val tv_sortAmountMin  = layout1.findViewById<EditText>(R.id.tv_sortAmountMin)
+                val tv_sortAmountMax  = layout1.findViewById<EditText>(R.id.tv_sortAmountMax)
+                val btnSort  = layout1.findViewById<Button>(R.id.btnSort)
+
+                val checkbox_asc = layout1.findViewById<CheckBox>(R.id.checkbox_asc)
+                val checkbox_dsc = layout1.findViewById<CheckBox>(R.id.checkbox_dsc)
+
+                val checkbox_dueDate = layout1.findViewById<CheckBox>(R.id.checkbox_dueDate)
+                val checkbox_dueAmnt = layout1.findViewById<CheckBox>(R.id.checkbox_dueAmnt)
+                val checkbox_pendInst = layout1.findViewById<CheckBox>(R.id.checkbox_pendInst)
+                val checkbox_name = layout1.findViewById<CheckBox>(R.id.checkbox_name)
+                val checkbox_memno = layout1.findViewById<CheckBox>(R.id.checkbox_memno)
+                val checkbox_accno = layout1.findViewById<CheckBox>(R.id.checkbox_accno)
+
+
+                if (strCriteria=="1"){
+                    checkbox_asc.isChecked=true
+                    checkbox_dsc.isChecked=false
+                }else{
+                    checkbox_asc.isChecked=false
+                    checkbox_dsc.isChecked=true
+                }
+
+                if (strMode=="1"){
+                    checkbox_dueDate.isChecked=true
+                }
+                else if (strMode=="2"){
+                    checkbox_dueAmnt!!.isChecked=true
+                }
+                else if (strMode=="3"){
+                    checkbox_pendInst.isChecked=true
+                }
+                else if (strMode=="4"){
+                    checkbox_name.isChecked=true
+                }
+                else if (strMode=="5"){
+                    checkbox_memno.isChecked=true
+                }
+                else if (strMode=="6"){
+                    checkbox_accno.isChecked=true
+                }
+
+
+
+                val c = Calendar.getInstance()
+                tv_sortDemanddate.setText(
+                    c.get(Calendar.DAY_OF_MONTH).toString()+ "-" + (c.get(Calendar.MONTH) + 1) + "-" + c.get(Calendar.YEAR)
+                )
+
+                tv_sortDemanddate.keyListener=null
+                tv_sortDemanddate.setOnClickListener(View.OnClickListener {
+                    val c = Calendar.getInstance()
+                    mYear = c.get(Calendar.YEAR)
+                    mMonth = c.get(Calendar.MONTH)
+                    mDay = c.get(Calendar.DAY_OF_MONTH)
+                    val datePickerDialog = DatePickerDialog(this@LoanListingActivity,
+                        DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                            tv_sortDemanddate.setText(
+                                dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                            )
+                        }, mYear, mMonth, mDay
+                    )
+                    //  datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+                    c.add(Calendar.YEAR,-2)
+                    datePickerDialog.datePicker.minDate = c.timeInMillis
+                    val maxDate = Calendar.getInstance()
+                    maxDate.set(Calendar.DAY_OF_MONTH, mDay)
+                    maxDate.set(Calendar.MONTH, mMonth)
+                    maxDate.set(Calendar.YEAR, mYear)
+                    datePickerDialog.show()
+                })
+
+
+                checkbox_asc.setOnClickListener(View.OnClickListener {
+                    checkbox_asc.isChecked=true
+                    checkbox_dsc.isChecked=false
+                    strCriteria="1"
+                })
+
+
+                checkbox_dsc.setOnClickListener(View.OnClickListener {
+                    checkbox_asc.isChecked=false
+                    checkbox_dsc.isChecked=true
+                    strCriteria="2"
+                })
+
+                checkbox_dueDate.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=true
+                    checkbox_dueAmnt.isChecked=false
+                    checkbox_pendInst.isChecked=false
+                    checkbox_name.isChecked=false
+                    checkbox_memno.isChecked=false
+                    checkbox_accno.isChecked=false
+                    strMode = "1"
+
+                })
+
+                checkbox_dueAmnt.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=false
+                    checkbox_dueAmnt.isChecked=true
+                    checkbox_pendInst.isChecked=false
+                    checkbox_name.isChecked=false
+                    checkbox_memno.isChecked=false
+                    checkbox_accno.isChecked=false
+                    strMode = "2"
+
+                })
+                checkbox_pendInst.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=false
+                    checkbox_dueAmnt.isChecked=false
+                    checkbox_pendInst.isChecked=true
+                    checkbox_name.isChecked=false
+                    checkbox_memno.isChecked=false
+                    checkbox_accno.isChecked=false
+                    strMode = "3"
+
+                })
+
+                checkbox_name.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=false
+                    checkbox_dueAmnt.isChecked=false
+                    checkbox_pendInst.isChecked=false
+                    checkbox_name.isChecked=true
+                    checkbox_memno.isChecked=false
+                    checkbox_accno.isChecked=false
+                    strMode = "4"
+
+                })
+
+                checkbox_memno.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=false
+                    checkbox_dueAmnt.isChecked=false
+                    checkbox_pendInst.isChecked=false
+                    checkbox_name.isChecked=false
+                    checkbox_memno.isChecked=true
+                    checkbox_accno.isChecked=false
+                    strMode = "5"
+
+                })
+                checkbox_accno.setOnClickListener(View.OnClickListener {
+                    checkbox_dueDate.isChecked=false
+                    checkbox_dueAmnt.isChecked=false
+                    checkbox_pendInst.isChecked=false
+                    checkbox_name.isChecked=false
+                    checkbox_memno.isChecked=false
+                    checkbox_accno.isChecked=true
+                    strMode = "6"
+
+                })
+
+
+                builder1.setView(layout1)
+                val alertDialogSort = builder1.create()
+
+                btnSort.setOnClickListener(View.OnClickListener {
+                    val parser = SimpleDateFormat("dd-MM-yyyy")
+                    val formatter = SimpleDateFormat("yyyy-MM-dd")
+//                if(tv_sortDemanddate.text.toString().isEmpty()){
+//                    strDemandDate  = ""
+//                }else{
+//                    strDemandDate  = formatter.format(parser.parse(tv_sortDemanddate!!.text.toString()))
+//                }
+//                strMinAmnt = tv_sortAmountMin.text.toString()
+//                strMaxAmnt = tv_sortAmountMax.text.toString();
+
+                    if (strMode!!.isEmpty()){
+                        Toast.makeText(applicationContext,"Select Sorting Value",Toast.LENGTH_SHORT).show()
+                    }else{
+                       getList()
+                        alertDialogSort.dismiss()
+                    }
+
+                    Log.e("SORT_DATA   ","SORT_DATA    "+strDemandDate+"  "+strMode+"  "+strCriteria)
+
+                })
+                alertDialogSort.show()
+
+            }catch (e: Exception){
+
+            }
+
     }
 
     private fun LoanNotificaationPopup(AccountNo: String) {
@@ -809,6 +1023,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
+                        requestObject1.put("Mode", strMode)
+                        requestObject1.put("criteria", strCriteria)
 
                         Log.e(TAG, "requestObject1  739 " + requestObject1)
 
