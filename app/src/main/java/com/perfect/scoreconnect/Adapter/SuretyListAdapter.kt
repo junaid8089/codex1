@@ -1,6 +1,4 @@
 package com.perfect.scoreconnect.Adapter
-
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -62,8 +60,7 @@ class SuretyListAdapter(
     internal var custname: String,
     internal var memberNo: String,
     internal var accountNo: String,
-    internal var listString: String
-) :
+    internal var listString: String):
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
     internal var jsonObject: JSONObject? = null

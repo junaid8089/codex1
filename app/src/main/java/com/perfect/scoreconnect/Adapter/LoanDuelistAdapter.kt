@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Adapter
 
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.ProgressDialog
@@ -10,7 +11,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.support.v4.content.ContextCompat
 import android.support.v4.view.ViewPager
+import android.support.v7.widget.CardView
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Log
@@ -41,6 +44,7 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
+import java.security.AccessController.getContext
 import java.security.KeyStore
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
@@ -80,6 +84,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         return vh
     }
 
+    @SuppressLint("ResourceAsColor")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
             val editor = sharedPreferences!!.edit()
@@ -130,6 +135,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                          holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_connected, 0, 0, 0)
                     }else if(jsonObject!!.getString("CallStatus").equals("1")){
                         holder.tvStatus.text = "Attended"
+                         holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.babypink))
                         // holder.tvStatus.setTextColor(context.getResources().getColor(R.color.color_dash1))
                        // holder.tvStatus.setBackgroundResource(R.drawable.bg3)
                          holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_attended, 0, 0, 0)
@@ -893,8 +899,10 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         internal var llNeedsitevisit: LinearLayout
         internal var imgNotification: ImageView
         internal var checkbox: CheckBox
+        internal var rl_main: CardView
 
         init {
+            rl_main = v.findViewById<View>(R.id.rl_main) as CardView
             tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
             tvName = v.findViewById<View>(R.id.tvName) as TextView
             tvMemberNo = v.findViewById<View>(R.id.tvMemberNo) as TextView

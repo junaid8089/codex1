@@ -5,7 +5,7 @@
             xmlns:tools="http://schemas.android.com/tools"
             app:cardCornerRadius="4dp"
             app:cardElevation="4dp"
-    android:id="@+id/rl_main"
+            android:id="@+id/rl_main"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp"
             android:layout_marginTop="2.5dp"
