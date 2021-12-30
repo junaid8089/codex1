@@ -2,7 +2,10 @@ package com.perfect.scoreconnect.Activity
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.*
+import android.app.AlertDialog
+import android.app.DatePickerDialog
+import android.app.Dialog
+import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -12,13 +15,15 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.StrictMode
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -27,27 +32,20 @@ import android.view.Window
 import android.view.WindowManager
 import android.widget.*
 import com.bumptech.glide.Glide
+import com.coolerfall.download.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
+import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
-import kotlinx.android.synthetic.main.activity_add_remark_admin.*
+import com.perfect.scoreconnect.Service.PhoneCallStatesServiceNew
 import kotlinx.android.synthetic.main.activity_loan_details.*
 import kotlinx.android.synthetic.main.activity_loan_details.imHome
 import kotlinx.android.synthetic.main.activity_loan_details.imback
-import kotlinx.android.synthetic.main.activity_loan_details.personal_img
-import kotlinx.android.synthetic.main.activity_loan_details.swtrecCall
-import kotlinx.android.synthetic.main.activity_loan_details.tv_CusAddress1
-import kotlinx.android.synthetic.main.activity_loan_details.tv_Email
-import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
-import kotlinx.android.synthetic.main.activity_loan_details.tv_address
-import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
-import kotlinx.android.synthetic.main.activity_loan_details.tv_name
-import kotlinx.android.synthetic.main.activity_loan_details.tv_number
 import kotlinx.android.synthetic.main.activity_loan_details.tvheading
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import okhttp3.OkHttpClient
@@ -60,6 +58,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.IOException
 import java.security.KeyManagementException
 import java.security.KeyStore
@@ -72,14 +71,8 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
-import javax.net.ssl.*
-import android.os.StrictMode
-import android.os.StrictMode.VmPolicy
-import android.support.annotation.RequiresApi
-import com.coolerfall.download.*
-import java.io.File
 import java.util.concurrent.TimeUnit
-
+import javax.net.ssl.*
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -113,7 +106,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var Email : String = ""
     var ShaNumber : String = ""
     private var txtv_custno: TextView? = null
-    private var llduedates: LinearLayout? = null
 
     var rad_last_month: RadioButton? = null
     var rad_last_3_month: RadioButton? = null
@@ -130,19 +122,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ToDate: String = ""
     var docType: String = ""
     val sdf = SimpleDateFormat("yyyy-MM-dd")
-
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
-    val PERMISSIONS_EXTERNAL_STORAGE = arrayOf(
-        Manifest.permission.READ_EXTERNAL_STORAGE,
-        Manifest.permission.WRITE_EXTERNAL_STORAGE
-    )
-
-    val REQUEST_EXTERNAL_PERMISSION_CODE = 666
-
-
-    private var mYear:Int = 0
-    private var mMonth: Int = 0
-    private var mDay: Int = 0
 
 
     @SuppressLint("ResourceAsColor")
@@ -202,10 +181,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
-        llduedates= findViewById(R.id.llduedates)
         txtv_custno= findViewById(R.id.txtv_custno)
-
-        llduedates!!.setOnClickListener(this)
 
 
 
@@ -664,13 +640,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 StatementPopup()
             } R.id.llacountshare->{
             Log.e(TAG,"llacountshare  ")
-                // AccountShare()
-            }
-
-            R.id.llduedates->{
-             //   DueDetails()
-                Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity,v)
-                dateSelector()
             }
 
             R.id.rad_last_month ->{
@@ -809,6 +778,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
     }
+
     private fun StatementPopup() {
         try {
             val builder = AlertDialog.Builder(this)
@@ -849,7 +819,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     docType = "1"
                     Log.e(TAG,"SubModule  811   "+SubModule)
                     Log.e(TAG,"accno      811   "+accno)
-                   // alertDialog.dismiss()
                     validation1(alertDialog)
 
                 }})
@@ -858,132 +827,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     docType = "2"
                     Log.e(TAG,"SubModule  811   "+SubModule)
                     Log.e(TAG,"accno      811   "+accno)
-                   // alertDialog.dismiss()
                     validation1(alertDialog)
-
-                }})
-//            llTextMsg.setOnClickListener(object : View.OnClickListener{
-//                override fun onClick(v: View?) {
-//                    alertDialog.dismiss()
-//                    locIntent()
-//                }})
-            alertDialog.show()
-        }
-        catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-    private fun AccountShare() {
-        try {
-            val builder = AlertDialog.Builder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.statement_popup, null)
-            builder.setCancelable(false)
-
-            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
-            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
-            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
-            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
-
-            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
-            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
-
-            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
-            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
-            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
-
-            rad_last_month!!.setOnClickListener(this)
-            rad_last_3_month!!.setOnClickListener(this)
-            rad_last_6_month!!.setOnClickListener(this)
-            rad_last_12_month!!.setOnClickListener(this)
-
-            edt_fromDate!!.setOnClickListener(this)
-            edt_toDate!!.setOnClickListener(this)
-
-
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            ll_cancel!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    alertDialog.dismiss()
-
-                }})
-            ll_download!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    docType = "1"
-                    Log.e(TAG,"SubModule  811   "+SubModule)
-                    Log.e(TAG,"accno      811   "+accno)
-                    validation1()
-
-                }})
-            ll_view!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    docType = "2"
-                    Log.e(TAG,"SubModule  811   "+SubModule)
-                    Log.e(TAG,"accno      811   "+accno)
-                    validation1()
-
-                }})
-//            llTextMsg.setOnClickListener(object : View.OnClickListener{
-//                override fun onClick(v: View?) {
-//                    alertDialog.dismiss()
-//                    locIntent()
-//                }})
-            alertDialog.show()
-        }
-        catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-    private fun DueDetails(date: String) {
-        try {
-            val builder = AlertDialog.Builder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.statement_popup, null)
-            builder.setCancelable(false)
-
-            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
-            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
-            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
-            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
-
-            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
-            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
-
-            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
-            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
-            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
-
-            rad_last_month!!.setOnClickListener(this)
-            rad_last_3_month!!.setOnClickListener(this)
-            rad_last_6_month!!.setOnClickListener(this)
-            rad_last_12_month!!.setOnClickListener(this)
-
-            edt_fromDate!!.setOnClickListener(this)
-            edt_toDate!!.setOnClickListener(this)
-
-
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            ll_cancel!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    alertDialog.dismiss()
-
-                }})
-            ll_download!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    docType = "1"
-                    Log.e(TAG,"SubModule  811   "+SubModule)
-                    Log.e(TAG,"accno      811   "+accno)
-                    validation1()
-
-                }})
-            ll_view!!.setOnClickListener(object : View.OnClickListener{
-                override fun onClick(v: View?) {
-                    docType = "2"
-                    Log.e(TAG,"SubModule  811   "+SubModule)
-                    Log.e(TAG,"accno      811   "+accno)
-                    validation1()
 
                 }})
 //            llTextMsg.setOnClickListener(object : View.OnClickListener{
@@ -1080,10 +924,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             if (docType.equals("1")){
                 // download
-              //  shareStatement()
-                if (checkExternalStoragePermission(this@LoanDetailsActivity)){
-                 //   downloadFile("test.pdf","https://202.164.150.65:14262/ScoreConnectAPI/Statement/PerfectBANK/DDSB002001000012.pdf")
-                }
+              //  downloadFile("test.pdf","https://202.164.150.65:14262/ScoreConnectAPI/Statement/PerfectBANK/DDSB002001000012.pdf")
             }
 
             if (docType.equals("2")){
@@ -1100,10 +941,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         }
     }
-
-
-
-
 
     private fun locIntent() {
 
@@ -1995,37 +1832,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
 
     }
-    private fun dateSelector() {
-        val c = Calendar.getInstance()
-        mYear = c.get(Calendar.YEAR)
-        mMonth = c.get(Calendar.MONTH)
-        mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(this@LoanDetailsActivity,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    var date =  dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                 //   DueDetails(date)
-                  /*  tv_custdate.setText(
-                            dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                    )*/
-
-    fun checkExternalStoragePermission(activity: Activity?): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
-            return true
-        }
-        val readStoragePermissionState =
-            ContextCompat.checkSelfPermission(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE)
-        val writeStoragePermissionState =
-            ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        val externalStoragePermissionGranted =
-            readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
-                    writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
-        if (!externalStoragePermissionGranted) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                requestPermissions(PERMISSIONS_EXTERNAL_STORAGE, REQUEST_EXTERNAL_PERMISSION_CODE)
-            }
-        }
-        return externalStoragePermissionGranted
-    }
 
     private fun downloadFile(filename1: String,filename2: String) {
 
@@ -2087,14 +1893,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 override fun onSuccess(downloadId: Int, filePath: String) {
                     Log.e(TAG,"onSuccess  675      "+filePath)
 
-                    shareStatement(filePath)
+                 //   shareStatement(filePath)
                     //pDialog.dismiss()
-                   // StatementPopup(filePath,"1")
+                    // StatementPopup(filePath,"1")
                 }
                 override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
                     Log.e(TAG,"onFailure  675      "+statusCode+"    "+errMsg)
                     //   pDialog.dismiss()
-                   // StatementPopup(errMsg,"0")
+                    // StatementPopup(errMsg,"0")
                 }
             })
             .build()
@@ -2102,10 +1908,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         val downloadId = manager!!.add(request)
     }
 
-
     private fun shareStatement(filePath: String) {
 
-        val builder = VmPolicy.Builder()
+        val builder = StrictMode.VmPolicy.Builder()
         StrictMode.setVmPolicy(builder.build())
 
         val pdfFile: File = File(filePath)
@@ -2132,15 +1937,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        shareIntent.type = "application/pdf"
 //        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
 //        startActivity(Intent.createChooser(shareIntent, "Share via"))
-    }
-                }, mYear, mMonth, mDay
-        )
-        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
-        val maxDate = Calendar.getInstance()
-        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
-        maxDate.set(Calendar.MONTH, mMonth)
-        maxDate.set(Calendar.YEAR, mYear)
-        datePickerDialog.show()
     }
 
 }
