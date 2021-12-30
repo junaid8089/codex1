@@ -64,7 +64,7 @@
         android:paddingRight="5dp"
         android:layout_gravity="center">
         <TextView
-            android:id="@+id/imm"
+            android:id="@+id/txtv_bnkname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textStyle="bold"
@@ -74,7 +74,7 @@
             android:textSize="15sp"
             android:gravity="bottom|center_horizontal"
             android:textColor="@color/colorPrimary"
-            android:text="@string/BankName"
+            android:text=""
             />
      <!--   <ImageView
             android:id="@+id/sign_in_button"

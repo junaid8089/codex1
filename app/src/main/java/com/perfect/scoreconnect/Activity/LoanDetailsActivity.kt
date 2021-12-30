@@ -20,8 +20,6 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -32,17 +30,25 @@ import android.widget.*
 import com.bumptech.glide.Glide
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
-import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
-import com.perfect.scoreconnect.Service.PhoneCallStatesServiceNew
+import kotlinx.android.synthetic.main.activity_add_remark_admin.*
 import kotlinx.android.synthetic.main.activity_loan_details.*
 import kotlinx.android.synthetic.main.activity_loan_details.imHome
 import kotlinx.android.synthetic.main.activity_loan_details.imback
+import kotlinx.android.synthetic.main.activity_loan_details.personal_img
+import kotlinx.android.synthetic.main.activity_loan_details.swtrecCall
+import kotlinx.android.synthetic.main.activity_loan_details.tv_CusAddress1
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Email
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
+import kotlinx.android.synthetic.main.activity_loan_details.tv_address
+import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
+import kotlinx.android.synthetic.main.activity_loan_details.tv_name
+import kotlinx.android.synthetic.main.activity_loan_details.tv_number
 import kotlinx.android.synthetic.main.activity_loan_details.tvheading
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import okhttp3.OkHttpClient
@@ -101,6 +107,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var Email : String = ""
     var ShaNumber : String = ""
     private var txtv_custno: TextView? = null
+    private var llduedates: LinearLayout? = null
 
     var rad_last_month: RadioButton? = null
     var rad_last_3_month: RadioButton? = null
@@ -117,6 +124,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ToDate: String = ""
     var docType: String = ""
     val sdf = SimpleDateFormat("yyyy-MM-dd")
+
+    private var mYear:Int = 0
+    private var mMonth: Int = 0
+    private var mDay: Int = 0
 
 
     @SuppressLint("ResourceAsColor")
@@ -176,7 +187,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
+        llduedates= findViewById(R.id.llduedates)
         txtv_custno= findViewById(R.id.txtv_custno)
+
+        llduedates!!.setOnClickListener(this)
 
 
 
@@ -635,6 +649,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 StatementPopup()
             } R.id.llacountshare->{
             Log.e(TAG,"llacountshare  ")
+                // AccountShare()
+            }
+
+            R.id.llduedates->{
+             //   DueDetails()
+                Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity,v)
+                dateSelector()
             }
 
             R.id.rad_last_month ->{
@@ -773,8 +794,131 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
     }
-
     private fun StatementPopup() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.statement_popup, null)
+            builder.setCancelable(false)
+
+            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
+            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
+            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
+            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
+
+            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
+            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
+
+            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
+            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
+            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
+
+            rad_last_month!!.setOnClickListener(this)
+            rad_last_3_month!!.setOnClickListener(this)
+            rad_last_6_month!!.setOnClickListener(this)
+            rad_last_12_month!!.setOnClickListener(this)
+
+            edt_fromDate!!.setOnClickListener(this)
+            edt_toDate!!.setOnClickListener(this)
+
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            ll_cancel!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+
+                }})
+            ll_download!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "1"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+            ll_view!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "2"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+//            llTextMsg.setOnClickListener(object : View.OnClickListener{
+//                override fun onClick(v: View?) {
+//                    alertDialog.dismiss()
+//                    locIntent()
+//                }})
+            alertDialog.show()
+        }
+        catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+    private fun AccountShare() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.statement_popup, null)
+            builder.setCancelable(false)
+
+            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
+            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
+            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
+            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
+
+            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
+            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
+
+            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
+            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
+            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
+
+            rad_last_month!!.setOnClickListener(this)
+            rad_last_3_month!!.setOnClickListener(this)
+            rad_last_6_month!!.setOnClickListener(this)
+            rad_last_12_month!!.setOnClickListener(this)
+
+            edt_fromDate!!.setOnClickListener(this)
+            edt_toDate!!.setOnClickListener(this)
+
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            ll_cancel!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+
+                }})
+            ll_download!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "1"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+            ll_view!!.setOnClickListener(object : View.OnClickListener{
+                override fun onClick(v: View?) {
+                    docType = "2"
+                    Log.e(TAG,"SubModule  811   "+SubModule)
+                    Log.e(TAG,"accno      811   "+accno)
+                    validation1()
+
+                }})
+//            llTextMsg.setOnClickListener(object : View.OnClickListener{
+//                override fun onClick(v: View?) {
+//                    alertDialog.dismiss()
+//                    locIntent()
+//                }})
+            alertDialog.show()
+        }
+        catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+    private fun DueDetails(date: String) {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -1825,6 +1969,27 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
 
     }
+    private fun dateSelector() {
+        val c = Calendar.getInstance()
+        mYear = c.get(Calendar.YEAR)
+        mMonth = c.get(Calendar.MONTH)
+        mDay = c.get(Calendar.DAY_OF_MONTH)
+        val datePickerDialog = DatePickerDialog(this@LoanDetailsActivity,
+                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                    var date =  dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                 //   DueDetails(date)
+                  /*  tv_custdate.setText(
+                            dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                    )*/
 
+                }, mYear, mMonth, mDay
+        )
+        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        val maxDate = Calendar.getInstance()
+        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
+        maxDate.set(Calendar.MONTH, mMonth)
+        maxDate.set(Calendar.YEAR, mYear)
+        datePickerDialog.show()
+    }
 
 }
