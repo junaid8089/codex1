@@ -7,12 +7,19 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/accounttype_popup.xml" value="0.253125" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/actionmain_list.xml" value="0.3078125" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_account_search.xml" value="0.24010416666666667" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_dash_board.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_application_details.xml" value="0.284375" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_details.xml" value="0.21" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_listing.xml" value="0.284375" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_login.xml" value="0.22916666666666666" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_main.xml" value="0.3302083333333333" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_statement_view.xml" value="0.3212962962962963" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/adapter_statementlist.xml" value="0.25677083333333334" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/app_bar_main.xml" value="0.3302083333333333" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/content_main.xml" value="0.3302083333333333" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_consolated_report.xml" value="0.3302083333333333" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/list_layout.xml" value="0.27239583333333334" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_list.xml" value="0.27239583333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/statement_popup.xml" value="0.20520833333333333" />
       </map>
     </option>

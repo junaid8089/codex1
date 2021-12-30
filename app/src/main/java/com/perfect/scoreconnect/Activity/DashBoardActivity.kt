@@ -33,6 +33,7 @@ import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DashBoardlistAdapter
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.DecimalRemover
 import com.perfect.scoreconnect.Model.DashModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board.*
@@ -54,9 +55,14 @@ import java.security.KeyStore
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
+
+
+
+
 
 
 class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
@@ -226,7 +232,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialogTotal!!.dismiss()
-                            Log.e(TAG,"Response  205   "+response.body())
+                            Log.e(TAG,"Response  2051   "+response.body())
 
                             val jObject = JSONObject(response.body())
 
@@ -238,15 +244,66 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     val ja: JSONArray = jobjt.getJSONArray("DashBoardPercData")
                                     Log.e(TAG,"Response1  "+ja.length()+"  "+ja)
 
+
+//                                    entriesTotal = ArrayList()
+//                                    PieEntryLabelsTotal = ArrayList<String>()
+//                                    PieEntryLabelsTotal = ArrayList<String>()
 //
-//                                    val ja: JSONArray = jobjt.getJSONArray("Data")
-//                                    Log.e(TAG,"Response1  "+ja.length()+"  "+ja)
 //                                    val json = ja.getJSONObject(0)
-//                                    Log.e(TAG,"Response111  "+json)
 //                                    val str = json.getString("Details")
-//                                    Log.e(TAG,"Response11122  "+str)
+//                                    //val jaTotal1 = json.getJSONArray("Details")
 //                                    val myListsAll = JSONArray(str)
-//                                    Log.e(TAG,"Response3  ")
+//                                  //  floatArrayOf(70f, 40f, 60f, 30f, 0f)
+//
+//                                    var list = listOf(1, 2, 3)
+//                                    var test2 = intArrayOf()
+//                                    val arrList = ArrayList<Float>()
+//
+//                                    for (x in 0 until myListsAll.length()){
+//                                        val jsonobject = myListsAll[x] as JSONObject
+//                                        arrList.add(jsonobject.optString("Value").toFloat())
+//                                        test2[jsonobject.optString("Value").toFloat().toInt()]
+////                                        Log.e(TAG,"test2  "+test2)
+//                                     //   entriesTotal!!.add(Entry( list[x] f, 0))
+////                                        entriesTotal!!.add(BarEntry(jsonobject.optString("Value").toFloat(), x))
+////                                        PieEntryLabelsTotal!!.add(jsonobject.optString("Key") );
+//
+//                                    }
+//
+//                                    Log.e(TAG,"arrList    "+arrList)
+//
+////                                    entriesTotal!!.add(Entry(945f, 0))
+////                                    entriesTotal!!.add(Entry(1040f, 1))
+//                                    val dataSet = PieDataSet(entriesTotal!!, "Number Of Employees")
+//
+//                                    val year = ArrayList<Any>()
+//
+//                                    PieEntryLabelsTotal!!.add("2008")
+//                                    PieEntryLabelsTotal!!.add("2009")
+//
+//
+//                                    pieDataSetTotal = PieDataSet(entriesTotal, "")
+//                                    pieDataTotal = PieData(PieEntryLabelsTotal, pieDataSetTotal)
+//
+//                                    pieDataSetTotal!!.setColors(color, applicationContext)
+//                                    pieDataSetTotal!!.setValueTextSize(dashTextSize); // <- here
+//                                    pieDataSetTotal!!.setDrawValues(true);  // entries enable/disable
+//                                    pieDataSetTotal!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
+//
+//                                    piechart!!.data = pieDataTotal
+//
+//                                    piechart!!.data.setValueFormatter(DecimalRemover(DecimalFormat("###,###,###")));
+//
+//                                    piechart!!.setDescription("")
+//                                    piechart!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
+//
+//                                    // pieChart!!.animateY(1000)
+//                                    piechart!!.animateY(1400, Easing.EasingOption.EaseInOutQuad)
+//
+//                                    val l: Legend = piechart!!.getLegend()
+//                                    l.setEnabled(false);
+
+
 
                                     val json = ja.getJSONObject(0)
                                     val str = json.getString("Details")
@@ -282,6 +339,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     pieDataSetTotal!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
 
                                     piechart!!.data = pieDataTotal
+                                    piechart!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
                                     piechart!!.setDescription("")
                                     piechart!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
 
@@ -464,7 +522,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialogFollow!!.dismiss()
-                            Log.e(TAG,"Response  205   "+response.body())
+                            Log.e(TAG,"Response  2052   "+response.body())
 
                             val jObject = JSONObject(response.body())
                             Log.e(TAG,"StatusDAsh   "+jObject.getString("StatusCode"))
@@ -504,6 +562,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     pieDataSetFollow!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
 
                                     piechart_follow!!.data = pieDataFollow
+                                    piechart_follow!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
                                     piechart_follow!!.setDescription("")
                                     piechart_follow!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
 
@@ -682,7 +741,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialogVerification!!.dismiss()
-                            Log.e(TAG,"Response  205   "+response.body())
+                            Log.e(TAG,"Response  2053   "+response.body())
 
                             val jObject = JSONObject(response.body())
                             Log.e(TAG,"StatusDAsh   "+jObject.getString("StatusCode"))
@@ -723,6 +782,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     pieDataSetVerification!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
 
                                     piechart_verificaton!!.data = pieDataVerification
+                                    piechart_verificaton!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
+
                                     piechart_verificaton!!.setDescription("")
                                     piechart_verificaton!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
 
@@ -939,6 +1000,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     pieDataSetSite!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
 
                                     piechart_site!!.data = pieDataSite
+                                    piechart_site!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
                                     piechart_site!!.setDescription("")
                                     piechart_site!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
 
@@ -1118,7 +1180,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialogCall!!.dismiss()
-                            Log.e(TAG,"Response  205   "+response.body())
+                            Log.e(TAG,"Response  2054   "+response.body())
 
                             val jObject = JSONObject(response.body())
                             Log.e(TAG,"StatusDAsh   "+jObject.getString("StatusCode"))
@@ -1158,6 +1220,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     pieDataSetCall!!.setValueTextColor(ContextCompat.getColor(this@DashBoardActivity,R.color.black));
 
                                     piechart_call!!.data = pieDataCall
+                                    piechart_call!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
                                     piechart_call!!.setDescription("")
                                     piechart_call!!.setDrawSliceText(true) //// PieEntryLabels enable/disable
 
@@ -1373,7 +1436,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialog!!.dismiss()
-                            Log.e(TAG,"Response  205   "+response.body())
+                            Log.e(TAG,"Response  2055   "+response.body())
 
                             val jObject = JSONObject(response.body())
                             Log.e(TAG,"StatusCode  204 "+jObject.getString("StatusCode")+"   ")
@@ -1548,7 +1611,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
                             progressDialog!!.dismiss()
-                           Log.e(TAG,"Response  205   "+response.body())
+                           Log.e(TAG,"Response  2056   "+response.body())
 
                             val jObject = JSONObject(response.body())
                             Log.e(TAG,"StatusDAsh   "+jObject.getString("StatusCode"))
