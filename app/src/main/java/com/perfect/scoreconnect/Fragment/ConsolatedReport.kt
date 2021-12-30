@@ -46,6 +46,7 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 
@@ -147,6 +148,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         llDuring.setOnClickListener(this)
         llFutureAction.setOnClickListener(this)
         llTotal.setOnClickListener(this)
+
+        val sdf = SimpleDateFormat("dd-M-yyyy")
+        val currentDate = sdf.format(Date())
+        tv_fromdate.setText(""+currentDate)
+        tv_todate.setText(""+currentDate)
+
     }
 
     private fun getConsolatedList() {

@@ -191,6 +191,11 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         edt_txt_reporttype.keyListener=null
         btnReset.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
+
+        val sdf = SimpleDateFormat("dd-M-yyyy")
+        val currentDate = sdf.format(Date())
+        tv_fromdate.setText(""+currentDate)
+        tv_todate.setText(""+currentDate)
     }
 
     private fun getConsolatedList() {
