@@ -120,8 +120,8 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 holder.tvLoanid.text = "Loan Account : "+jsonObject!!.getString("AccountNo")
                 holder.tvName.text = jsonObject!!.getString("Custname")
                 holder.tvMemberNo.text = "[ "+jsonObject!!.getString("MemberNumber")+" ]"
-                if (jsonObject!!.getInt("PendingInstalments") != 0 ){
-                    holder.tvPending!!.setTextColor(ContextCompat.getColor(context!!, R.color.Indigo))
+                if (jsonObject!!.getInt("PendingInstalments") == 0 ){
+                    holder.tvPending!!.setTextColor(ContextCompat.getColor(context!!, R.color.light_green))
 //                    holder.tvPending!!.setBackgroundColor(ContextCompat.getColor(context!!, R.color.green))
                 }
                 holder.tvPending.text = "Pending Instalments: "+jsonObject!!.getInt("PendingInstalments")
