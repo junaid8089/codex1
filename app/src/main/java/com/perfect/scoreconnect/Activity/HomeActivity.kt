@@ -40,6 +40,7 @@ import com.perfect.scoreconnect.Helper.RcyPerformClick
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
+import kotlinx.android.synthetic.main.activity_contact_us.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.content_main.*
 import okhttp3.OkHttpClient
@@ -88,6 +89,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvnotificationcount: TextView? = null
     internal var etdate: TextView? = null
     internal var ettime: TextView? = null
+    internal var txtv_bnkname: TextView? = null
     internal var yr: Int =0
     internal var month:Int = 0
     internal var day:Int = 0
@@ -119,6 +121,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         headerData()
         offlineActions()
         getPerformerList()
+        getBankdetails()
         // todo akn notification badge
         getNotifListcount()
         val navMenus: Menu = nav_view.getMenu()
@@ -598,6 +601,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun setRegViews() {
+
+        txtv_bnkname = findViewById(R.id.txtv_bnkname)
+
         btn_menu.setOnClickListener(this)
         lltodolist.setOnClickListener(this)
         lldefaulters.setOnClickListener(this)
@@ -1507,6 +1513,135 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             return false
         } else {
             return true
+        }
+    }
+
+    private fun getBankdetails() {
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+              /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()*/
+                try{
+                    val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                    val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                    val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(
+                                Config.SHARED_PREF1, 0)
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Reqmode","7")
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                    } catch (e: Exception) {
+                       // progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getBankDetails(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                               // progressDialog!!.dismiss()
+                                   Log.i("Responsebank",response.body())
+                                val jObject = JSONObject(response.body())
+                                val jobjt = jObject.getJSONObject("BankDetails")
+                                if (jObject.getString("StatusCode") == "0") {
+                                    txtv_bnkname!!.text = jobjt.getString("BraBankTitle")
+                                   /* tvaddress.text =jobjt.getString("Address")
+                                    tvemail.text = jobjt.getString("Emailid")
+                                    tvPhone.text = jobjt.getString("LandPhone") +", "+jobjt.getString("BraMobile")
+                                    tvWrkinghrs.text = "Working Hours : "+jobjt.getString("StartTime")+"-"+jobjt.getString("EndTime")*/
+
+                                }
+                                else if(jObject.getString("StatusCode") == "1") {
+                                  //  progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+
+
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }else {
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.MAGENTA)
+                                }
+                            } catch (e: Exception) {
+                               // progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(
+                                        findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                          //  progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                    findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                   // progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
         }
     }
 }
