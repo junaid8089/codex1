@@ -2,10 +2,7 @@ package com.perfect.scoreconnect.Activity
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.AlertDialog
-import android.app.DatePickerDialog
-import android.app.Dialog
-import android.app.ProgressDialog
+import android.app.*
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -15,7 +12,9 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
@@ -68,6 +67,13 @@ import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
+import android.os.StrictMode
+import android.os.StrictMode.VmPolicy
+import android.support.annotation.RequiresApi
+import com.coolerfall.download.*
+import java.io.File
+import java.util.concurrent.TimeUnit
+
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -117,6 +123,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ToDate: String = ""
     var docType: String = ""
     val sdf = SimpleDateFormat("yyyy-MM-dd")
+
+    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
+    val PERMISSIONS_EXTERNAL_STORAGE = arrayOf(
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.WRITE_EXTERNAL_STORAGE
+    )
+
+    val REQUEST_EXTERNAL_PERMISSION_CODE = 666
+
 
 
     @SuppressLint("ResourceAsColor")
@@ -814,7 +829,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     docType = "1"
                     Log.e(TAG,"SubModule  811   "+SubModule)
                     Log.e(TAG,"accno      811   "+accno)
-                    validation1()
+                   // alertDialog.dismiss()
+                    validation1(alertDialog)
 
                 }})
             ll_view!!.setOnClickListener(object : View.OnClickListener{
@@ -822,7 +838,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     docType = "2"
                     Log.e(TAG,"SubModule  811   "+SubModule)
                     Log.e(TAG,"accno      811   "+accno)
-                    validation1()
+                   // alertDialog.dismiss()
+                    validation1(alertDialog)
 
                 }})
 //            llTextMsg.setOnClickListener(object : View.OnClickListener{
@@ -866,9 +883,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         dpd.show()
     }
 
-    private fun validation1() {
+    private fun validation1(alertDialog: AlertDialog) {
         if (rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked){
-            validation()
+            validation(alertDialog)
         }
         else if (edt_fromDate!!.text.toString().equals("")){
 
@@ -882,11 +899,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         }
         else {
-            validation()
+            validation(alertDialog)
         }
     }
 
-    private fun validation() {
+    private fun validation(alertDialog: AlertDialog) {
 
         var FromNo = accno
 
@@ -910,6 +927,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             Toast.makeText(applicationContext,"Check Date",Toast.LENGTH_SHORT).show()
         }
         else{
+            alertDialog.dismiss()
             Log.e(TAG,"VALIDATION   405"
                     +"\n"+"SubModule   "+SubModule
                     +"\n"+"FromNo   "+accno
@@ -918,6 +936,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             if (docType.equals("1")){
                 // download
+              //  shareStatement()
+                if (checkExternalStoragePermission(this@LoanDetailsActivity)){
+                 //   downloadFile("test.pdf","https://202.164.150.65:14262/ScoreConnectAPI/Statement/PerfectBANK/DDSB002001000012.pdf")
+                }
             }
 
             if (docType.equals("2")){
@@ -934,6 +956,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         }
     }
+
+
+
+
 
     private fun locIntent() {
 
@@ -1826,5 +1852,130 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     }
 
+    fun checkExternalStoragePermission(activity: Activity?): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
+            return true
+        }
+        val readStoragePermissionState =
+            ContextCompat.checkSelfPermission(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE)
+        val writeStoragePermissionState =
+            ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        val externalStoragePermissionGranted =
+            readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
+                    writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
+        if (!externalStoragePermissionGranted) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                requestPermissions(PERMISSIONS_EXTERNAL_STORAGE, REQUEST_EXTERNAL_PERMISSION_CODE)
+            }
+        }
+        return externalStoragePermissionGranted
+    }
+
+    private fun downloadFile(filename1: String,filename2: String) {
+
+        Log.e(TAG,"url  1895   "+filename2)
+
+        val pDialog = ProgressDialog(applicationContext!!)
+
+        val client = OkHttpClient.Builder()
+            .sslSocketFactory(getSSLSocketFactory())
+            .hostnameVerifier(getHostnameVerifier())
+            .build()
+
+        val manager: com.coolerfall.download.DownloadManager? = com.coolerfall.download.DownloadManager.Builder().context(this)
+            .downloader(OkHttpDownloader.create(client))
+            .threadPoolSize(3)
+            .logger(object : Logger {
+                override fun log(message: String?) {
+                    Log.e("TAG", "  675   "+message!!)
+                }
+            })
+            .build()
+//        val dir =
+//            File(Environment.getExternalStorageDirectory().toString() + "/Download/AldoFiles")
+        val appName = getResources().getString(R.string.app_name)
+        val dir =
+            File(Environment.getExternalStorageDirectory().toString() + "/"+appName)
+        if (!dir.exists()) {
+            dir.mkdir()
+        }
+        val destPath = File(dir, filename1)
+
+        Log.e(TAG,"destPath  675      "+destPath)
+        Log.e(TAG,"appName  675      "+appName)
+        val request: DownloadRequest = DownloadRequest.Builder()
+//            .url("https://202.164.150.65:14262/NbfcAndroidAPI/Statement/ASD7.pdf")
+            .url(filename2)
+            .retryTime(5)
+            .retryInterval(2, TimeUnit.SECONDS)
+            .progressInterval(1, TimeUnit.SECONDS)
+            .priority(Priority.HIGH)
+            .allowedNetworkTypes(DownloadRequest.NETWORK_ALL)
+            .destinationFilePath(destPath.toString())
+            .downloadCallback(object : DownloadCallback {
+                override fun onStart(downloadId: Int, totalBytes: Long) {
+                    Log.e(TAG,"onStart  675      "+totalBytes)
+//                    pDialog.setMessage("Downloading...!");
+//                    pDialog.setCancelable(false);
+//                    pDialog.show();
+                }
+                override fun onRetry(downloadId: Int) {
+                    Log.e(TAG,"destPath  675      "+destPath)
+//                    pDialog.setMessage("Downloading...!");
+//                    pDialog.setCancelable(false);
+//                    pDialog.show();
+                }
+                override fun onProgress(downloadId: Int, bytesWritten: Long, totalBytes: Long) {
+                    Log.e(TAG,"onProgress  675      "+bytesWritten+"    "+totalBytes)
+                }
+                override fun onSuccess(downloadId: Int, filePath: String) {
+                    Log.e(TAG,"onSuccess  675      "+filePath)
+
+                    shareStatement(filePath)
+                    //pDialog.dismiss()
+                   // StatementPopup(filePath,"1")
+                }
+                override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
+                    Log.e(TAG,"onFailure  675      "+statusCode+"    "+errMsg)
+                    //   pDialog.dismiss()
+                   // StatementPopup(errMsg,"0")
+                }
+            })
+            .build()
+
+        val downloadId = manager!!.add(request)
+    }
+
+
+    private fun shareStatement(filePath: String) {
+
+        val builder = VmPolicy.Builder()
+        StrictMode.setVmPolicy(builder.build())
+
+        val pdfFile: File = File(filePath)
+//        val pdfFile = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+//            "DDSB00100100105.pdf"
+//        )
+        if (pdfFile.exists()){
+            Log.e(TAG,"9561   "+"exists")
+            val uri = Uri.fromFile(pdfFile)
+
+            val shareIntent = Intent()
+            shareIntent.action = Intent.ACTION_SEND
+            shareIntent.type = "application/pdf"
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+            startActivity(Intent.createChooser(shareIntent, "Share via"))
+        }
+        else{
+            Log.e(TAG,"9562   "+"NO")
+        }
+//        val uri = Uri.fromFile(pdfFile)
+//
+//        val shareIntent = Intent()
+//        shareIntent.action = Intent.ACTION_SEND
+//        shareIntent.type = "application/pdf"
+//        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+//        startActivity(Intent.createChooser(shareIntent, "Share via"))
+    }
 
 }
