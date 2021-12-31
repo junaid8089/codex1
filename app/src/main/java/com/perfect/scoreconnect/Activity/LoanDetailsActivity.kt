@@ -95,6 +95,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var CourtActionJobjArrayList : JSONArray
     var accno : String = ""
     var customername : String = ""
+    var txtv_noofinst: TextView? = null
+
 
     var Custname : String = ""
     var CusNumber : String = ""
@@ -189,6 +191,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         tvtrackercount = findViewById(R.id.tvtrackercount)
         llduedates= findViewById(R.id.llduedates)
         txtv_custno= findViewById(R.id.txtv_custno)
+        txtv_noofinst= findViewById(R.id.txtv_noofinst)
 
         llduedates!!.setOnClickListener(this)
 
@@ -1281,7 +1284,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     tv_loan_roi.text = loanDueJobjArrayList.getJSONObject(0).getString("LoanRoi") + " %"
                                     tv_lasttransdate.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
                                     tv_lasttransamt.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
-
+                                   // txtv_noofinst!!.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
 
                                     tv_balance_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("Balance")
                                     tv_due_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("DueAmount")
