@@ -114,6 +114,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var rad_last_6_month: RadioButton? = null
     var rad_last_12_month: RadioButton? = null
     var edt_fromDate: EditText? = null
+    var txtHeader: TextView? = null
+    var txtv_cusid: TextView? = null
+    var txtv_submodle: TextView? = null
     var edt_toDate: EditText? = null
 
     var ll_cancel: LinearLayout? = null
@@ -186,6 +189,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         swtrecCall.setOnClickListener(this)
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
+
+        txtv_cusid = findViewById(R.id.txtv_cusid)
+        txtv_submodle = findViewById(R.id.txtv_submodle)
+
         tvtrackercount = findViewById(R.id.tvtrackercount)
         llduedates= findViewById(R.id.llduedates)
         txtv_custno= findViewById(R.id.txtv_custno)
@@ -649,7 +656,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 StatementPopup()
             } R.id.llacountshare->{
             Log.e(TAG,"llacountshare  ")
-                // AccountShare()
+                 AccountShare()
             }
 
             R.id.llduedates->{
@@ -860,7 +867,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.statement_popup, null)
+            val layout = inflater1.inflate(R.layout.acshare_popup, null)
             builder.setCancelable(false)
 
             rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
@@ -922,28 +929,32 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.statement_popup, null)
+            val layout = inflater1.inflate(R.layout.duedate_popup, null)
             builder.setCancelable(false)
 
-            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
-            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
-            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
-            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
+            txtHeader= layout.findViewById<TextView>(R.id.txtHeader)
+            txtHeader!!.setText("Due date as on "+date)
+
+
+            txtv_cusid = layout.findViewById<TextView>(R.id.txtv_cusid)
+            txtv_submodle = layout.findViewById<TextView>(R.id.txtv_submodle)
+
+
 
             edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
             edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
 
             ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
-            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
-            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
+           // ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
+           // ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
 
-            rad_last_month!!.setOnClickListener(this)
+          /*  rad_last_month!!.setOnClickListener(this)
             rad_last_3_month!!.setOnClickListener(this)
             rad_last_6_month!!.setOnClickListener(this)
             rad_last_12_month!!.setOnClickListener(this)
-
-            edt_fromDate!!.setOnClickListener(this)
-            edt_toDate!!.setOnClickListener(this)
+*/
+         //   edt_fromDate!!.setOnClickListener(this)
+         //   edt_toDate!!.setOnClickListener(this)
 
 
             builder.setView(layout)
@@ -953,7 +964,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     alertDialog.dismiss()
 
                 }})
-            ll_download!!.setOnClickListener(object : View.OnClickListener{
+      /*      ll_download!!.setOnClickListener(object : View.OnClickListener{
                 override fun onClick(v: View?) {
                     docType = "1"
                     Log.e(TAG,"SubModule  811   "+SubModule)
@@ -968,7 +979,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     Log.e(TAG,"accno      811   "+accno)
                     validation1()
 
-                }})
+                }})*/
 //            llTextMsg.setOnClickListener(object : View.OnClickListener{
 //                override fun onClick(v: View?) {
 //                    alertDialog.dismiss()
@@ -1976,12 +1987,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         mDay = c.get(Calendar.DAY_OF_MONTH)
         val datePickerDialog = DatePickerDialog(this@LoanDetailsActivity,
                 DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    var date =  dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                 //   DueDetails(date)
-                  /*  tv_custdate.setText(
+                    var date =dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                   // getDuedate(date)
+                   // DueDetails(date)
+                   /* tv_custdate.setText(
                             dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
                     )*/
-
                 }, mYear, mMonth, mDay
         )
         datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
@@ -1990,6 +2001,92 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         maxDate.set(Calendar.MONTH, mMonth)
         maxDate.set(Calendar.YEAR, mYear)
         datePickerDialog.show()
+    }
+
+    private fun getDuedate(date: String) {
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                try{
+                    val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                    val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                    val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("Date",date)
+                        requestObject1.put("LoanNumber",accno)
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                    } catch (e: Exception) {
+
+                        // progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        /*  val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                  " Some technical issues.", Snackbar.LENGTH_SHORT
+                          )
+                          mySnackbar.show()*/
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getLoanHistoryDetails(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                //    progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                val jobjt = jObject.getJSONObject("LoanHistoryDetails")
+                                if (jObject.getString("StatusCode") == "0") {
+                                    DueDetails(date)
+                                   /* val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                    val count=""+jarray.length()
+                                    tvtrackercount!!.setText(""+jarray.length())
+*/
+                                }
+                                else {
+                                    tvtrackercount!!.setText("0")
+
+                                }
+                            } catch (e: Exception) {
+                                //  progressDialog!!.dismiss()
+                                tvtrackercount!!.setText("0")
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                            tvtrackercount!!.setText("0")
+
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    tvtrackercount!!.setText("0")
+                    e.printStackTrace()
+
+                }
+            }
+            false -> {
+
+            }
+        }
     }
 
 }
