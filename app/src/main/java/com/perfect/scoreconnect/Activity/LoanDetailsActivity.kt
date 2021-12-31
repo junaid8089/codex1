@@ -2354,6 +2354,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"onFailure  675      "+statusCode+"    "+errMsg)
                         //   pDialog.dismiss()
                         //  StatementPopup(errMsg,"0")
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage(""+errMsg)
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                    dialog, id -> dialog.dismiss()
+
+
+                            })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
                         progressDown!!.dismiss()
                     }
                 })
