@@ -392,6 +392,7 @@
                                 android:layout_height="match_parent"
                                 android:background="@color/colorWhite"/>
 
+
                             <TextView
                                 android:id="@+id/btn_more"
                                 android:layout_width="match_parent"

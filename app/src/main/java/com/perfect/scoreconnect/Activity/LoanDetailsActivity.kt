@@ -1284,7 +1284,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     tv_loan_roi.text = loanDueJobjArrayList.getJSONObject(0).getString("LoanRoi") + " %"
                                     tv_lasttransdate.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
                                     tv_lasttransamt.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
-                                   // txtv_noofinst!!.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
+                                    txtv_noofinst!!.text = loanDueJobjArrayList.getJSONObject(0).getString("Noofinst")
 
                                     tv_balance_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("Balance")
                                     tv_due_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("DueAmount")
@@ -1980,6 +1980,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         val datePickerDialog = DatePickerDialog(this@LoanDetailsActivity,
                 DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                     var date =  dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                    //  getDuedetails(date)
                  //   DueDetails(date)
                   /*  tv_custdate.setText(
                             dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -1993,6 +1994,90 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         maxDate.set(Calendar.MONTH, mMonth)
         maxDate.set(Calendar.YEAR, mYear)
         datePickerDialog.show()
+    }
+
+    private fun getDuedetails(date: String) {
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                try{
+                    val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                    val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                    val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("LoanNumber",accno)
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                    } catch (e: Exception) {
+
+                        // progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        /*  val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                  " Some technical issues.", Snackbar.LENGTH_SHORT
+                          )
+                          mySnackbar.show()*/
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getLoanHistoryDetails(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                //    progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                val jobjt = jObject.getJSONObject("LoanHistoryDetails")
+                                if (jObject.getString("StatusCode") == "0") {
+                                   /* val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                    val count=""+jarray.length()
+                                    tvtrackercount!!.setText(""+jarray.length())*/
+                                 //   DueDetails(date)
+                                }
+                                else {
+                                    tvtrackercount!!.setText("0")
+
+                                }
+                            } catch (e: Exception) {
+                                //  progressDialog!!.dismiss()
+                                tvtrackercount!!.setText("0")
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                            tvtrackercount!!.setText("0")
+
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    tvtrackercount!!.setText("0")
+                    e.printStackTrace()
+
+                }
+            }
+            false -> {
+
+            }
+        }
     }
 
 }
