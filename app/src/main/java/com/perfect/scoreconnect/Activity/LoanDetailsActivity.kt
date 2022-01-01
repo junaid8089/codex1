@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
+import android.R.attr
 import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
@@ -77,6 +78,13 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.*
+import android.os.StrictMode
+import android.os.StrictMode.VmPolicy
+import android.R.attr.path
+
+
+
+
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -2348,7 +2356,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         //pDialog.dismiss()
                         //  StatementPopup(filePath,"1")
                         progressDown!!.dismiss()
-                       // shareStatement(filePath)
+                        shareStatement(filePath)
                     }
                     override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
                         Log.e(TAG,"onFailure  675      "+statusCode+"    "+errMsg)
@@ -2377,6 +2385,28 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             progressDown!!.dismiss()
         }
 
+
+    }
+
+    private fun shareStatement(filePath: String) {
+
+        val builder = VmPolicy.Builder()
+        StrictMode.setVmPolicy(builder.build())
+
+//        val sharingIntent = Intent(Intent.ACTION_SEND)
+//       // val screenshotUri = Uri.fromFile(filePath)
+//        sharingIntent.type = "application/pdf"
+//        sharingIntent.putExtra(Intent.EXTRA_STREAM, screenshotUri)
+//        startActivity(Intent.createChooser(sharingIntent, "Share via"))
+
+        val pdfFile = File(filePath, "")
+        val uri = Uri.fromFile(pdfFile)
+
+        val shareIntent = Intent()
+        shareIntent.action = Intent.ACTION_SEND
+        shareIntent.type = "application/pdf"
+        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+        startActivity(Intent.createChooser(shareIntent, "Share via"))
 
     }
 
