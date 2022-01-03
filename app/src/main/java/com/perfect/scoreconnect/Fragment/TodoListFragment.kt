@@ -219,7 +219,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.i("Response",jObject.toString())
+                                Log.i("Response previous",jObject.toString())
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListPreviousData")

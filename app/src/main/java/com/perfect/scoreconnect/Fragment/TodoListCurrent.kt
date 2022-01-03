@@ -202,7 +202,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
+                        Log.e(TAG,"requestObject1 current  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -222,6 +222,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.i("Response current",jObject.toString())
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListCurrentAndPendingData")

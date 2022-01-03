@@ -197,6 +197,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
+                        Log.e(TAG,"requestObject1 next  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -216,6 +217,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.i("Response Next",jObject.toString())
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListFutureData")

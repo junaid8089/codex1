@@ -144,5 +144,8 @@ interface ApiInterface {
     @POST("Report/StatementOfAccount")
     fun getStatementOfAccount(@Body body: RequestBody):Call<String>
 
+    @POST("User/GetDueListOfAccounts")
+    fun getduelistAccnts(@Body body: RequestBody):Call<String>
+
 }
 
