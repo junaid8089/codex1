@@ -1184,7 +1184,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         + "\n" + "FromDate   " + FromDate
                         + "\n" + "ToDate   " + ToDate
             )
-            alertDialog.dismiss()
+          //  alertDialog!!.dismiss()
             Log.e(TAG,"VALIDATION   405"
                     +"\n"+"SubModule   "+SubModule
                     +"\n"+"FromNo   "+accno
