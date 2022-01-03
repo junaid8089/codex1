@@ -1,11 +1,9 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
+import android.R.attr
 import android.annotation.SuppressLint
-import android.app.AlertDialog
-import android.app.DatePickerDialog
-import android.app.Dialog
-import android.app.ProgressDialog
+import android.app.*
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -15,7 +13,10 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
@@ -28,6 +29,7 @@ import android.view.Window
 import android.view.WindowManager
 import android.widget.*
 import com.bumptech.glide.Glide
+import com.coolerfall.download.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
@@ -62,6 +64,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.IOException
 import java.security.KeyManagementException
 import java.security.KeyStore
@@ -74,7 +77,15 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.*
+import android.os.StrictMode
+import android.os.StrictMode.VmPolicy
+import android.R.attr.path
+
+
+
+
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -137,16 +148,19 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private var mYear:Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
+    val REQUEST_EXTERNAL_PERMISSION_CODE = 666
+    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
+    val PERMISSIONS_EXTERNAL_STORAGE = arrayOf(
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+        Manifest.permission.WRITE_EXTERNAL_STORAGE
+    )
 
 
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_FULLSCREEN,
-            WindowManager.LayoutParams.FLAG_FULLSCREEN
-        )
+        window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
         setContentView(R.layout.activity_loan_details)
 
         SubModule   = intent.getStringExtra("SubModule")
@@ -155,14 +169,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         accno = intent.getStringExtra("AccountNo")
         customername = intent.getStringExtra("Custname")
 
-        Log.e(TAG, "START  " + accno + "  " + customername)
+        Log.e(TAG,"START  "+accno+"  "+customername)
 
 
         val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-        i.putExtra("SubModule", SubModule)
-        i.putExtra("FK_Account", FK_Account)
-        i.putExtra("AccountNo", accno)
-        i.putExtra("Custname", customername)
+        i.putExtra("SubModule",SubModule)
+        i.putExtra("FK_Account",FK_Account)
+        i.putExtra("AccountNo",accno)
+        i.putExtra("Custname",customername)
         startService(i)
 
 //
@@ -202,7 +216,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         llduedates= findViewById(R.id.llduedates)
         txtv_custno= findViewById(R.id.txtv_custno)
         txtv_noofinst= findViewById(R.id.txtv_noofinst)
-      //  tv_dueamount= findViewById(R.id.tv_dueamount)
 
         llduedates!!.setOnClickListener(this)
 
@@ -313,7 +326,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 more_infotab.visibility = View.VISIBLE
             }
             R.id.call_lonee -> {
-                /* if(mobileno.isEmpty()){
+               /* if(mobileno.isEmpty()){
                     val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No Mobile number registered in this account.")
                         .setCancelable(false)
@@ -441,11 +454,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             repersonalJob.commit()
 
-                            Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
-                            intent = Intent(
-                                Intent.ACTION_CALL,
-                                Uri.parse("tel:" + "+91" + mobileno)
-                            )
+                            Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
+                            intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
                             startActivity(intent)
 
                         } else {
@@ -469,11 +479,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             repersonalJob.commit()
 
-                            Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
-                            intent = Intent(
-                                Intent.ACTION_CALL,
-                                Uri.parse("tel:" + "+91" + mobileno)
-                            )
+                            Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
+                            intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
                             startActivity(intent)
                         }
 
@@ -551,6 +558,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                 }
+
+
 
 
             }
@@ -677,9 +686,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             alertDialog.dismiss()
                             imageIntent("2")
 
-                        }
-                    })
-                    llTextMsg.setOnClickListener(object : View.OnClickListener {
+                        }})
+                    llTextMsg.setOnClickListener(object : View.OnClickListener{
                         override fun onClick(v: View?) {
                             alertDialog.dismiss()
                             locIntent()
@@ -1166,7 +1174,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
         else if(sdf.parse(FromDate).equals(sdf.parse(ToDate)))
         {
-            Toast.makeText(applicationContext, "Check Date", Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext,"Check Date",Toast.LENGTH_SHORT).show()
         }
         else{
             Log.e(
@@ -1176,9 +1184,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         + "\n" + "FromDate   " + FromDate
                         + "\n" + "ToDate   " + ToDate
             )
+            alertDialog.dismiss()
+            Log.e(TAG,"VALIDATION   405"
+                    +"\n"+"SubModule   "+SubModule
+                    +"\n"+"FromNo   "+accno
+                    +"\n"+"FromDate   "+FromDate
+                    +"\n"+"ToDate   "+ToDate)
 
             if (docType.equals("1")){
                 // download
+                if (checkExternalStoragePermission(this@LoanDetailsActivity)){
+                    DownloadStatementUrl(SubModule,accno,FromDate,ToDate)
+                }
             }
 
             if (docType.equals("2")){
@@ -2440,6 +2457,315 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             }
         }
+    }
+
+    fun checkExternalStoragePermission(activity: Activity?): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
+            return true
+        }
+        val readStoragePermissionState =
+            ContextCompat.checkSelfPermission(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE)
+        val writeStoragePermissionState =
+            ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        val externalStoragePermissionGranted =
+            readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
+                    writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
+        if (!externalStoragePermissionGranted) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                requestPermissions(PERMISSIONS_EXTERNAL_STORAGE, REQUEST_EXTERNAL_PERMISSION_CODE)
+            }
+        }
+        return externalStoragePermissionGranted
+    }
+
+    private fun DownloadStatementUrl(SubModule: String, accno: String, FromDate: String, ToDate: String) {
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
+
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        requestObject1.put("SubModule", this.SubModule)
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("FromNo", accno)
+                        requestObject1.put("FromDate", FromDate)
+                        requestObject1.put("ToDate", ToDate)
+                        requestObject1.put("BankHeader", resources.getString(R.string.BankName))
+
+
+                        Log.e(TAG,"requestObject1 1984     "+requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.",
+                            Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getStatementOfAccountReport(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>,
+                            response: Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+                                Log.e(TAG,"response  2008   "+response.body())
+                                val jObject = JSONObject(response.body())
+//                                val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
+                                if (jObject.getString("StatusCode") == "0") {
+
+                                    val jsonObj1: JSONObject = jObject.getJSONObject("StatementOfAccountDet")
+                                    Log.i("First ", jsonObj1.toString())
+                                    val `object` = JSONObject(jsonObj1.toString())
+                                    Log.i("First1 ", `object`.toString())
+                                    val filename = `object`.getString("FilePath")
+                                    val filename1 = `object`.getString("FileName")
+
+
+                                    Log.e(TAG,"filename  20081   "+filename)
+                                    Log.e(TAG,"filename1  20082   "+filename1)
+
+                                    val strNew: String? = filename.substringAfterLast("ScoreConnectAPI\\")
+//                                    val strNew: String? = filename.substringAfterLast("NBFC\\")
+                                    Log.e(TAG,"strNew  20083   "+strNew)
+
+                                    //  val filename2: String = Config.STATEMENT_URL + "" + strNew + "\\"+filename1
+                                    val filename2: String = Config.STATEMENT_URL + "" + strNew
+                                    Log.e(TAG,"filename2  20084   "+filename2)
+
+                                    downloadFile(filename1,filename2)
+
+                                }
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@LoanDetailsActivity, LoginActivity::class.java))
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                                else {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@LoanDetailsActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(
+                                    findViewById(R.id.rl_main),
+                                    "Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+
+    }
+
+
+    private fun downloadFile(filename1: String, filename2: String) {
+
+        val progressDown = ProgressDialog(this@LoanDetailsActivity)
+        //progressDown.setTitle("Statement")
+        progressDown.setMessage("Downloading, please wait..")
+        progressDown!!.setCancelable(false)
+        progressDown!!.setIndeterminate(true)
+        progressDown.show()
+        try {
+
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+
+            //  val downloadManager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val manager: com.coolerfall.download.DownloadManager? = com.coolerfall.download.DownloadManager.Builder().context(this)
+                .downloader(OkHttpDownloader.create(client))
+                .threadPoolSize(3)
+                .logger(object : Logger {
+                    override fun log(message: String?) {
+                        Log.e("TAG", "  675   "+message!!)
+                    }
+                })
+                .build()
+//        val dir =
+//            File(Environment.getExternalStorageDirectory().toString() + "/Download/AldoFiles")
+            val appName = getResources().getString(R.string.app_name)
+            val dir =
+                File(Environment.getExternalStorageDirectory().toString() + "/"+appName)
+            if (!dir.exists()) {
+                dir.mkdir()
+            }
+            val destPath = File(dir, filename1)
+
+            Log.e(TAG,"destPath  675      "+destPath)
+            Log.e(TAG,"appName  675      "+appName)
+            val request: DownloadRequest = DownloadRequest.Builder()
+//            .url("https://202.164.150.65:14262/NbfcAndroidAPI/Statement/ASD7.pdf")
+                .url(filename2)
+                .retryTime(5)
+                .retryInterval(2, TimeUnit.SECONDS)
+                .progressInterval(1, TimeUnit.SECONDS)
+                .priority(Priority.HIGH)
+                .allowedNetworkTypes(DownloadRequest.NETWORK_ALL)
+                .destinationFilePath(destPath.toString())
+                .downloadCallback(object : DownloadCallback {
+                    override fun onStart(downloadId: Int, totalBytes: Long) {
+                        Log.e(TAG,"onStart  675      "+totalBytes)
+//                    pDialog.setMessage("Downloading...!");
+//                    pDialog.setCancelable(false);
+//                    pDialog.show();
+                    }
+                    override fun onRetry(downloadId: Int) {
+                        Log.e(TAG,"destPath  675      "+destPath)
+//                    pDialog.setMessage("Downloading...!");
+//                    pDialog.setCancelable(false);
+//                    pDialog.show();
+                    }
+                    override fun onProgress(downloadId: Int, bytesWritten: Long, totalBytes: Long) {
+                        Log.e(TAG,"onProgress  675      "+bytesWritten+"    "+totalBytes)
+                    }
+                    override fun onSuccess(downloadId: Int, filePath: String) {
+                        Log.e(TAG,"onSuccess  675      "+filePath)
+                        //pDialog.dismiss()
+                        //  StatementPopup(filePath,"1")
+                        progressDown!!.dismiss()
+                        shareStatement(filePath)
+                    }
+                    override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
+                        Log.e(TAG,"onFailure  675      "+statusCode+"    "+errMsg)
+                        //   pDialog.dismiss()
+                        //  StatementPopup(errMsg,"0")
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage(""+errMsg)
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                    dialog, id -> dialog.dismiss()
+
+
+                            })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+                        progressDown!!.dismiss()
+                    }
+                })
+                .build()
+
+            val downloadId = manager!!.add(request)
+
+        }catch (e:Exception){
+            progressDown!!.dismiss()
+        }
+
+
+    }
+
+    private fun shareStatement(filePath: String) {
+
+        val builder = VmPolicy.Builder()
+        StrictMode.setVmPolicy(builder.build())
+
+//        val sharingIntent = Intent(Intent.ACTION_SEND)
+//       // val screenshotUri = Uri.fromFile(filePath)
+//        sharingIntent.type = "application/pdf"
+//        sharingIntent.putExtra(Intent.EXTRA_STREAM, screenshotUri)
+//        startActivity(Intent.createChooser(sharingIntent, "Share via"))
+
+        val pdfFile = File(filePath, "")
+        val uri = Uri.fromFile(pdfFile)
+
+        val shareIntent = Intent()
+        shareIntent.action = Intent.ACTION_SEND
+        shareIntent.type = "application/pdf"
+        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+        startActivity(Intent.createChooser(shareIntent, "Share via"))
+
     }
 
 }
