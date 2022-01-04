@@ -30,10 +30,7 @@ import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.text.DecimalFormat
-import java.text.NumberFormat
-import java.text.ParseException
-import java.text.SimpleDateFormat
+import java.text.*
 import java.util.*
 
 
@@ -64,7 +61,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val vh: RecyclerView.ViewHolder
         val v = LayoutInflater.from(parent.context).inflate(
-            R.layout.overdue_listnext, parent, false
+                R.layout.overdue_listnext, parent, false
         )
         sharedPreferences =context.getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
         vh = MainViewHolder(v)
@@ -107,6 +104,40 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                 holder.tvCustnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByParty")
                 holder.tvAgentnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByUser")
 
+                val dateValue = jsonObject!!.getString("ReqDate")
+                if(!dateValue.equals(""))
+                {
+                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm:ss")
+
+                    var date: Date? = null
+                    try {
+                        date = sdf.parse(dateValue)
+                    } catch (e: ParseException) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace()
+                    }
+
+                    val formatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
+                    val today: String = formatter.format(date)
+
+                   /* val dateFormatter = SimpleDateFormat("dd-MM-yyyy")
+                    val sa = dateFormatter.format(date)*/
+
+                    holder.tvDate.text = "Date:"+today
+
+                }
+                else{
+                    holder.tvDate.text = "Date:"
+                }
+
+
+
+
+
+
+
+                holder.txtv_Amt.text = "Amount: "+jsonObject!!.getString("DemandPrn")
+
                 if(jsonObject!!.getString("Status").equals("2")){
                     holder.tvStatus.text = "SiteVisited"
                    // holder.tvStatus.setBackgroundResource(R.drawable.bg2)
@@ -137,13 +168,13 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     try {
                         jsonObject = jsonArray.getJSONObject(position)
                         val i = Intent(context, LoanDetailsActivity::class.java)
-                        i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
-                        i.putExtra("FK_Account",jsonObject!!.getString("FK_AccountNo") )
-                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
-                        i.putExtra("AccountNo",jsonObject!!.getString("AccountNo"))
-                        i.putExtra("Custname",jsonObject!!.getString("Custname"))
+                        i.putExtra("SubModule", jsonObject!!.getString("SubModule"))
+                        i.putExtra("FK_Account", jsonObject!!.getString("FK_AccountNo"))
+                        i.putExtra("ID_Customer", jsonObject!!.getString("ID_Customer"))
+                        i.putExtra("AccountNo", jsonObject!!.getString("AccountNo"))
+                        i.putExtra("Custname", jsonObject!!.getString("Custname"))
                         context.startActivity(i)
-                     //    (context as Activity).finish()
+                        //    (context as Activity).finish()
                     } catch (e: JSONException) {
                         e.printStackTrace()
                     }
@@ -158,9 +189,9 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                         val gson = Gson()
                         val json = gson.toJson(lstChk)
                         val editor = sharedPreferences!!.edit()
-                        editor.putString("Set",json );
+                        editor.putString("Set", json);
                         editor.commit();
-                        Log.e(TAG,"lstChk_size  "+lstChk.size)
+                        Log.e(TAG, "lstChk_size  " + lstChk.size)
 
                     }
                     else
@@ -170,9 +201,9 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                         val gson = Gson()
                         val json = gson.toJson(lstChk)
                         val editor = sharedPreferences!!.edit()
-                        editor.putString("Set",json );
+                        editor.putString("Set", json);
                         editor.commit();
-                        Log.e(TAG,"lstChk_size  "+lstChk.size)
+                        Log.e(TAG, "lstChk_size  " + lstChk.size)
                     }
 
                     /*if(lstChk.size!=0) {
@@ -192,10 +223,10 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     try {
                         jsonObject = jsonArray.getJSONObject(position)
                         val i = Intent(context, SitevisitRemarkActivity::class.java)
-                        i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
-                        i.putExtra("FK_Account",jsonObject!!.getString("FK_AccountNo") )
-                        i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
-                        i.putExtra("Custname",jsonObject!!.getString("Custname") )
+                        i.putExtra("SubModule", jsonObject!!.getString("SubModule"))
+                        i.putExtra("FK_Account", jsonObject!!.getString("FK_AccountNo"))
+                        i.putExtra("AccountNo", jsonObject!!.getString("AccountNo"))
+                        i.putExtra("Custname", jsonObject!!.getString("Custname"))
                         i.putExtra("ReqTypeMode", "1")
                         context.startActivity(i)
                         (context as Activity).finish()
@@ -209,9 +240,9 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     try {
                         jsonObject = jsonArray.getJSONObject(position)
 
-                        setReminder("You have set reminder for following defaulters accounts "+lstChk.toString())
+                        setReminder("You have set reminder for following defaulters accounts " + lstChk.toString())
 //                        lstChk.clear()
-                       // holder.checkbox.isChecked = false
+                        // holder.checkbox.isChecked = false
                     } catch (e: JSONException) {
                         e.printStackTrace()
                     }
@@ -222,7 +253,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         }
 
     }
-     private fun setReminder(title:String) {
+     private fun setReminder(title: String) {
         try
         {
         val builder = android.app.AlertDialog.Builder(context)
@@ -240,7 +271,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 
         builder.setView(layout)
         val alertDialog = builder.create()
-        etdis.setText(title+". Please do the needful actions."
+        etdis.setText(title + ". Please do the needful actions."
         )
         val c = Calendar.getInstance()
         val sdf = SimpleDateFormat("dd-MM-yyyy")
@@ -250,7 +281,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         yr = c.get(Calendar.YEAR)
         month = c.get(Calendar.MONTH)
         day = c.get(Calendar.DAY_OF_MONTH)
-        etdate!!.setText( sdf.format(c.time))
+        etdate!!.setText(sdf.format(c.time))
         ettime!!.setText(sdf1.format(c.time))
 
         val s = sdf2.format(c.time)
@@ -264,30 +295,30 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         etdate!!.setOnClickListener(View.OnClickListener { dateSelector() })
 
         ll_cancel.setOnClickListener {
-            Config.Utils.hideSoftKeyBoard(context,it)
+            Config.Utils.hideSoftKeyBoard(context, it)
             alertDialog.dismiss() }
             ll_ok.setOnClickListener {
-                Config.Utils.hideSoftKeyBoard(context,it)
+                Config.Utils.hideSoftKeyBoard(context, it)
                 addEvent(yr, month, day, hr, min, etdis.text.toString(), title + " Due Notification")
                 alertDialog.dismiss()
             }
             alertDialog.show()
         }
-        catch (e:Exception) {
+        catch (e: Exception) {
         e.printStackTrace()
         }
 
         }
-    fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
+    fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int, descriptn: String, Title: String) {
         if (ActivityCompat.checkSelfPermission(
-                context,
-                Manifest.permission.WRITE_CALENDAR
-            ) != PackageManager.PERMISSION_GRANTED
+                        context,
+                        Manifest.permission.WRITE_CALENDAR
+                ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
-                context as Activity,
-                arrayOf(Manifest.permission.WRITE_CALENDAR),
-                1
+                    context as Activity,
+                    arrayOf(Manifest.permission.WRITE_CALENDAR),
+                    1
             )
         }
         val cr = context.contentResolver
@@ -317,7 +348,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         builder.setMessage("Due date reminder set on calender successfully.")
             .setCancelable(false)
             .setPositiveButton(
-                "OK"
+                    "OK"
             ) { dialog, id -> dialog.dismiss()
 //                lstChk.clear()
             }
@@ -331,15 +362,15 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         mMinute = c.get(Calendar.MINUTE)
         // Launch Time Picker Dialog
         val timePickerDialog = TimePickerDialog(context,
-            TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
-                val strDate = String.format(
-                    "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
-                    minute, if (hourOfDay < 12) "am" else "pm"
-                )
-                ettime!!.setText(strDate)
-                hr = hourOfDay
-                min = minute
-            }, mHour, mMinute, false
+                TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
+                    val strDate = String.format(
+                            "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
+                            minute, if (hourOfDay < 12) "am" else "pm"
+                    )
+                    ettime!!.setText(strDate)
+                    hr = hourOfDay
+                    min = minute
+                }, mHour, mMinute, false
         )
         timePickerDialog.show()
     }
@@ -351,12 +382,12 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
             mMonth = c.get(Calendar.MONTH)
             mDay = c.get(Calendar.DAY_OF_MONTH)
             val datePickerDialog = DatePickerDialog(context,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    yr = year
-                    month = monthOfYear
-                    day = dayOfMonth
-                    etdate!!.setText(dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year)
-                }, mYear, mMonth, mDay
+                    DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                        yr = year
+                        month = monthOfYear
+                        day = dayOfMonth
+                        etdate!!.setText(dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year)
+                    }, mYear, mMonth, mDay
             )
             datePickerDialog.datePicker.minDate = c.timeInMillis
             datePickerDialog.show()
@@ -393,8 +424,14 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         internal var llNeedsitevisit: LinearLayout
         internal var tvReminder: TextView
         internal var checkbox: CheckBox
+        internal var tvDate: TextView
+        internal var txtv_Amt: TextView
+
 
         init {
+            tvDate = v.findViewById<View>(R.id.tvDate) as TextView
+            txtv_Amt = v.findViewById<View>(R.id.txtv_Amt) as TextView
+
             tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
             tvName = v.findViewById<View>(R.id.tvName) as TextView
             tvAmount = v.findViewById<View>(R.id.tvAmount) as TextView

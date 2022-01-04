@@ -40,15 +40,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 tools:ignore="MissingConstraints">
+            <TextView
+                android:id="@+id/tvDate"
+                android:textColor="@color/black"
+                android:textSize="15dp"
+                android:text=""
+                android:textStyle="bold"
+                android:layout_weight="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
             <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:gravity="center_vertical"
                     android:layout_height="wrap_content">
+
                 <TextView
                         android:id="@+id/tvName"
                         android:textColor="@color/black"
                         android:textSize="20dp"
+                        android:layout_marginTop="5dp"
+                        android:text="RAJAN"
                         android:layout_weight="1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
@@ -103,18 +115,25 @@
                 </LinearLayout>
 
             </LinearLayout>
-
             <TextView
-                android:id="@+id/tvAgentnote"
-                android:text=" "
+                android:id="@+id/txtv_Amt"
+                android:text=""
                 android:textSize="13dp"
                 android:layout_weight="1"
                 android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
             <TextView
+                android:id="@+id/tvAgentnote"
+                android:text=""
+                android:textSize="13dp"
+                android:layout_weight="1"
+                android:layout_marginTop="3dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+            <TextView
                 android:id="@+id/tvCustnote"
-                android:text=" "
+                android:text=""
                 android:textSize="13dp"
                 android:layout_weight="1"
                 android:layout_width="match_parent"
