@@ -150,5 +150,8 @@ interface ApiInterface {
 
     @POST("Report/StatementOfAccountReport")
     fun getStatementOfAccountReport(@Body body: RequestBody):Call<String>
+
+    @POST("User/CustomerLoanAndDepositDetails")
+    fun getAccntshare(@Body body: RequestBody):Call<String>
 }
 

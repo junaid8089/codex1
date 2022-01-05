@@ -21,7 +21,8 @@
     <color name="colorRed">#A71500</color>
     <color name="colorRedlight">#FDD9D6</color>
     <color name="mtrl_textinput_default_box_stroke_color">#616161</color>
-
+  <color name="google_green1">#63B456</color>
+  <color name="gray_btn_bg_color">#e74c3c</color>
 
     <color name="purple_500">#9C27B0</color>
     <color name="deep_purple_500">#673AB7</color>
@@ -50,6 +51,6 @@
   <color name="redDark">#7E1212</color>
 <!--  <color name="Indigo">#330159</color>-->
   <color name="light_green">#E9038009</color>
-
+  <color name="RoyalBlue">#4169E1</color>
 </resources>
 
