@@ -15,8 +15,45 @@
     app:layout_constraintTop_toTopOf="parent"
     android:background="@color/grey"
     tools:ignore="MissingConstraints">
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:layout_alignParentTop="true"
+        android:background="@drawable/headertoolbar">
+        <ImageView
+            android:id="@+id/imback"
+            android:src="@drawable/backarrow"
+            android:layout_weight="3"
+            android:layout_gravity="left|center_vertical"
+            android:layout_margin="10dp"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Account Details"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            android:padding="5dp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/colorWhite"
+            android:layout_weight="1"/>
+        <ImageView
+            android:id="@+id/imHome"
+            android:src="@drawable/ic_menu_home"
+            android:layout_margin="10dp"
+            android:layout_gravity="right|center_vertical"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_weight="3"
+            android:layout_height="match_parent"/>
+    </LinearLayout>
     <android.support.constraint.ConstraintLayout
-
+        android:layout_marginTop="10dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -49,10 +86,10 @@
                 android:id="@+id/btnShare"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg2"
+                android:background="@color/blue_variant2"
                 android:text="Share"
                 android:textAllCaps="false"
-                android:textColor="@color/colorWhite"
+                android:textColor="@color/White"
                 android:textSize="15dp"
                 android:textStyle="bold" />
 

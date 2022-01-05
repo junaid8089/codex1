@@ -34,10 +34,10 @@
     <color name="yellowlight">#F2FAD1</color>
     <color name="blue">#A1EAFF</color>
   <color name="gray">#5a585d</color>
-
+  <color name="blue_variant2">#1196C3</color>
     <color name="color_activity_transparent">#00000000</color>
     <color name="color_transparent">#00FFFFFF</color>
-
+  <color name="White">#FFFFFF</color>
 <!--  <color name="color_dash1">#c12552</color>-->
   <color name="color_dash1">#BFBFBF</color>
   <color name="color_dash2">#ff6600</color>
