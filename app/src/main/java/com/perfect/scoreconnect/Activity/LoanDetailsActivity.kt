@@ -83,10 +83,6 @@ import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 import android.R.attr.path
 
-
-
-
-
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     val TAG : String = "LoanDetailsActivity";
@@ -717,7 +713,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
             R.id.llacountshare -> {
                 Log.e(TAG, "llacountshare  ")
-                // AccountShare()
+                 AccountShare()
             }
 
             R.id.llduedates -> {
@@ -928,7 +924,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
     private fun AccountShare() {
-        try {
+
+        val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
+        startActivity(i)
+      /*  try {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.statement_popup, null)
@@ -990,8 +989,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
         catch (e: Exception) {
             e.printStackTrace()
-        }
+        }*/
     }
+
+
+
     private fun DueDetails(date: JSONArray, accno: String,dat: String) {
         try {
             val builder = AlertDialog.Builder(this)
