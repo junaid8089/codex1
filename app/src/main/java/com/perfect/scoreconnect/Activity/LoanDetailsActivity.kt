@@ -142,6 +142,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ToDate: String = ""
     var docType: String = ""
     val sdf = SimpleDateFormat("yyyy-MM-dd")
+    var chk_whats: String = "fasle"
+    var chk_email: String = "fasle"
+    var chk_text: String = "fasle"
 
     private var mYear:Int = 0
     private var mMonth: Int = 0
@@ -280,7 +283,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 toNumber = toNumber.replace("Mobile No : ", "")
                 var toEmail = tv_Email.text.toString()
                 toEmail = toEmail.replace("Email Id : ", "")
-                sendMessage(toNumber, toEmail)
+              //  sendMessage(toNumber, toEmail)
+                sendMessageValidation(toNumber,toEmail)
             }
             R.id.btn_loan_info -> {
                 btn_loan_info.setBackgroundResource(R.color.colorWhite)
@@ -2773,6 +2777,308 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         shareIntent.type = "application/pdf"
         shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
         startActivity(Intent.createChooser(shareIntent, "Share via"))
+
+    }
+
+
+    private fun sendMessageValidation(Mobile:String,Mailid:String) {
+        chk_whats = "fasle"
+        chk_email = "fasle"
+        chk_text  = "fasle"
+
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.send_message, null)
+            builder.setCancelable(false)
+
+            val rbIntimation = layout .findViewById(R.id.rbIntimation) as RadioButton
+            val txtMsg = layout .findViewById(R.id.txtMsg) as EditText
+            val cb_whatsapp = layout .findViewById(R.id.cb_whatsapp) as CheckBox
+            val cb_mail = layout .findViewById(R.id.cb_mail) as CheckBox
+            val cb_message = layout .findViewById(R.id.cb_message) as CheckBox
+
+            val ll_send = layout .findViewById(R.id.ll_send) as LinearLayout
+            val ll_cancel = layout .findViewById(R.id.ll_cancel) as LinearLayout
+
+            subjectStr = "Intimation"
+            rbIntimation.setOnClickListener {
+                subjectStr = "Intimation"
+            }
+            val rbReminder = layout .findViewById(R.id.rbReminder) as RadioButton
+            rbReminder.setOnClickListener {
+                subjectStr = "Reminder"
+            }
+            val rbOthers = layout .findViewById(R.id.rbOthers) as RadioButton
+            rbOthers.setOnClickListener {
+                subjectStr = "Others"
+            }
+
+            cb_whatsapp.setOnClickListener {
+                if (cb_whatsapp.isChecked()){
+                    chk_whats = "true"
+                }
+                else{
+                    chk_whats = "false"
+                }
+
+            }
+
+            cb_mail.setOnClickListener {
+
+                if (cb_mail.isChecked()){
+                    chk_email = "true"
+                }
+                else{
+                    chk_email = "false"
+                }
+
+            }
+
+            cb_message.setOnClickListener {
+
+                if (cb_message.isChecked()){
+                    chk_text= "true"
+                }
+                else{
+                    chk_text= "false"
+                }
+
+            }
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+
+
+            ll_send.setOnClickListener {
+                Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, it)
+                if(txtMsg.text.toString().trim().length<=0) {
+                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please Enter Message to Send.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id -> dialog.dismiss()
+                        })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)
+                }
+                else if (!cb_whatsapp.isChecked() && !cb_mail.isChecked() && !cb_message.isChecked()){
+
+                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please select sending option")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id -> dialog.dismiss()
+                        })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)
+                    Log.e(TAG,"NOT CHECKED")
+                }
+                else  {
+                    //  sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
+                    Log.e(TAG,"CHECKED")
+                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+                    if (isWhatsappInstalled) {
+                        alertDialog .dismiss()
+                        Log.e(TAG,"SEND MESSAGE   16691  "+Mobile+"  "+Mailid+"  "+subjectStr+"  "+txtMsg.text.toString()+"  "+chk_whats+"  "+chk_email+"  "+chk_text)
+
+                        sendData1(Mobile,Mailid,subjectStr,txtMsg.text.toString(),chk_whats,chk_email,chk_text)
+
+                    }else{
+
+                        if (cb_whatsapp.isChecked()){
+                            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                            dialogBuilder.setMessage("WhatsApp not Installed")
+                                .setCancelable(false)
+                                .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                        dialog, id -> dialog.dismiss()
+                                })
+                            val alert = dialogBuilder.create()
+                            alert.show()
+                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                            pbutton.setTextColor(Color.RED)
+                        }
+                        else{
+                            alertDialog .dismiss()
+                            Log.e(TAG,"SEND MESSAGE   16692  "+Mobile+"  "+Mailid+"  "+subjectStr+"  "+txtMsg.text.toString()+"  "+chk_whats+"  "+chk_email+"  "+chk_text)
+                            sendData1(Mobile,Mailid,subjectStr,txtMsg.text.toString(),chk_whats,chk_email,chk_text)
+
+                        }
+
+                    }
+
+                }
+            }
+
+            ll_cancel.setOnClickListener {
+                alertDialog.dismiss()
+            }
+
+            alertDialog.show()
+        }
+        catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+    }
+
+    private fun sendData1(mobile: String, mailid: String, subject: String, message: String, chkWhats: String, chkEmail: String, chkText: String) {
+
+        Log.e(TAG,"sendData 16693    "+mobile+"  "+mailid+"  "+subject+"  "+message+"  "+chkWhats+"  "+chkEmail+"  "+chkText)
+
+//        when(ConnectivityUtils.isConnected(this)) {
+//            true -> {
+//                progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
+//                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+//                progressDialog!!.setCancelable(false)
+//                progressDialog!!.setIndeterminate(true)
+//                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+//                progressDialog!!.show()
+//                try{
+//                    val client = OkHttpClient.Builder()
+//                        .sslSocketFactory(getSSLSocketFactory())
+//                        .hostnameVerifier(getHostnameVerifier())
+//                        .build()
+//                    val gson = GsonBuilder()
+//                        .setLenient()
+//                        .create()
+//                    val retrofit = Retrofit.Builder()
+//                        .baseUrl(Config.BASE_URL)
+//                        .addConverterFactory(ScalarsConverterFactory.create())
+//                        .addConverterFactory(GsonConverterFactory.create(gson))
+//                        .client(client)
+//                        .build()
+//
+//                    val apiService = retrofit.create(ApiInterface::class.java!!)
+//                    val requestObject1 = JSONObject()
+//                    try {
+//                        var sp1    = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+//                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+//                        requestObject1.put("Token", TokenSP.getString("Token", null))
+//                        requestObject1.put("Reqmode", Reqmode)
+//                        requestObject1.put("FK_Customer", ID_Customer)
+//                        requestObject1.put("SubModule", SubModule)
+//                        requestObject1.put("FK_Account", FK_Account)
+//                        requestObject1.put("Mailid",Mailid)
+//                        requestObject1.put("Subject", messagesubdata)
+//                        requestObject1.put("CustomerMessage", messagedata)
+//                        requestObject1.put("Mobile", Mobile)
+//                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
+//                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+//
+//                        Log.e(TAG,"requestObject1  1860   "+requestObject1)
+//
+//
+//                    } catch (e: Exception) {
+//                        progressDialog!!.dismiss()
+//                        e.printStackTrace()
+//                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+//                            " Some technical issues.", Snackbar.LENGTH_SHORT
+//                        )
+//                        mySnackbar.show()
+//                    }
+//                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+//                    val call = apiService.getCustomerSendMessage(body)
+//                    call.enqueue(object: retrofit2.Callback<String> {
+//                        override fun onResponse(call: retrofit2.Call<String>, response:
+//                        Response<String>
+//                        ) {
+//                            try {
+//                                progressDialog!!.dismiss()
+//                                Log.e(TAG,"response  1860   "+response.body())
+//                                val jObject = JSONObject(response.body())
+//                                    val jobjt = jObject.getJSONObject("CustomerSendMessage")
+//                                    if (jObject.getString("StatusCode") == "0") {
+//                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                                        dialogBuilder.setMessage(jobjt.getString("Message"))
+//                                            .setCancelable(false)
+//                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                                    dialog, id -> dialog.dismiss()
+//                                                if (chkWhats.equals("true")){
+//                                                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+//                                                    if (isWhatsappInstalled) {
+//                                                        val sendIntent = Intent("android.intent.action.MAIN")
+//                                                        sendIntent.putExtra("", "$mobile@s.whatsapp.net")
+//                                                        sendIntent.putExtra(Intent.EXTRA_TEXT, message)
+//                                                        sendIntent.action = Intent.ACTION_SEND
+//                                                        sendIntent.setPackage("com.whatsapp")
+//                                                        sendIntent.type = "text/plain"
+//                                                        startActivity(sendIntent)
+//                                                    }
+//                                                }
+//                                            })
+//                                        val alert = dialogBuilder.create()
+//                                        alert.show()
+//                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                        pbutton.setTextColor(Color.RED)
+//                                    }
+//                                    if(jObject.getString("StatusCode") == "1") {
+//                                        progressDialog!!.dismiss()
+//
+//                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+//                                            .setCancelable(false)
+//                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                                    dialog, id -> dialog.dismiss()
+//                                                dologoutchanges()
+//                                                startActivity(Intent(this@LoanDetailsActivity, LoginActivity::class.java))
+//
+//                                            })
+//                                        val alert = dialogBuilder.create()
+//                                        alert.show()
+//                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                        pbutton.setTextColor(Color.RED)
+//                                    }
+//                                    else {
+//                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+//                                            .setCancelable(false)
+//                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                                    dialog, id -> dialog.dismiss()
+//                                            })
+//                                        val alert = dialogBuilder.create()
+//                                        alert.show()
+//                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                        pbutton.setTextColor(Color.RED)
+//                                    }
+//
+//                            } catch (e: Exception) {
+//                                progressDialog!!.dismiss()
+//                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+//                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+//                                )
+//                                mySnackbar.show()
+//                                e.printStackTrace()
+//                            }
+//                        }
+//                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+//                            progressDialog!!.dismiss()
+//                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+//                                " Some technical issues.", Snackbar.LENGTH_SHORT
+//                            )
+//                            mySnackbar.show()
+//                        }
+//                    })
+//                } catch (e: Exception) {
+//                    progressDialog!!.dismiss()
+//                    e.printStackTrace()
+//                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+//                        " Some technical issues.", Snackbar.LENGTH_SHORT
+//                    )
+//                    mySnackbar.show()
+//                }
+//            }
+//            false -> {
+//                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+//                mySnackbar.show()
+//            }
+//        }
+
+
 
     }
 
