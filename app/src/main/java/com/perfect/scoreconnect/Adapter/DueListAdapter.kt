@@ -1,0 +1,98 @@
+package com.perfect.scoreconnect.Adapter
+
+
+import android.app.ProgressDialog
+import android.content.Context
+import android.graphics.Color
+import android.support.v7.widget.RecyclerView
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.perfect.scoreconnect.R
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.*
+
+
+class DueListAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+    RecyclerView.Adapter<RecyclerView.ViewHolder>()
+{
+    internal var jsonObject: JSONObject? = null
+    private var progressDialog: ProgressDialog? = null
+    var subjectStr : String ="Intimation"
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val vh: RecyclerView.ViewHolder
+        val v = LayoutInflater.from(parent.context).inflate(
+                R.layout.activity_duelist, parent, false
+        )
+        vh = MainViewHolder(v)
+        return vh
+    }
+
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        try {
+            jsonObject = jsonArray.getJSONObject(position)
+            if (holder is MainViewHolder) {
+                if(jsonObject!!.getString("Key").equals("NetAmount")) {
+                    val date = Calendar.getInstance().time
+                    val df = SimpleDateFormat("dd-MM-yyyy")
+                    val formattedDate = df.format(date)
+                    holder.tvkey!!.text = "Due As On $formattedDate"
+                    holder.tvvalue!!.setText(jsonObject!!.getString("Value"))
+                    holder.v_sep!!.setVisibility(View.VISIBLE)
+                    holder.tvkey!!.setTextColor(Color.parseColor("#B22222"))
+                    holder.tv_sep!!.setTextColor(Color.parseColor("#B22222"))
+                    holder.tvvalue!!.setTextColor(Color.parseColor("#B22222"))
+                }
+                else
+                {
+                    holder.tvkey!!.setText(jsonObject!!.getString("Key"))
+                    holder.tvvalue!!.setText(jsonObject!!.getString("Value"))
+                    holder.v_sep!!.setVisibility(View.GONE)
+                }
+
+            }
+        } catch (e: JSONException) {
+            e.printStackTrace()
+        }
+
+    }
+
+    override fun getItemCount(): Int {
+        return jsonArray.length()
+    }
+
+    override fun getItemId(position: Int): Long {
+        return super.getItemId(position)
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return position % 2
+    }
+
+    private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
+
+        var tvkey: TextView? = null
+        var tvvalue:TextView? = null
+        var tv_sl_no:TextView? = null
+        var tv_sep:TextView? = null
+        var llDetails: LinearLayout? = null
+        var imSeperator: ImageView? = null
+        var v_sep: View? = null
+        init {
+            tv_sl_no = v.findViewById(R.id.tv_sl_no)
+            v_sep = v.findViewById(R.id.v_sep)
+            tvvalue = v.findViewById(R.id.tvvalue)
+            tv_sep = v.findViewById(R.id.tv_sep)
+            tvkey = v.findViewById(R.id.tvkey)
+            llDetails = v.findViewById(R.id.llDetails)
+        }
+    }
+
+}

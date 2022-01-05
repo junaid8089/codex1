@@ -91,7 +91,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:buttonTint="@color/greydark"
-                                android:text="Customer Id"
+                                android:text="Account No :"
                                 android:textColor="@color/greydark" />
 
                             <TextView
@@ -119,7 +119,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:buttonTint="@color/greydark"
-                                android:text="SubModule"
+                                android:text="Account Type :"
                                 android:textColor="@color/greydark" />
 
                             <TextView
@@ -131,7 +131,14 @@
                                 android:text=""
                                 android:textColor="@color/greydark" />
                         </LinearLayout>
-
+                        <com.perfect.scoreconnect.Helper.FullLenghRecyclertview
+                            android:id="@+id/rv_split_details"
+                            android:layout_marginBottom="5dp"
+                            android:background="@color/colorWhite"
+                            android:layout_marginLeft="15dp"
+                            android:layout_marginRight="25dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
                       <!--  <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -175,33 +182,33 @@
                             android:visibility="visible"
                             android:layout_marginTop="5dp">
 
-                          <!--  <TextView
-                                android:id="@+id/tv_head"
+                            <TextView
+                                android:id="@+id/tv_availbal"
                                 android:layout_width="fill_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="start"
                                 android:paddingEnd="8dp"
                                 android:paddingLeft="8dp"
-                                android:layout_weight="1"
                                 android:paddingStart="8dp"
-                                android:text="rerer"
-                                android:visibility="gone"
-                                android:textColor="@color/black"
-                                android:textSize="14sp"
-                                android:textStyle="normal" />-->
-
-                            <TextView
-                                android:id="@+id/tv_dueamount"
-                                android:visibility="visible"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
                                 android:text=""
-                                android:gravity="left"
                                 android:textColor="@color/black"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
 
+                            <TextView
+                                android:id="@+id/tv_dueamount"
+                                android:visibility="gone"
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:paddingEnd="8dp"
+                                android:paddingLeft="8dp"
+                                android:paddingStart="8dp"
+                                android:layout_marginTop="5dp"
+                                android:text="xccxccx"
+                                android:textColor="@color/black"
+                                android:textSize="14sp"
+                                android:textStyle="normal" />
                         </LinearLayout>
 
                     </LinearLayout>
