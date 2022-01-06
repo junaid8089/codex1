@@ -124,7 +124,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ShaNumber : String = ""
     private var txtv_custno: TextView? = null
     private var llduedates: LinearLayout? = null
-
+    private var llgdsdetls: LinearLayout? = null
     var rad_last_month: RadioButton? = null
     var rad_last_3_month: RadioButton? = null
     var rad_last_6_month: RadioButton? = null
@@ -215,11 +215,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         llacountshare.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
         llduedates= findViewById(R.id.llduedates)
+        llgdsdetls= findViewById(R.id.llgdsdetls)
+
         txtv_custno= findViewById(R.id.txtv_custno)
         txtv_noofinst= findViewById(R.id.txtv_noofinst)
 
         llduedates!!.setOnClickListener(this)
-
+        llgdsdetls!!.setOnClickListener(this)
 
 
 
@@ -721,6 +723,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 //   DueDetails()
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, v)
                 dateSelector()
+            }
+            R.id.llgdsdetls -> {
+                //   DueDetails()
+
             }
 
             R.id.rad_last_month -> {

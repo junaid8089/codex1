@@ -79,7 +79,7 @@ class ShareListInfoAdapter(internal var context: Context, private val modelList:
                 holder.txtvacctno.text = "A/C NUMBER : " + model.getAccountNumber()
                 holder.txtvaccno.text = "FUND TRANSFER A/C : " + model.getFundTransferAccount()
                 holder.txtv_branchname.text = "BRANCH NAME : " + model.getBranch()
-               // holder.txtv_name.text = model.getName()
+                holder.txtv_name.text = model.getName()
               //   holder.txtv_fund.setText(model.getFundTransferAccount());
                  holder.txtv_ifsc.text = "IFSC CODE : " + model.getIFSCCode()
                  // holder.view.setBackgroundColor(model.isSelected() ? Color.CYAN : Color.WHITE);

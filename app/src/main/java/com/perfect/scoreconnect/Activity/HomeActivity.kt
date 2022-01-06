@@ -80,6 +80,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private val MY_PERMISSIONS_REQUEST_LOCATION = 1
     lateinit var dbHelper : DBHandler
     private var tvHeaderdata: TextView? = null
+    private var imgv_bnkicon: ImageView? = null
+
     private var profile_image: CircleImageView? = null
     private val PERMISSION_REQUEST_CODE = 200
 
@@ -603,6 +605,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun setRegViews() {
 
         txtv_bnkname = findViewById(R.id.txtv_bnkname)
+        imgv_bnkicon= findViewById(R.id.imgv_bnkicon)
 
         btn_menu.setOnClickListener(this)
         lltodolist.setOnClickListener(this)
@@ -1550,6 +1553,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+
+                        Log.e(TAG,"requestObject1  Bankdetail  "+requestObject1)
 
                     } catch (e: Exception) {
                        // progressDialog!!.dismiss()
