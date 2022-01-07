@@ -33,12 +33,10 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BannerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
-import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.DotsIndicatorDecoration
-import com.perfect.scoreconnect.Helper.RcyPerformClick
+import com.perfect.scoreconnect.Helper.*
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
+import com.squareup.picasso.Picasso
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_contact_us.*
 import kotlinx.android.synthetic.main.activity_main.*
@@ -1580,10 +1578,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 val jobjt = jObject.getJSONObject("BankDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     txtv_bnkname!!.text = jobjt.getString("BraBankTitle")
-                                   /* tvaddress.text =jobjt.getString("Address")
-                                    tvemail.text = jobjt.getString("Emailid")
-                                    tvPhone.text = jobjt.getString("LandPhone") +", "+jobjt.getString("BraMobile")
-                                    tvWrkinghrs.text = "Working Hours : "+jobjt.getString("StartTime")+"-"+jobjt.getString("EndTime")*/
+                                    var img =jobjt.getString("BankLogo")
+                                    Log.i("image",img)
+
+
+                                    try {
+                                        var imgpath = Config.IMAGE_URL+img
+                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).error(android.R.color.transparent).into(imgv_bnkicon!!)
+
+                                    }catch (e: Exception) {
+                                        e.printStackTrace()
+                                    }
+
+                                    /* tvaddress.text =jobjt.getString("Address")
+                                     tvemail.text = jobjt.getString("Emailid")
+                                     tvPhone.text = jobjt.getString("LandPhone") +", "+jobjt.getString("BraMobile")
+                                     tvWrkinghrs.text = "Working Hours : "+jobjt.getString("StartTime")+"-"+jobjt.getString("EndTime")*/
 
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {

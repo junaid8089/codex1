@@ -47,7 +47,7 @@
                     android:drawableLeft="@drawable/icp_acnt_type"
                     android:drawablePadding="5dp"
                     android:textColor="@color/black"
-                    android:textSize="18dp" />
+                    android:textSize="16dp" />
 
                 <CheckBox
                     android:id="@+id/chkbx"

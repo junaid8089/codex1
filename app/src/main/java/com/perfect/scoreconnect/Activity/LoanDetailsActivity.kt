@@ -716,7 +716,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
             R.id.llacountshare -> {
                 Log.e(TAG, "llacountshare  ")
-                AccountShare()
+              //  AccountShare()
+                val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
+                startActivity(i)
             }
 
             R.id.llduedates -> {
@@ -725,7 +727,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 dateSelector()
             }
             R.id.llgdsdetls -> {
-                //   DueDetails()
+                val i = Intent(this@LoanDetailsActivity, GDSDetailsActivity::class.java)
+                startActivity(i)
 
             }
 
@@ -930,74 +933,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             e.printStackTrace()
         }
     }
-    private fun AccountShare() {
 
-        val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
-        startActivity(i)
-      /*  try {
-            val builder = AlertDialog.Builder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.statement_popup, null)
-            builder.setCancelable(false)
-
-            rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
-            rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
-            rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
-            rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
-
-            edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
-            edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
-
-            ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
-            ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
-            ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
-
-            rad_last_month!!.setOnClickListener(this)
-            rad_last_3_month!!.setOnClickListener(this)
-            rad_last_6_month!!.setOnClickListener(this)
-            rad_last_12_month!!.setOnClickListener(this)
-
-            edt_fromDate!!.setOnClickListener(this)
-            edt_toDate!!.setOnClickListener(this)
-
-
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            ll_cancel!!.setOnClickListener(object : View.OnClickListener {
-                override fun onClick(v: View?) {
-                    alertDialog.dismiss()
-
-                }
-            })
-            ll_download!!.setOnClickListener(object : View.OnClickListener {
-                override fun onClick(v: View?) {
-                    docType = "1"
-                    Log.e(TAG, "SubModule  811   " + SubModule)
-                    Log.e(TAG, "accno      811   " + accno)
-                    validation1()
-
-                }
-            })
-            ll_view!!.setOnClickListener(object : View.OnClickListener {
-                override fun onClick(v: View?) {
-                    docType = "2"
-                    Log.e(TAG, "SubModule  811   " + SubModule)
-                    Log.e(TAG, "accno      811   " + accno)
-                    validation1()
-
-                }
-            })
-//            llTextMsg.setOnClickListener(object : View.OnClickListener{
-//                override fun onClick(v: View?) {
-//                    alertDialog.dismiss()
-//                    locIntent()
-//                }})
-            alertDialog.show()
-        }
-        catch (e: Exception) {
-            e.printStackTrace()
-        }*/
-    }
 
 
 
