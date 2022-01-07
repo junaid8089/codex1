@@ -1584,7 +1584,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                     try {
                                         var imgpath = Config.IMAGE_URL+img
-                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).error(android.R.color.transparent).into(imgv_bnkicon!!)
+
+                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
 
                                     }catch (e: Exception) {
                                         e.printStackTrace()

@@ -24,11 +24,13 @@ class PicassoTrustAll private constructor(context: Context) {
         KeyManagementException::class
     )
     private fun getSSLSocketFactory(context: Context): SSLSocketFactory {
+      //  val sslcertificateSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF164, 0)
+       // val sslcertificate = sslcertificateSP.getString("sslcertificate", null)
+
         val cf = CertificateFactory.getInstance("X.509")
-        //  InputStream caInput = getResources().openRawResource(Common.getCertificateAssetName());
-        // File path: app\src\main\res\raw\your_cert.cer
-        val caInput =
-            context.assets.open(Config.CERT_NAME)
+//        val caInput = context!!.assets.open(Config.CERT_NAME)
+
+        val caInput = context!!.assets.open(Config.CERT_NAME)
         val ca = cf.generateCertificate(caInput)
         caInput.close()
         val keyStore = KeyStore.getInstance("BKS")
@@ -42,26 +44,6 @@ class PicassoTrustAll private constructor(context: Context) {
         sslContext.init(null, wrappedTrustManagers, null)
         return sslContext.socketFactory
     }
-   /* private fun getSSLSocketFactory(context: Context): SSLSocketFactory {
-        val sslcertificateSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF164, 0)
-        val sslcertificate = sslcertificateSP.getString("sslcertificate", null)
-
-        val cf = CertificateFactory.getInstance("X.509")
-//        val caInput = context!!.assets.open(Config.CERT_NAME)
-        val caInput = context!!.assets.open(sslcertificate!!)
-        val ca = cf.generateCertificate(caInput)
-        caInput.close()
-        val keyStore = KeyStore.getInstance("BKS")
-        keyStore.load(null, null)
-        keyStore.setCertificateEntry("ca", ca)
-        val tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm()
-        val tmf = TrustManagerFactory.getInstance(tmfAlgorithm)
-        tmf.init(keyStore)
-        val wrappedTrustManagers = getWrappedTrustManagers(tmf.trustManagers)
-        val sslContext = SSLContext.getInstance("TLS")
-        sslContext.init(null, wrappedTrustManagers, null)
-        return sslContext.socketFactory
-    }*/
 
     private fun getWrappedTrustManagers(trustManagers: Array<TrustManager>): Array<TrustManager> {
         val originalTrustManager = trustManagers[0] as X509TrustManager
