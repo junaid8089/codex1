@@ -57,6 +57,9 @@
     <string name="personal_Details_E">Personal Details</string>
     <string name="title_activity_loan_details_data">LoanDetailsDataActivity</string>
     <string name="are_you_sure">Are You Sure?</string>
+
+    <string name="backslash">\</string>
+
     <string name="confirm_dis">Call +917558980302 for reason of loan amount due in 10/10/2019</string>
     <string name="large_text">
         "Material is the metaphor.\n\n"

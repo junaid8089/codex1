@@ -11,7 +11,9 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.design.widget.TextInputEditText
 import android.support.v4.app.Fragment
+import android.support.v7.widget.CardView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -27,7 +29,10 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.fragment_consolated_report.*
+import kotlinx.android.synthetic.main.fragment_consolated_report.admin_info_detail
+import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_branch
 import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_module
 import kotlinx.android.synthetic.main.fragment_consolated_report.tv_fromdate
 import kotlinx.android.synthetic.main.fragment_consolated_report.tv_todate
@@ -62,15 +67,21 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
     private var mMonth: Int = 0
     private var mDay: Int = 0
 
-
+    private var strUserId:String?=""
     private var strBranchTypecode:String?=""
     private var strBranchtype:String?=""
     private var textlength = 0
+
+
     private var etxtsearch:EditText? =null
+    private var edt_txt_branch0:EditText? =null
+    private var edt_txt_assignedto:EditText? =null
     private var list_view: ListView?=null
+    private var edt_txt_name: EditText?=null
     private var array_sort1 =ArrayList<BranchtypeModel>()
     private var searchNamesArrayList1 = ArrayList<BranchtypeModel>()
     private var sadapter1: BranchtypeListAdapter? = null
+    private var strAdminMode:String?=""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,9 +91,42 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.fragment_consolated_report, container, false)
         setRegViews(rootView)
+
+       // hideAdminMode()
         return rootView
     }
+    private fun hideAdminMode() {
+        Log.e("TAG","Userpref   ")
+        val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+        Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
+        if (Userpref.getString("UserType",null) != null &&
+                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "1" ) {
+            admin_info_detail.visibility=View.VISIBLE
+            strAdminMode ="ADMIN"
+            edt_txt_cheked!!.setText(""+strAdminMode)
+            headerData()
+        }
+        else if (Userpref.getString("UserType",null) != null &&
+                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "2" ) {
+            admin_info_detail.visibility=View.VISIBLE
+            strAdminMode ="MANAGER"
+            edt_txt_cheked.setText(""+strAdminMode)
+            headerData()
+        }
+        else {
+            val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17,0)
+            strBranchTypecode = CustBranchCode.getString("BranchCode",null)
 
+            val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+            strUserId = strUserIds.getString("strUserId", null)
+
+            Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
+           // getModuleList()
+        }
+
+    }
     private fun getModule() {
         try {
             val builder = AlertDialog.Builder(context)
@@ -124,8 +168,22 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         val edt_txt_branch = rootView.findViewById(R.id.edt_txt_branch) as EditText
         val tv_todate = rootView.findViewById(R.id.tv_todate) as EditText
         val tv_fromdate = rootView.findViewById(R.id.tv_fromdate) as EditText
+        val edt_txt_cheked = rootView.findViewById(R.id.etxt_chkd) as TextView
         val btnReset = rootView.findViewById(R.id.btnReset) as Button
         val btnSubmit = rootView.findViewById(R.id.btnSubmit) as Button
+
+
+        val admin_info_detail=rootView.findViewById<CardView>(R.id.admin_info_detail)as CardView
+        edt_txt_branch0=rootView.findViewById<EditText>(R.id.edt_txt_branch0)as EditText
+        edt_txt_assignedto=rootView.findViewById<EditText>(R.id.edt_txt_assignedto)as EditText
+        edt_txt_name=rootView.findViewById<TextInputEditText>(R.id.edt_txt_name)as TextInputEditText
+
+
+        edt_txt_branch0!!.setOnClickListener(this)
+        edt_txt_branch0!!.keyListener=null
+        edt_txt_assignedto!!.setOnClickListener(this)
+        edt_txt_assignedto!!.keyListener=null
+        edt_txt_cheked.setOnClickListener(this)
 
         val llOpening = rootView.findViewById(R.id.llOpening) as LinearLayout
         val llNoAction = rootView.findViewById(R.id.llNoAction) as LinearLayout
@@ -807,5 +865,26 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
             }
         }
     }
+    private fun headerData() {
+        val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
+        val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
+        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
+        edt_txt_name!!.setText(""+strdata)
+
+        val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10,0)
+        edt_txt_branch.setText(""+CustBranchSP.getString("Branch",null))
+
+        val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17,0)
+        strBranchTypecode = CustBranchCode.getString("BranchCode",null)
+
+        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+        strUserId = strUserIds.getString("strUserId", null)
+        edt_txt_assignedto!!.setText(""+strdata)
+
+        Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
+        //getModuleList()
+
+    }
+
 
 }

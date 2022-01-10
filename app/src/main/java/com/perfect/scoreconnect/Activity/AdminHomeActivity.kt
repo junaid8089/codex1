@@ -64,6 +64,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
     private var textlength = 0
     private var etxtsearch: EditText? =null
     private var list_view: ListView?=null
+    private var edt_txt_assignedto: EditText?=null
 
     private var array_sort1 =ArrayList<BranchtypeModel>()
     private var searchNamesArrayList1 = ArrayList<BranchtypeModel>()
@@ -90,8 +91,10 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
     private fun setRegViews() {
         edt_txt_branch.setOnClickListener(this)
         edt_txt_branch.keyListener = null
-        edt_txt_assignedto.setOnClickListener(this)
-        edt_txt_assignedto.keyListener = null
+        edt_txt_assignedto=findViewById(R.id.edt_txt_assignedto)
+
+        edt_txt_assignedto!!.setOnClickListener(this)
+        edt_txt_assignedto!!.keyListener = null
         buttonSubmit.setOnClickListener(this)
     }
 
@@ -293,7 +296,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
                                             Config.Utils.hideSoftKeyBoard(this@AdminHomeActivity,view)
                                             array_sort.get(position).UserName
-                                            edt_txt_assignedto.setText(array_sort[position].UserName)
+                                            edt_txt_assignedto!!.setText(array_sort[position].UserName)
                                             strUserName=array_sort[position].UserName
                                             strUserId=array_sort[position].User_ID
 

@@ -131,7 +131,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val manager: PackageManager = this.getPackageManager()
         val info: PackageInfo = manager.getPackageInfo(this.getPackageName(), 0)
         val version: String = info.versionName
-        tv_version.setText("Version : "+version)
+        tv_version.setText("Version : " + version)
     }
 
     fun offlineActions(){
@@ -152,22 +152,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 progressDialog!!.show()
                 try {
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
                     val sharedPref1: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     val sharedPref2: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF2, 0)
+                            getSharedPreferences(Config.SHARED_PREF2, 0)
                     var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
                     var customer = sharedPref2.getString("FK_Customer", null)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -177,27 +177,27 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "16")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("TransDate",getCurrentDate())
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        Log.e(TAG,"Star_perfomer  182  "+requestObject1)
+                        requestObject1.put("TransDate", getCurrentDate())
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        Log.e(TAG, "Star_perfomer  182  " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(
-                            findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(
-                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                        requestObject1.toString()
+                            okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                            requestObject1.toString()
                     )
                     val call = apiService.getBannerPerformanceList(body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                             try {
-                                Log.e(TAG,"Star_perfomer 20011   "+response.body())
+                                Log.e(TAG, "Star_perfomer 20011   " + response.body())
                                 progressDialog!!.dismiss()
                                 val objData1 = JSONObject()
                                 val objData2 = JSONObject()
@@ -205,96 +205,92 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 val objData4 = JSONObject()
                                 val objData5 = JSONObject()
                                 val jObject = JSONObject(response.body())
-                               /* if(jobjt.length()==0) {
+                                /* if(jobjt.length()==0) {
                                     rcyData.visibility = View.GONE
                                     imgBanner.visibility = View.VISIBLE
                                 }
                                 else */
-                                Log.e(TAG,"BANNERSS   111   "+jObject.getString("StatusCode"))
+                                Log.e(TAG, "BANNERSS   111   " + jObject.getString("StatusCode"))
                                 if (jObject.getString("StatusCode") == "0") {
-                                    Log.e(TAG,"BANNERSS")
+                                    Log.e(TAG, "BANNERSS")
 //                                    val jobjt = jObject.getJSONObject("PerformanceList")
 //                                    val jArray= jobjt.getJSONArray("PerformanceListdetails")
                                     val jobjt = jObject.getJSONObject("BannerPerformanceList")
-                                    val jArray= jobjt.getJSONArray("BannerPerformanceListdetails")
+                                    val jArray = jobjt.getJSONArray("BannerPerformanceListdetails")
                                     rcyData.visibility = View.VISIBLE
                                     imgBanner.visibility = View.GONE
-                                    Log.e(TAG,"BANNERSS   221")
-                                    for(i in 0 until jArray.length()){
+                                    Log.e(TAG, "BANNERSS   221")
+                                    for (i in 0 until jArray.length()) {
                                         val jsObject = jArray.getJSONObject(i)
 
-                                        if(jsObject.getString("Point").equals("1")){
-                                            Log.e(TAG,"BANNERSS  226   ")
-                                            objData1.put("id","1")
-                                            objData1.put("PerformanceName",jsObject.getString("PerformanceName"))
-                                            objData1.put("Image",jsObject.getString("Image"))
-                                            objData1.put("Address",jsObject.getString("Address"))
-                                            objData1.put("Branch",jsObject.getString("Branch"))
-                                            objData1.put("Designation",jsObject.getString("Designation"))
-                                            objData1.put("PreviousMonthPoint",jsObject.getString("PreviousMonthPoint"))
-                                        }else if(jsObject.getString("Point").equals("2")){
-                                            objData2.put("id","2")
-                                            objData2.put("PerformanceName",jsObject.getString("PerformanceName"))
-                                            objData2.put("Image",jsObject.getString("Image"))
-                                            objData2.put("Address",jsObject.getString("Address"))
-                                            objData2.put("Branch",jsObject.getString("Branch"))
-                                            objData2.put("Designation",jsObject.getString("Designation"))
-                                            objData2.put("PreviousMonthPoint",jsObject.getString("PreviousMonthPoint"))
+                                        if (jsObject.getString("Point").equals("1")) {
+                                            Log.e(TAG, "BANNERSS  226   ")
+                                            objData1.put("id", "1")
+                                            objData1.put("PerformanceName", jsObject.getString("PerformanceName"))
+                                            objData1.put("Image", jsObject.getString("Image"))
+                                            objData1.put("Address", jsObject.getString("Address"))
+                                            objData1.put("Branch", jsObject.getString("Branch"))
+                                            objData1.put("Designation", jsObject.getString("Designation"))
+                                            objData1.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
+                                        } else if (jsObject.getString("Point").equals("2")) {
+                                            objData2.put("id", "2")
+                                            objData2.put("PerformanceName", jsObject.getString("PerformanceName"))
+                                            objData2.put("Image", jsObject.getString("Image"))
+                                            objData2.put("Address", jsObject.getString("Address"))
+                                            objData2.put("Branch", jsObject.getString("Branch"))
+                                            objData2.put("Designation", jsObject.getString("Designation"))
+                                            objData2.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
 
-                                        }else  if(jsObject.getString("Point").equals("3")){
-                                            objData3.put("id","3")
-                                            objData3.put("PerformanceName",jsObject.getString("PerformanceName"))
-                                            objData3.put("Image",jsObject.getString("Image"))
-                                            objData3.put("Address",jsObject.getString("Address"))
-                                            objData3.put("Branch",jsObject.getString("Branch"))
-                                            objData3.put("Designation",jsObject.getString("Designation"))
-                                            objData3.put("PreviousMonthPoint",jsObject.getString("PreviousMonthPoint"))
+                                        } else if (jsObject.getString("Point").equals("3")) {
+                                            objData3.put("id", "3")
+                                            objData3.put("PerformanceName", jsObject.getString("PerformanceName"))
+                                            objData3.put("Image", jsObject.getString("Image"))
+                                            objData3.put("Address", jsObject.getString("Address"))
+                                            objData3.put("Branch", jsObject.getString("Branch"))
+                                            objData3.put("Designation", jsObject.getString("Designation"))
+                                            objData3.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
 
-                                        }else  if(jsObject.getString("Point").equals("4")){
-                                            objData4.put("id","4")
-                                            objData4.put("PerformanceName",jsObject.getString("PerformanceName"))
-                                            objData4.put("Image",jsObject.getString("Image"))
-                                            objData4.put("Address",jsObject.getString("Address"))
-                                            objData4.put("Branch",jsObject.getString("Branch"))
-                                            objData4.put("Designation",jsObject.getString("Designation"))
-                                            objData4.put("PreviousMonthPoint",jsObject.getString("PreviousMonthPoint"))
+                                        } else if (jsObject.getString("Point").equals("4")) {
+                                            objData4.put("id", "4")
+                                            objData4.put("PerformanceName", jsObject.getString("PerformanceName"))
+                                            objData4.put("Image", jsObject.getString("Image"))
+                                            objData4.put("Address", jsObject.getString("Address"))
+                                            objData4.put("Branch", jsObject.getString("Branch"))
+                                            objData4.put("Designation", jsObject.getString("Designation"))
+                                            objData4.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
 
-                                        }else  if(jsObject.getString("Point").equals("5")){
+                                        } else if (jsObject.getString("Point").equals("5")) {
 
-                                            objData5.put("id","5")
-                                            objData5.put("PerformanceName",jsObject.getString("PerformanceName"))
-                                            objData5.put("Image",jsObject.getString("Image"))
-                                            objData5.put("Address",jsObject.getString("Address"))
-                                            objData5.put("Branch",jsObject.getString("Branch"))
-                                            objData5.put("Designation",jsObject.getString("Designation"))
-                                            objData5.put("PreviousMonthPoint",jsObject.getString("PreviousMonthPoint"))
-                                        }
-                                        else{
+                                            objData5.put("id", "5")
+                                            objData5.put("PerformanceName", jsObject.getString("PerformanceName"))
+                                            objData5.put("Image", jsObject.getString("Image"))
+                                            objData5.put("Address", jsObject.getString("Address"))
+                                            objData5.put("Branch", jsObject.getString("Branch"))
+                                            objData5.put("Designation", jsObject.getString("Designation"))
+                                            objData5.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
+                                        } else {
                                             // file_maps[jsObject.getString("PerformanceName")]= R.drawable.banner_fourth
                                         }
 
                                     }
                                     val JsDataItems = JSONArray()
 
-                                    if(objData5.length()!=0){
+                                    if (objData5.length() != 0) {
                                         JsDataItems.put(objData5)
                                     }
-                                    if(objData4.length()!=0){
+                                    if (objData4.length() != 0) {
                                         JsDataItems.put(objData4)
                                     }
-                                    if(objData3.length()!=0){
+                                    if (objData3.length() != 0) {
                                         JsDataItems.put(objData3)
                                     }
-                                    if(objData2.length()!=0){
+                                    if (objData2.length() != 0) {
                                         JsDataItems.put(objData2)
                                     }
 
-                                    if(objData1.length()!=0){
+                                    if (objData1.length() != 0) {
                                         JsDataItems.put(objData1)
                                     }
-
-
-
 
 
 //                                    if(objData1.length()!=0){
@@ -316,43 +312,40 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                                    JsDataItems.put(objData2)
 //                                    JsDataItems.put(objData3)
 //                                    JsDataItems.put(objData4)
-                                    val adapter= BannerAdapter(this@HomeActivity,JsDataItems,object:RcyPerformClick{
+                                    val adapter = BannerAdapter(this@HomeActivity, JsDataItems, object : RcyPerformClick {
                                         override fun onClick() {
-                                         //   getStarperformerList(jArray)
-                                           // Log.e(TAG,"CLICK_EVENT   "+jArray)
+                                            //   getStarperformerList(jArray)
+                                            // Log.e(TAG,"CLICK_EVENT   "+jArray)
                                         }
 
                                     })
                                     rcyData.adapter = adapter
-                                    val manager = LinearLayoutManager(applicationContext, LinearLayoutManager.HORIZONTAL,false)
+                                    val manager = LinearLayoutManager(applicationContext, LinearLayoutManager.HORIZONTAL, false)
                                     rcyData.layoutManager = manager
                                     val radius = 10
                                     val dotsHeight = 20
                                     val color = ContextCompat.getColor(applicationContext, R.color.mtrl_textinput_default_box_stroke_color)
-                                    rcyData.addItemDecoration(DotsIndicatorDecoration(radius,radius*4,dotsHeight,color,color))
+                                    rcyData.addItemDecoration(DotsIndicatorDecoration(radius, radius * 4, dotsHeight, color, color))
                                     val linearHelper = LinearSnapHelper()
                                     linearHelper.attachToRecyclerView(rcyData)
                                     val timer = Timer()
-                                    timer.schedule(object:TimerTask(){
+                                    timer.schedule(object : TimerTask() {
                                         override fun run() {
-                                            if(manager.findLastCompletelyVisibleItemPosition()<(adapter.itemCount-1)){
-                                                manager.smoothScrollToPosition(rcyData,RecyclerView.State(),manager.findLastCompletelyVisibleItemPosition()+1)
-                                            }
-                                            else if(manager.findLastCompletelyVisibleItemPosition()==(adapter.itemCount-1)){
-                                                manager.smoothScrollToPosition(rcyData,RecyclerView.State(),0)
+                                            if (manager.findLastCompletelyVisibleItemPosition() < (adapter.itemCount - 1)) {
+                                                manager.smoothScrollToPosition(rcyData, RecyclerView.State(), manager.findLastCompletelyVisibleItemPosition() + 1)
+                                            } else if (manager.findLastCompletelyVisibleItemPosition() == (adapter.itemCount - 1)) {
+                                                manager.smoothScrollToPosition(rcyData, RecyclerView.State(), 0)
                                             }
                                         }
-                                    },0,4000)
-                                }
-                                else  if (jObject.getString("StatusCode") != "-3") {
+                                    }, 0, 4000)
+                                } else if (jObject.getString("StatusCode") != "-3") {
 
                                     rcyData.visibility = View.GONE
                                     imgBanner.visibility = View.VISIBLE
-                                }
-                                else {
+                                } else {
                                     rcyData.visibility = View.GONE
                                     imgBanner.visibility = View.VISIBLE
-                                   /* val dialogBuilder = android.app.AlertDialog.Builder(
+                                    /* val dialogBuilder = android.app.AlertDialog.Builder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -374,11 +367,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 e.printStackTrace()
                             }
                         }
+
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(
-                                findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -387,17 +381,17 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(
-                        findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
             false -> {
                 val mySnackbar = Snackbar.make(
-                    findViewById(R.id.rl_main),
-                    "No Internet Connection!!",
-                    Snackbar.LENGTH_SHORT
+                        findViewById(R.id.rl_main),
+                        "No Internet Connection!!",
+                        Snackbar.LENGTH_SHORT
                 )
                 mySnackbar.show()
             }
@@ -409,29 +403,29 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             true -> {
                 try {
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
 
-                        val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
@@ -456,7 +450,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     strTime = sdf4.format(TmTime)
 
                                     var strNextDate = cursor.getString(cursor.getColumnIndex("nextactiondate"))
-                                    if (!strNextDate.equals("")){
+                                    if (!strNextDate.equals("")) {
                                         val DtNextDate = sdf1.parse(strNextDate)
                                         strNextDate = sdf2.format(DtNextDate)
                                     }
@@ -485,32 +479,28 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     jsonObject1.put("CuslocLandMark2", cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
                                     jsonObject1.put("OdmdtlAckMenthod", cursor.getInt(cursor.getColumnIndex("sendackno")))
 
-                                }
-                                catch (e: JSONException) {
+                                } catch (e: JSONException) {
                                     e.printStackTrace()
                                 }
 
                                 try {
                                     jsonArray.put(i, jsonObject1)
-                                }
-                                catch (e: JSONException) {
+                                } catch (e: JSONException) {
                                     e.printStackTrace()
                                 }
                                 i++
-                            }
-                            while (cursor.moveToNext())
+                            } while (cursor.moveToNext())
                         }
                         cursor.close()
 
                         requestObject1.put("OffLineData", jsonArray)
 
-                    }
-                    catch (e: Exception) {
+                    } catch (e: Exception) {
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUpdateOffLineDataInfo(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    val call = apiService.getUpdateOffLineDataInfo(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
@@ -522,46 +512,49 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     for (i in 0..size - 1) {
                                         val jsonObject = jsnarray.getJSONObject(i)
                                         result = dbHelper.insertArchCusSiteVisit(
-                                            SiteVisitModel(
-                                                cusname = jsonObject.getString("cusname"),
-                                                loannumber = jsonObject.getString("loannumber"),
-                                                fkodmonusers = jsonObject.getString("fkodmonusers"),
-                                                transdate = jsonObject.getString("transdate"),
-                                                submodule = jsonObject.getString("submodule"),
-                                                fkaccount = jsonObject.getString("fkaccount"),
-                                                remarksbyparty = jsonObject.getString("remarksbyparty"),
-                                                remarksbyuser = jsonObject.getString("remarksbyuser"),
-                                                nextactiondate = jsonObject.getString("nextactiondate"),
-                                                actionmode = jsonObject.getString("actionmode"),
-                                                actionreqnotice = jsonObject.getString("actionreqnotice"),
-                                                actionreqsitevisit = jsonObject.getString("actionreqsitevisit"),
-                                                actiontime = jsonObject.getString("actiontime"),
-                                                actionduration = jsonObject.getString("actionduration"),
-                                                callstatus = jsonObject.getString("callstatus"),
-                                                landmarkimg = jsonObject.getString("landmarkimg"),
-                                                voicenote = jsonObject.getString("voicenote"),
-                                                accountrisktype = jsonObject.getString("accountrisktype"),
-                                                collectionamount = jsonObject.getString("collectionamount"),
-                                                cusloclongitude = jsonObject.getString("cusloclongitude"),
-                                                cusloclatitude = jsonObject.getString("cusloclatitude"),
-                                                cuslocname = jsonObject.getString("cuslocname"),
-                                                cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
-                                                cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
-                                                sendackno = jsonObject.getString("sendackno"),
-                                                customermessage = jsonObject.getString("customermessage")
-                                            )
+                                                SiteVisitModel(
+                                                        cusname = jsonObject.getString("cusname"),
+                                                        loannumber = jsonObject.getString("loannumber"),
+                                                        fkodmonusers = jsonObject.getString("fkodmonusers"),
+                                                        transdate = jsonObject.getString("transdate"),
+                                                        submodule = jsonObject.getString("submodule"),
+                                                        fkaccount = jsonObject.getString("fkaccount"),
+                                                        remarksbyparty = jsonObject.getString("remarksbyparty"),
+                                                        remarksbyuser = jsonObject.getString("remarksbyuser"),
+                                                        nextactiondate = jsonObject.getString("nextactiondate"),
+                                                        actionmode = jsonObject.getString("actionmode"),
+                                                        actionreqnotice = jsonObject.getString("actionreqnotice"),
+                                                        actionreqsitevisit = jsonObject.getString("actionreqsitevisit"),
+                                                        actiontime = jsonObject.getString("actiontime"),
+                                                        actionduration = jsonObject.getString("actionduration"),
+                                                        callstatus = jsonObject.getString("callstatus"),
+                                                        landmarkimg = jsonObject.getString("landmarkimg"),
+                                                        voicenote = jsonObject.getString("voicenote"),
+                                                        accountrisktype = jsonObject.getString("accountrisktype"),
+                                                        collectionamount = jsonObject.getString("collectionamount"),
+                                                        cusloclongitude = jsonObject.getString("cusloclongitude"),
+                                                        cusloclatitude = jsonObject.getString("cusloclatitude"),
+                                                        cuslocname = jsonObject.getString("cuslocname"),
+                                                        cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
+                                                        cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
+                                                        sendackno = jsonObject.getString("sendackno"),
+                                                        customermessage = jsonObject.getString("customermessage")
+                                                )
                                         )
                                     }
                                     dbHelper.deleteSiteVisitData()
                                 }
                             } catch (e: Exception) {
                                 e.printStackTrace()
-                                progressDialog!!.dismiss()}
+                                progressDialog!!.dismiss()
+                            }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {progressDialog!!.dismiss()}
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                        }
                     })
-                }
-                catch (e: Exception) {
+                } catch (e: Exception) {
                     e.printStackTrace()
                 }
             }
@@ -585,9 +578,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             try {
                 val decodedString = Base64.decode(CusImage, Base64.DEFAULT)
                 ByteArrayToBitmap(decodedString)
-                val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+                val decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
                 val stream = ByteArrayOutputStream()
-                decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
+                decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)
                 Glide.with(this@HomeActivity) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(profile_image!!)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -623,51 +616,50 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             R.id.btn_menu -> {
                 if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
                     drawer_layout.closeDrawer(GravityCompat.START)
-                }
-                else {
+                } else {
                     drawer_layout.openDrawer(GravityCompat.START)
                 }
             }
-            R.id.llreport->{
-                val intent= Intent(this, ReportActivity::class.java)
+            R.id.llreport -> {
+                val intent = Intent(this, ReportActivity::class.java)
                 startActivity(intent)
             }
-            R.id.llnotification->{
-                val intent= Intent(this, NotificationActivity::class.java)
+            R.id.llnotification -> {
+                val intent = Intent(this, NotificationActivity::class.java)
                 startActivity(intent)
             }
-            R.id.lltodolist->{
-                val intent= Intent(this, TodoListActivity::class.java)
+            R.id.lltodolist -> {
+                val intent = Intent(this, TodoListActivity::class.java)
                 startActivity(intent)
             }
-            R.id.lldefaulters->{
-                val intent= Intent(this, FilterActivity::class.java)
+            R.id.lldefaulters -> {
+                val intent = Intent(this, FilterActivity::class.java)
                 startActivity(intent)
             }
-            R.id.llsearch->{
+            R.id.llsearch -> {
 //                val intent= Intent(this, AccountSearchActivity::class.java)
 //                startActivity(intent)
-                val intent= Intent(this, DashBoardActivity::class.java)
+                val intent = Intent(this, DashBoardActivity::class.java)
                 startActivity(intent)
             }
-            R.id.llDemandlist->{
-                val intent= Intent(this, DemandListActivity::class.java)
+            R.id.llDemandlist -> {
+                val intent = Intent(this, DemandListActivity::class.java)
                 startActivity(intent)
             }
-            R.id.llLoanapplication->{
-                val intent= Intent(this, LoanApplicationActivity::class.java)
+            R.id.llLoanapplication -> {
+                val intent = Intent(this, LoanApplicationActivity::class.java)
                 startActivity(intent)
             }
-            R.id.lloffline->{
-                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+            R.id.lloffline -> {
+                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
                 val fromEditer = fromSP.edit()
                 fromEditer.putString("From", "HOME")
                 fromEditer.commit()
-                val intent= Intent(this, OfflineModeActivity::class.java)
+                val intent = Intent(this, OfflineModeActivity::class.java)
                 startActivity(intent)
 
             }
-            R.id.llreminder->{
+            R.id.llreminder -> {
                 setReminder()
             }
         }
@@ -696,7 +688,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.nav_more -> {
-                val intent= Intent(this, MoreActivity::class.java)
+                val intent = Intent(this, MoreActivity::class.java)
                 startActivity(intent)
             }
             R.id.nav_changempin -> {
@@ -707,31 +699,31 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 setReminder()
             }
             R.id.nav_starperformer -> {
-                val intent= Intent(this, StarPerformerListingActivity::class.java)
+                val intent = Intent(this, StarPerformerListingActivity::class.java)
                 startActivity(intent)
             }
             R.id.nav_admin -> {
-                val intent= Intent(this, AdminHomeActivity::class.java)
+                val intent = Intent(this, AdminHomeActivity::class.java)
                 startActivity(intent)
             }
             R.id.nav_datasync -> {
-                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
                 val fromEditer = fromSP.edit()
                 fromEditer.putString("From", "HOME")
                 fromEditer.commit()
-                val intent= Intent(this, OfflineModeActivity::class.java)
+                val intent = Intent(this, OfflineModeActivity::class.java)
                 startActivity(intent)
             }
             R.id.nav_accountsearch -> {
-                val intent= Intent(this, AccountSearchActivity::class.java)
+                val intent = Intent(this, AccountSearchActivity::class.java)
                 startActivity(intent)
             }
             R.id.nav_share -> {
                 val shareIntent = Intent()
                 shareIntent.action = Intent.ACTION_SEND
-                shareIntent.type="text/plain"
-                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name) + "\t" + "Invite You  \n\n For Android Users \n\n http://play.google.com/store/apps/details?id=" + getPackageName() +"\n" )
-                startActivity(Intent.createChooser(shareIntent,"Invite this App to your friends"))
+                shareIntent.type = "text/plain"
+                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name) + "\t" + "Invite You  \n\n For Android Users \n\n http://play.google.com/store/apps/details?id=" + getPackageName() + "\n")
+                startActivity(Intent.createChooser(shareIntent, "Invite this App to your friends"))
             }
             R.id.nav_logout -> {
                 doLogout()
@@ -793,83 +785,83 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun dologoutchanges() {
 
 
-        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val loginEditer = loginSP.edit()
         loginEditer.putString("loginsession", "No")
         loginEditer.commit()
 
-        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
         val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
         FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
         FK_OdMonUsersEditer.commit()
 
-        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
         val FK_CustomerEditer = FK_CustomerSP.edit()
         FK_CustomerEditer.putString("FK_Customer", "")
         FK_CustomerEditer.commit()
 
-        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
         val TokenEditer = TokenSP.edit()
         TokenEditer.putString("Token", "")
         TokenEditer.commit()
 
-        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         val CustomerNameEditer = CustomerNameSP.edit()
         CustomerNameEditer.putString("CustomerName", "")
         CustomerNameEditer.commit()
 
-        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
         val ID_AreaEditer = ID_AreaSP.edit()
         ID_AreaEditer.putString("ID_Area", "")
         ID_AreaEditer.commit()
 
-        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
         val AreaNameEditer = AreaNameSP.edit()
         AreaNameEditer.putString("AreaName", "")
         AreaNameEditer.commit()
 
-        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
         val TypeCodeEditer = TypeCodeSP.edit()
         TypeCodeEditer.putString("TypeCode", "")
         TypeCodeEditer.commit()
 
-        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
         val TypeNameEditer = TypeNameSP.edit()
         TypeNameEditer.putString("TypeName", "")
         TypeNameEditer.commit()
 
-        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
         val SubModuleEditer = SubModuleSP.edit()
         SubModuleEditer.putString("SubModule", "")
         SubModuleEditer.commit()
 
-        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
         val BranchEditer = BranchSP.edit()
         BranchEditer.putString("Branch", "")
         BranchEditer.commit()
 
-        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
         val DesignationEditer = DesignationEditerSP.edit()
         DesignationEditer.putString("Designation", "")
         DesignationEditer.commit()
 
 
-        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val CusImageEditer = CusImageSP.edit()
         CusImageEditer.putString("CusImage", "")
         CusImageEditer.commit()
 
-        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
         val MpinEditer = MpinSP.edit()
         MpinEditer.putString("Mpin", "")
         MpinEditer.commit()
 
-        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
         val FromEditer = FromSP.edit()
         FromEditer.putString("From", "")
         FromEditer.commit()
 
-        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
         val LastSyncEditer = LastSyncSP.edit()
         LastSyncEditer.putString("LastSync", "")
         LastSyncEditer.commit()
@@ -899,43 +891,40 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         imgv_pin2.setBackgroundResource(R.drawable.ic_visibility_off)
         imgv_pin3.setBackgroundResource(R.drawable.ic_visibility_off)
         imgv_pin1.setOnClickListener(View.OnClickListener {
-            if (show == false){
+            if (show == false) {
                 etxt_OldPin.transformationMethod = null
                 show = true
                 imgv_pin1.setBackgroundResource(R.drawable.ic_visibility)
-            }
-            else{
+            } else {
                 etxt_OldPin.transformationMethod = PasswordTransformationMethod()
                 show = false
                 imgv_pin1.setBackgroundResource(R.drawable.ic_visibility_off)
             }
         })
         imgv_pin2.setOnClickListener(View.OnClickListener {
-            if (show == false){
+            if (show == false) {
                 etxt_NewPin.transformationMethod = null
                 show = true
                 imgv_pin2.setBackgroundResource(R.drawable.ic_visibility)
-            }
-            else{
+            } else {
                 etxt_NewPin.transformationMethod = PasswordTransformationMethod()
                 show = false
                 imgv_pin2.setBackgroundResource(R.drawable.ic_visibility_off)
             }
         })
         imgv_pin3.setOnClickListener(View.OnClickListener {
-            if (show == false){
+            if (show == false) {
                 etxt_ConfirmPin.transformationMethod = null
                 show = true
                 imgv_pin3.setBackgroundResource(R.drawable.ic_visibility)
-            }
-            else{
+            } else {
                 etxt_ConfirmPin.transformationMethod = PasswordTransformationMethod()
                 show = false
                 imgv_pin3.setBackgroundResource(R.drawable.ic_visibility_off)
             }
         })
         chngempinBtn.setOnClickListener {
-            Config.Utils.hideSoftKeyBoard(this@HomeActivity,it)
+            Config.Utils.hideSoftKeyBoard(this@HomeActivity, it)
             oldpin = etxt_OldPin.text.toString()
             newpin = etxt_NewPin.text.toString()
             confirm = etxt_ConfirmPin.text.toString()
@@ -943,10 +932,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 if(newpin.equals(confirm)) {
                     changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
                 }else{
-                    Toast.makeText(applicationContext,"Pin mismatch",Toast.LENGTH_LONG).show()}
+                    Toast.makeText(applicationContext, "Pin mismatch", Toast.LENGTH_LONG).show()}
             }
             else{
-                Toast.makeText(applicationContext,"Please enter all fields",Toast.LENGTH_LONG).show()
+                Toast.makeText(applicationContext, "Please enter all fields", Toast.LENGTH_LONG).show()
             }
         }
         dialog .show()
@@ -954,10 +943,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
 
     private fun changeMPIN(
-        newpin: String,
-        confirm: String,
-        oldpin: String,
-        dialog: Dialog
+            newpin: String,
+            confirm: String,
+            oldpin: String,
+            dialog: Dialog
     ) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
@@ -969,22 +958,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 progressDialog!!.show()
                 try {
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
                     val sharedPref1: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     val sharedPref2: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF2, 0)
+                            getSharedPreferences(Config.SHARED_PREF2, 0)
                     var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
                     var customer = sharedPref2.getString("FK_Customer", null)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -997,25 +986,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("OldMPIN", oldpin)
                         requestObject1.put("MPIN", confirm)
                         requestObject1.put("FK_customer", customer)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(
-                            findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(
-                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                        requestObject1.toString()
+                            okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                            requestObject1.toString()
                     )
                     val call = apiService.getChangeMPIN(body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
-                            call: retrofit2.Call<String>, response:
-                            Response<String>
+                                call: retrofit2.Call<String>, response:
+                                Response<String>
                         ) {
                             try {
                                 progressDialog!!.dismiss()
@@ -1023,26 +1012,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 jObject
                                 val jobjt = jObject.getJSONObject("MPINInfodet")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    val mpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+                                    val mpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
                                     val mpinEditer = mpinSP.edit()
                                     mpinEditer.putString("Mpin", jobjt.getString("MPIN"))
                                     mpinEditer.commit()
 
                                     dialog.dismiss()
 
-                                }
-                               else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
 
-                                        })
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1050,54 +1038,55 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 }
                                 if (jObject.getString("StatusCode") == "-4") {
                                     val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@HomeActivity,
-                                        R.style.MyDialogTheme
+                                            this@HomeActivity,
+                                            R.style.MyDialogTheme
                                     )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                    "OK",
+                                                    DialogInterface.OnClickListener { dialog, id ->
+                                                        dialog.dismiss()
+                                                    })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                            alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@HomeActivity,
-                                        R.style.MyDialogTheme
+                                            this@HomeActivity,
+                                            R.style.MyDialogTheme
                                     )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                    "OK",
+                                                    DialogInterface.OnClickListener { dialog, id ->
+                                                        dialog.dismiss()
+                                                    })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                            alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
                                 val mySnackbar = Snackbar.make(
-                                    findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                        findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
                             }
                         }
+
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(
-                                findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1106,17 +1095,17 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(
-                        findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
             false -> {
                 val mySnackbar = Snackbar.make(
-                    findViewById(R.id.rl_main),
-                    "No Internet Connection!!",
-                    Snackbar.LENGTH_SHORT
+                        findViewById(R.id.rl_main),
+                        "No Internet Connection!!",
+                        Snackbar.LENGTH_SHORT
                 )
                 mySnackbar.show()
             }
@@ -1133,6 +1122,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             override fun getAcceptedIssuers(): Array<X509Certificate> {
                 return originalTrustManager.acceptedIssuers
             }
+
             override fun checkClientTrusted(certs: Array<X509Certificate>?, authType: String) {
                 try {
                     if (certs != null && certs.size > 0) {
@@ -1144,6 +1134,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     Log.w("checkClientTrusted", e.toString())
                 }
             }
+
             override fun checkServerTrusted(certs: Array<X509Certificate>?, authType: String) {
                 try {
                     if (certs != null && certs.size > 0) {
@@ -1158,11 +1149,11 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         })
     }
     @Throws(
-        CertificateException::class,
-        KeyStoreException::class,
-        IOException::class,
-        NoSuchAlgorithmException::class,
-        KeyManagementException::class
+            CertificateException::class,
+            KeyStoreException::class,
+            IOException::class,
+            NoSuchAlgorithmException::class,
+            KeyManagementException::class
     )
 
     private fun getSSLSocketFactory(): SSLSocketFactory {
@@ -1209,7 +1200,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             yr = c.get(Calendar.YEAR)
             month = c.get(Calendar.MONTH)
             day = c.get(Calendar.DAY_OF_MONTH)
-            etdate!!.setText( sdf.format(c.time))
+            etdate!!.setText(sdf.format(c.time))
             ettime!!.setText(sdf1.format(c.time))
 
             val s = sdf2.format(c.time)
@@ -1223,31 +1214,31 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             etdate!!.setOnClickListener(View.OnClickListener { dateSelector() })
 
             ll_cancel.setOnClickListener {
-                Config.Utils.hideSoftKeyBoard(this,it)
+                Config.Utils.hideSoftKeyBoard(this, it)
                 alertDialog.dismiss() }
             ll_ok.setOnClickListener {
-                Config.Utils.hideSoftKeyBoard(this,it)
+                Config.Utils.hideSoftKeyBoard(this, it)
                 addEvent(yr, month, day, hr, min, etdis.text.toString(), " Reminder")
                 alertDialog.dismiss()
             }
             alertDialog.show()
         }
-        catch (e:Exception) {
+        catch (e: Exception) {
             e.printStackTrace()
         }
 
     }
 
-    fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
+    fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int, descriptn: String, Title: String) {
         if (ActivityCompat.checkSelfPermission(
-                applicationContext,
-                Manifest.permission.WRITE_CALENDAR
-            ) != PackageManager.PERMISSION_GRANTED
+                        applicationContext,
+                        Manifest.permission.WRITE_CALENDAR
+                ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.WRITE_CALENDAR),
-                1
+                    this,
+                    arrayOf(Manifest.permission.WRITE_CALENDAR),
+                    1
             )
         }
         val cr = contentResolver
@@ -1270,12 +1261,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             val reminders = ContentValues()
             reminders.put(CalendarContract.Reminders.EVENT_ID, uri!!.lastPathSegment)
             reminders.put(
-                CalendarContract.Reminders.METHOD,
-                CalendarContract.Reminders.METHOD_ALERT
+                    CalendarContract.Reminders.METHOD,
+                    CalendarContract.Reminders.METHOD_ALERT
             )
             reminders.put(CalendarContract.Reminders.MINUTES, 10)
             cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
-        }catch (e:Exception){
+        }catch (e: Exception){
             e.printStackTrace()
         }
 
@@ -1283,7 +1274,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         builder.setMessage("Reminder set successfully.")
             .setCancelable(false)
             .setPositiveButton(
-                "OK"
+                    "OK"
             ) { dialog, id -> dialog.dismiss()
             }
         val alert = builder.create()
@@ -1297,15 +1288,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         mMinute = c.get(Calendar.MINUTE)
         // Launch Time Picker Dialog
         val timePickerDialog = TimePickerDialog(this,
-            TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
-                val strDate = String.format(
-                    "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
-                    minute, if (hourOfDay < 12) "am" else "pm"
-                )
-                ettime!!.setText(strDate)
-                hr = hourOfDay
-                min = minute
-            }, mHour, mMinute, false
+                TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
+                    val strDate = String.format(
+                            "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
+                            minute, if (hourOfDay < 12) "am" else "pm"
+                    )
+                    ettime!!.setText(strDate)
+                    hr = hourOfDay
+                    min = minute
+                }, mHour, mMinute, false
         )
         timePickerDialog.show()
     }
@@ -1318,12 +1309,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             mMonth = c.get(Calendar.MONTH)
             mDay = c.get(Calendar.DAY_OF_MONTH)
             val datePickerDialog = DatePickerDialog(this,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    yr = year
-                    month = monthOfYear
-                    day = dayOfMonth
-                    etdate!!.setText(dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year)
-                }, mYear, mMonth, mDay
+                    DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                        yr = year
+                        month = monthOfYear
+                        day = dayOfMonth
+                        etdate!!.setText(dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year)
+                    }, mYear, mMonth, mDay
             )
             datePickerDialog.datePicker.minDate = c.timeInMillis
             datePickerDialog.show()
@@ -1336,7 +1327,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     fun getCurrentDate(): String {
         val date = Calendar.getInstance().time
-        val df = SimpleDateFormat("yyyy-MM-dd",Locale.getDefault())
+        val df = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val strDate = df.format(date)
         return strDate
     }
@@ -1351,7 +1342,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                progressDialog!!.setIndeterminate(true)
 //                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
 //                progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -1372,15 +1363,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                         val FK_OdMonUsers = applicationContext.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        requestObject1.put("Reqmode","11")
+                        requestObject1.put("Reqmode", "11")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("FK_OdMonUsers",  FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
-                        Log.e(TAG,"requestObject1   1366 "+requestObject1)
+                        Log.e(TAG, "requestObject1   1366 " + requestObject1)
 
                     } catch (e: Exception) {
-                       // progressDialog!!.dismiss()
+                        // progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(
                                 this@HomeActivity.findViewById(R.id.rl_main),
@@ -1391,29 +1382,29 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getNotificationList(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>) {
                             try {
-                              //  progressDialog!!.dismiss()
+                                //  progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e(TAG,"onResponse   1384   "+response.body());
+                                Log.e(TAG, "onResponse   1384   " + response.body());
                                 val jobjt = jObject.getJSONObject("NotificationDetails")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    tvnotificationcount!!.visibility=View.VISIBLE
+                                    tvnotificationcount!!.visibility = View.VISIBLE
 
                                     ////////////todo akn ////////////
-                                    val count : String = jobjt.getString("count")
+                                    val count: String = jobjt.getString("count")
                                     val parsedInt = count.toInt()
-                                    val s:Int = 1
-                                    val newcount =parsedInt+s
-                                    if(count.equals(0)){
-                                        tvnotificationcount!!.visibility= GONE
-                                    }else{
-                                        tvnotificationcount!!.visibility= VISIBLE
+                                    val s: Int = 1
+                                    val newcount = parsedInt + s
+                                    if (count.equals(0)) {
+                                        tvnotificationcount!!.visibility = GONE
+                                    } else {
+                                        tvnotificationcount!!.visibility = VISIBLE
                                         tvnotificationcount!!.setText(count)
                                     }
-                                  //  tvnotificationcount!!.setText(count)
+                                    //  tvnotificationcount!!.setText(count)
                                     ///////////////////////////////////
 //                                    val jsArray = jobjt.getJSONArray("NotificationInfo")
 //                                    if(jsArray.length()>0) {
@@ -1421,30 +1412,31 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                                    }else{
 //                                        tvnotificationcount!!.setText("0")
 //                                    }
+                                } else {
+                                    tvnotificationcount!!.visibility = View.VISIBLE
+                                    tvnotificationcount!!.setText("0")
                                 }
-                                else{
-                                    tvnotificationcount!!.visibility=View.VISIBLE
-                                tvnotificationcount!!.setText("0")}
                             } catch (e: Exception) {
-                              //  progressDialog!!.dismiss()
+                                //  progressDialog!!.dismiss()
                                 e.printStackTrace()
-                                tvnotificationcount!!.visibility=View.GONE
+                                tvnotificationcount!!.visibility = View.GONE
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-                          //  progressDialog!!.dismiss()
-                            tvnotificationcount!!.visibility=View.GONE
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            //  progressDialog!!.dismiss()
+                            tvnotificationcount!!.visibility = View.GONE
                         }
                     })
 
                 } catch (e: Exception) {
-                   // progressDialog!!.dismiss()
+                    // progressDialog!!.dismiss()
                     e.printStackTrace()
-                    tvnotificationcount!!.visibility=View.GONE
+                    tvnotificationcount!!.visibility = View.GONE
                 }
             }
             false -> {
-                tvnotificationcount!!.visibility=View.GONE
+                tvnotificationcount!!.visibility = View.GONE
             }
         }
     }
@@ -1465,25 +1457,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun requestPermission() {
 
         ActivityCompat.requestPermissions(
-            this,
-            arrayOf<String>(Manifest.permission.CAMERA),
-            PERMISSION_REQUEST_CODE)
+                this,
+                arrayOf<String>(Manifest.permission.CAMERA),
+                PERMISSION_REQUEST_CODE)
     }
 
     private fun checkLocationPermission():Boolean{
 
 
         if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) !== PackageManager.PERMISSION_GRANTED
+                        this,
+                        Manifest.permission.ACCESS_FINE_LOCATION
+                ) !== PackageManager.PERMISSION_GRANTED
         ) {
 
             // Should we show an explanation?
             if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-                )
+                            this,
+                            Manifest.permission.ACCESS_FINE_LOCATION
+                    )
             ) {
 
 
@@ -1494,7 +1486,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         //  val myIntent = Intent(Settings.Intent.ACTION_CALL)
                         // val callIntent =  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                         //startActivity(callIntent)
-                        startActivity( Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:com.perfect.scoreconnect")));
+                        startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:com.perfect.scoreconnect")));
                     }
                     .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
 
@@ -1506,9 +1498,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             } else {
                 // No explanation needed, we can request the permission.
                 ActivityCompat.requestPermissions(
-                    this,
-                    arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
-                    MY_PERMISSIONS_REQUEST_LOCATION
+                        this,
+                        arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
+                        MY_PERMISSIONS_REQUEST_LOCATION
                 )
             }
             return false
@@ -1520,13 +1512,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun getBankdetails() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
-              /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
+                /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()*/
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -1547,16 +1539,16 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        requestObject1.put("Reqmode","7")
+                        requestObject1.put("Reqmode", "7")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
 
-                        Log.e(TAG,"requestObject1  Bankdetail  "+requestObject1)
+                        Log.e(TAG, "requestObject1  Bankdetail  " + requestObject1)
 
                     } catch (e: Exception) {
-                       // progressDialog!!.dismiss()
+                        // progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(
                                 findViewById(R.id.rl_main),
@@ -1567,27 +1559,33 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getBankDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
                             try {
-                               // progressDialog!!.dismiss()
-                                   Log.i("Responsebank",response.body())
+                                // progressDialog!!.dismiss()
+                                Log.i("Responsebank", response.body())
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("BankDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     txtv_bnkname!!.text = jobjt.getString("BraBankTitle")
-                                    var img =jobjt.getString("BankLogo")
-                                    Log.i("image",img)
+                                    var img = jobjt.getString("BankLogo")
+                                    val tokens = StringTokenizer(img, "\\")
+                                    val first = tokens.nextToken()
+
+                                    val second = tokens.nextToken()
+
+                                    Log.i("image", img)
 
 
                                     try {
-                                        var imgpath = Config.IMAGE_URL+img
+
+                                        var imgpath = Config.IMAGE_URL + "/" + first+"/"+second
 
                                         PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
-
-                                    }catch (e: Exception) {
+                                      //  Picasso.with(this@HomeActivity).load(imgpath).into(imgv_bnkicon)
+                                    } catch (e: Exception) {
                                         e.printStackTrace()
                                     }
 
@@ -1596,14 +1594,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                      tvPhone.text = jobjt.getString("LandPhone") +", "+jobjt.getString("BraMobile")
                                      tvWrkinghrs.text = "Working Hours : "+jobjt.getString("StartTime")+"-"+jobjt.getString("EndTime")*/
 
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
-                                  //  progressDialog!!.dismiss()
+                                } else if (jObject.getString("StatusCode") == "1") {
+                                    //  progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                                 dologoutchanges()
                                                 startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
 
@@ -1613,12 +1610,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }else {
+                                } else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -1626,7 +1623,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     pbutton.setTextColor(Color.MAGENTA)
                                 }
                             } catch (e: Exception) {
-                               // progressDialog!!.dismiss()
+                                // progressDialog!!.dismiss()
                                 val mySnackbar = Snackbar.make(
                                         findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -1635,8 +1632,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-                          //  progressDialog!!.dismiss()
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            //  progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(
                                     findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -1646,7 +1644,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     })
 
                 } catch (e: Exception) {
-                   // progressDialog!!.dismiss()
+                    // progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(
                             findViewById(R.id.rl_main),
@@ -1656,7 +1654,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
