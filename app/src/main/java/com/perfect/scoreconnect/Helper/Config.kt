@@ -15,10 +15,22 @@ object Config {
     val BASE_URL = "https://202.21.32.35:14001/ScoreConnectAPI/api/"*/  //QAdddwwwufffffr rr6**/
 //
 //    // DEMO
-    val CERT_NAME = "perfectdemo.pem"  //QA
+    val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
+
+   /* val CERT_NAME = "perfectdemo.pem"  //qa IOS
+    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
+    val STATEMENT_URL = "https://202.164.150.65:14262/SCIOSAPI/"
+    val IMAGE_URL = "https://202.164.150.65:14262/SCIOSAPI/"*/
+
+
+//QA
+  /*  val CERT_NAME = "perfectdemo.pem"  //QA
+    val BASE_URL = "https://202.164.150.65:14262/ScoreconnectQA/api/"
+    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreconnectQA/"
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreconnectQA/"*/
 
 
     // DEMO NEW
