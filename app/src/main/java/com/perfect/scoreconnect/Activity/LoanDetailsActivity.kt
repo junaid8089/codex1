@@ -1280,18 +1280,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     }else{
                                         tvLoc.visibility = View.GONE
                                     }*/
-                                    securitypledgeArrayList = jobjt.getJSONArray("SecuritypledgedDetails")
-
-
-
-                                    if (securitypledgeArrayList.equals("")) {
-                                        llgdsdetls!!.visibility=View.GONE
-                                    }
-
-                                    else
-                                    {
-                                        llgdsdetls!!.visibility=View.VISIBLE
-                                    }
 
 
 
@@ -1542,6 +1530,26 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             jobjt.getJSONArray("CallSummaryDetailsinfo")
                                     CourtActionJobjArrayList =
                                             jobjt.getJSONArray("CourtActionDetails")
+                                    if(!jobjt.getJSONArray("SecuritypledgedDetails").equals("null"))
+                                        {
+                                            securitypledgeArrayList = jobjt.getJSONArray("SecuritypledgedDetails")
+                                            if (securitypledgeArrayList.equals("null")) {
+                                                llgdsdetls!!.visibility=View.GONE
+                                            }
+
+                                            else
+                                            {
+                                                llgdsdetls!!.visibility=View.VISIBLE
+                                            }
+                                        }
+
+
+
+
+
+
+
+
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
