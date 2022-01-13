@@ -5,6 +5,8 @@ import android.annotation.SuppressLint
 import android.app.*
 import android.content.*
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.CalendarContract
@@ -34,14 +36,17 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_loan_details.*
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
+import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.lang.reflect.Type
 import java.security.KeyManagementException
@@ -51,6 +56,8 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DecimalFormat
+import java.text.NumberFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
@@ -63,10 +70,27 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
 
+
+    lateinit var suretyJobjArrayList : JSONArray
+    lateinit var actionSummaryJobjArrayList : JSONArray
+    lateinit var personalJobjArrayList : JSONArray
+    lateinit var securitypledgeArrayList : JSONArray
+    lateinit var CourtActionJobjArrayList : JSONArray
     private var strAdminMode:String?=""
     protected var tvAdminMode: TextView? = null
     protected var tvReminder: TextView? = null
     var sharedPreferences: SharedPreferences? =null
+
+    var Custname : String = ""
+    var CusNumber : String = ""
+    var address : String = ""
+    var cusAddress1 : String = ""
+    var Place : String = ""
+    var Post : String = ""
+    var District : String = ""
+    var CusMobile : String = ""
+    var Email : String = ""
+    var ShaNumber : String = ""
 
     internal var etdate: EditText? = null
     internal var ettime: EditText? = null
@@ -80,33 +104,20 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
     internal var day:Int = 0
     internal var hr:Int = 0
     internal var min:Int = 0
-
+    var SubModule : String = ""
+    var FK_Account : String = ""
+    var ID_Customer : String = ""
+    var mobileno : String =""
+    var emailid : String =""
+    var lat =""
+    var long = ""
+    var date:String=""
+    var subjectStr : String ="Intimation"
     protected var edt_txt_name: EditText? = null
     protected var edt_txt_branch: EditText? = null
     protected var edt_txt_assignedto: EditText? = null
     protected var ll_cancel: LinearLayout? = null
     protected var ll_ok: LinearLayout? = null
-
-    private var textlength = 0
-    private var strBranchTypecode:String?=""
-    private var strBranchtype:String?=""
-
-    private var list_view3: ListView?=null
-    private var strUserName:String?=""
-    private var strUserId:String?=""
-    private var searchNamesArrayList = ArrayList<AreaModel>()
-
-    private var list_view4: ListView?=null
-    private var array_sort4 = java.util.ArrayList<UserModel>()
-    private var searchNamesArrayList4 = java.util.ArrayList<UserModel>()
-    private var sadapter4: UserListAdapter? = null
-
-    private var etxtsearch:EditText? =null
-    private var llsearchs:LinearLayout? =null
-
-    private var array_sort3 = java.util.ArrayList<BranchtypeModel>()
-    private var searchNamesArrayList3 = java.util.ArrayList<BranchtypeModel>()
-    private var sadapter3: BranchtypeListAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -115,52 +126,21 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val rootView = inflater.inflate(R.layout.fragment_todolist_one, container, false)
-   /*     rvOverduelist = rootView.findViewById(R.id.rvOverduelist)
-        sharedPreferences = context!!.getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
+        val rootView = inflater.inflate(R.layout.fragment_overdueinfo, container, false)
+        val activity: GDSDetailsActivity? = activity as GDSDetailsActivity?
+        val submod: String = activity!!.sendSubmod()
+        val st = StringTokenizer(submod, ",")
+        val s1 = st.nextToken()
+        val s2 = st.nextToken()
+        val s3 = st.nextToken()
+        Log.i("Values", s1+"\n"+s2+"\n"+s3)
 
-        val strUserIds = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
-        strUserId = strUserIds.getString("strUserId", null)
-        setRegViews(rootView)
-        hideAdminMode()
-        Log.e(TAG,"onCreateViewFragment")
-        getpreviousList(strUserId)*/
+        getPersonalDetail(s1,s2,s3)
         return rootView
     }
 
-    private fun setRegViews(rootView: View?) {
-
-
-        tvReminder = rootView!!.findViewById(R.id.tvReminder) as TextView
-        tvAdminMode = rootView!!.findViewById(R.id.tvAdminMode) as TextView
-        tvReminder!!.setOnClickListener(this)
-        tvAdminMode!!.setOnClickListener(this)
-    }
-
-    private fun hideAdminMode() {
-        Log.e(TAG,"Userpref   ")
-        val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-        Log.e(TAG,"Userpref   "+Userpref.getString("UserType",null))
-        if (Userpref.getString("UserType",null) != null &&
-            !Userpref.getString( "UserType",null )!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "1" ) {
-            tvAdminMode!!.visibility=View.VISIBLE
-            strAdminMode ="Admin"
-        }
-        else if (Userpref.getString("UserType",null) != null &&
-            !Userpref.getString( "UserType",null )!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "2" ) {
-            tvAdminMode!!.visibility=View.VISIBLE
-            strAdminMode ="Admin"
-        }
-
-    }
-
-
-    private fun getpreviousList(strUserId: String?) {
-        rvOverduelist!!.adapter=null
-        Log.e(TAG," getpreviousList Start ")
-        when(activity?.let { ConnectivityUtils.isConnected(it) }) {
+    private fun getPersonalDetail(s1: String?, s2: String?, s3: String?) {
+        when (ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -168,232 +148,449 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
-
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        requestObject1.put("Reqmode","1")
-                        val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        val sdf = SimpleDateFormat("yyyy-MM-dd")
-                        val currentDate = sdf.format(Date())
-                        requestObject1.put("TransDate",currentDate)
-                        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val todayDate = Calendar.getInstance().getTime()
+                        val formatter = SimpleDateFormat("yyyy-MM-dd")
+                        val TokenSP = context!!.getSharedPreferences(
+                                Config.SHARED_PREF3,
+                                0
+                        )
+                        val sharedPref: SharedPreferences = context!!.getSharedPreferences(
+                                Config.SHARED_PREF1,
+                                0
+                        )
+                        requestObject1.put(
+                                "FK_OdMonUsers", sharedPref.getString(
+                                "FK_OdMonUsers",
+                                null
+                        )
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                      //  val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
-//                        requestObject1.put("User_ID", this.strUserId.getString("strUserId", null))
-                        requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("SubModule", s1)
+                        requestObject1.put("FK_Account", s2)
+                        requestObject1.put("Todate", formatter.format(todayDate))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("ReqTypeMode", "1")
+                        //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG,"requestObject1 201   "+requestObject1)
+                        Log.e(TAG, "requestObject1   " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(
-                            activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                                " Some technical issues.",
+                                Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
-
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getTodueList(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                    val body = RequestBody.create(
+                            okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                            requestObject1.toString()
+                    )
+                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                                call: retrofit2.Call<String>,
+                                response: Response<String>
                         ) {
                             try {
                                 progressDialog!!.dismiss()
+                                Log.e(TAG, "NEWW   " + response.body())
                                 val jObject = JSONObject(response.body())
-                                Log.i("Response previous",jObject.toString())
-                                val jobjt = jObject.getJSONObject("TodueListDetails")
+                                val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    val jarray = jobjt.getJSONArray("TodueListPreviousData")
 
+                                    //  tvheading.visibility = View.VISIBLE
+                                    /* val dateFormat = SimpleDateFormat("dd MMM yyyy")
+                                     tvheading.text = "* Data showing as on " + dateFormat.format(
+                                             Date()
+                                     )*/
 
-                                    if(jarray.length()>0) {
-                                        val lLayout = GridLayoutManager(activity, 1)
-                                        rvOverduelist!!.layoutManager =
-                                            lLayout as RecyclerView.LayoutManager?
-                                        rvOverduelist!!.setHasFixedSize(true)
+                                    personalJobjArrayList =
+                                            jobjt.getJSONArray("personalDetailsList")
 
+                                    lat = personalJobjArrayList.getJSONObject(0)
+                                            .getString("LocationLatitude")
+                                    long = personalJobjArrayList.getJSONObject(0)
+                                            .getString("LocationLongitude")
 
-                                        /*  val  adapter = ToDueListAdapter(this, jarray)
-                                    rvOverduelist!!.adapter = adapter*/
-
-                                        Log.e(TAG,"jarrayLenght 235  "+jarray.length())
-                                        //  val adapter = activity?.let { ToDueListAdapter(it, jarray) }
-                                        val adapter =
-                                            activity?.let { ToDueListNextAdapter(it, jarray) }
-                                        rvOverduelist!!.adapter = adapter
+                                    /*   if(!lat.equals("") && !long.equals(""))
+                                    {
+                                        tvLoc.visibility = View.VISIBLE
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage("No Previous Data Found")
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                            })
-                                        val alert = dialogBuilder.create()
-                                        alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)
+                                        tvLoc.visibility = View.GONE
+                                    }*/
+
+/*
+                                    Custname =
+                                            personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    CusNumber = personalJobjArrayList.getJSONObject(0)
+                                            .getString("CusNumber")
+
+                                    address = personalJobjArrayList.getJSONObject(0)
+                                            .getString("ParentName")
+                                    cusAddress1 = personalJobjArrayList.getJSONObject(0)
+                                            .getString("CusAddress1")
+                                    Place =
+                                            personalJobjArrayList.getJSONObject(0).getString("Place")
+                                    Post = personalJobjArrayList.getJSONObject(0).getString("Post")
+                                    District =
+                                            personalJobjArrayList.getJSONObject(0).getString("District")
+                                    CusMobile = personalJobjArrayList.getJSONObject(0)
+                                            .getString("CusMobile")
+                                    Email =
+                                            personalJobjArrayList.getJSONObject(0).getString("Email")
+                                    ShaNumber = personalJobjArrayList.getJSONObject(0)
+                                            .getString("ShaNumber")
+
+                                    txtv_custno!!.text = CusNumber
+
+
+
+                                    tv_name.text = personalJobjArrayList.getJSONObject(0).getString(
+                                            "CusName"
+                                    )*/
+                                    /*   tv_number.text =
+                                               personalJobjArrayList.getJSONObject(0).getString(
+                                                       "ShaNumber"
+                                               )*/
+                                    /* tv_address.text =
+                                             personalJobjArrayList.getJSONObject(0).getString(
+                                                     "ParentName"
+                                             )*/
+                                    /*      tv_CusAddress1.text =
+                                                  personalJobjArrayList.getJSONObject(0).getString(
+                                                          "CusAddress1"
+                                                  ) + ", " + personalJobjArrayList.getJSONObject(0)
+                                                          .getString("Place")
+                                          tv_Post.text = personalJobjArrayList.getJSONObject(0).getString(
+                                                  "Post"
+                                          ) + ", " + personalJobjArrayList.getJSONObject(0)
+                                                  .getString("District")
+                                          if (!personalJobjArrayList.getJSONObject(0)
+                                                          .getString("CusMobile").isEmpty()
+                                          ) {
+                                              tv_mob_no.text =
+                                                      "Mobile No : " + personalJobjArrayList.getJSONObject(
+                                                              0
+                                                      ).getString("CusMobile")
+                                              mobileno = personalJobjArrayList.getJSONObject(0).getString(
+                                                      "CusMobile"
+                                              )
+                                          }*/
+                                    /* if (!personalJobjArrayList.getJSONObject(0).getString("Email")
+                                                     .isEmpty()
+                                     ) {
+                                         tv_Email.text =
+                                                 "Email Id : " + personalJobjArrayList.getJSONObject(
+                                                         0
+                                                 ).getString("Email")
+                                         emailid = personalJobjArrayList.getJSONObject(0)
+                                                 .getString("Email")
+                                     }
+ */
+                                    /*   val CusImage = personalJobjArrayList.getJSONObject(0).getString(
+                                               "CusImage"
+                                       )
+
+                                       if (!CusImage!!.isEmpty()) {
+                                           try {
+                                               val decodedString = Base64.decode(
+                                                       CusImage,
+                                                       Base64.DEFAULT
+                                               )
+                                               ByteArrayToBitmap(decodedString)
+                                               val decodedByte = BitmapFactory.decodeByteArray(
+                                                       decodedString,
+                                                       0,
+                                                       decodedString.size
+                                               )
+                                               val stream = ByteArrayOutputStream()
+                                               decodedByte.compress(
+                                                       Bitmap.CompressFormat.PNG,
+                                                       100,
+                                                       stream
+                                               )
+                                               Glide.with(activity!!)
+                                                       .load(stream.toByteArray()).placeholder(
+                                                               R.drawable.person
+                                                       ).error(R.drawable.person).into(personal_img)
+                                           } catch (e: Exception) {
+                                               e.printStackTrace()
+                                           }
+                                       }*/
+
+                                    val loanDueJobjArrayList = jobjt.getJSONArray("LoanDetailsList")
+                                    tv_balance_amount.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getString("Balance")
+
+                                    tv_pending_instalment.text =
+                                        "" + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getInt("PendingInstalments")
+
+                                    tv_due_amount.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "DueAmount"
+                                        )
+                                    tv_intrest.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "Interest"
+                                        )
+
+                                    tv_penal_intrest.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getString("PenalInterest")
+
+                                    tv_total_expa.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "TotalExp"
+                                        )
+
+                                    tv_tax_amount.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "TaxAmount"
+                                        )
+
+                                    tv_court_action.text =
+                                        loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "CourtExpense"
+                                        )
+
+                                    tv_total_overdue.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getString("TotalOverdue")
+
+                                    tv_total_due.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "TotalDue"
+                                        )
+
+
+                                    if (s1.equals("ODGD")) {
+                                         tvSanction.setText("Sala Amount")
+                                        tvbalance.setText("Installment Amount")
+                                          tvIntrest.setText("Fine")
+                                         tvdueamt.setText("Bonus Amount")
+                                         tvPenal.setText("Forfeit")
+                                       //   llIntPeriod.visibility = View.GONE
+                                        //  llROI.visibility = View.GONE
+                                    } else {
+                                        tvSanction.setText("Sanction Amount")
+                                        tvbalance.setText("Principal Balance")
+                                        tvIntrest.setText("Interest")
+                                        tvdueamt.setText("Principal Due")
+                                        tvPenal.setText("Penal Interest")
+                                      //  llIntPeriod.visibility = View.VISIBLE
+                                     //   llROI.visibility = View.VISIBLE
                                     }
 
-                                }
-                               else if(jObject.getString("StatusCode") == "1") {
+                                 /*   tv_branch.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "BraName"
+                                            )
+                                    tv_acc_type.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "TypeName"
+                                            )
+                                    tv_acc_no.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "AccountNo"
+                                            )
+                                    tv_start_date.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "StartDate"
+                                            )
+                                    tv_due_date.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "DueDate"
+                                            )
+                                    tv_Period.text =
+                                            "" + loanDueJobjArrayList.getJSONObject(0).getInt(
+                                                    "Period"
+                                            )*/
+                                    //    tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
+
+                                  /*  val SanctionAmount =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "SanctionAmount"
+                                            )
+                                    val pSanctionAmount = SanctionAmount.indexOf('.')
+                                    if (pSanctionAmount >= 0) {
+                                        val left = SanctionAmount.substring(0, pSanctionAmount)
+                                        val right = SanctionAmount.substring(pSanctionAmount + 1)
+                                        if (right.equals("0")) {
+                                            tv_sanc_amount.text = "₹ " + commSeperator(left)
+                                        } else {
+                                            tv_sanc_amount.text =
+                                                    "₹ " + commSeperator(left) + "." + right
+                                        }
+                                    }
+                                    //  tv_paid_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("PaidAmount")
+                                    val PaidAmounts =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "PaidAmount"
+                                            )
+                                    val pPaidAmount = PaidAmounts.indexOf('.')
+                                    if (pPaidAmount >= 0) {
+                                        val left = PaidAmounts.substring(0, pPaidAmount)
+                                        val right = PaidAmounts.substring(pPaidAmount + 1)
+                                        if (right.equals("0")) {
+                                            tv_paid_amount.text = "₹ " + commSeperator(left)
+                                        } else {
+                                            tv_paid_amount.text =
+                                                    "₹ " + commSeperator(left) + "." + right
+                                        }
+                                    }
+
+                                    tv_insta_amount.text =
+                                            "₹ " + loanDueJobjArrayList.getJSONObject(
+                                                    0
+                                            ).getString("InstallmentAmount")
+                                    tv_insta_period.text =
+                                            "" + loanDueJobjArrayList.getJSONObject(0).getInt(
+                                                    "InstallmentPeriod"
+                                            )
+                                    tv_loan_roi.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "LoanRoi"
+                                            ) + " %"
+                                    tv_lasttransdate.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "LastTransactionDate"
+                                            )
+                                    tv_lasttransamt.text =
+                                            "₹ " + loanDueJobjArrayList.getJSONObject(
+                                                    0
+                                            ).getString("LastTransactionAmount")
+                                    txtv_noofinst!!.text =
+                                            loanDueJobjArrayList.getJSONObject(0).getString(
+                                                    "Noofinst"
+                                            )
+
+*/
+
+                                    suretyJobjArrayList = jobjt.getJSONArray("securityDetailsList")
+                                    actionSummaryJobjArrayList =
+                                            jobjt.getJSONArray("CallSummaryDetailsinfo")
+                                    CourtActionJobjArrayList =
+                                            jobjt.getJSONArray("CourtActionDetails")
+
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                            activity,
+                                            R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(activity, LoginActivity::class.java))
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                    "OK",
+                                                    DialogInterface.OnClickListener { dialog, id ->
+                                                        dialog.dismiss()
+                                                        // dologoutchanges()
+                                                        startActivity(
+                                                                Intent(
+                                                                        activity,
+                                                                        LoginActivity::class.java
+                                                                )
+                                                        )
 
-                                        })
+                                                    })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                } else {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                            activity,
+                                            R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                    "OK",
+                                                    DialogInterface.OnClickListener { dialog, id ->
+                                                        dialog.dismiss()
+                                                    })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }
-                                else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.MAGENTA)
-                                }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(
-                                    activity!!.findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                val mySnackbar = Snackbar.make(activity!!.
+                                findViewById(R.id.rl_main),
+                                        "Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(
-                                activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            val mySnackbar = Snackbar.make(activity!!.
+                            findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
                     })
-
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(
-                        activity!!.findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    val mySnackbar = Snackbar.make(activity!!.
+                    findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(activity!!.
+                findViewById(R.id.rl_main),
+                        "No Internet Connection!!",
+                        Snackbar.LENGTH_SHORT
+                )
                 mySnackbar.show()
             }
         }
     }
 
-    private fun dologoutchanges() {
+    private fun setRegViews(rootView: View?) {
 
 
-        val loginSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-        val loginEditer = loginSP.edit()
-        loginEditer.putString("loginsession", "No")
-        loginEditer.commit()
 
-        val FK_OdMonUsersSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
-        val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
-        FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
-        FK_OdMonUsersEditer.commit()
-
-        val FK_CustomerSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
-        val FK_CustomerEditer = FK_CustomerSP.edit()
-        FK_CustomerEditer.putString("FK_Customer", "")
-        FK_CustomerEditer.commit()
-
-        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
-        val TokenEditer = TokenSP.edit()
-        TokenEditer.putString("Token", "")
-        TokenEditer.commit()
-
-        val CustomerNameSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
-        val CustomerNameEditer = CustomerNameSP.edit()
-        CustomerNameEditer.putString("CustomerName", "")
-        CustomerNameEditer.commit()
-
-        val ID_AreaSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
-        val ID_AreaEditer = ID_AreaSP.edit()
-        ID_AreaEditer.putString("ID_Area", "")
-        ID_AreaEditer.commit()
-
-        val AreaNameSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
-        val AreaNameEditer = AreaNameSP.edit()
-        AreaNameEditer.putString("AreaName", "")
-        AreaNameEditer.commit()
-
-        val TypeCodeSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
-        val TypeCodeEditer = TypeCodeSP.edit()
-        TypeCodeEditer.putString("TypeCode", "")
-        TypeCodeEditer.commit()
-
-        val TypeNameSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
-        val TypeNameEditer = TypeNameSP.edit()
-        TypeNameEditer.putString("TypeName", "")
-        TypeNameEditer.commit()
-
-        val SubModuleSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
-        val SubModuleEditer = SubModuleSP.edit()
-        SubModuleEditer.putString("SubModule", "")
-        SubModuleEditer.commit()
-
-        val BranchSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
-        val BranchEditer = BranchSP.edit()
-        BranchEditer.putString("Branch", "")
-        BranchEditer.commit()
-
-        val DesignationEditerSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
-        val DesignationEditer = DesignationEditerSP.edit()
-        DesignationEditer.putString("Designation", "")
-        DesignationEditer.commit()
-
-
-        val CusImageSP =activity!!. applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-        val CusImageEditer = CusImageSP.edit()
-        CusImageEditer.putString("CusImage", "")
-        CusImageEditer.commit()
-
-        dbHelper = DBHandler(activity!!)
-        dbHelper.deleteOfflineData()
-        dbHelper.deleteSiteVisitData()
-        dbHelper.deleteArchSiteVisitData()
     }
+
+
+
+
+
 
     private fun getHostnameVerifier(): HostnameVerifier {
         return HostnameVerifier { hostname, session -> true }
@@ -463,59 +660,8 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
     override fun onClick(v: View?) {
 
         when (v?.id) {
-            R.id.tvReminder -> {
-                var accountNo: String=""
-                var ii: Int=0
-                val gson = Gson()
-                val json = sharedPreferences!!.getString("Set", "")
-                var lstChkArray = ArrayList<String>()
-                if (json.isNotEmpty()){
-                    val collectionType: Type = object : TypeToken<List<String?>?>() {}.getType()
-                    val arrPackageData: List<String> = gson.fromJson(json, collectionType)
-                    for (accountNos in arrPackageData) {
-                        Log.e("lstChk_size   ","lstChk_size   "+accountNo)
-                        if (ii==0){
-                            ii++
-                            accountNo = accountNos
-                        }else{
-                            accountNo = accountNo+","+accountNos
-                        }
-                        lstChkArray.add(accountNos)
-
-                    }
-                }
-
-                if (!lstChkArray.isEmpty()){
-                    setReminder("You have set reminder for following defaulters accounts "+lstChkArray.toString())
-                }else{
-                    Toast.makeText(context,"Select Account",Toast.LENGTH_SHORT).show()
-                }
 
 
-            }
-
-            R.id.tvAdminMode->{
-
-                adminPop()
-            }
-
-            R.id.edt_txt_branch->{
-               // Toast.makeText(context,"Branch ",Toast.LENGTH_LONG).show()
-                Config.Utils.hideSoftKeyBoard(context!!,v)
-                strBranchTypecode=""
-                strBranchtype=""
-                getBranchType()
-            }
-
-            R.id.edt_txt_assignedto->{
-                Config.Utils.hideSoftKeyBoard(context!!,v)
-                if (strBranchTypecode!!.isEmpty()){
-                    Toast.makeText(context,"Select Branch ",Toast.LENGTH_LONG).show()
-                }else{
-                    getUser()
-                }
-
-            }
         }
 
 
@@ -524,640 +670,42 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
 
 
 
-    private fun setReminder(title: String) {
-
-        try
-        {
-            val builder = android.app.AlertDialog.Builder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.reminder_popup, null)
-            val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
-            val ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
-            etdate = layout.findViewById(R.id.etdate) as EditText
-            ettime = layout.findViewById(R.id.ettime) as EditText
-            val etdis = layout.findViewById(R.id.etdis) as EditText
-
-            etdate!!.setKeyListener(null)
-            ettime!!.setKeyListener(null)
+    fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
+        val arrayInputStream = ByteArrayInputStream(byteArray)
+        return BitmapFactory.decodeStream(arrayInputStream)
+    }
 
 
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            etdis.setText(title+". Please do the needful actions."
-            )
-            val c = Calendar.getInstance()
-            val sdf = SimpleDateFormat("dd-MM-yyyy")
-            val sdf1 = SimpleDateFormat("hh:mm a")
-            val sdf2 = SimpleDateFormat("hh:mm")
-
-            yr = c.get(Calendar.YEAR)
-            month = c.get(Calendar.MONTH)
-            day = c.get(Calendar.DAY_OF_MONTH)
-            etdate!!.setText( sdf.format(c.time))
-            ettime!!.setText(sdf1.format(c.time))
-
-            val s = sdf2.format(c.time)
-            val split = s.split((":").toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-            val strhr = split[0]
-            val strmin = split[1]
-            hr = Integer.parseInt(strhr)
-            min = Integer.parseInt(strmin)
-
-            ettime!!.setOnClickListener(View.OnClickListener { timeSelector() })
-            etdate!!.setOnClickListener(View.OnClickListener { dateSelector() })
-
-            ll_cancel.setOnClickListener {
-                Config.Utils.hideSoftKeyBoard(context!!,it)
-                alertDialog.dismiss() }
-            ll_ok.setOnClickListener {
-                Config.Utils.hideSoftKeyBoard(context!!,it)
-                addEvent(yr, month, day, hr, min, etdis.text.toString(), title + " Due Notification")
-                alertDialog.dismiss()
-            }
-            alertDialog.show()
+    fun commSeperator(originalString: String?): String {
+        var originalString = originalString
+        if (originalString == null || originalString.isEmpty())
+            return ""
+        val longval: Long?
+        if (originalString.contains(",")) {
+            originalString = originalString.replace(",".toRegex(), "")
         }
-        catch (e:Exception) {
-            e.printStackTrace()
-        }
+        longval = java.lang.Long.parseLong(originalString)
 
+        val formatter = NumberFormat.getInstance(Locale.US) as DecimalFormat
+        formatter.applyPattern("#,##,##,##,###")
+        return formatter.format(longval)
     }
 
-    fun timeSelector() {
-        val c = Calendar.getInstance()
-        mHour = c.get(Calendar.HOUR_OF_DAY)
-        mMinute = c.get(Calendar.MINUTE)
-        // Launch Time Picker Dialog
-        val timePickerDialog = TimePickerDialog(context,
-            TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
-                val strDate = String.format(
-                    "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
-                    minute, if (hourOfDay < 12) "am" else "pm"
-                )
-                ettime!!.setText(strDate)
-                hr = hourOfDay
-                min = minute
-            }, mHour, mMinute, false
-        )
-        timePickerDialog.show()
-    }
-    fun dateSelector() {
-        try {
-            val sdf = SimpleDateFormat("dd-MM-yyyy")
-            val c = Calendar.getInstance()
-            mYear = c.get(Calendar.YEAR)
-            mMonth = c.get(Calendar.MONTH)
-            mDay = c.get(Calendar.DAY_OF_MONTH)
-            val datePickerDialog = DatePickerDialog(context,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    yr = year
-                    month = monthOfYear
-                    day = dayOfMonth
-                    etdate!!.setText(dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year)
-                }, mYear, mMonth, mDay
-            )
-            datePickerDialog.datePicker.minDate = c.timeInMillis
-            datePickerDialog.show()
-
-        } catch (e: ParseException) {
-            e.printStackTrace()
-        }
-
-    }
-
-    fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
-        if (ActivityCompat.checkSelfPermission(
-                context!!,
-                Manifest.permission.WRITE_CALENDAR
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            ActivityCompat.requestPermissions(
-                context as Activity,
-                arrayOf(Manifest.permission.WRITE_CALENDAR),
-                1
-            )
-        }
-        val cr = context!!.contentResolver
-        val beginTime = Calendar.getInstance()
-        beginTime.set(2019, 11 - 1, 28, 9, 30)
-        val endTime = Calendar.getInstance()
-        endTime.set(iyr, imnth, iday, ihour, imin)
-        val values = ContentValues()
-        values.put(CalendarContract.Events.DTSTART, endTime.timeInMillis)
-        values.put(CalendarContract.Events.DTEND, endTime.timeInMillis)
-        values.put(CalendarContract.Events.TITLE, Title)
-        values.put(CalendarContract.Events.DESCRIPTION, "[ $descriptn ]")
-        values.put(CalendarContract.Events.CALENDAR_ID, 1)
-        val tz = TimeZone.getDefault()
-        values.put(CalendarContract.Events.EVENT_TIMEZONE, tz.id)
-        values.put(CalendarContract.Events.EVENT_LOCATION, "India")
-
-        val uri = cr.insert(CalendarContract.Events.CONTENT_URI, values)
-        val reminders = ContentValues()
-        reminders.put(CalendarContract.Reminders.EVENT_ID, uri!!.lastPathSegment)
-        reminders.put(CalendarContract.Reminders.METHOD, CalendarContract.Reminders.METHOD_ALERT)
-        reminders.put(CalendarContract.Reminders.MINUTES, 10)
-        cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
 
-        val builder = AlertDialog.Builder(context)
-        builder.setMessage("Due date reminder set on calender successfully.")
-            .setCancelable(false)
-            .setPositiveButton(
-                "OK"
-            ) { dialog, id -> dialog.dismiss()
-//                lstChk.clear()
-            }
-        val alert = builder.create()
-        alert.show()
-
-    }
-
-    private fun adminPop() {
-        strBranchTypecode=""
-        strUserId=""
-        val builder = android.app.AlertDialog.Builder(context)
-        val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val layout = inflater1.inflate(R.layout.todolist_popup, null)
-
-        edt_txt_name = layout.findViewById(R.id.edt_txt_name) as EditText
-        edt_txt_branch = layout.findViewById(R.id.edt_txt_branch) as EditText
-        edt_txt_assignedto = layout.findViewById(R.id.edt_txt_assignedto) as EditText
-        ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
-        ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
-
-        edt_txt_branch!!.setOnClickListener(this)
-        edt_txt_branch!!.keyListener=null
-        edt_txt_assignedto!!.setOnClickListener(this)
-        edt_txt_assignedto!!.keyListener=null
-
-        val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
-        val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
-        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
-        edt_txt_name!!.setText(""+strdata)
-
-        builder.setView(layout)
-        val alertDialog = builder.create()
-
-        ll_cancel!!.setOnClickListener(View.OnClickListener {
-            alertDialog.dismiss()
-        })
-        ll_ok!!.setOnClickListener(View.OnClickListener {
-
-            if (strBranchTypecode!!.isEmpty()){
-                Toast.makeText(context,"Select Branch",Toast.LENGTH_LONG).show()
-            }
-            else if (strUserId!!.isEmpty()){
-                Toast.makeText(context,"Select USer",Toast.LENGTH_LONG).show()
-            }
-            else{
-                alertDialog.dismiss()
-                getpreviousList(strUserId)
-            }
 
 
-        })
-
-        alertDialog.show()
-    }
-
-    private fun getBranchType() {
-        try {
-            val builder = AlertDialog.Builder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
-            list_view3 = layout.findViewById(R.id.list_view)
-            etxtsearch  = layout.findViewById(R.id.etsearch)
-            llsearchs  = layout.findViewById(R.id.llsearch)
-            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
-            //  etxtsearch!!.visibility=View.GONE
-            llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            getBranchList(alertDialog)
-            alertDialog.show()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun getBranchList(dialog: AlertDialog) {
-
-        when(ConnectivityUtils.isConnected(context!!)) {
-
-            true -> {
-
-                progressDialog = ProgressDialog(context, R.style.Progress)
-                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
-                progressDialog!!.setCancelable(false)
-                progressDialog!!.setIndeterminate(true)
-                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
-                progressDialog!!.show()
-                try{
-
-                    val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
-                    val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
-                    val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
-
-                    val apiService = retrofit.create(ApiInterface::class.java!!)
-                    val requestObject1 = JSONObject()
-
-                    try {
-                        val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val usertypesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                        val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
-                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
-                        requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        requestObject1.put("UserType", usertypesp.getString("UserType", null))
-                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
 
 
-                        Log.e(TAG,"BRANCH   "+requestObject1)
-
-                    } catch (e: Exception) {
-                        progressDialog!!.dismiss()
-                        e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
-                        )
-                        mySnackbar.show()
-                    }
-
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        @SuppressLint("NewApi")
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
-                        ) {
-                            progressDialog!!.dismiss()
-                            Log.e(TAG,"RESPONSE    "+response.body())
-                            val jObject = JSONObject(response.body())
-                            val jobj = jObject.getJSONObject("BranchDetails")
-
-                            if (jObject.getInt("StatusCode").equals(0)){
-                                if (jobj.getString("BranchDetailsLists") == "null") {
-                                }else {
-
-                                    val jarray = jobj.getJSONArray("BranchDetailsLists")
-                                    array_sort3 = java.util.ArrayList<BranchtypeModel>()
-                                    searchNamesArrayList3 = java.util.ArrayList<BranchtypeModel>()
-                                    for (k in 0 until jarray.length()) {
-
-                                        val jsonObject = jarray.getJSONObject(k)
-
-                                        searchNamesArrayList3.add(
-                                            BranchtypeModel(
-                                                jsonObject.getString("BranchCode"),
-                                                jsonObject.getString("BranchName")
-                                            )
-                                        )
-                                        array_sort3.add(
-                                            BranchtypeModel(
-                                                jsonObject.getString("BranchCode"),
-                                                jsonObject.getString("BranchName")
-                                            )
-                                        )
-                                    }
-
-                                    Log.e(TAG,"array_sort3   "+array_sort3)
-                                    sadapter3 = BranchtypeListAdapter(context!!, array_sort3)
-                                    list_view3!!.setAdapter(sadapter3)
-                                    list_view3!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-                                        Config.Utils.hideSoftKeyBoard(context!!,view)
-                                        array_sort3.get(position).BranchName
-                                        edt_txt_branch!!.setText(array_sort3[position].BranchName)
-                                        strBranchtype=array_sort3[position].BranchName
-                                        strBranchTypecode=array_sort3[position].BranchCode
-                                        dialog.dismiss()
-                                        edt_txt_assignedto!!.setText("")
-                                        strUserId=""
-                                        strUserName=""
-
-                                    })
-                                }
-
-                                etxtsearch!!.addTextChangedListener(object : TextWatcher {
-                                    override fun afterTextChanged(p0: Editable?) {
-                                    }
-
-                                    override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                                    }
-
-                                    override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-                                        list_view3!!.setVisibility(View.VISIBLE)
-                                        textlength = etxtsearch!!.text.length
-                                        array_sort3.clear()
-                                        for (i in searchNamesArrayList3.indices) {
-                                            if (textlength <= searchNamesArrayList3[i].BranchName!!.length) {
-                                                if (searchNamesArrayList3[i].BranchName!!.toLowerCase().trim().contains(
-                                                        etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
-                                                ) {
-                                                    array_sort3.add(searchNamesArrayList3[i])
-                                                }
-                                            }
-                                        }
-                                        sadapter3 = BranchtypeListAdapter(context!!, array_sort3)
-                                        list_view3!!.adapter = sadapter3
 
 
-                                    }
-                                })
 
-                            }
-                            else if(jObject.getString("StatusCode") == "1") {
-                                progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
-                                dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                    .setCancelable(false)
-                                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                            dialog, id -> dialog.dismiss()
-                                        dologoutchanges()
-                                        startActivity(Intent(context!!, LoginActivity::class.java))
-                                    })
-                                val alert = dialogBuilder.create()
-                                alert.show()
-                                val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                pbutton.setTextColor(Color.RED)
-                            }
-                            else {
-                                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
-                                dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                    .setCancelable(false)
-                                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                            dialog, id -> dialog.dismiss()
-                                    })
-                                val alert = dialogBuilder.create()
-                                alert.show()
-                                val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                pbutton.setTextColor(Color.RED)
-                            }
-                        }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-                            progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
-                            )
-                            mySnackbar.show()
-                        }
-                    })
-                }
-                catch (e: Exception) {
-                    progressDialog!!.dismiss()
-                    e.printStackTrace()
-                    val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
-                    )
-                    mySnackbar.show()
-                }
-            }
-            false -> {
-                val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
-                mySnackbar.show()
-            }
-        }
 
-    }
 
-    private fun getUser() {
-        try {
-            val builder = AlertDialog.Builder(context)
-            val inflater1 =
-                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searchuser_popup, null)
-            list_view4 = layout.findViewById(R.id.list_view)
-            etxtsearch  = layout.findViewById(R.id.etsearch)
-            llsearchs  = layout.findViewById(R.id.llsearch)
-            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Select Assignee")
-            builder.setView(layout)
-            llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            getUserList(alertDialog)
-            alertDialog.show()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
 
-    private fun getUserList(dialog: AlertDialog) {
 
-        when(ConnectivityUtils.isConnected(context!!)) {
-            true -> {
-                progressDialog = ProgressDialog(context, R.style.Progress)
-                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
-                progressDialog!!.setCancelable(false)
-                progressDialog!!.setIndeterminate(true)
-                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
-                progressDialog!!.show()
-                try{
-                    val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
-                    val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
-                    val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
 
-                    val sharedPref: SharedPreferences = context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
-                    var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
-                    val usertypesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                    val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
-                    val apiService = retrofit.create(ApiInterface::class.java!!)
-                    val requestObject1 = JSONObject()
-                    try {
-
-                        val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        requestObject1.put("UserType", usertypesp.getString("UserType", null))
-                        requestObject1.put("BranchCode", strBranchTypecode) // Add
-//                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
-
-                        Log.e(TAG,"BRANCH_CODE  "+BranchCodesp.getString("BranchCode", null))
-                        Log.e(TAG,"USER   "+requestObject1)
-                    } catch (e: Exception) {
-                        progressDialog!!.dismiss()
-                        e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
-                        )
-                        mySnackbar.show()
-                    }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserDetailst(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        @SuppressLint("NewApi")
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
-                        ) {
-                            try {
-                                progressDialog!!.dismiss()
-                                val jObject = JSONObject(response.body())
-
-                                val jobj = jObject.getJSONObject("UserDetailsInfo")
-
-                                if (jObject.getInt("StatusCode").equals(0)){
-                                    if (jobj.getString("UserDetailsList") == "null") {
-                                    }
-                                    else {
-                                        val jarray = jobj.getJSONArray("UserDetailsList")
-                                        //  array_sort = java.util.ArrayList<AreaModel>()
-                                        array_sort4 = ArrayList<UserModel>()
-                                        searchNamesArrayList4 = ArrayList<UserModel>()
-                                        for (k in 0 until jarray.length()) {
-                                            val jsonObject = jarray.getJSONObject(k)
-
-                                            searchNamesArrayList4.add(
-                                                UserModel(
-                                                    jsonObject.getString("User_ID"),
-                                                    jsonObject.getString("UserName")
-                                                )
-                                            )
-                                            array_sort4.add(
-                                                UserModel(
-                                                    jsonObject.getString("User_ID"),
-                                                    jsonObject.getString("UserName")
-                                                )
-                                            )
-                                        }
-                                        sadapter4 = UserListAdapter(context!!, array_sort4)
-                                        list_view4!!.setAdapter(sadapter4)
-                                        list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-
-                                            Config.Utils.hideSoftKeyBoard(context!!,view)
-                                            array_sort4.get(position).UserName
-                                            edt_txt_assignedto!!.setText(array_sort4[position].UserName)
-                                            strUserName=array_sort4[position].UserName
-                                            strUserId=array_sort4[position].User_ID
-//
-//                                            val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
-//                                            val AssigneduserEditer = AssigneduserSP.edit()
-//                                            AssigneduserEditer.putString("strUserName", strUserName)
-//                                            AssigneduserEditer.commit()
-//
-//                                            val AssigneduseridSP = context!!.getSharedPreferences(Config.SHARED_PREF19,0)
-//                                            val AssigneduseridEditer = AssigneduseridSP.edit()
-//                                            AssigneduseridEditer.putString("strUserId", strUserId)
-//                                            AssigneduseridEditer.commit()
-//
-//                                            val FK_OdMonAssignmentUsersSP = context!!.getSharedPreferences(Config.SHARED_PREF21,0)
-//                                            val FK_OdMonAssignmentUsersEditer = FK_OdMonAssignmentUsersSP.edit()
-//                                            FK_OdMonAssignmentUsersEditer.putString("FK_OdMonAssignmentUsers", strUserId)
-//                                            FK_OdMonAssignmentUsersEditer.commit()
-
-                                            dialog.dismiss()
-
-                                        })
-
-                                    }
-                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
-                                        override fun afterTextChanged(p0: Editable?) {
-                                        }
-
-                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                                        }
-
-                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-                                            list_view4!!.setVisibility(View.VISIBLE)
-                                            textlength = etxtsearch!!.text.length
-                                            array_sort4.clear()
-                                            for (i in searchNamesArrayList.indices) {
-                                                if (textlength <= searchNamesArrayList4[i].UserName!!.length) {
-                                                    if (searchNamesArrayList4[i].UserName!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
-                                                    ) {
-                                                        array_sort4.add(searchNamesArrayList4[i])
-                                                    }
-                                                }
-                                            }
-                                            sadapter4 = UserListAdapter(context!!, array_sort4)
-                                            list_view4!!.adapter = sadapter4
-                                        }
-                                    })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
-                                    progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(context!!, LoginActivity::class.java))
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-                                }
-                                else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-                                }
-
-                            } catch (e: Exception) {
-                                progressDialog!!.dismiss()
-                                e.printStackTrace()
-                            }
-                        }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-                            progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
-                            )
-                            mySnackbar.show()
-                        }
-                    })
-
-                } catch (e: Exception) {
-                    progressDialog!!.dismiss()
-                    e.printStackTrace()
-                    val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
-                    )
-                    mySnackbar.show()
-                }
-            }
-            false -> {
-                val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
-                mySnackbar.show()
-            }
-        }
-
-    }
 
 
 

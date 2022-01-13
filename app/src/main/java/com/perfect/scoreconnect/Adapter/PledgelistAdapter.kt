@@ -73,8 +73,8 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
                 //   if (jsonObject!!.getString("IsShareAc") == "1") {
 
                 holder.txtv_Submodule1.text =jsonObject!!.getString("secSubmodule")
-                holder.txtv_acccod1.text = jsonObject!!.getString("AccountCodeSec")
-                holder.txtv_pldgd1!!.text = jsonObject!!.getString("Pledged")
+                holder.txtv_acccod1.text = "Account code : "+jsonObject!!.getString("AccountCodeSec")
+                holder.txtv_pldgd1!!.text = "Pledged :  "+jsonObject!!.getString("Pledged")
 
                 var submod = holder.txtv_Submodule1.text.toString()
                 var accod = holder.txtv_acccod1.text.toString()

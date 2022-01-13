@@ -126,7 +126,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_filter)
-      //  setValues()
+        //  setValues()
         try {
             setRegViews()
 //            Log.e(TAG,"hideAdminMode 115")
@@ -147,11 +147,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             spinner = findViewById<Spinner>(R.id.spPending)
             if (spinner != null) {
                 val adapter = ArrayAdapter(this,
-                    R.layout.spinner_item1, PendingInstalment)
+                        R.layout.spinner_item1, PendingInstalment)
                 spinner!!.adapter = adapter
 
                 spinner!!.onItemSelectedListener = object :
-                    AdapterView.OnItemSelectedListener {
+                        AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(parent: AdapterView<*>,
                                                 view: View, position: Int, id: Long) {
                         if(position==0){
@@ -192,8 +192,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.pendinginst)
             val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
+                    this,
+                    R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -234,8 +234,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.callstatus)
             val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
+                    this,
+                    R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -277,8 +277,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.sitevisitstatus)
             val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
+                    this,
+                    R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -316,8 +316,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.risktype)
             val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
+                    this,
+                    R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -349,47 +349,46 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     }
 
-   /* private fun getModule() {
-        try {
-            val builder = AlertDialog.Builder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.module_popup, null)
-            val listView  = layout.findViewById<ListView>(R.id.listView)
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.module)
-            val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
-            )
-            listView.setAdapter(adapter)
-            listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
-                // TODO Auto-generated method stub
-                val value = adapter.getItem(position)
-                edt_txt_module.setText(value)
-                if (position == 0) {
-                    strModule = "Member Loan"
-                    strSubModule = "TLML"
-                    edt_txt_accType.text=null
-                }
-                if (position == 1) {
-                    strModule = "Cash Credit Loan"
-                    strSubModule = "TLOD"
-                    edt_txt_accType.text=null
-                }
-                if (position == 2) {
-                    strModule = "Group Deposit Scheme"
-                    strSubModule = "ODGD"
-                    edt_txt_accType.text=null
-                }
-                alertDialog.dismiss()
-            })
-            alertDialog.show()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-    }*/
+    /* private fun getModule() {
+         try {
+             val builder = AlertDialog.Builder(this)
+             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+             val layout = inflater1.inflate(R.layout.module_popup, null)
+             val listView  = layout.findViewById<ListView>(R.id.listView)
+             builder.setView(layout)
+             val alertDialog = builder.create()
+             val listItem = resources.getStringArray(R.array.module)
+             val adapter = ArrayAdapter(
+                 this,
+                 R.layout.spinner_item, android.R.id.text1, listItem
+             )
+             listView.setAdapter(adapter)
+             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
+                 // TODO Auto-generated method stub
+                 val value = adapter.getItem(position)
+                 edt_txt_module.setText(value)
+                 if (position == 0) {
+                     strModule = "Member Loan"
+                     strSubModule = "TLML"
+                     edt_txt_accType.text=null
+                 }
+                 if (position == 1) {
+                     strModule = "Cash Credit Loan"
+                     strSubModule = "TLOD"
+                     edt_txt_accType.text=null
+                 }
+                 if (position == 2) {
+                     strModule = "Group Deposit Scheme"
+                     strSubModule = "ODGD"
+                     edt_txt_accType.text=null
+                 }
+                 alertDialog.dismiss()
+             })
+             alertDialog.show()
+         } catch (e: Exception) {
+             e.printStackTrace()
+         }
+     }*/
 
 
     private fun setData(subModule: String) {
@@ -406,21 +405,21 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
 
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val sharedPref: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -436,7 +435,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -465,9 +464,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (k in 0 until accountjarray!!.length()) {
                                                 val jsonObject = accountjarray!!.getJSONObject(k)
                                                 edt_txt_accType.setText(jsonObject.getString("TypeName"))
-                                                    strAccounttype = jsonObject.getString("TypeName")
-                                                    strTypecode = jsonObject.getString("TypeCode")
-                                                                                              }
+                                                strAccounttype = jsonObject.getString("TypeName")
+                                                strTypecode = jsonObject.getString("TypeCode")
+                                            }
                                         }else{
                                             edt_txt_accType.setOnClickListener(this@FilterActivity)
                                         }
@@ -482,9 +481,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (k in 0 until areajarray!!.length()) {
                                                 val jsonObject = areajarray!!.getJSONObject(k)
                                                 edt_txt_area.setText(jsonObject.getString("AreaName"))
-                                                    strAreaName = jsonObject.getString("AreaName")
-                                                    strArea = jsonObject.getString("ID_Area")
-                                              }
+                                                strAreaName = jsonObject.getString("AreaName")
+                                                strArea = jsonObject.getString("ID_Area")
+                                            }
                                         }else{
 
                                             edt_txt_area.setOnClickListener(this@FilterActivity)
@@ -496,28 +495,28 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-                                        })
+                                                dologoutchanges()
+                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                   /* val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)*/
+                                    /* val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
+                                         .setCancelable(false)
+                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                 dialog, id -> dialog.dismiss()
+                                         })
+                                     val alert = dialogBuilder.create()
+                                     alert.show()
+                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                     pbutton.setTextColor(Color.RED)*/
                                     edt_txt_accType.setOnClickListener(this@FilterActivity)
                                     edt_txt_area.setOnClickListener(this@FilterActivity)
                                 }
@@ -530,7 +529,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -540,7 +539,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -564,21 +563,21 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val sharedPref: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -601,7 +600,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -630,9 +629,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (k in 0 until modulejarray!!.length()) {
                                                 val jsonObject = modulejarray!!.getJSONObject(k)
                                                 edt_txt_module.setText(jsonObject.getString("Name"))
-                                                    strModule = jsonObject.getString("Name")
-                                                    strSubModule = jsonObject.getString("SubModule")
-                                                    setData( jsonObject.getString("SubModule"))
+                                                strModule = jsonObject.getString("Name")
+                                                strSubModule = jsonObject.getString("SubModule")
+                                                setData( jsonObject.getString("SubModule"))
 
                                             }
                                         }else{
@@ -647,12 +646,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-                                        })
+                                                dologoutchanges()
+                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -681,7 +680,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -691,7 +690,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -707,12 +706,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this@FilterActivity)
             val inflater1 =
-                this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchmodule_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
-          /*  val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Choose Area")*/
+            /*  val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+              tv_popuptitle.setText("Choose Area")*/
             builder.setView(layout)
             val alertDialog = builder.create()
             getMdulesList(alertDialog,modulejarray)
@@ -730,16 +729,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val jsonObject = jarray!!.getJSONObject(k)
 
             searchNamesArrayList2.add(
-                ModuleModel(
-                    jsonObject.getString("SubModule"),
-                    jsonObject.getString("Name")
-                )
+                    ModuleModel(
+                            jsonObject.getString("SubModule"),
+                            jsonObject.getString("Name")
+                    )
             )
             array_sort2.add(
-                ModuleModel(
-                    jsonObject.getString("SubModule"),
-                    jsonObject.getString("Name")
-                )
+                    ModuleModel(
+                            jsonObject.getString("SubModule"),
+                            jsonObject.getString("Name")
+                    )
             )
         }
         sadapter2 = ModuleListAdapter(this@FilterActivity, array_sort2)
@@ -760,7 +759,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this@FilterActivity)
             val inflater1 =
-                this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searcharea_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -787,21 +786,21 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val sharedPref: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -818,7 +817,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -840,23 +839,23 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     }
                                     else {
                                         val jarray = jobj.getJSONArray("AreaDetailsList")
-                                      //  array_sort = java.util.ArrayList<AreaModel>()
+                                        //  array_sort = java.util.ArrayList<AreaModel>()
                                         array_sort = ArrayList<AreaModel>()
                                         searchNamesArrayList = ArrayList<AreaModel>()
                                         for (k in 0 until jarray.length()) {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList.add(
-                                                AreaModel(
-                                                    jsonObject.getString("ID_Area"),
-                                                    jsonObject.getString("AreaName")
-                                                )
+                                                    AreaModel(
+                                                            jsonObject.getString("ID_Area"),
+                                                            jsonObject.getString("AreaName")
+                                                    )
                                             )
                                             array_sort.add(
-                                                AreaModel(
-                                                    jsonObject.getString("ID_Area"),
-                                                    jsonObject.getString("AreaName")
-                                                )
+                                                    AreaModel(
+                                                            jsonObject.getString("ID_Area"),
+                                                            jsonObject.getString("AreaName")
+                                                    )
                                             )
                                         }
                                         sadapter = AreaListAdapter(this@FilterActivity, array_sort)
@@ -887,7 +886,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (i in searchNamesArrayList.indices) {
                                                 if (textlength <= searchNamesArrayList[i].areaName!!.length) {
                                                     if (searchNamesArrayList[i].areaName!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                     ) {
                                                         array_sort.add(searchNamesArrayList[i])
                                                     }
@@ -902,12 +901,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-                                        })
+                                                dologoutchanges()
+                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -916,10 +915,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                        })
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -944,7 +943,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -954,7 +953,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -971,7 +970,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this@FilterActivity)
             val inflater1 =
-                this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.accounttype_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -998,18 +997,18 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
@@ -1031,7 +1030,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -1056,16 +1055,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList1.add(
-                                                AccounttypeModel(
-                                                    jsonObject.getString("Id_account"),
-                                                    jsonObject.getString("TypeName")
-                                                )
+                                                    AccounttypeModel(
+                                                            jsonObject.getString("Id_account"),
+                                                            jsonObject.getString("TypeName")
+                                                    )
                                             )
                                             array_sort1.add(
-                                                AccounttypeModel(
-                                                    jsonObject.getString("Id_account"),
-                                                    jsonObject.getString("TypeName")
-                                                )
+                                                    AccounttypeModel(
+                                                            jsonObject.getString("Id_account"),
+                                                            jsonObject.getString("TypeName")
+                                                    )
                                             )
                                         }
                                         sadapter1 = AccounttypeListAdapter(this@FilterActivity, array_sort1)
@@ -1095,7 +1094,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (i in searchNamesArrayList1.indices) {
                                                 if (textlength <= searchNamesArrayList1[i].TypeName!!.length) {
                                                     if (searchNamesArrayList1[i].TypeName!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                     ) {
                                                         array_sort1.add(searchNamesArrayList1[i])
                                                     }
@@ -1110,12 +1109,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-                                        })
+                                                dologoutchanges()
+                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1124,10 +1123,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                        })
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1141,7 +1140,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1151,7 +1150,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -1203,18 +1202,18 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     }
 
     @Throws(
-        CertificateException::class,
-        KeyStoreException::class,
-        IOException::class,
-        NoSuchAlgorithmException::class,
-        KeyManagementException::class
+            CertificateException::class,
+            KeyStoreException::class,
+            IOException::class,
+            NoSuchAlgorithmException::class,
+            KeyManagementException::class
     )
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
         //  InputStream caInput = getResources().openRawResource(Common.getCertificateAssetName());
         // File path: app\src\main\res\raw\your_cert.cer
         val caInput =
-            applicationContext.assets.open(Config.CERT_NAME)
+                applicationContext.assets.open(Config.CERT_NAME)
         val ca = cf.generateCertificate(caInput)
         caInput.close()
         val keyStore = KeyStore.getInstance("BKS")
@@ -1267,16 +1266,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
         Log.e(TAG,"Userpref   "+Userpref.getString("UserType",null))
         if (Userpref.getString("UserType",null) != null &&
-            !Userpref.getString( "UserType",null )!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "1" ) {
+                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "1" ) {
             admin_info_detail.visibility=View.VISIBLE
             strAdminMode ="ADMIN"
             edt_txt_cheked.setText(""+strAdminMode)
             headerData()
         }
         else if (Userpref.getString("UserType",null) != null &&
-            !Userpref.getString( "UserType",null )!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "2" ) {
+                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "2" ) {
             admin_info_detail.visibility=View.VISIBLE
             strAdminMode ="MANAGER"
             edt_txt_cheked.setText(""+strAdminMode)
@@ -1331,80 +1330,80 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                 Log.e(TAG,"MEMBER_NOS  "+strMemberNo)
 
-               if(!strModule!!.isEmpty()) {
-                   if (!edt_txt_mobile.text.toString().isEmpty()) {
-                       if (edt_txt_mobile!!.text.toString().isEmpty()) {
-                           edt_txt_mobile.setError("Please Enter Mobile Number")
-                       }
-                       else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
-                           edt_txt_mobile.setError("Please Enter Valid Mobile Number")
-                       }
-                       else {
+                if(!strModule!!.isEmpty()) {
+                    if (!edt_txt_mobile.text.toString().isEmpty()) {
+                        if (edt_txt_mobile!!.text.toString().isEmpty()) {
+                            edt_txt_mobile.setError("Please Enter Mobile Number")
+                        }
+                        else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
+                            edt_txt_mobile.setError("Please Enter Valid Mobile Number")
+                        }
+                        else {
 
-                           intent = Intent(applicationContext, LoanListingActivity::class.java)
-                           intent.putExtra("strUserId", strUserId)
-                           intent.putExtra("strUserName", strUserName)
-                           intent.putExtra("module", strModule)
-                           intent.putExtra("strSubModule", strSubModule)
-                           intent.putExtra("accountType", strAccounttype)
-                           intent.putExtra("TypeCode", strTypecode)
-                           intent.putExtra("area", strAreaName)
-                           intent.putExtra("areacode", strArea)
-                           intent.putExtra("mobile_number", edt_txt_mobile.text.toString())
-                           intent.putExtra("pending_installment", edt_txt_pending.text.toString())
-                           intent.putExtra("callstatus", strCallStatus)
-                           intent.putExtra("last_call", edt_txt_last_call.text.toString())
-                           intent.putExtra("AccountStatus", strPendingInst)
-                           intent.putExtra("AccountRiskType", strRisktype)
-                           intent.putExtra("sitevisit", strSiteVisit)
-                           intent.putExtra("strSiteVisitname", strSiteVisitname)
-                           intent.putExtra("strCallStatusname", strCallStatusname)
-                           intent.putExtra("strRiskname", strRiskname)
-                           intent.putExtra("strPendingInstname", strPendingInstname)
-                           intent.putExtra("PendingInstcriteria", PendingInstcriteria)
-                           intent.putExtra("MemberNumber",strMemberNo)
-                           intent.putExtra("CustomerName",etxt_custname.text.toString())
-                           startActivity(intent)
-                          // resetAll()
-                       }
-                   }
-                   else {
-                       intent = Intent(applicationContext, LoanListingActivity::class.java)
-                       intent.putExtra("strUserId", strUserId)
-                       intent.putExtra("strUserName", strUserName)
-                       intent.putExtra("module", strModule)
-                       intent.putExtra("strSubModule", strSubModule)
-                       intent.putExtra("accountType", strAccounttype)
-                       intent.putExtra("TypeCode", strTypecode)
-                       intent.putExtra("area", strAreaName)
-                       intent.putExtra("areacode", strArea)
-                       intent.putExtra("mobile_number", edt_txt_mobile.text.toString())
-                       intent.putExtra("pending_installment",edt_txt_pending.text.toString())
-                       intent.putExtra("callstatus", strCallStatus)
-                       intent.putExtra("last_call", edt_txt_last_call.text.toString())
-                       intent.putExtra("AccountStatus", strPendingInst)
-                       intent.putExtra("AccountRiskType", strRisktype)
-                       intent.putExtra("sitevisit", strSiteVisit)
-                       intent.putExtra("strSiteVisitname", strSiteVisitname)
-                       intent.putExtra("strCallStatusname", strCallStatusname)
-                       intent.putExtra("strRiskname", strRiskname)
-                       intent.putExtra("strPendingInstname", strPendingInstname)
-                       intent.putExtra("PendingInstcriteria", PendingInstcriteria)
-                       intent.putExtra("MemberNumber",strMemberNo )
-                       startActivity(intent)
-                      // resetAll()
-                   }
-               }else{
-                   val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
-                   dialogBuilder.setMessage("Please Select Module.")
-                       .setCancelable(false)
-                       .setPositiveButton("OK", DialogInterface.OnClickListener {
-                               dialog, id -> dialog.dismiss()
-                       })
-                   val alert = dialogBuilder.create()
-                   alert.show()
-                   val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                   pbutton.setTextColor(Color.RED)}
+                            intent = Intent(applicationContext, LoanListingActivity::class.java)
+                            intent.putExtra("strUserId", strUserId)
+                            intent.putExtra("strUserName", strUserName)
+                            intent.putExtra("module", strModule)
+                            intent.putExtra("strSubModule", strSubModule)
+                            intent.putExtra("accountType", strAccounttype)
+                            intent.putExtra("TypeCode", strTypecode)
+                            intent.putExtra("area", strAreaName)
+                            intent.putExtra("areacode", strArea)
+                            intent.putExtra("mobile_number", edt_txt_mobile.text.toString())
+                            intent.putExtra("pending_installment", edt_txt_pending.text.toString())
+                            intent.putExtra("callstatus", strCallStatus)
+                            intent.putExtra("last_call", edt_txt_last_call.text.toString())
+                            intent.putExtra("AccountStatus", strPendingInst)
+                            intent.putExtra("AccountRiskType", strRisktype)
+                            intent.putExtra("sitevisit", strSiteVisit)
+                            intent.putExtra("strSiteVisitname", strSiteVisitname)
+                            intent.putExtra("strCallStatusname", strCallStatusname)
+                            intent.putExtra("strRiskname", strRiskname)
+                            intent.putExtra("strPendingInstname", strPendingInstname)
+                            intent.putExtra("PendingInstcriteria", PendingInstcriteria)
+                            intent.putExtra("MemberNumber",strMemberNo)
+                            intent.putExtra("CustomerName",etxt_custname.text.toString())
+                            startActivity(intent)
+                            // resetAll()
+                        }
+                    }
+                    else {
+                        intent = Intent(applicationContext, LoanListingActivity::class.java)
+                        intent.putExtra("strUserId", strUserId)
+                        intent.putExtra("strUserName", strUserName)
+                        intent.putExtra("module", strModule)
+                        intent.putExtra("strSubModule", strSubModule)
+                        intent.putExtra("accountType", strAccounttype)
+                        intent.putExtra("TypeCode", strTypecode)
+                        intent.putExtra("area", strAreaName)
+                        intent.putExtra("areacode", strArea)
+                        intent.putExtra("mobile_number", edt_txt_mobile.text.toString())
+                        intent.putExtra("pending_installment",edt_txt_pending.text.toString())
+                        intent.putExtra("callstatus", strCallStatus)
+                        intent.putExtra("last_call", edt_txt_last_call.text.toString())
+                        intent.putExtra("AccountStatus", strPendingInst)
+                        intent.putExtra("AccountRiskType", strRisktype)
+                        intent.putExtra("sitevisit", strSiteVisit)
+                        intent.putExtra("strSiteVisitname", strSiteVisitname)
+                        intent.putExtra("strCallStatusname", strCallStatusname)
+                        intent.putExtra("strRiskname", strRiskname)
+                        intent.putExtra("strPendingInstname", strPendingInstname)
+                        intent.putExtra("PendingInstcriteria", PendingInstcriteria)
+                        intent.putExtra("MemberNumber",strMemberNo )
+                        startActivity(intent)
+                        // resetAll()
+                    }
+                }else{
+                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please Select Module.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id -> dialog.dismiss()
+                            })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)}
             }
 
             R.id.edt_txt_branch->{
@@ -1454,9 +1453,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             R.id.edt_txt_module->{
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
 
-              /*  if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
-                    getModule()
-                }*/
+                /*  if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
+                      getModule()
+                  }*/
                 if (strAdminMode!!.isEmpty()){
                     getModule()
                 }else{
@@ -1501,10 +1500,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 else{
                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
-                        .setCancelable(false)
-                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
                                 dialog, id -> dialog.dismiss()
-                        })
+                            })
                     val alert = dialogBuilder.create()
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1514,7 +1513,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
 
             R.id.edt_txt_pendingInstallment->{
-               getPendingInstallment()
+                getPendingInstallment()
             }
             R.id.llReset->{
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
@@ -1544,8 +1543,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.memberNoCode)
             val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
+                    this,
+                    R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -1581,7 +1580,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 =
-                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
             list_view3 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -1589,7 +1588,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
             builder.setView(layout)
-          //  etxtsearch!!.visibility=View.GONE
+            //  etxtsearch!!.visibility=View.GONE
             llsearchs!!.visibility=View.GONE
             val alertDialog = builder.create()
             getBranchList(alertDialog)
@@ -1614,18 +1613,18 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 try{
 
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
@@ -1648,7 +1647,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -1677,16 +1676,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         val jsonObject = jarray.getJSONObject(k)
 
                                         searchNamesArrayList3.add(
-                                            BranchtypeModel(
-                                                jsonObject.getString("BranchCode"),
-                                                jsonObject.getString("BranchName")
-                                            )
+                                                BranchtypeModel(
+                                                        jsonObject.getString("BranchCode"),
+                                                        jsonObject.getString("BranchName")
+                                                )
                                         )
                                         array_sort3.add(
-                                            BranchtypeModel(
-                                                jsonObject.getString("BranchCode"),
-                                                jsonObject.getString("BranchName")
-                                            )
+                                                BranchtypeModel(
+                                                        jsonObject.getString("BranchCode"),
+                                                        jsonObject.getString("BranchName")
+                                                )
                                         )
                                     }
 
@@ -1723,7 +1722,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         for (i in searchNamesArrayList3.indices) {
                                             if (textlength <= searchNamesArrayList3[i].BranchName!!.length) {
                                                 if (searchNamesArrayList3[i].BranchName!!.toLowerCase().trim().contains(
-                                                        etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                                etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                 ) {
                                                     array_sort3.add(searchNamesArrayList3[i])
                                                 }
@@ -1741,12 +1740,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 progressDialog!!.dismiss()
                                 val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                    .setCancelable(false)
-                                    .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
                                             dialog, id -> dialog.dismiss()
-                                        dologoutchanges()
-                                        startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-                                    })
+                                            dologoutchanges()
+                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                        })
                                 val alert = dialogBuilder.create()
                                 alert.show()
                                 val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1755,10 +1754,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             else {
                                 val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                    .setCancelable(false)
-                                    .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
                                             dialog, id -> dialog.dismiss()
-                                    })
+                                        })
                                 val alert = dialogBuilder.create()
                                 alert.show()
                                 val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1768,7 +1767,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1778,7 +1777,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -1795,7 +1794,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         try {
             val builder = AlertDialog.Builder(this@FilterActivity)
             val inflater1 =
-                this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchuser_popup, null)
             list_view4 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -1824,21 +1823,21 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
                     val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
+                            .setLenient()
+                            .create()
                     val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
-                        .addConverterFactory(ScalarsConverterFactory.create())
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
 
                     val sharedPref: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val usertypesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF16, 0)
@@ -1862,7 +1861,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
@@ -1892,16 +1891,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList4.add(
-                                                UserModel(
-                                                    jsonObject.getString("User_ID"),
-                                                    jsonObject.getString("UserName")
-                                                )
+                                                    UserModel(
+                                                            jsonObject.getString("User_ID"),
+                                                            jsonObject.getString("UserName")
+                                                    )
                                             )
                                             array_sort4.add(
-                                                UserModel(
-                                                    jsonObject.getString("User_ID"),
-                                                    jsonObject.getString("UserName")
-                                                )
+                                                    UserModel(
+                                                            jsonObject.getString("User_ID"),
+                                                            jsonObject.getString("UserName")
+                                                    )
                                             )
                                         }
                                         sadapter4 = UserListAdapter(this@FilterActivity, array_sort4)
@@ -1953,7 +1952,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             for (i in searchNamesArrayList.indices) {
                                                 if (textlength <= searchNamesArrayList4[i].UserName!!.length) {
                                                     if (searchNamesArrayList4[i].UserName!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                     ) {
                                                         array_sort4.add(searchNamesArrayList4[i])
                                                     }
@@ -1968,7 +1967,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                        ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
 //                                    progressDialog!!.dismiss()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -1988,7 +1987,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                        ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -2011,7 +2010,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -2021,7 +2020,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -2036,14 +2035,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     private fun setValues() {
 
-         val CustomerName = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
-         CustomerName.getString("CustomerName", null)
+        val CustomerName = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
+        CustomerName.getString("CustomerName", null)
 
-         val TypeCode = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
-         val TypeName = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
-         val ID_Area = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
-         val AreaName = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
-         val SubModule = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
+        val TypeCode = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
+        val TypeName = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
+        val ID_Area = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
+        val AreaName = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
+        val SubModule = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
 
 
         strAccounttype= TypeName.getString("TypeName", null)
@@ -2101,7 +2100,6 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strModule=""
             strSubModule=""
             strSubModule=""
-
         }
         if(applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
             edt_txt_area.text=null
@@ -2122,7 +2120,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strSubModule=""
         }
 
-     //   Log.e(TAG,""+accountjarray!!.length()+"  "+areajarray!!.length())
+        //   Log.e(TAG,""+accountjarray!!.length()+"  "+areajarray!!.length())
 
 
 //        if(accountjarray!!.length()!=1) {
@@ -2241,5 +2239,4 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         dbHelper.deleteArchSiteVisitData()
     }
 }
-
 

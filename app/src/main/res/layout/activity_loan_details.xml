@@ -374,18 +374,19 @@
                                 android:layout_width="1dp"
                                 android:layout_height="match_parent"
                                 android:background="@color/colorWhite"/>
+
                             <TextView
                                 android:id="@+id/btn_due_info"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:layout_gravity="center"
                                 android:layout_margin="1dp"
                                 android:layout_weight="1"
+                                android:gravity="center"
+                                android:padding="5dp"
                                 android:text="Over Due Info"
                                 android:textColor="@color/colorWhite"
-                                android:textStyle="bold"
-                                android:padding="5dp"
-                                android:layout_gravity="center"
-                                android:gravity="center"/>
+                                android:textStyle="bold" />
 
                             <View
                                 android:layout_width="1dp"

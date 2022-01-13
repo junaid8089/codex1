@@ -92,7 +92,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         val rootView = inflater.inflate(R.layout.fragment_consolated_report, container, false)
         setRegViews(rootView)
 
-       // hideAdminMode()
+     //   hideAdminMode()
         return rootView
     }
     private fun hideAdminMode() {
@@ -882,9 +882,10 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         edt_txt_assignedto!!.setText(""+strdata)
 
         Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
-        //getModuleList()
+     //   getModuleList()
 
     }
+
 
 
 }
