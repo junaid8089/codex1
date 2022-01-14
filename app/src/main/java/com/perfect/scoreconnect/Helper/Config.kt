@@ -8,12 +8,8 @@ import java.text.DecimalFormat
 
 object Config {
 
-//    val CERT_NAME = "CLIENT-DEMO.crt"  //QA
-//    val BASE_URL = "http://localhost:49607/api/"  //QA
 
-  /*val CERT_NAME = "client-demo.pem"  //QA
-    val BASE_URL = "https://202.21.32.35:14001/ScoreConnectAPI/api/"*/  //QAdddwwwufffffr rr6**/
-//
+
 //    // DEMO
     val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
@@ -49,10 +45,12 @@ object Config {
 */
 
 
-    //mannarkad
-  /*  val CERT_NAME = "mannrkad_new.pem"  //live
-    val BASE_URL = "https://52.172.13.11:14090/ScoreConnectAPI/api/"  //live
-*/
+    //Kuruvattoor
+//    val CERT_NAME = "kuruvattoo.pem"  //live
+//    val BASE_URL = "https://103.78.221.136:14090/ScoreConnectAPI/api/"  //live
+//    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
+//    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
+
     //Meppayur Co-operative Town Bank Ltd
 
     // 07.12.2020 L

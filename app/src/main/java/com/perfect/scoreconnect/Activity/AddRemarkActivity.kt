@@ -16,6 +16,8 @@ import android.os.Bundle
 import android.provider.CallLog
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -28,6 +30,7 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.actionsummaryreport_list.*
 import kotlinx.android.synthetic.main.activity_add_remark.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -96,6 +99,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var result:Boolean? = null
     var jsnarray  = JSONArray()
 
+    var SaveNote : String = "false"
+    var RemarksType : String = "2"
+    var RemarksMode : String = "1"
+
+    lateinit var AgentNoteArrayList : JSONArray
+    lateinit var CustomerNoteArrayList : JSONArray
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -137,7 +146,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         ReqTypeMode     = intent.getStringExtra("ReqTypeMode")
         CallType     = intent.getStringExtra("CallType")
         // getCallHystory()
-
+        cBoxeng.isChecked = true
         setcallInfoPref()
 
         if(request==true){
@@ -163,7 +172,38 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
         setRegViews()
         //getVoiceNOte(readBytesFromFile(AudioFile))
+
+        tv_agentnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {}
+
+            override fun beforeTextChanged(s: CharSequence, start: Int,
+                                           count: Int, after: Int) {
+               // cBoxAbove.isChecked = false
+            }
+
+            override fun onTextChanged(s: CharSequence, start: Int,
+                                       before: Int, count: Int) {
+            }
+        })
+
+        getAgentNoteHistory()
+//
+//        tv_custnote.addTextChangedListener(object : TextWatcher {
+//
+//            override fun afterTextChanged(s: Editable) {}
+//
+//            override fun beforeTextChanged(s: CharSequence, start: Int,
+//                                           count: Int, after: Int) {
+//                cBoxAbove.isChecked = false
+//            }
+//
+//            override fun onTextChanged(s: CharSequence, start: Int,
+//                                       before: Int, count: Int) {
+//            }
+//        })
     }
+
 
     override fun onClick(v: View?) {
         when (v?.id) {
@@ -221,6 +261,48 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             R.id.tv_time -> {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getTime(tv_time,this)
+            }
+
+            R.id.cBoxeng -> {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                cBoxmal.isChecked = false
+                RemarksType = "2"
+            }
+
+            R.id.cBoxmal -> {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                cBoxeng.isChecked = false
+                RemarksType = "1"
+            }
+
+            R.id.cBoxAbove -> {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                val txt = tv_agentnote.text.toString()
+                if (cBoxAbove.isChecked){
+                    tv_custnote.isEnabled =true
+                    if (txt.equals("")){
+                        cBoxAbove.isChecked = false
+                    }else{
+                        tv_custnote.setText(txt)
+                        tv_custnote.isEnabled =false
+                        RemarksMode = "0"
+                    }
+                }else{
+                    tv_custnote.setText("")
+                    tv_custnote.isEnabled =true
+                    RemarksMode = "1"
+                }
+
+
+            }
+            R.id.cBoxSave -> {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                if (cBoxSave.isChecked){
+                    SaveNote = "true"
+                }else{
+                    SaveNote = "false"
+                }
+
             }
         }
     }
@@ -638,6 +720,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         chkAcknowledgement.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
         tv_custdate.setOnClickListener(this)
+        cBoxeng.setOnClickListener(this)
+        cBoxmal.setOnClickListener(this)
+        cBoxSave.setOnClickListener(this)
+        cBoxAbove.setOnClickListener(this)
         tv_date.keyListener=null
         tv_time.keyListener=null
         tv_callStatus.keyListener=null
@@ -836,6 +922,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
                         requestObject1.put("CallType", CallType)
+                        requestObject1.put("SaveNote", SaveNote)
+                        requestObject1.put("RemarksType", RemarksType)
+                        requestObject1.put("RemarksMode", RemarksMode)
 
                         Log.e(TAG,"requestObject1 792   "+requestObject1)
 
@@ -1180,6 +1269,96 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         pCallInfo.putString("callInfod", "")
         pCallInfo.commit()
     }
+
+
+    private fun getAgentNoteHistory() {
+        when(ConnectivityUtils.isConnected(this!!)) {
+            true -> {
+                try {
+                    progressDialog = ProgressDialog(this@AddRemarkActivity, R.style.Progress)
+                    progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                    progressDialog!!.setCancelable(false)
+                    progressDialog!!.setIndeterminate(true)
+                    progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                    progressDialog!!.show()
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val sharedPrefadmin: SharedPreferences = getSharedPreferences(Config.SHARED_PREF20, 0)
+                        val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+                        val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+
+                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", "24")
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1   1308 "+requestObject1)
+
+                    }
+                    catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call  = apiService.getAgentNoteHistoryDetails(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+
+                            Log.e(TAG,"onResponse   333 "+response.body())
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
+
+                                    Log.e(TAG,"jObject1  13281   "+jobjt)
+                                    AgentNoteArrayList =
+                                        jobjt.getJSONArray("AgentNoteHistoryDetail")
+                                    Log.e(TAG,"AgentNoteArrayList  13282   "+AgentNoteArrayList)
+                                    CustomerNoteArrayList =
+                                        jobjt.getJSONArray("CustomerNoteHistoryDetails")
+                                    Log.e(TAG,"CustomerNoteArrayList  13283   "+CustomerNoteArrayList)
+
+                                }
+
+
+
+                            }
+                            catch (e: Exception) {
+                                e.printStackTrace()
+                                progressDialog!!.dismiss()}
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {progressDialog!!.dismiss()}
+                    })
+                }
+                catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                }
+            }
+            false -> {
+                progressDialog!!.dismiss()
+            }
+        }
+    }
+
 }
 
 

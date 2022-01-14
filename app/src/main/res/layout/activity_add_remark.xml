@@ -213,6 +213,33 @@
                                 android:textColorHint="@color/colorPrimaryDark" />
                         </android.support.design.widget.TextInputLayout>
 
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp">
+
+                            <CheckBox
+                                android:id="@+id/cBoxeng"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="English"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <CheckBox
+                                android:id="@+id/cBoxmal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="25dp"
+                                android:text="മലയാളം"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/checkBox" />
+
+                        </LinearLayout>
+
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
                             android:layout_weight="1"
@@ -252,6 +279,33 @@
                                 android:padding="10dp"
                                 android:textColorHint="@color/colorPrimaryDark" />
                         </android.support.design.widget.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp">
+
+                            <CheckBox
+                                android:id="@+id/cBoxAbove"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Master"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <CheckBox
+                                android:id="@+id/cBoxSave"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="25dp"
+                                android:text="Save Note"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/checkBox" />
+
+                        </LinearLayout>
 
 
                         <android.support.design.widget.TextInputLayout
@@ -437,16 +491,17 @@
 
             </LinearLayout>
         </ScrollView>
+
         <Button
+            android:id="@+id/btnSubmit"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:text="SUBMIT"
-            android:textStyle="bold"
-            android:id="@+id/btnSubmit"
             android:layout_alignParentBottom="true"
-            android:background="@color/colorPrimaryDark"
-            android:textColor="@color/colorWhite"
             android:layout_gravity="center"
-            android:gravity="center"/>
+            android:background="@color/colorPrimaryDark"
+            android:gravity="center"
+            android:text="SUBMIT"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold" />
     </RelativeLayout>
 </LinearLayout>
