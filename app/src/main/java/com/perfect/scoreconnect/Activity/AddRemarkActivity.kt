@@ -225,6 +225,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             R.id.btnSubmit ->{
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 checkValidation()
+
             }
             R.id.chkVisit->{
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
@@ -292,6 +293,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     tv_custnote.isEnabled =true
                     RemarksMode = "1"
                 }
+
 
 
             }
@@ -1329,6 +1331,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
 
                                     Log.e(TAG,"jObject1  13281   "+jobjt)
+
                                     AgentNoteArrayList =
                                         jobjt.getJSONArray("AgentNoteHistoryDetail")
                                     Log.e(TAG,"AgentNoteArrayList  13282   "+AgentNoteArrayList)
