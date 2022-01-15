@@ -239,26 +239,42 @@
                                 app:layout_constraintTop_toBottomOf="@+id/checkBox" />
 
                         </LinearLayout>
+<LinearLayout
+    android:layout_weight="1"
+    android:layout_marginTop="10dp"
+    android:layout_marginLeft="20dp"
+    android:layout_marginRight="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/custom_edt_txt_account_border_black"
+    android:orientation="horizontal">
+    <android.support.design.widget.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight=".5"
+        android:layout_margin="4dp"
+        android:background="@color/colorWhite">
 
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_weight="1"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginLeft="20dp"
-                            android:layout_marginRight="20dp"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+        <android.support.design.widget.TextInputEditText
+            android:id="@+id/tv_agentnote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Agent Note *"
+            android:inputType="textPersonName"
+            android:padding="10dp"
+            android:textColorHint="@color/colorPrimaryDark" />
+    </android.support.design.widget.TextInputLayout>
+<ImageView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:src="@drawable/arrowright"
+    android:background="@drawable/custom_edt_txt_account_border"
+    android:layout_gravity="center"
+    android:layout_margin="4dp"
+    android:layout_weight="3"/>
 
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/tv_agentnote"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:hint="Agent Note *"
-                                android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
+
+</LinearLayout>
 
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
