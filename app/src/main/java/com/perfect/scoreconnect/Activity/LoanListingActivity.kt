@@ -1038,7 +1038,15 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
-                        requestObject1.put("DueDate", strduedate)
+                        if(strduedate.equals(""))
+                        {
+                            requestObject1.put("DueDate", "")
+                        }
+                        else
+                        {
+                            requestObject1.put("DueDate", strduedate)
+                        }
+
 
                         requestObject1.put("Mode", strMode)
                         requestObject1.put("criteria", strCriteria)
