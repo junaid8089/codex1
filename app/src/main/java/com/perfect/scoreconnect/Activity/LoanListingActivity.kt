@@ -94,6 +94,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var strUserId:String?=""
     private var strUserName:String?=""
     private var strMemberNo:String?=""
+    private var strduedate:String?=""
     private var etxt_custname:EditText?=null
     private var imSort: ImageView?=null
 
@@ -188,7 +189,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         if (getIntent().hasExtra("CustomerName")) {
             strCustname = intent.getStringExtra("CustomerName")
         }
-
+        if (getIntent().hasExtra("DueDate")) {
+            strduedate = intent.getStringExtra("DueDate")
+        }
 
         Log.e(TAG, "CUST_NAME  168  " + strCustname)
 
@@ -1035,7 +1038,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
+                        requestObject1.put("DueDate", strduedate)
+
                         requestObject1.put("Mode", strMode)
+                        requestObject1.put("criteria", strCriteria)
                         requestObject1.put("criteria", strCriteria)
 
                         Log.e(TAG, "requestObject1  739 " + requestObject1)

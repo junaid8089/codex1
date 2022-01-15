@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Activity
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.app.DatePickerDialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -10,6 +11,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.design.widget.TextInputEditText
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.text.Editable
@@ -17,6 +19,7 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.OnTouchListener
 import android.view.WindowManager
 import android.widget.*
 import com.google.gson.GsonBuilder
@@ -44,7 +47,9 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.util.*
 import javax.net.ssl.*
+import kotlin.collections.ArrayList
 
 
 class FilterActivity : AppCompatActivity() , View.OnClickListener {
@@ -72,12 +77,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private var strPendingInstname:String?=""
     private var PendingInstcriteria:String?=">="
     private var strAssigniname:String?=">="
-
+    private var mYear:Int = 0
+    private var mMonth: Int = 0
+    private var mDay: Int = 0
     private var list_view: ListView?=null
     private var array_sort =ArrayList<AreaModel>()
     private var searchNamesArrayList = ArrayList<AreaModel>()
     private var sadapter: AreaListAdapter? = null
-
+    var date:String=""
     private var array_sort1 =ArrayList<AccounttypeModel>()
     private var searchNamesArrayList1 = ArrayList<AccounttypeModel>()
     private var sadapter1: AccounttypeListAdapter? = null
@@ -88,6 +95,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     private var textlength = 0
     private var etxtsearch:EditText? =null
+
+
     private var llsearchs:LinearLayout? =null
     private var  spinner:Spinner? =null
 
@@ -124,7 +133,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_filter)
         //  setValues()
         try {
@@ -132,11 +141,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //            Log.e(TAG,"hideAdminMode 115")
 //            Toast.makeText(applicationContext,"Start ",Toast.LENGTH_LONG).show()
             hideAdminMode()
-
+            etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
+                dateSelector()
+                false
+            })
 //            headerData()
 //            getModuleList()
 
-            Log.e("HHHHHH","BASE_URL   "+Config.BASE_URL)
+            Log.e("HHHHHH", "BASE_URL   " + Config.BASE_URL)
             val PendingInstalment = arrayListOf<String>()
             PendingInstalment.add(">=")
             PendingInstalment.add("<=")
@@ -202,18 +214,18 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_pendingInstallment.setText(value)
                 if (position == 0) {
                     strPendingInst = "0"
-                    strPendingInstname="All"
-                    llOverdue.visibility=View.GONE
+                    strPendingInstname = "All"
+                    llOverdue.visibility = View.GONE
                 }
                 if (position == 1) {
                     strPendingInst = "2"
-                    strPendingInstname="Full OD"
-                    llOverdue.visibility=View.GONE
+                    strPendingInstname = "Full OD"
+                    llOverdue.visibility = View.GONE
                 }
                 if (position == 2) {
                     strPendingInst = "1"
-                    strPendingInstname="Installment OD"
-                    llOverdue.visibility=View.VISIBLE
+                    strPendingInstname = "Installment OD"
+                    llOverdue.visibility = View.VISIBLE
                 }
                 alertDialog.dismiss()
             })
@@ -244,19 +256,19 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_callstatus.setText(value)
                 if (position == 0) {
                     strCallStatus = "0"
-                    strCallStatusname="All"
+                    strCallStatusname = "All"
                 }
                 if (position == 1) {
                     strCallStatus = "1"
-                    strCallStatusname="Attended"
+                    strCallStatusname = "Attended"
                 }
                 if (position == 2) {
                     strCallStatus = "2"
-                    strCallStatusname="Not connected"
+                    strCallStatusname = "Not connected"
                 }
                 if (position == 3) {
                     strCallStatus = "3"
-                    strCallStatusname="Not Attended"
+                    strCallStatusname = "Not Attended"
                 }
                 alertDialog.dismiss()
             })
@@ -287,15 +299,15 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_sitevisit.setText(value)
                 if (position == 0) {
                     strSiteVisit = "0"
-                    strSiteVisitname="All"
+                    strSiteVisitname = "All"
                 }
                 if (position == 1) {
                     strSiteVisit = "2"
-                    strSiteVisitname="Need Site Visit"
+                    strSiteVisitname = "Need Site Visit"
                 }
                 if (position == 2) {
                     strSiteVisit = "3"
-                    strSiteVisitname="Site Visited"
+                    strSiteVisitname = "Site Visited"
                 }
                 alertDialog.dismiss()
             })
@@ -326,19 +338,19 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_risktype.setText(value)
                 if (position == 0) {
                     strRisktype = "0"
-                    strRiskname="All"
+                    strRiskname = "All"
                 }
                 if (position == 1) {
                     strRisktype = "1"
-                    strRiskname="High"
+                    strRiskname = "High"
                 }
                 if (position == 2) {
                     strRisktype = "2"
-                    strRiskname="Medium"
+                    strRiskname = "Medium"
                 }
                 if (position == 3) {
                     strRisktype = "3"
-                    strRiskname="Low"
+                    strRiskname = "Low"
                 }
                 alertDialog.dismiss()
             })
@@ -401,7 +413,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
 
 
                     val client = OkHttpClient.Builder()
@@ -430,7 +442,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -441,7 +453,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getModuleTypeAreaAndPendingInst(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -450,54 +462,51 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
 
-                                Log.e(TAG,"onResponse  454  "+response.body())
+                                Log.e(TAG, "onResponse  454  " + response.body())
                                 val jobj = jObject.getJSONObject("ModuleTypeAreaAndPendingInst")
 
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
 
                                     if (jobj.getString("ModuleTypeDetailsLists") == "null") {
                                         edt_txt_accType.setOnClickListener(this@FilterActivity)
-                                    }
-                                    else {
+                                    } else {
                                         accountjarray = jobj.getJSONArray("ModuleTypeDetailsLists")
-                                        if(accountjarray!!.length()==1) {
+                                        if (accountjarray!!.length() == 1) {
                                             for (k in 0 until accountjarray!!.length()) {
                                                 val jsonObject = accountjarray!!.getJSONObject(k)
                                                 edt_txt_accType.setText(jsonObject.getString("TypeName"))
                                                 strAccounttype = jsonObject.getString("TypeName")
                                                 strTypecode = jsonObject.getString("TypeCode")
                                             }
-                                        }else{
+                                        } else {
                                             edt_txt_accType.setOnClickListener(this@FilterActivity)
                                         }
                                     }
 
                                     if (jobj.getString("AreaDetailsList") == "null") {
                                         edt_txt_area.setOnClickListener(this@FilterActivity)
-                                    }
-                                    else {
+                                    } else {
                                         areajarray = jobj.getJSONArray("AreaDetailsList")
-                                        if(areajarray!!.length()==1) {
+                                        if (areajarray!!.length() == 1) {
                                             for (k in 0 until areajarray!!.length()) {
                                                 val jsonObject = areajarray!!.getJSONObject(k)
                                                 edt_txt_area.setText(jsonObject.getString("AreaName"))
                                                 strAreaName = jsonObject.getString("AreaName")
                                                 strArea = jsonObject.getString("ID_Area")
                                             }
-                                        }else{
+                                        } else {
 
                                             edt_txt_area.setOnClickListener(this@FilterActivity)
                                         }
                                     }
 
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                                 dologoutchanges()
                                                 startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
                                             })
@@ -505,8 +514,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     /* val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                      dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                          .setCancelable(false)
@@ -526,7 +534,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -545,7 +554,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
@@ -561,7 +570,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -588,13 +597,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
 
 
-                        Log.e(TAG,"requestObject1  594     "+requestObject1.toString())
+                        Log.e(TAG, "requestObject1  594     " + requestObject1.toString())
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -606,49 +615,47 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getModuleDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
                             try {
-                                Log.e(TAG,"BODY   616  "+response.body())
+                                Log.e(TAG, "BODY   616  " + response.body())
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
 
                                 val jobj = jObject.getJSONObject("ModuleDetails")
 
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     if (jobj.getString("ModuleDetailsList") == "null") {
                                         edt_txt_module.setOnClickListener(this@FilterActivity)
-                                    }
-                                    else {
+                                    } else {
                                         modulejarray = jobj.getJSONArray("ModuleDetailsList")
-                                        Log.e(TAG,"modulejarray   628  "+modulejarray!!.length())
-                                        if(modulejarray!!.length()==1) {
+                                        Log.e(TAG, "modulejarray   628  " + modulejarray!!.length())
+                                        if (modulejarray!!.length() == 1) {
                                             for (k in 0 until modulejarray!!.length()) {
                                                 val jsonObject = modulejarray!!.getJSONObject(k)
                                                 edt_txt_module.setText(jsonObject.getString("Name"))
                                                 strModule = jsonObject.getString("Name")
                                                 strSubModule = jsonObject.getString("SubModule")
-                                                setData( jsonObject.getString("SubModule"))
+                                                setData(jsonObject.getString("SubModule"))
 
                                             }
-                                        }else{
+                                        } else {
                                             edt_txt_module.setOnClickListener(this@FilterActivity)
                                         }
 
 
                                     }
 
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                                 dologoutchanges()
                                                 startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
                                             })
@@ -656,8 +663,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     /*val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
@@ -677,7 +683,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -696,7 +703,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
@@ -714,7 +721,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
               tv_popuptitle.setText("Choose Area")*/
             builder.setView(layout)
             val alertDialog = builder.create()
-            getMdulesList(alertDialog,modulejarray)
+            getMdulesList(alertDialog, modulejarray)
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
@@ -745,12 +752,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         list_view!!.setAdapter(sadapter2)
         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
-            Config.Utils.hideSoftKeyBoard(this@FilterActivity,view)
+            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
             array_sort2.get(position).Name
             edt_txt_module.setText(array_sort2[position].Name)
-            strModule=array_sort2[position].Name
-            strSubModule=array_sort2[position].SubModule
-            edt_txt_accType.text=null
+            strModule = array_sort2[position].Name
+            strSubModule = array_sort2[position].SubModule
+            edt_txt_accType.text = null
             dialog.dismiss()
         })
     }
@@ -784,7 +791,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -811,7 +818,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("SubModule", strSubModule)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -823,7 +830,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getAreaDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -834,10 +841,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                                 val jobj = jObject.getJSONObject("AreaDetails")
 
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     if (jobj.getString("AreaDetailsList") == "null") {
-                                    }
-                                    else {
+                                    } else {
                                         val jarray = jobj.getJSONArray("AreaDetailsList")
                                         //  array_sort = java.util.ArrayList<AreaModel>()
                                         array_sort = ArrayList<AreaModel>()
@@ -862,11 +868,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         list_view!!.setAdapter(sadapter)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
-                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity,view)
+                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
                                             array_sort.get(position).areaName
                                             edt_txt_area.setText(array_sort[position].areaName)
-                                            strAreaName=array_sort[position].areaName
-                                            strArea=array_sort[position].iD_Area
+                                            strAreaName = array_sort[position].areaName
+                                            strArea = array_sort[position].iD_Area
                                             dialog.dismiss()
                                         })
 
@@ -896,14 +902,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             list_view!!.adapter = sadapter
                                         }
                                     })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                                 dologoutchanges()
                                                 startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
                                             })
@@ -911,13 +916,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -926,21 +930,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 }
 
 
-
-
-
-
-
-
-
-
-
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -959,14 +955,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
     }
 
     private fun getAccountType() {
-        Log.e(TAG,"getAccountType  967")
+        Log.e(TAG, "getAccountType  967")
         try {
             val builder = AlertDialog.Builder(this@FilterActivity)
             val inflater1 =
@@ -995,7 +991,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -1015,16 +1011,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", strSubModule)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
 
-                        Log.e(TAG,"requestObject1  1025  "+requestObject1)
+                        Log.e(TAG, "requestObject1  1025  " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1036,17 +1032,17 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getAccountType(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
-                            Log.e(TAG,"onResponse  1041  "+response.body())
+                            Log.e(TAG, "onResponse  1041  " + response.body())
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 val jobj = jObject.getJSONObject("ModuleTypeDetails")
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     if (jobj.getString("ModuleTypeDetailsList") == "null") {
                                     } else {
                                         val jarray = jobj.getJSONArray("ModuleTypeDetailsList")
@@ -1070,11 +1066,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         sadapter1 = AccounttypeListAdapter(this@FilterActivity, array_sort1)
                                         list_view!!.setAdapter(sadapter1)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity,view)
+                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
                                             array_sort1.get(position).TypeName
                                             edt_txt_accType.setText(array_sort1[position].TypeName)
-                                            strAccounttype=array_sort1[position].TypeName
-                                            strTypecode=array_sort1[position].TypeCode
+                                            strAccounttype = array_sort1[position].TypeName
+                                            strTypecode = array_sort1[position].TypeCode
                                             dialog.dismiss()
                                         })
 
@@ -1104,14 +1100,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             list_view!!.adapter = sadapter1
                                         }
                                     })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                                 dologoutchanges()
                                                 startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
                                             })
@@ -1119,13 +1114,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -1137,7 +1131,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -1156,7 +1151,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
@@ -1254,41 +1249,53 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_memberno_pop.keyListener=null
 
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
+      //  etxt_duedate!!.findViewById<EditText>(R.id.etxt_duedate)
+        etxt_duedate!!.setOnClickListener(this)
+        etxt_duedate!!.keyListener=null
         edt_txt_branch.setOnClickListener(this)
         edt_txt_branch.keyListener=null
         edt_txt_assignedto.setOnClickListener(this)
         edt_txt_assignedto.keyListener=null
         edt_txt_cheked.setOnClickListener(this)
+
+
+      /*  etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
+            when (event.action) {
+                MotionEvent.ACTION_DOWN ->
+                    dateSelector()
+            }
+            false
+        })*/
     }
 
     private fun hideAdminMode() {
-        Log.e(TAG,"Userpref   ")
+        Log.e(TAG, "Userpref   ")
         val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
-        Log.e(TAG,"Userpref   "+Userpref.getString("UserType",null))
-        if (Userpref.getString("UserType",null) != null &&
-                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+        Log.e(TAG, "Userpref   " + Userpref.getString("UserType", null))
+        if (Userpref.getString("UserType", null) != null &&
+                !Userpref.getString("UserType", null)!!.isEmpty() &&
                 Userpref.getString("UserType", null) == "1" ) {
             admin_info_detail.visibility=View.VISIBLE
             strAdminMode ="ADMIN"
-            edt_txt_cheked.setText(""+strAdminMode)
+            edt_txt_cheked.setText("" + strAdminMode)
             headerData()
         }
-        else if (Userpref.getString("UserType",null) != null &&
-                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+        else if (Userpref.getString("UserType", null) != null &&
+                !Userpref.getString("UserType", null)!!.isEmpty() &&
                 Userpref.getString("UserType", null) == "2" ) {
             admin_info_detail.visibility=View.VISIBLE
             strAdminMode ="MANAGER"
-            edt_txt_cheked.setText(""+strAdminMode)
+            edt_txt_cheked.setText("" + strAdminMode)
             headerData()
         }
         else {
-            val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17,0)
-            strBranchTypecode = CustBranchCode.getString("BranchCode",null)
+            val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
+            strBranchTypecode = CustBranchCode.getString("BranchCode", null)
 
             val strUserIds =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
             strUserId = strUserIds.getString("strUserId", null)
 
-            Log.e(TAG,"Branch  "+strBranchTypecode+"  User   "+strUserId)
+            Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
             getModuleList()
         }
 
@@ -1298,19 +1305,19 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         val CustomerName = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         val Designation = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
         val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
-        edt_txt_name.setText(""+strdata)
+        edt_txt_name.setText("" + strdata)
 
-        val CustBranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
-        edt_txt_branch.setText(""+CustBranchSP.getString("Branch",null))
+        val CustBranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
+        edt_txt_branch.setText("" + CustBranchSP.getString("Branch", null))
 
-        val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17,0)
-        strBranchTypecode = CustBranchCode.getString("BranchCode",null)
+        val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
+        strBranchTypecode = CustBranchCode.getString("BranchCode", null)
 
         val strUserIds =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
-        edt_txt_assignedto.setText(""+strdata)
+        edt_txt_assignedto.setText("" + strdata)
 
-        Log.e(TAG,"Branch  "+strBranchTypecode+"  User   "+strUserId)
+        Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
         getModuleList()
 
     }
@@ -1318,27 +1325,24 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     override fun onClick(v: View) {
         when(v.id){
-            R.id.llProceed->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.llProceed -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
 
-                if (edt_txt_memberno_pop.text.toString().isEmpty() && edt_txt_memberno.text.toString().isEmpty()){
-                    strMemberNo=""
+                if (edt_txt_memberno_pop.text.toString().isEmpty() && edt_txt_memberno.text.toString().isEmpty()) {
+                    strMemberNo = ""
+                } else {
+                    strMemberNo = edt_txt_memberno_pop.text.toString() + "-" + edt_txt_memberno.text.toString()
                 }
-                else{
-                    strMemberNo=edt_txt_memberno_pop.text.toString()+"-"+edt_txt_memberno.text.toString()
-                }
 
-                Log.e(TAG,"MEMBER_NOS  "+strMemberNo)
+                Log.e(TAG, "MEMBER_NOS  " + strMemberNo)
 
-                if(!strModule!!.isEmpty()) {
+                if (!strModule!!.isEmpty()) {
                     if (!edt_txt_mobile.text.toString().isEmpty()) {
                         if (edt_txt_mobile!!.text.toString().isEmpty()) {
                             edt_txt_mobile.setError("Please Enter Mobile Number")
-                        }
-                        else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
+                        } else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
                             edt_txt_mobile.setError("Please Enter Valid Mobile Number")
-                        }
-                        else {
+                        } else {
 
                             intent = Intent(applicationContext, LoanListingActivity::class.java)
                             intent.putExtra("strUserId", strUserId)
@@ -1361,13 +1365,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             intent.putExtra("strRiskname", strRiskname)
                             intent.putExtra("strPendingInstname", strPendingInstname)
                             intent.putExtra("PendingInstcriteria", PendingInstcriteria)
-                            intent.putExtra("MemberNumber",strMemberNo)
-                            intent.putExtra("CustomerName",etxt_custname.text.toString())
+                            intent.putExtra("MemberNumber", strMemberNo)
+                            intent.putExtra("CustomerName", etxt_custname.text.toString())
+                            intent.putExtra("DueDate", etxt_duedate!!.text.toString())
                             startActivity(intent)
                             // resetAll()
                         }
-                    }
-                    else {
+                    } else {
                         intent = Intent(applicationContext, LoanListingActivity::class.java)
                         intent.putExtra("strUserId", strUserId)
                         intent.putExtra("strUserName", strUserName)
@@ -1378,7 +1382,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         intent.putExtra("area", strAreaName)
                         intent.putExtra("areacode", strArea)
                         intent.putExtra("mobile_number", edt_txt_mobile.text.toString())
-                        intent.putExtra("pending_installment",edt_txt_pending.text.toString())
+                        intent.putExtra("pending_installment", edt_txt_pending.text.toString())
                         intent.putExtra("callstatus", strCallStatus)
                         intent.putExtra("last_call", edt_txt_last_call.text.toString())
                         intent.putExtra("AccountStatus", strPendingInst)
@@ -1389,43 +1393,54 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         intent.putExtra("strRiskname", strRiskname)
                         intent.putExtra("strPendingInstname", strPendingInstname)
                         intent.putExtra("PendingInstcriteria", PendingInstcriteria)
-                        intent.putExtra("MemberNumber",strMemberNo )
+                        intent.putExtra("MemberNumber", strMemberNo)
+                        intent.putExtra("MemberNumber", strMemberNo)
+                        intent.putExtra("CustomerName", etxt_custname.text.toString())
+                        intent.putExtra("DueDate", etxt_duedate!!.text.toString())
                         startActivity(intent)
                         // resetAll()
                     }
-                }else{
+                } else {
                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
                             .setCancelable(false)
-                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                dialog, id -> dialog.dismiss()
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
                             })
                     val alert = dialogBuilder.create()
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.RED)}
+                    pbutton.setTextColor(Color.RED)
+                }
             }
 
-            R.id.edt_txt_branch->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
-                strBranchTypecode=""
-                strBranchtype=""
-                strUserId=""
-                strModule=""
+            R.id.edt_txt_branch -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
+                strBranchTypecode = ""
+                strBranchtype = ""
+                strUserId = ""
+                strModule = ""
                 edt_txt_module.setText("")
                 getBranchType()
 
             }
-            R.id.edt_txt_assignedto->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
-                if (strBranchTypecode!!.isEmpty()){
-                    Toast.makeText(applicationContext,"Select Branch ",Toast.LENGTH_LONG).show()
-                }else{
+           R.id.etxt_duedate -> {
+
+
+               Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+               dateSelector()
+
+            }
+            R.id.edt_txt_assignedto -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
+                if (strBranchTypecode!!.isEmpty()) {
+                    Toast.makeText(applicationContext, "Select Branch ", Toast.LENGTH_LONG).show()
+                } else {
                     getUser()
                 }
 
             }
-            R.id.edt_txt_cheked->{
+            R.id.edt_txt_cheked -> {
                 //headerData()
 //                finish();
 //                overridePendingTransition(0, 0);
@@ -1438,44 +1453,44 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 overridePendingTransition(0, 0);
 
             }
-            R.id.edt_txt_callstatus->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.edt_txt_callstatus -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 getCallStatus()
             }
-            R.id.edt_txt_sitevisit->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.edt_txt_sitevisit -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 getSitevisitStatus()
             }
-            R.id.edt_txt_risktype->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.edt_txt_risktype -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 getRisk()
             }
-            R.id.edt_txt_module->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.edt_txt_module -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
 
                 /*  if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
                       getModule()
                   }*/
-                if (strAdminMode!!.isEmpty()){
+                if (strAdminMode!!.isEmpty()) {
                     getModule()
-                }else{
-                    if (strUserId!!.isEmpty()){
-                        Toast.makeText(applicationContext,"Select Assignee ",Toast.LENGTH_LONG).show()
-                    }else{
+                } else {
+                    if (strUserId!!.isEmpty()) {
+                        Toast.makeText(applicationContext, "Select Assignee ", Toast.LENGTH_LONG).show()
+                    } else {
                         getModule()
                     }
                 }
 
 
             }
-            R.id.edt_txt_area->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
-                if(applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
+            R.id.edt_txt_area -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
+                if (applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
                     getArea()
                 }
             }
-            R.id.edt_txt_accType->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.edt_txt_accType -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0).getString("TypeName", null).equals("null")) {
                     if(!strModule!!.isEmpty()) {
                         getAccountType()
@@ -1493,16 +1508,15 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         pbutton.setTextColor(Color.RED)
                     }
                 }*/
-                Log.e(TAG,"edt_txt_accType  1490")
-                if(!strModule!!.isEmpty()) {
+                Log.e(TAG, "edt_txt_accType  1490")
+                if (!strModule!!.isEmpty()) {
                     getAccountType()
-                }
-                else{
+                } else {
                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
                             .setCancelable(false)
-                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                dialog, id -> dialog.dismiss()
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
                             })
                     val alert = dialogBuilder.create()
                     alert.show()
@@ -1512,24 +1526,51 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
             }
 
-            R.id.edt_txt_pendingInstallment->{
+            R.id.edt_txt_pendingInstallment -> {
                 getPendingInstallment()
             }
-            R.id.llReset->{
-                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
+            R.id.llReset -> {
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 resetAll()
             }
-            R.id.imHome->{
+            R.id.imHome -> {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
-            R.id.imback->{
+            R.id.imback -> {
                 onBackPressed()
             }
-            R.id.edt_txt_memberno_pop->{
+            R.id.edt_txt_memberno_pop -> {
                 getMemberNoCode()
             }
         }
+    }
+
+    private fun dateSelector() {
+
+            val c = Calendar.getInstance()
+            mYear = c.get(Calendar.YEAR)
+            mMonth = c.get(Calendar.MONTH)
+            mDay = c.get(Calendar.DAY_OF_MONTH)
+            val datePickerDialog = DatePickerDialog(
+                    this@FilterActivity,
+                    DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                        date = dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                        etxt_duedate!!.setText(date)
+                        // DueDetails(date)
+                        /*  tv_custdate.setText(
+                                dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                        )*/
+
+                    }, mYear, mMonth, mDay
+            )
+            datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+            val maxDate = Calendar.getInstance()
+            maxDate.set(Calendar.DAY_OF_MONTH, mDay)
+            maxDate.set(Calendar.MONTH, mMonth)
+            maxDate.set(Calendar.YEAR, mYear)
+            datePickerDialog.show()
+
     }
 
     private fun getMemberNoCode() {
@@ -1610,7 +1651,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
 
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1631,17 +1672,17 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val usertypesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF16, 0)
-                        val BranchCodesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF17, 0)
+                        val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val usertypesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF16, 0)
+                        val BranchCodesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
 
-                        Log.e(TAG,"BRANCH   "+requestObject1)
+                        Log.e(TAG, "BRANCH   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1654,19 +1695,19 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getBranchDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
                             progressDialog!!.dismiss()
-                            Log.e(TAG,"RESPONSE    "+response.body())
+                            Log.e(TAG, "RESPONSE    " + response.body())
                             val jObject = JSONObject(response.body())
                             val jobj = jObject.getJSONObject("BranchDetails")
 
-                            if (jObject.getInt("StatusCode").equals(0)){
+                            if (jObject.getInt("StatusCode").equals(0)) {
                                 if (jobj.getString("BranchDetailsLists") == "null") {
-                                }else {
+                                } else {
 
                                     val jarray = jobj.getJSONArray("BranchDetailsLists")
                                     array_sort3 = java.util.ArrayList<BranchtypeModel>()
@@ -1689,20 +1730,20 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         )
                                     }
 
-                                    Log.e(TAG,"array_sort3   "+array_sort3)
+                                    Log.e(TAG, "array_sort3   " + array_sort3)
                                     sadapter3 = BranchtypeListAdapter(this@FilterActivity, array_sort3)
                                     list_view3!!.setAdapter(sadapter3)
                                     list_view3!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-                                        Config.Utils.hideSoftKeyBoard(this@FilterActivity,view)
+                                        Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
                                         array_sort3.get(position).BranchName
                                         edt_txt_branch.setText(array_sort3[position].BranchName)
-                                        strBranchtype=array_sort3[position].BranchName
-                                        strBranchTypecode=array_sort3[position].BranchCode
+                                        strBranchtype = array_sort3[position].BranchName
+                                        strBranchTypecode = array_sort3[position].BranchCode
                                         dialog.dismiss()
                                         edt_txt_assignedto.setText("")
-                                        strUserId=""
-                                        strUserName=""
-                                        Log.e(TAG,"strBranchTypecode  1695   "+strBranchTypecode)
+                                        strUserId = ""
+                                        strUserName = ""
+                                        Log.e(TAG, "strBranchTypecode  1695   " + strBranchTypecode)
 
                                     })
                                 }
@@ -1735,14 +1776,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     }
                                 })
 
-                            }
-                            else if(jObject.getString("StatusCode") == "1") {
+                            } else if (jObject.getString("StatusCode") == "1") {
                                 progressDialog!!.dismiss()
                                 val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                            dialog, id -> dialog.dismiss()
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
                                             dologoutchanges()
                                             startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
                                         })
@@ -1750,13 +1790,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 alert.show()
                                 val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                 pbutton.setTextColor(Color.RED)
-                            }
-                            else {
+                            } else {
                                 val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                            dialog, id -> dialog.dismiss()
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
                                         })
                                 val alert = dialogBuilder.create()
                                 alert.show()
@@ -1764,7 +1803,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 pbutton.setTextColor(Color.RED)
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -1772,8 +1812,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             mySnackbar.show()
                         }
                     })
-                }
-                catch (e: Exception) {
+                } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
@@ -1783,7 +1822,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
@@ -1821,7 +1860,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -1840,8 +1879,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
-                    val usertypesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF16, 0)
-                    val BranchCodesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF17, 0)
+                    val usertypesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF16, 0)
+                    val BranchCodesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
@@ -1850,13 +1889,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode) // Add
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
-                        Log.e(TAG,"BRANCH_CODE  "+BranchCodesp.getString("BranchCode", null))
-                        Log.e(TAG,"USER   "+requestObject1)
+                        Log.e(TAG, "BRANCH_CODE  " + BranchCodesp.getString("BranchCode", null))
+                        Log.e(TAG, "USER   " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -1867,7 +1906,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getUserDetailst(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -1875,14 +1914,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e(TAG,"onResponse  1872 "+response.body())
+                                Log.e(TAG, "onResponse  1872 " + response.body())
 
                                 val jobj = jObject.getJSONObject("UserDetailsInfo")
 
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     if (jobj.getString("UserDetailsList") == "null") {
-                                    }
-                                    else {
+                                    } else {
                                         val jarray = jobj.getJSONArray("UserDetailsList")
                                         //  array_sort = java.util.ArrayList<AreaModel>()
                                         array_sort4 = ArrayList<UserModel>()
@@ -1907,16 +1945,16 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
-                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity,view)
+                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
                                             array_sort4.get(position).UserName
                                             edt_txt_assignedto.setText(array_sort4[position].UserName)
-                                            strUserName=array_sort4[position].UserName
-                                            strUserId=array_sort4[position].User_ID
+                                            strUserName = array_sort4[position].UserName
+                                            strUserId = array_sort4[position].User_ID
 
-                                            Log.e(TAG,"strUserIdstrUserName   "+strUserName+"  "+strUserId);
+                                            Log.e(TAG, "strUserIdstrUserName   " + strUserName + "  " + strUserId);
 
 
-                                            val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18,0)
+                                            val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18, 0)
 //                                            val AssigneduserEditer = AssigneduserSP.edit()
 //                                            AssigneduserEditer.putString("strUserName", strUserName)
 //                                            AssigneduserEditer.commit()
@@ -1962,12 +2000,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             list_view4!!.adapter = sadapter4
                                         }
                                     })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                            "" + jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
 //                                    progressDialog!!.dismiss()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -1982,12 +2019,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                                    alert.show()
 //                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
 //                                    pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                            "" + jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -2007,7 +2043,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -2026,7 +2063,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
         }
@@ -2152,83 +2189,83 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private fun dologoutchanges() {
 
 
-        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val loginEditer = loginSP.edit()
         loginEditer.putString("loginsession", "No")
         loginEditer.commit()
 
-        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
         val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
         FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
         FK_OdMonUsersEditer.commit()
 
-        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
         val FK_CustomerEditer = FK_CustomerSP.edit()
         FK_CustomerEditer.putString("FK_Customer", "")
         FK_CustomerEditer.commit()
 
-        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
         val TokenEditer = TokenSP.edit()
         TokenEditer.putString("Token", "")
         TokenEditer.commit()
 
-        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         val CustomerNameEditer = CustomerNameSP.edit()
         CustomerNameEditer.putString("CustomerName", "")
         CustomerNameEditer.commit()
 
-        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
         val ID_AreaEditer = ID_AreaSP.edit()
         ID_AreaEditer.putString("ID_Area", "")
         ID_AreaEditer.commit()
 
-        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
         val AreaNameEditer = AreaNameSP.edit()
         AreaNameEditer.putString("AreaName", "")
         AreaNameEditer.commit()
 
-        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
         val TypeCodeEditer = TypeCodeSP.edit()
         TypeCodeEditer.putString("TypeCode", "")
         TypeCodeEditer.commit()
 
-        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
         val TypeNameEditer = TypeNameSP.edit()
         TypeNameEditer.putString("TypeName", "")
         TypeNameEditer.commit()
 
-        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
         val SubModuleEditer = SubModuleSP.edit()
         SubModuleEditer.putString("SubModule", "")
         SubModuleEditer.commit()
 
-        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
         val BranchEditer = BranchSP.edit()
         BranchEditer.putString("Branch", "")
         BranchEditer.commit()
 
-        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
         val DesignationEditer = DesignationEditerSP.edit()
         DesignationEditer.putString("Designation", "")
         DesignationEditer.commit()
 
 
-        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val CusImageEditer = CusImageSP.edit()
         CusImageEditer.putString("CusImage", "")
         CusImageEditer.commit()
 
-        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
         val MpinEditer = MpinSP.edit()
         MpinEditer.putString("Mpin", "")
         MpinEditer.commit()
 
-        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
         val FromEditer = FromSP.edit()
         FromEditer.putString("From", "")
         FromEditer.commit()
 
-        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
         val LastSyncEditer = LastSyncSP.edit()
         LastSyncEditer.putString("LastSync", "")
         LastSyncEditer.commit()

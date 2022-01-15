@@ -47,9 +47,11 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -59,13 +61,13 @@
                     android:id="@+id/admin_info_detail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginRight="15dp"
                     android:layout_marginLeft="15dp"
+                    android:layout_marginRight="15dp"
+                    android:layout_marginTop="15dp"
+                    android:visibility="gone"
                     app:cardBackgroundColor="@color/colorWhite"
                     app:cardCornerRadius="10dp"
-                    app:cardElevation="30dp"
-                    android:visibility="gone">
+                    app:cardElevation="30dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -76,39 +78,36 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
                             android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp">
+                            android:layout_marginRight="10dp"
+                            android:orientation="horizontal">
 
                             <TextView
                                 android:id="@+id/edt_txt_cheked"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:textStyle="bold"
-                                android:textSize="22dp"
                                 android:layout_marginTop="10dp"
-                                android:text="ADMIN"
+                                android:layout_weight="1"
+                                android:drawableRight="@drawable/ic_refresh"
                                 android:gravity="center"
                                 android:paddingRight="10dp"
-                                android:drawableRight="@drawable/ic_refresh"
+                                android:text="ADMIN"
                                 android:textColor="@color/colorPrimaryDark"
-                                android:layout_weight="1"/>
-
-
+                                android:textSize="22dp"
+                                android:textStyle="bold" />
 
 
                         </LinearLayout>
-
 
 
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="10dp"
                             android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_marginTop="10dp"
                             android:layout_weight="1"
                             android:visibility="gone">
 
@@ -119,8 +118,8 @@
                                 android:background="@drawable/custom_edt_txt_account_border"
                                 android:enabled="false"
                                 android:inputType="textPersonName"
-                                android:textColor="@color/black"
                                 android:padding="10dp"
+                                android:textColor="@color/black"
                                 android:textColorHint="@color/colorPrimaryDark" />
                         </android.support.design.widget.TextInputLayout>
 
@@ -128,9 +127,9 @@
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
                             android:layout_marginLeft="10dp"
                             android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
                             android:layout_weight="1">
 
                             <android.support.design.widget.TextInputEditText
@@ -149,9 +148,9 @@
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
                             android:layout_marginLeft="10dp"
                             android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
                             android:layout_weight="1">
 
                             <android.support.design.widget.TextInputEditText
@@ -175,9 +174,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="75dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginRight="15dp"
                     android:layout_marginLeft="15dp"
+                    android:layout_marginRight="15dp"
+                    android:layout_marginTop="15dp"
                     app:cardBackgroundColor="@color/colorWhite"
                     app:cardCornerRadius="10dp"
                     app:cardElevation="30dp">
@@ -188,172 +187,17 @@
                         android:orientation="vertical"
                         android:padding="5dp">
 
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_weight="1">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_module"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Module"
-                                android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_weight="1">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_accType"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Account Type"
-                                android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_callstatus"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Call Status"
-                                android:inputType="textPersonName"
-                                android:padding="10dp" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_sitevisit"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Site Visit Status"
-                                android:inputType="textPersonName"
-                                android:padding="10dp" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_risktype"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Risk Type"
-                                android:inputType="textPersonName"
-                                android:padding="10dp" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_area"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Area"
-                                android:inputType="textPersonName"
-                                android:padding="10dp" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp">
-
-                            <android.support.design.widget.TextInputEditText
-                                android:id="@+id/edt_txt_pendingInstallment"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight=".6"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Pending Installment"
-                                android:inputType="number"
-                                android:padding="10dp" />
-                        </android.support.design.widget.TextInputLayout>
-
-
-
-
-
                         <LinearLayout
                             android:id="@+id/llOverdue"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
                             android:layout_marginLeft="10dp"
                             android:layout_marginRight="10dp"
+                            android:layout_marginTop="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/custom_edt_txt_account_border"
                             android:orientation="horizontal"
                             android:visibility="gone">
-
-                            <Spinner
-                                android:id="@+id/spPending"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="2"
-                                android:inputType="number"
-                                android:padding="5dp" />
-
-                            <LinearLayout
-                                android:layout_width="2dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/grey" />
 
                             <EditText
                                 android:id="@+id/edt_txt_pending"
@@ -364,16 +208,28 @@
                                 android:background="@color/colorWhite"
                                 android:inputType="number"
                                 android:padding="5dp" />
-                        </LinearLayout>
 
+                            <LinearLayout
+                                android:layout_width="2dp"
+                                android:layout_height="match_parent"
+                                android:background="@color/grey" />
+
+                            <Spinner
+                                android:id="@+id/spPending"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="2"
+                                android:inputType="number"
+                                android:padding="5dp" />
+                        </LinearLayout>
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
                             android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
                             android:layout_marginTop="10dp"
-                            android:layout_marginRight="10dp">
+                            android:orientation="horizontal">
 
                             <android.support.design.widget.TextInputLayout
                                 style="@style/TextInputLayoutStyle"
@@ -414,16 +270,155 @@
 
                         </LinearLayout>
 
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_weight="1">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_module"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Module"
+                                android:inputType="textPersonName"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </android.support.design.widget.TextInputLayout>
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_weight="1">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_accType"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Account Type"
+                                android:inputType="textPersonName"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </android.support.design.widget.TextInputLayout>
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_callstatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Call Status"
+                                android:inputType="textPersonName"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_sitevisit"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Site Visit Status"
+                                android:inputType="textPersonName"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_risktype"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Risk Type"
+                                android:inputType="textPersonName"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
 
 
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_area"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Area"
+                                android:inputType="textPersonName"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
+
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/edt_txt_pendingInstallment"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight=".6"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:hint="Pending Installment"
+                                android:inputType="number"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
+
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
                             android:layout_marginLeft="10dp"
                             android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
+                            android:layout_marginTop="10dp">
 
                             <android.support.design.widget.TextInputEditText
                                 android:id="@+id/etxt_custname"
@@ -439,10 +434,29 @@
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
                             android:layout_marginLeft="10dp"
                             android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
+                            android:layout_marginTop="10dp">
+
+                            <android.support.design.widget.TextInputEditText
+                                android:id="@+id/etxt_duedate"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:hint="Due date"
+                                android:inputType="text"
+                                android:padding="10dp" />
+                        </android.support.design.widget.TextInputLayout>
+
+                        <android.support.design.widget.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_marginTop="10dp">
 
                             <android.support.design.widget.TextInputEditText
                                 android:id="@+id/edt_txt_mobile"
@@ -459,9 +473,9 @@
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
                             android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp">
+                            android:layout_marginRight="10dp">
 
                             <android.support.design.widget.TextInputEditText
                                 android:id="@+id/edt_txt_last_call"
@@ -477,6 +491,7 @@
                 </android.support.v7.widget.CardView>
             </LinearLayout>
         </ScrollView>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="60dp"
