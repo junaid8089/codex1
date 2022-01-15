@@ -5,6 +5,7 @@ import android.content.Context
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Handler
+import android.support.v4.content.res.ResourcesCompat
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
@@ -44,11 +45,13 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
         try {
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
-
+                val face = ResourcesCompat.getFont(context, R.font.meera_regular)
                 if(jsonObject!!.getString("Status").equals("1")){
                     holder.llcall.visibility=View.VISIBLE
                     holder.tvcalldate.text = jsonObject!!.getString("SiteVisitedCusName")+" / "+jsonObject!!.getString("SendTime")
                     holder.callduration.text = jsonObject!!.getString("ActDuration")+" Seconds"
+                    holder.callAgentnote.typeface = face
+                    holder.callCustnote.typeface = face
                     holder.callAgentnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.callCustnote.text = jsonObject!!.getString("RemarksByUser")
                     holder.callCustMentnDate.text = jsonObject!!.getString("NextActDate")
@@ -99,7 +102,9 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                         holder.sitevisitStatus.visibility =View.GONE
                     }
                     holder.sitevisitedby.text = jsonObject!!.getString("SiteVisitedCusName")
-                    holder.siteAgentnote.text = jsonObject!!.getString("RemarksByParty")
+                    holder.siteAgentnote.typeface = face
+                    holder.callAgentnote.typeface = face
+                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.siteCustnote.text = jsonObject!!.getString("RemarksByUser")
                     holder.siteNextActionDate.text = jsonObject!!.getString("NextActDate")
                     holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
