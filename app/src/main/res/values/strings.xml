@@ -252,6 +252,38 @@
         <item>C</item>
     </string-array>
 
+    <string name="digitsMalayalam">അആഇഈഉഊഋൠഌൡഎഏഐഒഓഔഅംഅഃകഖഗഘങചഛജഝഞട
+ഠഡഢണതഥദധനപഫബഭമഩയരലവശഷസഹളഴറക്കഗ്ഗങ്ങയ്യസ്സച്ചജ്ജഞ്ഞ
+ര്രശ്ശട്ടഡ്ഡണ്ണല്ലത്തദ്ദന്നവ്വപ്പബ്ബമ്മള്ളങ്കഗ്നഗ്മഞ്ചഞ്ജണ്മണ്ടണ്ഡന്മന്തന്ദത്മമ്പഹ്നഹ്മ
+ക്ഷശ്ചജ്ഞന്ഥ
+സ്ഥത്ഥത്സസ്റ്റ
+ത്ഭന്ധദ്ധന്റ
+ക്തല്പത്രന്ര
+ത്നഗ്ദച്ഛന്റെ
+ൾൽൻർൺൿൔൕൖ
+ുൿ്ക്
+അക്+അകകാി  കി
+ീ കീു  കു
+ൂ കൂ
+ൃ കൃ
+ൄ കൄ
+ഌ ൢ കൢ
+ൡ ൣ കൣ
+എ െ കെ
+ഏ േ കേ
+ഐ ൈ കൈ
+ഒ ൊ കൊ
+ഓ ോ കോ
+ഔ ൗ കൗ
+അം ം കം
+അഃ ഃ കഃ
+യ ്യ ക്യ
+ര ്ര ക്ര
+വ ്വ ക്വ
+ല ്ല ക്ല ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789&amp;amp</string>
+
+    <string name="digitsEnglish">abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789 &amp;amp</string>
+
     // DEMO
     <string name="BankKey">-500</string>
     <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>

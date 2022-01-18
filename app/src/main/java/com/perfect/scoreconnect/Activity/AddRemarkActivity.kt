@@ -17,7 +17,9 @@ import android.provider.CallLog
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
+import android.text.InputType
 import android.text.TextWatcher
+import android.text.method.DigitsKeyListener
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -147,6 +149,15 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         CallType     = intent.getStringExtra("CallType")
         // getCallHystory()
         cBoxeng.isChecked = true
+
+//        til_agentnote.hint = "Agent Note *"
+//        til_custnote.hint = "Customer Note"
+//        tv_agentnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsEnglish))
+     //   tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+//        tv_custnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsEnglish))
+      //  tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
         setcallInfoPref()
 
         if(request==true){
@@ -179,6 +190,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
             override fun beforeTextChanged(s: CharSequence, start: Int,
                                            count: Int, after: Int) {
+                if (cBoxAbove.isChecked){
+                    tv_custnote.text = tv_agentnote.text
+                }
                // cBoxAbove.isChecked = false
             }
 
@@ -268,12 +282,35 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 cBoxmal.isChecked = false
                 RemarksType = "2"
+                tv_agentnote.setText("")
+                tv_custnote.setText("")
+                RemarksMode = "1"
+                tv_custnote.isEnabled =true
+                cBoxAbove.isChecked = false
+
+//                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_NUMBER)
+//                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_TEXT)
+              //  tv_agentnote.keyListener = DigitsKeyListener.getInstance("abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+              //  tv_custnote.keyListener = DigitsKeyListener.getInstance("abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#\$%^*()-_+={}[]|\\/:;\"',.? \"\\`*-+÷0123456789 &amp;amp")
+//                tv_custnote.setRawInputType(InputType.)
             }
 
             R.id.cBoxmal -> {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 cBoxeng.isChecked = false
                 RemarksType = "1"
+                RemarksMode = "1"
+                tv_custnote.isEnabled =true
+                cBoxAbove.isChecked = false
+                tv_agentnote.setText("")
+                tv_custnote.setText("")
+             //   tv_agentnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsMalayalam))
+             //   tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+              //  tv_custnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsMalayalam))
+              //  tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
             }
 
             R.id.cBoxAbove -> {

@@ -249,9 +249,11 @@
     android:background="@drawable/custom_edt_txt_account_border_black"
     android:orientation="horizontal">
     <android.support.design.widget.TextInputLayout
+        android:id="@+id/til_agentnote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_weight=".5"
+        android:textColorHint="@color/greydark"
         android:layout_margin="4dp"
         android:background="@color/colorWhite">
 
@@ -259,10 +261,11 @@
             android:id="@+id/tv_agentnote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Agent Note *"
             android:inputType="textPersonName"
             android:padding="10dp"
-            android:textColorHint="@color/colorPrimaryDark" />
+            android:hint="Agent Note *"
+            android:textColorHint="@color/greydark" />
+<!--        android:hint="Agent Note *"-->
     </android.support.design.widget.TextInputLayout>
 <ImageView
     android:layout_width="match_parent"
@@ -277,23 +280,26 @@
 </LinearLayout>
 
                         <android.support.design.widget.TextInputLayout
+                            android:id="@+id/til_custnote"
                             style="@style/TextInputLayoutStyle"
                             android:layout_weight="1"
                             android:layout_marginTop="10dp"
                             android:layout_marginLeft="20dp"
                             android:layout_marginRight="20dp"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
+                            android:layout_height="wrap_content"
+                            android:textColorHint="@color/greydark" >
 
                             <android.support.design.widget.TextInputEditText
                                 android:id="@+id/tv_custnote"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:background="@drawable/custom_edt_txt_account_border"
-                                android:hint="Customer Note"
                                 android:inputType="textPersonName"
                                 android:padding="10dp"
+                                android:hint="Customer Note"
                                 android:textColorHint="@color/colorPrimaryDark" />
+<!--                            android:hint="Customer Note"-->
                         </android.support.design.widget.TextInputLayout>
 
                         <LinearLayout
