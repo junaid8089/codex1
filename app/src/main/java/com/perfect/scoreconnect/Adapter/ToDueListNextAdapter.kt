@@ -144,23 +144,28 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_site_visited, 0, 0, 0)
                 }else if(jsonObject!!.getString("Status").equals("1")){
                      if(jsonObject!!.getString("CallStatus").equals("3")){
-                        holder.tvStatus.text = "Not Connected"
+                        holder.tvStatus.text = "Not Attended"
                        // holder.tvStatus.setBackgroundResource(R.drawable.bg1)
-                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_connected, 0, 0, 0)
+                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_attend, 0, 0, 0)
                     }else if(jsonObject!!.getString("CallStatus").equals("1")){
                         holder.tvStatus.text = "Attended"
                        // holder.tvStatus.setBackgroundResource(R.drawable.bg3)
                          holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_attended, 0, 0, 0)
                     }else if(jsonObject!!.getString("CallStatus").equals("2")){
-                        holder.tvStatus.text = "Not Attended"
+                        holder.tvStatus.text = "Not Connected"
                        // holder.tvStatus.setBackgroundResource(R.drawable.bg4)
-                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_attend, 0, 0, 0)
+                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_connected, 0, 0, 0)
                     }
                 }
                 holder.tvAmount.visibility = View.INVISIBLE
 
                 if(jsonObject!!.getString("SiteVisitRequest").equals("2")){
                     holder.llNeedsitevisit.visibility=View.VISIBLE
+                }
+                else if(jsonObject!!.getString("SiteVisitRequest").equals("0"))
+
+                {
+                    holder.llNeedsitevisit.visibility=View.GONE
                 }
 
                 holder.lnLayout.setTag(position)
