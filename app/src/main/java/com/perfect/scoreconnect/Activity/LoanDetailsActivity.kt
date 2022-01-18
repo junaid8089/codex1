@@ -1530,18 +1530,23 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             jobjt.getJSONArray("CallSummaryDetailsinfo")
                                     CourtActionJobjArrayList =
                                             jobjt.getJSONArray("CourtActionDetails")
-                                    if(!jobjt.getJSONArray("SecuritypledgedDetails").equals("null"))
+                                    securitypledgeArrayList = jobjt.getJSONArray("SecuritypledgedDetails")
+                                    if(jobjt.getJSONArray("SecuritypledgedDetails")!=null&& jobjt.getJSONArray("SecuritypledgedDetails").length() != 0)
                                         {
-                                            securitypledgeArrayList = jobjt.getJSONArray("SecuritypledgedDetails")
-                                            if (securitypledgeArrayList.equals("null")) {
+
+                                            /*if (securitypledgeArrayList.equals("")||securitypledgeArrayList.equals("null")) {*/
                                                 llgdsdetls!!.visibility=View.GONE
-                                            }
+                                            tvSurety!!.visibility=View.GONE
+                                            tvNotices!!.visibility=View.GONE
+                                           }
 
                                             else
                                             {
+                                                tvSurety!!.visibility=View.VISIBLE
                                                 llgdsdetls!!.visibility=View.VISIBLE
+                                                tvNotices!!.visibility=View.VISIBLE
                                             }
-                                        }
+
 
 
 
