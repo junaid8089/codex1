@@ -1502,6 +1502,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("RemarksType", RemarksType)
 
 
                     } catch (e: Exception) {
@@ -1673,6 +1674,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("RemarksType", RemarksType)
 
 
                     } catch (e: Exception) {
