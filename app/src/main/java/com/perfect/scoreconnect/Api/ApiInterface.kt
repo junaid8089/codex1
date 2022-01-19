@@ -156,5 +156,6 @@ interface ApiInterface {
 
     @POST("User/AgentNoteHistoryDetails")
     fun getAgentNoteHistoryDetails(@Body body: RequestBody):Call<String>
+
 }
 
