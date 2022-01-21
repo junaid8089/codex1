@@ -75,12 +75,20 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     }
                     else if(jsonObject!!.getString("CallStatusId").equals("2")){
                         holder.callStatus.visibility =View.VISIBLE
-                        holder.callStatus.text ="Not Attended"
-                    }
-                    else if(jsonObject!!.getString("CallStatusId").equals("3")){
-                        holder.callStatus.visibility =View.VISIBLE
                         holder.callStatus.text ="Not Connected"
                     }
+                    /*else if(jsonObject!!.getString("CallStatusId").equals("2")){
+                        holder.callStatus.visibility =View.VISIBLE
+                        holder.callStatus.text ="Not Attended"
+                    }*/
+                    else if(jsonObject!!.getString("CallStatusId").equals("3")){
+                        holder.callStatus.visibility =View.VISIBLE
+                        holder.callStatus.text ="Not Attended"
+                    }
+                    /*else if(jsonObject!!.getString("CallStatusId").equals("3")){
+                        holder.callStatus.visibility =View.VISIBLE
+                        holder.callStatus.text ="Not Connected"
+                    }*/
                     else {
                         holder.callStatus.visibility =View.GONE
                     }
