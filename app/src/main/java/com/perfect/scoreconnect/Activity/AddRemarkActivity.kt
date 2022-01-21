@@ -652,7 +652,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             val sb = StringBuffer()
             val contacts = CallLog.Calls.CONTENT_URI
-            val managedCursor: Cursor = managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
+            val managedCursor: Cursor = this.managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
+          //  val managedCursor: Cursor = managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
           /*  val managedCursor = applicationContext.contentResolver
                     .query(
                             contacts,
