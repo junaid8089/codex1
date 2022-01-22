@@ -87,9 +87,34 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
                         jsonObject = jsonArray.getJSONObject(position)
                         val i = Intent(context, GDSDetailsActivity::class.java)
                         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        i.putExtra("SubModule",submod)
-                        i.putExtra("Accod",accod)
-                        i.putExtra("Pledge",pldg )
+                        if(submod.equals(""))
+                        {
+                            i.putExtra("SubModule","0")
+                            i.putExtra("Accod",accod)
+                            i.putExtra("Pledge",pldg )
+
+                        }
+                        else if(accod.equals(""))
+                        {
+                            i.putExtra("SubModule",submod)
+                            i.putExtra("Accod","0")
+                            i.putExtra("Pledge",pldg )
+
+                        }
+                        else if(pldg.equals(""))
+                        {
+                            i.putExtra("SubModule",submod)
+                            i.putExtra("Accod",accod)
+                            i.putExtra("Pledge","0" )
+                        }
+                        else
+                        {
+                            i.putExtra("SubModule",submod)
+                            i.putExtra("Accod",accod)
+                            i.putExtra("Pledge",pldg )
+                        }
+
+
 
                         context.startActivity(i)
 

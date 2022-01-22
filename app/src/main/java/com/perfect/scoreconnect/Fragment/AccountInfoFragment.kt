@@ -159,7 +159,20 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
         val s3 = st.nextToken()
         Log.i("Values", s1+"\n"+s2+"\n"+s3)
 
-        getPersonalDetail(s1,s2,s3)
+       /* if(s1!=""&& s1!="0" && s2!="0"  && s2!="" && s3!=""&& s3!="0")
+        {
+            Log.i("Values", s1+"\n"+s2+"\n"+s3)*/
+            getPersonalDetail(s1,s2,s3)
+      /*  }
+        else
+        {
+            val mySnackbar = Snackbar.make(activity!!.
+            findViewById(R.id.rl_main),
+                    "Some technical issues.", Snackbar.LENGTH_SHORT
+            )
+            mySnackbar.show()
+
+        }*/
         return rootView
     }
 

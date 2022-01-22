@@ -174,6 +174,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         Log.e(TAG, "START  " +SubModule+"\n"+ accno + "  " + customername)
 
+        if (SubModule.equals("SLJL"))
+        {
+            tvSurety!!.visibility=View.GONE
+            tvNotices!!.visibility=View.GONE
+        }
+
 
         val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
         i.putExtra("SubModule", SubModule)
@@ -1331,13 +1337,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (!personalJobjArrayList.getJSONObject(0)
                                                     .getString("CusMobile").isEmpty()
                                     ) {
-                                        tv_mob_no.text =
-                                                "Mobile No : " + personalJobjArrayList.getJSONObject(
-                                                        0
-                                                ).getString("CusMobile")
-                                        mobileno = personalJobjArrayList.getJSONObject(0).getString(
-                                                "CusMobile"
-                                        )
+                                        tv_mob_no.text = "Mobile No : " +"9946360845"
+                                      //  tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                       // mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                        mobileno = "9946360845"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
                                                     .isEmpty()
@@ -1535,16 +1538,16 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         {
 
                                             /*if (securitypledgeArrayList.equals("")||securitypledgeArrayList.equals("null")) {*/
-                                                llgdsdetls!!.visibility=View.GONE
-                                            tvSurety!!.visibility=View.GONE
-                                            tvNotices!!.visibility=View.GONE
+                                                llgdsdetls!!.visibility=View.VISIBLE
+                                         //   tvSurety!!.visibility=View.GONE
+                                         //   tvNotices!!.visibility=View.GONE
                                            }
 
                                             else
                                             {
-                                                tvSurety!!.visibility=View.VISIBLE
-                                                llgdsdetls!!.visibility=View.VISIBLE
-                                                tvNotices!!.visibility=View.VISIBLE
+                                               // tvSurety!!.visibility=View.VISIBLE
+                                                llgdsdetls!!.visibility=View.GONE
+                                             //   tvNotices!!.visibility=View.VISIBLE
                                             }
 
 
