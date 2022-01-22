@@ -113,6 +113,7 @@ object Config {
     const val SHARED_PREF22 = "jsData"
     const val SHARED_PREF23 = "callRecord"
     const val SHARED_PREF24 = "callInfo"
+    const val SHARED_PREF26 = "sslcertificate"
 
 
 

@@ -113,6 +113,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         profile_image = findViewById<CircleImageView>(R.id.profile_image)
         setRegViews()
 
+
+
+
        if (checkCamera()){} else{
             requestPermission()
         }
@@ -1582,8 +1585,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     try {
 
                                         var imgpath = Config.IMAGE_URL + "/" + first+"/"+second
-
-                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
+                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).error(android.R.color.transparent).into(imgv_bnkicon!!)
+                                      //  PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
                                       //  Picasso.with(this@HomeActivity).load(imgpath).into(imgv_bnkicon)
                                     } catch (e: Exception) {
                                         e.printStackTrace()

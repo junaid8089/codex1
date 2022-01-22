@@ -17,20 +17,19 @@ import javax.net.ssl.*
 
 class PicassoTrustAll private constructor(context: Context) {
     @Throws(
-        CertificateException::class,
-        KeyStoreException::class,
-        IOException::class,
-        NoSuchAlgorithmException::class,
-        KeyManagementException::class
+            CertificateException::class,
+            KeyStoreException::class,
+            IOException::class,
+            NoSuchAlgorithmException::class,
+            KeyManagementException::class
     )
     private fun getSSLSocketFactory(context: Context): SSLSocketFactory {
-      //  val sslcertificateSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF164, 0)
-       // val sslcertificate = sslcertificateSP.getString("sslcertificate", null)
+        val sslcertificateSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF26, 0)
+        val sslcertificate = sslcertificateSP.getString("sslcertificate", null)
 
         val cf = CertificateFactory.getInstance("X.509")
 //        val caInput = context!!.assets.open(Config.CERT_NAME)
-
-        val caInput = context!!.assets.open(Config.CERT_NAME)
+        val caInput = context!!.assets.open(sslcertificate!!)
         val ca = cf.generateCertificate(caInput)
         caInput.close()
         val keyStore = KeyStore.getInstance("BKS")
@@ -48,35 +47,35 @@ class PicassoTrustAll private constructor(context: Context) {
     private fun getWrappedTrustManagers(trustManagers: Array<TrustManager>): Array<TrustManager> {
         val originalTrustManager = trustManagers[0] as X509TrustManager
         return arrayOf(
-            object : X509TrustManager {
-                override fun getAcceptedIssuers(): Array<X509Certificate> {
-                    return originalTrustManager.acceptedIssuers
-                }
+                object : X509TrustManager {
+                    override fun getAcceptedIssuers(): Array<X509Certificate> {
+                        return originalTrustManager.acceptedIssuers
+                    }
 
-                override fun checkClientTrusted(certs: Array<X509Certificate>, authType: String) {
-                    try {
-                        if (certs != null && certs.size > 0) {
-                            certs[0].checkValidity()
-                        } else {
-                            originalTrustManager.checkClientTrusted(certs, authType)
+                    override fun checkClientTrusted(certs: Array<X509Certificate>, authType: String) {
+                        try {
+                            if (certs != null && certs.size > 0) {
+                                certs[0].checkValidity()
+                            } else {
+                                originalTrustManager.checkClientTrusted(certs, authType)
+                            }
+                        } catch (e: CertificateException) {
+                            Log.w("checkClientTrusted", e.toString())
                         }
-                    } catch (e: CertificateException) {
-                        Log.w("checkClientTrusted", e.toString())
+                    }
+
+                    override fun checkServerTrusted(certs: Array<X509Certificate>, authType: String) {
+                        try {
+                            if (certs != null && certs.size > 0) {
+                                certs[0].checkValidity()
+                            } else {
+                                originalTrustManager.checkServerTrusted(certs, authType)
+                            }
+                        } catch (e: CertificateException) {
+                            Log.w("checkServerTrusted", e.toString())
+                        }
                     }
                 }
-
-                override fun checkServerTrusted(certs: Array<X509Certificate>, authType: String) {
-                    try {
-                        if (certs != null && certs.size > 0) {
-                            certs[0].checkValidity()
-                        } else {
-                            originalTrustManager.checkServerTrusted(certs, authType)
-                        }
-                    } catch (e: CertificateException) {
-                        Log.w("checkServerTrusted", e.toString())
-                    }
-                }
-            }
         )
     }
 
@@ -99,8 +98,8 @@ class PicassoTrustAll private constructor(context: Context) {
             e.printStackTrace()
         }
         mInstance = Picasso.Builder(context)
-            .downloader(OkHttpDownloader(client))
-            .listener { picasso, uri, exception -> Log.e("PICASSO", exception.toString()) }
-            .build()
+                .downloader(OkHttpDownloader(client))
+                .listener { picasso, uri, exception -> Log.e("PICASSO", exception.toString()) }
+                .build()
     }
 }

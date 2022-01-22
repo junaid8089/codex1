@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
@@ -278,6 +279,12 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         val TokenEditer = TokenSP.edit()
                                         TokenEditer.putString("Token", jobjt.getString("Token"))
                                         TokenEditer.commit()
+
+                                        val sslcrtfcte = Config.CERT_NAME
+                                        val CrtfcteSP = applicationContext.getSharedPreferences(Config.SHARED_PREF26,0)
+                                        val CrtfcteSPEditer = CrtfcteSP.edit()
+                                        CrtfcteSPEditer.putString("sslcertificate",sslcrtfcte)
+                                        CrtfcteSPEditer.commit()
 
                                         intent = Intent(applicationContext, OtpActivity::class.java)
                                         intent.putExtra("FK_OdMonUsers", jobjt.getString("FK_OdMonUsers"))
