@@ -65,6 +65,10 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
+import android.graphics.Typeface
+
+
+
 
 
 class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
@@ -315,6 +319,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_custnote.isEnabled = true
                 cBoxAbove.isChecked = false
 
+//                val face = Typeface.createFromAsset(assets, "english.ttf")
+//                tv_agentnote.setTypeface(face)
+
 //                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_NUMBER)
 //                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_TEXT)
                 //  tv_agentnote.keyListener = DigitsKeyListener.getInstance("abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -333,6 +340,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 cBoxAbove.isChecked = false
                 tv_agentnote.setText("")
                 tv_custnote.setText("")
+
+//                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+//                tv_agentnote.setTypeface(face)
+
                 //   tv_agentnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsMalayalam))
                 //   tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
 
@@ -1058,7 +1069,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                             this@AddRemarkActivity,
                                             R.style.MyDialogTheme
                                     )
-                                    dialogBuilder.setMessage("Failed to add Call details.")
+                                   // dialogBuilder.setMessage("Failed to add Call details.")
+                                    dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton(
                                                     "OK",

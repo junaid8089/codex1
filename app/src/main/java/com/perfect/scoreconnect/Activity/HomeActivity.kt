@@ -191,6 +191,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
+                        Log.e(TAG,"Some technical issues.   194   "+e.toString())
                     }
                     val body = RequestBody.create(
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
@@ -378,6 +379,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
+                            Log.e(TAG,"Some technical issues.   382   "+t.message)
                         }
                     })
                 } catch (e: Exception) {
@@ -388,6 +390,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
+                    Log.e(TAG,"Some technical issues.   399   "+e.toString())
                 }
             }
             false -> {
@@ -998,6 +1001,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
+                        Log.e(TAG,"Some technical issues.   1004   "+e.toString())
                     }
                     val body = RequestBody.create(
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
@@ -1082,6 +1086,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
+                                Log.e(TAG,"Some technical issues.   1089   "+e.toString())
                             }
                         }
 
@@ -1092,6 +1097,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
+                            Log.e(TAG,"Some technical issues.   1100   "+t.message)
                         }
                     })
                 } catch (e: Exception) {
@@ -1102,6 +1108,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
+                    Log.e(TAG,"Some technical issues.   1111   "+e.toString())
                 }
             }
             false -> {
@@ -1381,6 +1388,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
+                        Log.e(TAG,"Some technical issues.   1391    "+e.toString())
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
@@ -1558,6 +1566,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
+                        Log.e(TAG,"Some technical issues.   1569   "+e.toString())
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
@@ -1568,7 +1577,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         ) {
                             try {
                                 // progressDialog!!.dismiss()
-                                Log.i("Responsebank", response.body())
+                                Log.e(TAG,"Responsebank   1580  "+ response.body())
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("BankDetails")
                                 if (jObject.getString("StatusCode") == "0") {
@@ -1579,7 +1588,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                     val second = tokens.nextToken()
 
-                                    Log.i("image", img)
+                                    Log.e(TAG,"image  1591   "+ img)
 
 
                                     try {
@@ -1633,6 +1642,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
+                                Log.e(TAG,"Some technical issues.   1645   "+e.toString())
                             }
                         }
 
@@ -1643,6 +1653,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
+                            Log.e(TAG,"Some technical issues.   1656   "+t.message)
                         }
                     })
 
@@ -1654,6 +1665,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
+                    Log.e(TAG,"Some technical issues.   1668   "+e.toString())
                 }
             }
             false -> {
