@@ -1636,13 +1636,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 }
                             } catch (e: Exception) {
                                 // progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(
+                             /*   val mySnackbar = Snackbar.make(
                                         findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
-                                Log.e(TAG,"Some technical issues.   1645   "+e.toString())
+                                Log.e(TAG,"Some technical issues.   1645   "+e.toString())*/
                             }
                         }
 

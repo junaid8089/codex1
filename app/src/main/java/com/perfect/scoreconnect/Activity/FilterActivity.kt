@@ -31,6 +31,9 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.*
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_filter.*
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_branch
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
+import kotlinx.android.synthetic.main.fragment_action_report.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -142,7 +145,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //            Toast.makeText(applicationContext,"Start ",Toast.LENGTH_LONG).show()
             hideAdminMode()
             etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
-                dateSelector()
+              //  dateSelector()
                 false
             })
 //            headerData()
@@ -1545,8 +1548,28 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
         }
     }
-
     private fun dateSelector() {
+        val c = Calendar.getInstance()
+        mYear = c.get(Calendar.YEAR)
+        mMonth = c.get(Calendar.MONTH)
+        mDay = c.get(Calendar.DAY_OF_MONTH)
+        val datePickerDialog = DatePickerDialog(this@FilterActivity,
+            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                etxt_duedate.setText(
+                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                )
+                date= dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+            }, mYear, mMonth, mDay
+        )
+        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        val maxDate = Calendar.getInstance()
+        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
+        maxDate.set(Calendar.MONTH, mMonth)
+        maxDate.set(Calendar.YEAR, mYear)
+        datePickerDialog.show()
+    }
+
+  /*  private fun dateSelector() {
 
             val c = Calendar.getInstance()
             mYear = c.get(Calendar.YEAR)
@@ -1558,9 +1581,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         date = dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
                         etxt_duedate!!.setText(date)
                         // DueDetails(date)
-                        /*  tv_custdate.setText(
+                        *//*  tv_custdate.setText(
                                 dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                        )*/
+                        )*//*
 
                     }, mYear, mMonth, mDay
             )
@@ -1571,7 +1594,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             maxDate.set(Calendar.YEAR, mYear)
             datePickerDialog.show()
 
-    }
+    }*/
 
     private fun getMemberNoCode() {
 

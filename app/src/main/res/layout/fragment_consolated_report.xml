@@ -261,230 +261,242 @@
             </LinearLayout>
         </LinearLayout>
     </android.support.v7.widget.CardView>
-    <android.support.v7.widget.CardView
-        app:cardCornerRadius="10dp"
-        app:cardElevation="30dp"
-        android:layout_margin="10dp"
+
+    <android.support.v4.widget.NestedScrollView
+        android:id="@+id/activity_Recipe_detail_scrollview"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent">
         <LinearLayout
-            android:id="@+id/llconsolatedlist"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:padding="10dp"
             android:orientation="vertical">
-            <TextView
-                android:id="@+id/tvUserName"
+            <android.support.v7.widget.CardView
+                app:cardCornerRadius="10dp"
+                app:cardElevation="30dp"
+                android:layout_margin="10dp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="10dp"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:textColor="@color/colorPrimaryDark"
-                android:layout_gravity="center"
-                android:gravity="center"/>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
-            <LinearLayout
-                android:id="@+id/llOpening"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:padding="10dp"
                 android:layout_height="wrap_content">
-              <!--  <TextView
-                    android:text="Opening Pending"
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:layout_gravity="center"
-                    android:gravity="left"
-                    android:textColor="@color/colorPrimaryDark"
+                <LinearLayout
+                    android:id="@+id/llconsolatedlist"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:text=":"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />-->
-                <TextView
-                    android:id="@+id/tv_OpeningPendingCount"
-                    android:text=" "
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:gravity="left"
-                    android:drawableRight="@drawable/ic_next"
-                    android:layout_gravity="left"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
-            <LinearLayout
-                android:id="@+id/llNoAction"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:padding="10dp"
-                android:layout_height="wrap_content">
-        <!--        <TextView
-                    android:text="No Action Pending"
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:layout_gravity="center"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:gravity="left"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:text=":"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />-->
-                <TextView
-                    android:id="@+id/tv_NoActionPendingCount"
-                    android:text=" "
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:gravity="left"
-                    android:drawableRight="@drawable/ic_next"
-                    android:layout_gravity="left"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
-            <LinearLayout
-                android:id="@+id/llDuring"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:padding="10dp"
-                android:layout_height="wrap_content">
-               <!-- <TextView
-                    android:text="During Pending"
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:layout_gravity="center"
-                    android:gravity="left"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:text=":"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />-->
-                <TextView
-                    android:id="@+id/tv_DuringPendingCount"
-                    android:text=" "
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:gravity="left"
-                    android:drawableRight="@drawable/ic_next"
-                    android:layout_gravity="left"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
-            <LinearLayout
-                android:id="@+id/llFutureAction"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:padding="10dp"
-                android:layout_height="wrap_content">
-              <!--  <TextView
-                    android:text="Future Action Pending"
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:layout_gravity="center"
-                    android:gravity="left"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:text=":"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />-->
-                <TextView
-                    android:id="@+id/tv_FutureActionPendingCount"
-                    android:text=" "
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:gravity="left"
-                    android:drawableRight="@drawable/ic_next"
-                    android:layout_gravity="left"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
-            <LinearLayout
-                android:id="@+id/llTotal"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:padding="10dp"
-                android:layout_height="wrap_content">
-               <!-- <TextView
-                    android:text="Total Completed"
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:layout_gravity="center"
-                    android:gravity="left"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-                <TextView
-                    android:text=":"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:layout_gravity="center"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />-->
-                <TextView
-                    android:id="@+id/tv_TotalCompletedCount"
-                    android:text=" "
-                    android:layout_weight="1"
-                    android:textSize="15sp"
-                    android:gravity="left"
-                    android:drawableRight="@drawable/ic_next"
-                    android:layout_gravity="left"
-                    android:textColor="@color/black"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/grey"/>
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:padding="10dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tvUserName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="10dp"
+                        android:textSize="18dp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:layout_gravity="center"
+                        android:gravity="center"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                    <LinearLayout
+                        android:id="@+id/llOpening"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:padding="10dp"
+                        android:layout_height="wrap_content">
+                        <!--  <TextView
+                              android:text="Opening Pending"
+                              android:layout_weight="1"
+                              android:textSize="15sp"
+                              android:layout_gravity="center"
+                              android:gravity="left"
+                              android:textColor="@color/colorPrimaryDark"
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content" />
+                          <TextView
+                              android:text=":"
+                              android:textSize="15sp"
+                              android:textColor="@color/black"
+                              android:textStyle="bold"
+                              android:layout_gravity="center"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content" />-->
+                        <TextView
+                            android:id="@+id/tv_OpeningPendingCount"
+                            android:text=" "
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:gravity="left"
+                            android:drawableRight="@drawable/ic_next"
+                            android:layout_gravity="left"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                    <LinearLayout
+                        android:id="@+id/llNoAction"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:padding="10dp"
+                        android:layout_height="wrap_content">
+                        <!--        <TextView
+                                    android:text="No Action Pending"
+                                    android:layout_weight="1"
+                                    android:textSize="15sp"
+                                    android:layout_gravity="center"
+                                    android:textColor="@color/colorPrimaryDark"
+                                    android:gravity="left"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:text=":"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"
+                                    android:textStyle="bold"
+                                    android:layout_gravity="center"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content" />-->
+                        <TextView
+                            android:id="@+id/tv_NoActionPendingCount"
+                            android:text=" "
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:gravity="left"
+                            android:drawableRight="@drawable/ic_next"
+                            android:layout_gravity="left"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                    <LinearLayout
+                        android:id="@+id/llDuring"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:padding="10dp"
+                        android:layout_height="wrap_content">
+                        <!-- <TextView
+                             android:text="During Pending"
+                             android:layout_weight="1"
+                             android:textSize="15sp"
+                             android:layout_gravity="center"
+                             android:gravity="left"
+                             android:textColor="@color/colorPrimaryDark"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content" />
+                         <TextView
+                             android:text=":"
+                             android:textSize="15sp"
+                             android:textColor="@color/black"
+                             android:textStyle="bold"
+                             android:layout_gravity="center"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" />-->
+                        <TextView
+                            android:id="@+id/tv_DuringPendingCount"
+                            android:text=" "
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:gravity="left"
+                            android:drawableRight="@drawable/ic_next"
+                            android:layout_gravity="left"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                    <LinearLayout
+                        android:id="@+id/llFutureAction"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:padding="10dp"
+                        android:layout_height="wrap_content">
+                        <!--  <TextView
+                              android:text="Future Action Pending"
+                              android:layout_weight="1"
+                              android:textSize="15sp"
+                              android:textColor="@color/colorPrimaryDark"
+                              android:layout_gravity="center"
+                              android:gravity="left"
+                              android:layout_width="match_parent"
+                              android:layout_height="wrap_content" />
+                          <TextView
+                              android:text=":"
+                              android:textSize="15sp"
+                              android:textColor="@color/black"
+                              android:textStyle="bold"
+                              android:layout_gravity="center"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content" />-->
+                        <TextView
+                            android:id="@+id/tv_FutureActionPendingCount"
+                            android:text=" "
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:gravity="left"
+                            android:drawableRight="@drawable/ic_next"
+                            android:layout_gravity="left"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                    <LinearLayout
+                        android:id="@+id/llTotal"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:padding="10dp"
+                        android:layout_height="wrap_content">
+                        <!-- <TextView
+                             android:text="Total Completed"
+                             android:layout_weight="1"
+                             android:textSize="15sp"
+                             android:layout_gravity="center"
+                             android:gravity="left"
+                             android:textColor="@color/colorPrimaryDark"
+                             android:layout_width="match_parent"
+                             android:layout_height="wrap_content" />
+                         <TextView
+                             android:text=":"
+                             android:textSize="15sp"
+                             android:textColor="@color/black"
+                             android:textStyle="bold"
+                             android:layout_gravity="center"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content" />-->
+                        <TextView
+                            android:id="@+id/tv_TotalCompletedCount"
+                            android:text=" "
+                            android:layout_weight="1"
+                            android:textSize="15sp"
+                            android:gravity="left"
+                            android:drawableRight="@drawable/ic_next"
+                            android:layout_gravity="left"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/grey"/>
+                </LinearLayout>
+            </android.support.v7.widget.CardView>
         </LinearLayout>
-    </android.support.v7.widget.CardView>
+    </android.support.v4.widget.NestedScrollView>
+
 
 
 </LinearLayout>
