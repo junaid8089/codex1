@@ -66,9 +66,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 import android.graphics.Typeface
-
-
-
+import android.text.InputType
+import android.text.method.DigitsKeyListener
 
 
 class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
@@ -319,8 +318,20 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_custnote.isEnabled = true
                 cBoxAbove.isChecked = false
 
-//                val face = Typeface.createFromAsset(assets, "english.ttf")
-//                tv_agentnote.setTypeface(face)
+                til_agentnote.hint="Agent Note * "
+                til_custnote.hint="Customer Note "
+             //   tv_agentnote.setHint("Agent Note * ")
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+//                val face = Typeface.createFromAsset(assets, "enh.ttf")
+////                val face = Typeface.createFromAsset(assets, "akshar.ttf")
+                tv_agentnote.setTypeface(face)
+                tv_custnote.setTypeface(face)
+                val mystring = resources.getString(R.string.digitsEnglish)
+                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
 
 //                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_NUMBER)
 //                tv_agentnote.setRawInputType(InputType.TYPE_CLASS_TEXT)
@@ -340,9 +351,19 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 cBoxAbove.isChecked = false
                 tv_agentnote.setText("")
                 tv_custnote.setText("")
+                til_agentnote.hint="ഏജൻറ് നോട്ട് * "
+                til_custnote.hint="കസ്റ്റമർ നോട്ട് "
+               // tv_agentnote.setHint("ഏജൻറ് നോട്ട് * ")
 
-//                val face = Typeface.createFromAsset(assets, "karthika.ttf")
-//                tv_agentnote.setTypeface(face)
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_agentnote.setTypeface(face)
+                tv_custnote.setTypeface(face)
+              //  val mystring = resources.getString(R.string.digitsMalayalam)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
 
                 //   tv_agentnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsMalayalam))
                 //   tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
@@ -1438,11 +1459,27 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Choose Agent Note")
+            if (RemarksType.equals("1")){
+                tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായി തിരയുക"
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsMalayalam)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+            }
+            if (RemarksType.equals("2")){
+                tv_popuptitle.setText("Choose Agent Note")
+                etxtsearch!!.hint = "Search for agent note"
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+            }
+
             builder.setView(layout)
             val alertDialog = builder.create()
             getAgentNoteList(alertDialog)
@@ -1456,11 +1493,31 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Choose Customer Note")
+
+            if (RemarksType.equals("1")){
+                tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായി തിരയുക"
+//
+//                val mystring = resources.getString(R.string.digitsMalayalam)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+
+
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            if (RemarksType.equals("2")){
+                tv_popuptitle.setText("Choose Customer Note")
+                etxtsearch!!.hint="search for customer note"
+
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
             builder.setView(layout)
             val alertDialog = builder.create()
             getCustomerNoteList(alertDialog)
