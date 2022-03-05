@@ -7,6 +7,7 @@
     android:background="@drawable/bg"
     android:id="@+id/rl_main"
     android:orientation="vertical">
+
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -256,7 +257,8 @@
                                 android:layout_height="match_parent"
                                 android:background="@drawable/custom_edt_txt_account_border"
                                 android:drawableRight="@drawable/arrowright"
-                                android:hint="Agent Note * "
+                                android:hint="Agent Note *"
+                                android:digits="@string/digitsEnglish"
                                 android:inputType="textPersonName"
                                 android:padding="10dp"
                                 android:textColorHint="@color/colorPrimaryDark" />
@@ -312,6 +314,7 @@
                             android:layout_marginLeft="20dp"
                             android:layout_marginRight="20dp"
                             android:layout_width="match_parent"
+                            android:hint="Customer Note"
                             android:layout_height="wrap_content"
                             android:textColorHint="@color/greydark" >
 
@@ -322,11 +325,13 @@
                                 android:background="@drawable/custom_edt_txt_account_border"
                                 android:inputType="textPersonName"
                                 android:padding="10dp"
-                                android:hint="Customer Note"
+                                android:hint=""
+                                android:digits="@string/digitsEnglish"
                                 android:drawableRight="@drawable/arrowright"
                                 android:textColorHint="@color/colorPrimaryDark" />
 <!--                            android:hint="Customer Note"-->
                         </android.support.design.widget.TextInputLayout>
+<!--                        android:hint="Customer Note"-->
 
                         <LinearLayout
                             android:layout_width="match_parent"
