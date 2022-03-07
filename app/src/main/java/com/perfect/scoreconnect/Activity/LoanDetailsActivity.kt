@@ -15,12 +15,11 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.os.StrictMode
-import android.os.StrictMode.VmPolicy
 import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+import android.support.v4.content.FileProvider
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
@@ -83,6 +82,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.*
+
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -1349,10 +1349,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (!personalJobjArrayList.getJSONObject(0)
                                             .getString("CusMobile").isEmpty()
                                     ) {
-                                        tv_mob_no.text = "Mobile No : " + "9946360845"
+                                        tv_mob_no.text = "Mobile No : " + "9048060983"
                                         //  tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
                                         // mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                        mobileno = "9946360845"
+                                        mobileno = "9048060983"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
                                             .isEmpty()
@@ -2773,8 +2773,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun shareStatement(filePath: String) {
 
-        val builder = VmPolicy.Builder()
-        StrictMode.setVmPolicy(builder.build())
+      //  val builder = VmPolicy.Builder()
+     //   StrictMode.setVmPolicy(builder.build())
 
 //        val sharingIntent = Intent(Intent.ACTION_SEND)
 //       // val screenshotUri = Uri.fromFile(filePath)
@@ -2782,14 +2782,22 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        sharingIntent.putExtra(Intent.EXTRA_STREAM, screenshotUri)
 //        startActivity(Intent.createChooser(sharingIntent, "Share via"))
 
+
         val pdfFile = File(filePath, "")
         val uri = Uri.fromFile(pdfFile)
+      //  val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", pdfFile)
+
 
         val shareIntent = Intent()
         shareIntent.action = Intent.ACTION_SEND
         shareIntent.type = "application/pdf"
         shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
         startActivity(Intent.createChooser(shareIntent, "Share via"))
+        //startActivity(shareIntent);
+
+
+
+
 
     }
 

@@ -768,12 +768,14 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_time.setText(shortTimeStr)
                 tv_CallDuration.setText(callDuration/*+"(in Second)"*/)
                 if(callDuration.equals("0")){
-                    strCallStatus = "3"
+                   // strCallStatus = "3"
+                    strCallStatus = "2"
                     tv_callStatus.setText("Not Connected")
 
 
                 }else if(dir=="MISSED"){
-                    strCallStatus = "2"
+                  //  strCallStatus = "2"
+                    strCallStatus = "3"
                     tv_callStatus.setText("Not Attended")
 
                 }else {
