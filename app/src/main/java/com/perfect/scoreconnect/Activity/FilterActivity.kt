@@ -64,7 +64,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private var accountjarray: JSONArray? = null
     private var areajarray: JSONArray? = null
     private var strSiteVisit:String?=""
-    private var nomoduleData:String?="no"
+    public var nomoduleData:String?="no"
     private var strSiteVisitname:String?=""
     private var strModule:String?=""
     private var strSubModule:String?=""
@@ -91,6 +91,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private var array_sort1 =ArrayList<AccounttypeModel>()
     private var searchNamesArrayList1 = ArrayList<AccounttypeModel>()
     private var sadapter1: AccounttypeListAdapter? = null
+
 
     private var array_sort2 =ArrayList<ModuleModel>()
     private var searchNamesArrayList2 = ArrayList<ModuleModel>()
@@ -1252,7 +1253,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_memberno_pop.keyListener=null
 
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
-      //  etxt_duedate!!.findViewById<EditText>(R.id.etxt_duedate)
+        etxt_duedate!!.findViewById<EditText>(R.id.etxt_duedate)
         etxt_duedate!!.setOnClickListener(this)
         etxt_duedate!!.keyListener=null
         edt_txt_branch.setOnClickListener(this)

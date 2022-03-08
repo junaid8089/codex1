@@ -190,6 +190,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             strCustname = intent.getStringExtra("CustomerName")
         }
         if (getIntent().hasExtra("DueDate")) {
+           // strduedate = "2020-11-01"
             strduedate = intent.getStringExtra("DueDate")
         }
 

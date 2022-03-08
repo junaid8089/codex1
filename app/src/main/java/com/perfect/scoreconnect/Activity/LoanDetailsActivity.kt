@@ -1436,10 +1436,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         loanDueJobjArrayList.getJSONObject(0).getString(
                                             "DueDate"
                                         )
-                                    tv_Period.text =
-                                        "" + loanDueJobjArrayList.getJSONObject(0).getInt(
+
+
+                                    val periodtype =loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "PeriodType"
+                                    )
+                                    Log.i("Peroid","" + loanDueJobjArrayList.getJSONObject(0).getInt(
                                             "Period"
-                                        )
+                                    )+periodtype)
+                                    tv_Period.text =
+                                            "" + loanDueJobjArrayList.getJSONObject(0).getInt(
+                                                    "Period"
+                                            )+periodtype
                                     //    tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
 
                                     val SanctionAmount =
