@@ -190,11 +190,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             strCustname = intent.getStringExtra("CustomerName")
         }
         if (getIntent().hasExtra("DueDate")) {
-           // strduedate = "2020-11-01"
             strduedate = intent.getStringExtra("DueDate")
+
+            Log.i("DUE",strduedate);
         }
 
-        Log.e(TAG, "CUST_NAME  168  " + strCustname)
+       // strduedate="5-4-2018"
+        Log.e(TAG, "CUST_NAME  168  " + strCustname+"\n"+strduedate)
 
 
         if(strUserName!!.isEmpty()||strUserName!!.equals("null")){
@@ -1039,14 +1041,14 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
-                        if(strduedate.equals(""))
+                       /* if(strduedate.equals(""))
                         {
                             requestObject1.put("DueDate", "")
                         }
                         else
-                        {
+                        {*/
                             requestObject1.put("DueDate", strduedate)
-                        }
+                       // }
 
 
                         requestObject1.put("Mode", strMode)
