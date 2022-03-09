@@ -1089,8 +1089,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                     tvheading.visibility = VISIBLE
                                     val dateFormat = SimpleDateFormat("dd MMM yyyy")
                                     //   tvheading.text = "* Data showing as on "+ dateFormat.format(getDaysAgo(1))
-                                    tvheading.text =
-                                        "* Data showing as on " + dateFormat.format(Date())
+                                  //  tvheading.text = "* Data showing as on " + dateFormat.format(Date())
+                                    if (strduedate.equals("")){
+                                        tvheading.text = "* Data showing as on " + dateFormat.format(Date())
+                                    }
+                                    else {
+                                        tvheading.text = "* Data showing as on " + strduedate
+                                    }
 
 
                                     val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
@@ -1141,7 +1146,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                finish()
+                                              finish()
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()

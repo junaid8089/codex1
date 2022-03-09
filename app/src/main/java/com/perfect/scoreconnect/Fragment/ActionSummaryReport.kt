@@ -99,7 +99,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.module)
+            val listItem = resources.getStringArray(R.array.modulereport)
             val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -117,6 +117,10 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 if (position == 2) {
                     strModule = "Group Deposit Scheme"
                     strSubModule = "ODGD"
+                }
+                if (position == 3) {
+                    strModule = "Jewel Loan"
+                    strSubModule = "SLJL"
                 }
                 alertDialog.dismiss()
             })
