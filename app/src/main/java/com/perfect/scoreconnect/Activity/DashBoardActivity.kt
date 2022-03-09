@@ -37,11 +37,6 @@ import com.perfect.scoreconnect.Helper.DecimalRemover
 import com.perfect.scoreconnect.Model.DashModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board.*
-import kotlinx.android.synthetic.main.activity_loan_listing.imHome
-import kotlinx.android.synthetic.main.activity_loan_listing.imback
-import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
-import kotlinx.android.synthetic.main.fragment_consolated_report.tv_fromdate
-import kotlinx.android.synthetic.main.fragment_consolated_report.tv_todate
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -59,10 +54,6 @@ import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
-
-
-
-
 
 
 class DashBoardActivity : AppCompatActivity(), View.OnClickListener {

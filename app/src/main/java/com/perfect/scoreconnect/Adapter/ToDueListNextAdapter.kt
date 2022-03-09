@@ -127,7 +127,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 
                 }
                 else{
-                    holder.tvDate.text = "Date:"
+                    holder.tvDate.visibility = View.GONE
                 }
 
 

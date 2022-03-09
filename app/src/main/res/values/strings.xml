@@ -191,6 +191,13 @@
         <item>Daily Deposit</item>
     </string-array>
 
+    <string-array name="modulereport">
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Jewel Loan</item>
+    </string-array>
+
     <string-array name="report">
         <item>Call Report</item>
         <item>Site Visit Report</item>
