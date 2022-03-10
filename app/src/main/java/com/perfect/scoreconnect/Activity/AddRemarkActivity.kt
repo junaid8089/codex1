@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.database.Cursor
 import android.graphics.Color
+import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
@@ -18,7 +19,9 @@ import android.provider.CallLog
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
+import android.text.InputType
 import android.text.TextWatcher
+import android.text.method.DigitsKeyListener
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -65,9 +68,6 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
-import android.graphics.Typeface
-import android.text.InputType
-import android.text.method.DigitsKeyListener
 
 
 class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
@@ -130,13 +130,52 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
     private var adapter: CustomerNoteListAdapter? = null
 
+    private var switchlang: Switch?=null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(
-                WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN
+            WindowManager.LayoutParams.FLAG_FULLSCREEN,
+            WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_add_remark)
+
+        val switchlang = findViewById<View>(R.id.switchlang) as Switch
+        switchlang.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "1"
+                RemarksMode = "1"
+                tv_custnote.isEnabled = true
+                tv_agentnote.setText("")
+                tv_custnote.setText("")
+                til_agentnote.hint = "ഏജൻറ് നോട്ട് * "
+                til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_agentnote.setTypeface(face)
+                tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "2"
+                tv_agentnote.setText("")
+                tv_custnote.setText("")
+                RemarksMode = "1"
+                tv_custnote.isEnabled = true
+                til_agentnote.hint = "Agent Note * "
+                til_custnote.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                tv_agentnote.setTypeface(face)
+                tv_custnote.setTypeface(face)
+                val mystring = resources.getString(R.string.digitsEnglish)
+                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
+
         Accno       = intent.getStringExtra("AccountNo")
         Custname    = intent.getStringExtra("Custname")
         val listString1 = intent.getStringExtra("personalJobjArrayList")
@@ -210,16 +249,20 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
             override fun afterTextChanged(s: Editable) {}
 
-            override fun beforeTextChanged(s: CharSequence, start: Int,
-                                           count: Int, after: Int) {
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
                 if (cBoxAbove.isChecked) {
                     tv_custnote.text = tv_agentnote.text
                 }
                 // cBoxAbove.isChecked = false
             }
 
-            override fun onTextChanged(s: CharSequence, start: Int,
-                                       before: Int, count: Int) {
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
             }
         })
 
@@ -255,11 +298,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 getCallStatus()
             }
             R.id.tv_agentnote -> {
-               // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getAgentNote()
             }
             R.id.tv_custnote -> {
-               // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
+                // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getCustomerNote()
             }
             R.id.tv_risk -> {
@@ -318,9 +361,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_custnote.isEnabled = true
                 cBoxAbove.isChecked = false
 
-                til_agentnote.hint="Agent Note * "
-                til_custnote.hint="Customer Note "
-             //   tv_agentnote.setHint("Agent Note * ")
+                til_agentnote.hint = "Agent Note * "
+                til_custnote.hint = "Customer Note "
+                //   tv_agentnote.setHint("Agent Note * ")
                 val face = Typeface.createFromAsset(assets, "english.ttf")
 //                val face = Typeface.createFromAsset(assets, "enh.ttf")
 ////                val face = Typeface.createFromAsset(assets, "akshar.ttf")
@@ -351,14 +394,14 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 cBoxAbove.isChecked = false
                 tv_agentnote.setText("")
                 tv_custnote.setText("")
-                til_agentnote.hint="ഏജൻറ് നോട്ട് * "
-                til_custnote.hint="കസ്റ്റമർ നോട്ട് "
-               // tv_agentnote.setHint("ഏജൻറ് നോട്ട് * ")
+                til_agentnote.hint = "ഏജൻറ് നോട്ട് * "
+                til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                // tv_agentnote.setHint("ഏജൻറ് നോട്ട് * ")
 
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 tv_agentnote.setTypeface(face)
                 tv_custnote.setTypeface(face)
-              //  val mystring = resources.getString(R.string.digitsMalayalam)
+                //  val mystring = resources.getString(R.string.digitsMalayalam)
 //                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
 //                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
 //
@@ -407,14 +450,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private fun checkValidation() {
 
         if(strCallStatus!!.isEmpty()){
-            val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+            val dialogBuilder = android.app.AlertDialog.Builder(
+                this@AddRemarkActivity,
+                R.style.MyDialogTheme
+            )
             dialogBuilder.setMessage("Please Select Call Status.")
                 .setCancelable(false)
                 .setPositiveButton(
-                        "OK",
-                        DialogInterface.OnClickListener { dialog, id ->
-                            dialog.dismiss()
-                        })
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
             val alert = dialogBuilder.create()
             alert.show()
             val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -461,37 +507,63 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                     progressDialog!!.show()
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val sharedPrefadmin: SharedPreferences = getSharedPreferences(Config.SHARED_PREF20, 0)
-                        val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+                        val sharedPrefadmin: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF20,
+                            0
+                        )
+                        val Userpref = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF16,
+                            0
+                        )
                         if (Userpref.getString("UserType", null) != null &&
-                                !Userpref.getString("UserType", null)!!.isEmpty() &&
-                                Userpref.getString("UserType", null) == "1") {
-                            requestObject1.put("FK_OdMonUsers", sharedPrefadmin.getString("FK_OdMonUsersAdmin", null))
+                            !Userpref.getString("UserType", null)!!.isEmpty() &&
+                            Userpref.getString("UserType", null) == "1"
+                        ) {
+                            requestObject1.put(
+                                "FK_OdMonUsers", sharedPrefadmin.getString(
+                                    "FK_OdMonUsersAdmin",
+                                    null
+                                )
+                            )
                         } else if (Userpref.getString("UserType", null) != null &&
-                                !Userpref.getString("UserType", null)!!.isEmpty() &&
-                                Userpref.getString("UserType", null) == "2") {
-                            requestObject1.put("FK_OdMonUsers", sharedPrefadmin.getString("FK_OdMonUsersAdmin", null))
+                            !Userpref.getString("UserType", null)!!.isEmpty() &&
+                            Userpref.getString("UserType", null) == "2"
+                        ) {
+                            requestObject1.put(
+                                "FK_OdMonUsers", sharedPrefadmin.getString(
+                                    "FK_OdMonUsersAdmin",
+                                    null
+                                )
+                            )
                         } else {
-                            requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                            requestObject1.put(
+                                "FK_OdMonUsers", sharedPref.getString(
+                                    "FK_OdMonUsers",
+                                    null
+                                )
+                            )
                         }
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
                         /* val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
                          requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))*/
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -510,47 +582,170 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 val jsonObject1 = JSONObject()
                                 try {
 
-                                    var strDate = cursor.getString(cursor.getColumnIndex("transdate"))
+                                    var strDate =
+                                        cursor.getString(cursor.getColumnIndex("transdate"))
                                     val sdf1 = SimpleDateFormat("dd-MM-yyyy")
                                     val DtDate = sdf1.parse(strDate)
                                     val sdf2 = SimpleDateFormat("yyyy-MM-dd")
                                     strDate = sdf2.format(DtDate)
 
-                                    var strTime = cursor.getString(cursor.getColumnIndex("actiontime"))
+                                    var strTime =
+                                        cursor.getString(cursor.getColumnIndex("actiontime"))
                                     val sdf3 = SimpleDateFormat("hh:mm a")
                                     val TmTime = sdf3.parse(strTime)
                                     val sdf4 = SimpleDateFormat("HH:mm:ss")
                                     strTime = sdf4.format(TmTime)
 
-                                    var strNextDate = cursor.getString(cursor.getColumnIndex("nextactiondate"))
+                                    var strNextDate =
+                                        cursor.getString(cursor.getColumnIndex("nextactiondate"))
                                     if (!strNextDate.equals("")) {
                                         val DtNextDate = sdf1.parse(strNextDate)
                                         strNextDate = sdf2.format(DtNextDate)
                                     }
 
-                                    jsonObject1.put("FK_OdMonUsers", cursor.getString(cursor.getColumnIndex("fkodmonusers")))
+                                    jsonObject1.put(
+                                        "FK_OdMonUsers", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "fkodmonusers"
+                                            )
+                                        )
+                                    )
                                     jsonObject1.put("TransDate", strDate)
-                                    jsonObject1.put("SubModule", cursor.getString(cursor.getColumnIndex("submodule")))
-                                    jsonObject1.put("FK_AccountCode", cursor.getString(cursor.getColumnIndex("fkaccount")))
-                                    jsonObject1.put("OdmdtlRemarksByParty", cursor.getString(cursor.getColumnIndex("remarksbyparty")))
-                                    jsonObject1.put("OdmdtlRemarksByUser", cursor.getString(cursor.getColumnIndex("remarksbyuser")))
+                                    jsonObject1.put(
+                                        "SubModule", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "submodule"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "FK_AccountCode", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "fkaccount"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRemarksByParty", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "remarksbyparty"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRemarksByUser", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "remarksbyuser"
+                                            )
+                                        )
+                                    )
                                     jsonObject1.put("OdmdtlNextActDate", strNextDate)
-                                    jsonObject1.put("OdmdtlActionMode", cursor.getString(cursor.getColumnIndex("actionmode")))
-                                    jsonObject1.put("OdmdtlActionReqNotice", cursor.getString(cursor.getColumnIndex("actionreqnotice")))
-                                    jsonObject1.put("OdmdtlActionReqSitevisit", cursor.getString(cursor.getColumnIndex("actionreqsitevisit")))
+                                    jsonObject1.put(
+                                        "OdmdtlActionMode", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "actionmode"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlActionReqNotice", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "actionreqnotice"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlActionReqSitevisit", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "actionreqsitevisit"
+                                            )
+                                        )
+                                    )
                                     jsonObject1.put("OdmdtlActTime", strTime)
-                                    jsonObject1.put("OdmdtlActDur", cursor.getString(cursor.getColumnIndex("actionduration")))
-                                    jsonObject1.put("OdmdtlCallStatus", cursor.getInt(cursor.getColumnIndex("callstatus")))
-                                    jsonObject1.put("OdMonactdtlLandMark", cursor.getString(cursor.getColumnIndex("landmarkimg")))
-                                    jsonObject1.put("OdMonactdtlVoice", cursor.getString(cursor.getColumnIndex("voicenote")))
-                                    jsonObject1.put("OdmdtlRiskType", cursor.getInt(cursor.getColumnIndex("accountrisktype")))
-                                    jsonObject1.put("OdmdtlCollectionAmount", cursor.getInt(cursor.getColumnIndex("collectionamount")))
-                                    jsonObject1.put("CuslocLongitude", cursor.getString(cursor.getColumnIndex("cusloclongitude")))
-                                    jsonObject1.put("CuslocLatitude", cursor.getString(cursor.getColumnIndex("cusloclatitude")))
-                                    jsonObject1.put("CuslocLocName", cursor.getString(cursor.getColumnIndex("cuslocname")))
-                                    jsonObject1.put("CuslocLandMark1", cursor.getString(cursor.getColumnIndex("cusloclandmark1")))
-                                    jsonObject1.put("CuslocLandMark2", cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
-                                    jsonObject1.put("OdmdtlAckMenthod", cursor.getInt(cursor.getColumnIndex("sendackno")))
+                                    jsonObject1.put(
+                                        "OdmdtlActDur", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "actionduration"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlCallStatus", cursor.getInt(
+                                            cursor.getColumnIndex(
+                                                "callstatus"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdMonactdtlLandMark", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "landmarkimg"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdMonactdtlVoice", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "voicenote"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRiskType", cursor.getInt(
+                                            cursor.getColumnIndex(
+                                                "accountrisktype"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlCollectionAmount", cursor.getInt(
+                                            cursor.getColumnIndex(
+                                                "collectionamount"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLongitude", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "cusloclongitude"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLatitude", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "cusloclatitude"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLocName", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "cuslocname"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLandMark1", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "cusloclandmark1"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLandMark2", cursor.getString(
+                                            cursor.getColumnIndex(
+                                                "cusloclandmark2"
+                                            )
+                                        )
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlAckMenthod", cursor.getInt(
+                                            cursor.getColumnIndex(
+                                                "sendackno"
+                                            )
+                                        )
+                                    )
 
                                 } catch (e: JSONException) {
                                     e.printStackTrace()
@@ -570,11 +765,15 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
                     val call = apiService.getUpdateOffLineDataInfo(body)
                     call.enqueue(object : retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
 
                             Log.e(TAG, "onResponse   333 " + response.body())
@@ -590,60 +789,73 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                                         dbHelper = DBHandler(this@AddRemarkActivity)
                                         result = dbHelper.insertArchCusSiteVisit(
-                                                SiteVisitModel(
-                                                        cusname = jsonObject.getString("cusname"),
-                                                        loannumber = jsonObject.getString("loannumber"),
-                                                        fkodmonusers = jsonObject.getString("fkodmonusers"),
-                                                        transdate = jsonObject.getString("transdate"),
-                                                        submodule = jsonObject.getString("submodule"),
-                                                        fkaccount = jsonObject.getString("fkaccount"),
-                                                        remarksbyparty = jsonObject.getString("remarksbyparty"),
-                                                        remarksbyuser = jsonObject.getString("remarksbyuser"),
-                                                        nextactiondate = jsonObject.getString("nextactiondate"),
-                                                        actionmode = jsonObject.getString("actionmode"),
-                                                        actionreqnotice = jsonObject.getString("actionreqnotice"),
-                                                        actionreqsitevisit = jsonObject.getString("actionreqsitevisit"),
-                                                        actiontime = jsonObject.getString("actiontime"),
-                                                        actionduration = jsonObject.getString("actionduration"),
-                                                        callstatus = jsonObject.getString("callstatus"),
-                                                        landmarkimg = jsonObject.getString("landmarkimg"),
-                                                        voicenote = jsonObject.getString("voicenote"),
-                                                        accountrisktype = jsonObject.getString("accountrisktype"),
-                                                        collectionamount = jsonObject.getString("collectionamount"),
-                                                        cusloclongitude = jsonObject.getString("cusloclongitude"),
-                                                        cusloclatitude = jsonObject.getString("cusloclatitude"),
-                                                        cuslocname = jsonObject.getString("cuslocname"),
-                                                        cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
-                                                        cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
-                                                        sendackno = jsonObject.getString("sendackno"),
-                                                        customermessage = jsonObject.getString("customermessage")
-                                                )
+                                            SiteVisitModel(
+                                                cusname = jsonObject.getString("cusname"),
+                                                loannumber = jsonObject.getString("loannumber"),
+                                                fkodmonusers = jsonObject.getString("fkodmonusers"),
+                                                transdate = jsonObject.getString("transdate"),
+                                                submodule = jsonObject.getString("submodule"),
+                                                fkaccount = jsonObject.getString("fkaccount"),
+                                                remarksbyparty = jsonObject.getString("remarksbyparty"),
+                                                remarksbyuser = jsonObject.getString("remarksbyuser"),
+                                                nextactiondate = jsonObject.getString("nextactiondate"),
+                                                actionmode = jsonObject.getString("actionmode"),
+                                                actionreqnotice = jsonObject.getString("actionreqnotice"),
+                                                actionreqsitevisit = jsonObject.getString("actionreqsitevisit"),
+                                                actiontime = jsonObject.getString("actiontime"),
+                                                actionduration = jsonObject.getString("actionduration"),
+                                                callstatus = jsonObject.getString("callstatus"),
+                                                landmarkimg = jsonObject.getString("landmarkimg"),
+                                                voicenote = jsonObject.getString("voicenote"),
+                                                accountrisktype = jsonObject.getString("accountrisktype"),
+                                                collectionamount = jsonObject.getString("collectionamount"),
+                                                cusloclongitude = jsonObject.getString("cusloclongitude"),
+                                                cusloclatitude = jsonObject.getString("cusloclatitude"),
+                                                cuslocname = jsonObject.getString("cuslocname"),
+                                                cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
+                                                cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
+                                                sendackno = jsonObject.getString("sendackno"),
+                                                customermessage = jsonObject.getString("customermessage")
+                                            )
                                         )
                                     }
                                     dbHelper.deleteSiteVisitData()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Data Synced Successffully.")
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        // finish()
-                                                        dialog.dismiss()
-                                                        saveDataItems()
-                                                    })
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                // finish()
+                                                dialog.dismiss()
+                                                saveDataItems()
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.BLUE)
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Token Mismatch.")
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@AddRemarkActivity, LoginActivity::class.java))
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -651,14 +863,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        dialog.dismiss()
-                                                    })
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -681,10 +896,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             false -> {
                 val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
-                        .setCancelable(false)
-                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
-                            dialog.dismiss()
-                        })
+                    .setCancelable(false)
+                    .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
                 val alert = dialogBuilder.create()
                 alert.show()
                 val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -713,7 +928,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             val sb = StringBuffer()
             val contacts = CallLog.Calls.CONTENT_URI
-            val managedCursor: Cursor = this.managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
+            val managedCursor: Cursor = this.managedQuery(
+                CallLog.Calls.CONTENT_URI,
+                null,
+                null,
+                null,
+                null
+            )
           //  val managedCursor: Cursor = managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
           /*  val managedCursor = applicationContext.contentResolver
                     .query(
@@ -832,12 +1053,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(this@AddRemarkActivity,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    tv_custdate.setText(
-                            dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                    )
-                }, mYear, mMonth, mDay
+        val datePickerDialog = DatePickerDialog(
+            this@AddRemarkActivity,
+            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                tv_custdate.setText(
+                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                )
+            }, mYear, mMonth, mDay
         )
         datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
         val maxDate = Calendar.getInstance()
@@ -851,12 +1073,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(this@AddRemarkActivity,
-                DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    tv_date.setText(
-                            dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                    )
-                }, mYear, mMonth, mDay
+        val datePickerDialog = DatePickerDialog(
+            this@AddRemarkActivity,
+            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+                tv_date.setText(
+                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+                )
+            }, mYear, mMonth, mDay
         )
         datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
         val maxDate = Calendar.getInstance()
@@ -879,7 +1102,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
 
         textView.setOnClickListener {
-            TimePickerDialog(context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show()
+            TimePickerDialog(
+                context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(
+                    Calendar.MINUTE
+                ), true
+            ).show()
         }
     }
 
@@ -893,8 +1120,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.status)
             val adapter = ArrayAdapter(
-                    this,
-                    R.layout.spinner_item, android.R.id.text1, listItem
+                this,
+                R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.adapter = adapter
             listView.onItemClickListener =
@@ -948,21 +1175,24 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         nxtDate = formatter.format(parser.parse(tv_custdate.text.toString()))
                     }
-                    val audioByte = android.util.Base64.encodeToString(readBytesFromFile(AudioFile), 0)
+                    val audioByte = android.util.Base64.encodeToString(
+                        readBytesFromFile(AudioFile),
+                        0
+                    )
 
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java)
                     val requestObject1 = JSONObject()
@@ -974,22 +1204,46 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val sdf4 = SimpleDateFormat("HH:mm:ss")
                         transTime = sdf4.format(TmTime)
 
-                        val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val sharedPref: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
                         var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
-                        val sharedPrefadmin: SharedPreferences = getSharedPreferences(Config.SHARED_PREF20, 0)
-                        val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+                        val sharedPrefadmin: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF20,
+                            0
+                        )
+                        val Userpref = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF16,
+                            0
+                        )
                         if (Userpref.getString("UserType", null) != null &&
-                                !Userpref.getString("UserType", null)!!.isEmpty() &&
-                                Userpref.getString("UserType", null) == "1") {
-                            requestObject1.put("FK_OdMonUsers", sharedPrefadmin.getString("FK_OdMonUsersAdmin", null))
+                            !Userpref.getString("UserType", null)!!.isEmpty() &&
+                            Userpref.getString("UserType", null) == "1"
+                        ) {
+                            requestObject1.put(
+                                "FK_OdMonUsers", sharedPrefadmin.getString(
+                                    "FK_OdMonUsersAdmin",
+                                    null
+                                )
+                            )
                         } else if (Userpref.getString("UserType", null) != null &&
-                                !Userpref.getString("UserType", null)!!.isEmpty() &&
-                                Userpref.getString("UserType", null) == "2") {
-                            requestObject1.put("FK_OdMonUsers", sharedPrefadmin.getString("FK_OdMonUsersAdmin", null))
+                            !Userpref.getString("UserType", null)!!.isEmpty() &&
+                            Userpref.getString("UserType", null) == "2"
+                        ) {
+                            requestObject1.put(
+                                "FK_OdMonUsers", sharedPrefadmin.getString(
+                                    "FK_OdMonUsersAdmin",
+                                    null
+                                )
+                            )
                         } else {
                             requestObject1.put("FK_OdMonUsers", odmonuser)
                         }
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         // requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("TransDate", transDate)
@@ -1028,8 +1282,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(
-                            okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                            requestObject1.toString()
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
                     )
                     val call = apiService.getOdMonActionDetails(body)
                     call.enqueue(object : retrofit2.Callback<String> {
@@ -1056,7 +1310,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 //
 //                                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
 //                                            startActivity(intent)
-                                            val callInfo = applicationContext.getSharedPreferences(Config.SHARED_PREF24, 0)
+                                            val callInfo = applicationContext.getSharedPreferences(
+                                                Config.SHARED_PREF24,
+                                                0
+                                            )
                                             val pCallInfo = callInfo.edit()
                                             pCallInfo.putString("callInfod", "0")
                                             pCallInfo.commit()
@@ -1073,13 +1330,23 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Token Mismatch.")
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@AddRemarkActivity, LoginActivity::class.java))
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
 
                                             })
                                     val alert = dialogBuilder.create()
@@ -1089,17 +1356,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 } else {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(
-                                            this@AddRemarkActivity,
-                                            R.style.MyDialogTheme
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
                                     )
-                                   // dialogBuilder.setMessage("Failed to add Call details.")
-                                    dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        dialog.dismiss()
-                                                    })
+                                    // dialogBuilder.setMessage("Failed to add Call details.")
+                                    dialogBuilder.setMessage("" + jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1128,9 +1395,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             }
             false -> {
                 val mySnackbar = Snackbar.make(
-                        findViewById(R.id.rl_main),
-                        "No Internet Connection!!",
-                        Snackbar.LENGTH_SHORT
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
                 )
                 mySnackbar.show()
             }
@@ -1265,8 +1532,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.risk_type)
             val adapter = ArrayAdapter(
-                    this,
-                    R.layout.spinner_item, android.R.id.text1, listItem
+                this,
+                R.layout.spinner_item, android.R.id.text1, listItem
             )
             listView.adapter = adapter
             listView.onItemClickListener =
@@ -1332,11 +1599,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     }
 
     @Throws(
-            CertificateException::class,
-            KeyStoreException::class,
-            IOException::class,
-            NoSuchAlgorithmException::class,
-            KeyManagementException::class
+        CertificateException::class,
+        KeyStoreException::class,
+        IOException::class,
+        NoSuchAlgorithmException::class,
+        KeyManagementException::class
     )
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
@@ -1539,7 +1806,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -1557,12 +1824,23 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
-                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
+                        val sharedPref: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        requestObject1.put(
+                            "FK_OdMonUsers", sharedPref.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("RemarksType", RemarksType)
 
 
@@ -1570,17 +1848,21 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                     }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
                     val call = apiService.getAgentNoteHistoryDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
 
                                     if (jobjt.getString("AgentNoteHistoryDetail") == "null") {
@@ -1605,14 +1887,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                 )
                                             )
                                         }
-                                        sadapter = AgentNoteListAdapter(this@AddRemarkActivity, array_sort)
+                                        sadapter = AgentNoteListAdapter(
+                                            this@AddRemarkActivity,
+                                            array_sort
+                                        )
                                         list_view!!.setAdapter(sadapter)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-                                           // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,view)
+                                            // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,view)
                                             array_sort.get(position).AgentNote
                                             tv_agentnote.setText(array_sort[position].AgentNote)
-                                           // strBranchtype=array_sort[position].AgentNote
-                                           // strBranchTypecode=array_sort[position].BranchCode
+                                            // strBranchtype=array_sort[position].AgentNote
+                                            // strBranchTypecode=array_sort[position].BranchCode
                                             dialog.dismiss()
                                         })
                                     }
@@ -1620,52 +1905,81 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                         override fun afterTextChanged(p0: Editable?) {
                                         }
 
-                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                        override fun beforeTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
                                         }
 
-                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                        override fun onTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
 
                                             list_view!!.setVisibility(View.VISIBLE)
                                             textlength = etxtsearch!!.text.length
                                             array_sort.clear()
                                             for (i in agentNote_ArrayList.indices) {
                                                 if (textlength <= agentNote_ArrayList[i].AgentNote!!.length) {
-                                                    if (agentNote_ArrayList[i].AgentNote!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                    if (agentNote_ArrayList[i].AgentNote!!.toLowerCase()
+                                                            .trim().contains(
+                                                                etxtsearch!!.text.toString()
+                                                                    .toLowerCase()
+                                                                    .trim { it <= ' ' })
                                                     ) {
                                                         array_sort.add(agentNote_ArrayList[i])
                                                     }
                                                 }
                                             }
-                                            sadapter = AgentNoteListAdapter(this@AddRemarkActivity, array_sort)
+                                            sadapter = AgentNoteListAdapter(
+                                                this@AddRemarkActivity,
+                                                array_sort
+                                            )
                                             list_view!!.adapter = sadapter
                                         }
                                     })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@AddRemarkActivity, LoginActivity::class.java))
-                                        })
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1676,9 +1990,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),
+                            val mySnackbar = Snackbar.make(
+                                this@AddRemarkActivity.findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
@@ -1688,14 +2004,19 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),
+                    val mySnackbar = Snackbar.make(
+                        this@AddRemarkActivity.findViewById(R.id.rl_main),
                         " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(
+                    this@AddRemarkActivity.findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
                 mySnackbar.show()
             }
         }
@@ -1711,7 +2032,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -1729,12 +2050,23 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
-                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
+                        val sharedPref: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        requestObject1.put(
+                            "FK_OdMonUsers", sharedPref.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("RemarksType", RemarksType)
 
 
@@ -1742,23 +2074,28 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                     }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
                     val call = apiService.getAgentNoteHistoryDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
+                    call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                if (jObject.getInt("StatusCode").equals(0)){
+                                if (jObject.getInt("StatusCode").equals(0)) {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
 
                                     if (jobjt.getString("CustomerNoteHistoryDetails") == "null") {
                                     } else {
 
-                                        val jarray = jobjt.getJSONArray("CustomerNoteHistoryDetails")
+                                        val jarray =
+                                            jobjt.getJSONArray("CustomerNoteHistoryDetails")
                                         arraysort = java.util.ArrayList<CustomerNoteModel>()
                                         customerNote_ArrayList = ArrayList<CustomerNoteModel>()
                                         for (k in 0 until jarray.length()) {
@@ -1777,14 +2114,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                 )
                                             )
                                         }
-                                        adapter = CustomerNoteListAdapter(this@AddRemarkActivity, arraysort)
+                                        adapter = CustomerNoteListAdapter(
+                                            this@AddRemarkActivity,
+                                            arraysort
+                                        )
                                         list_view!!.setAdapter(adapter)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
-                                           // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,view)
+                                            // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,view)
                                             arraysort.get(position).CustomerNote
                                             tv_custnote.setText(arraysort[position].CustomerNote)
-                                           // strBranchtype=array_sort[position].AgentNote
-                                           // strBranchTypecode=array_sort[position].BranchCode
+                                            // strBranchtype=array_sort[position].AgentNote
+                                            // strBranchTypecode=array_sort[position].BranchCode
                                             dialog.dismiss()
                                         })
                                     }
@@ -1792,52 +2132,81 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                         override fun afterTextChanged(p0: Editable?) {
                                         }
 
-                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                        override fun beforeTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
                                         }
 
-                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                        override fun onTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
 
                                             list_view!!.setVisibility(View.VISIBLE)
                                             textlength = etxtsearch!!.text.length
                                             arraysort.clear()
                                             for (i in customerNote_ArrayList.indices) {
                                                 if (textlength <= customerNote_ArrayList[i].CustomerNote!!.length) {
-                                                    if (customerNote_ArrayList[i].CustomerNote!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                    if (customerNote_ArrayList[i].CustomerNote!!.toLowerCase()
+                                                            .trim().contains(
+                                                                etxtsearch!!.text.toString()
+                                                                    .toLowerCase()
+                                                                    .trim { it <= ' ' })
                                                     ) {
                                                         arraysort.add(customerNote_ArrayList[i])
                                                     }
                                                 }
                                             }
-                                            adapter = CustomerNoteListAdapter(this@AddRemarkActivity, arraysort)
+                                            adapter = CustomerNoteListAdapter(
+                                                this@AddRemarkActivity,
+                                                arraysort
+                                            )
                                             list_view!!.adapter = adapter
                                         }
                                     })
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@AddRemarkActivity, LoginActivity::class.java))
-                                        })
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1848,9 +2217,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),
+                            val mySnackbar = Snackbar.make(
+                                this@AddRemarkActivity.findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
@@ -1860,14 +2231,19 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),
+                    val mySnackbar = Snackbar.make(
+                        this@AddRemarkActivity.findViewById(R.id.rl_main),
                         " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(this@AddRemarkActivity.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(
+                    this@AddRemarkActivity.findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
                 mySnackbar.show()
             }
         }

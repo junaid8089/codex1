@@ -98,6 +98,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var lat =""
     var long = ""
     var date:String=""
+    var strtext:String=""
     var subjectStr : String ="Intimation"
     lateinit var suretyJobjArrayList : JSONArray
     lateinit var actionSummaryJobjArrayList : JSONArray
