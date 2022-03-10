@@ -140,8 +140,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         )
         setContentView(R.layout.activity_add_remark)
 
-        val switchlang = findViewById<View>(R.id.switchlang) as Switch
-        switchlang.setOnCheckedChangeListener { v, isChecked ->
+        switchlang = findViewById<View>(R.id.switchlang) as Switch
+        switchlang!!.setOnCheckedChangeListener { v, isChecked ->
             if (isChecked) {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 RemarksType = "1"
@@ -209,7 +209,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         ReqTypeMode     = intent.getStringExtra("ReqTypeMode")
         CallType     = intent.getStringExtra("CallType")
         // getCallHystory()
-        cBoxeng.isChecked = true
+      //  cBoxeng.isChecked = true
 
 //        til_agentnote.hint = "Agent Note *"
 //        til_custnote.hint = "Customer Note"
@@ -351,7 +351,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 getTime(tv_time, this)
             }
 
-            R.id.cBoxeng -> {
+       /*     R.id.cBoxeng -> {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 cBoxmal.isChecked = false
                 RemarksType = "2"
@@ -413,7 +413,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                 //  tv_custnote.keyListener = DigitsKeyListener.getInstance(resources.getString(R.string.digitsMalayalam))
                 //  tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
-            }
+            }*/
 
             R.id.cBoxAbove -> {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
@@ -1036,8 +1036,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         chkAcknowledgement.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
         tv_custdate.setOnClickListener(this)
-        cBoxeng.setOnClickListener(this)
-        cBoxmal.setOnClickListener(this)
+//        cBoxeng.setOnClickListener(this)
+//        cBoxmal.setOnClickListener(this)
         cBoxSave.setOnClickListener(this)
         cBoxAbove.setOnClickListener(this)
         tv_agentnote.setOnClickListener(this)

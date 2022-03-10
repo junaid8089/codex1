@@ -247,10 +247,10 @@
                                 android:layout_height="wrap_content"
                                 android:switchMinWidth="56dp"
                                 android:text="മലയാളം"
-                                android:checked="true"
+                                android:checked="false"
                                 android:textOff="OFF"
                                 android:textOn="ON"/>
-                            <CheckBox
+                          <!--  <CheckBox
                                 android:id="@+id/cBoxeng"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -265,7 +265,7 @@
                                 android:layout_marginLeft="25dp"
                                 android:text="മലയാളം"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/checkBox" />
+                                app:layout_constraintTop_toBottomOf="@+id/checkBox" />-->
                         </LinearLayout>
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
