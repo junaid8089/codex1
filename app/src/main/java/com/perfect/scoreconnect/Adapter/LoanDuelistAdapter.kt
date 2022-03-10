@@ -129,12 +129,14 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                       if(jsonObject!!.getString("Status").equals("0")) {
                     if(jsonObject!!.getString("CallStatus").equals("0")){
                         holder.tvStatus.visibility=View.GONE
+                        holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
                        // holder.tvStatus.text = ""Visibility
                     }
                 }
                    if(jsonObject!!.getString("Status").equals("0")) {
                     if(jsonObject!!.getString("CallStatus").equals("0")){
                         holder.tvStatus.visibility=View.GONE
+                        holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
                        // holder.tvStatus.text = ""Visibility
                     }
                 }
@@ -145,16 +147,17 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 }else if(jsonObject!!.getString("Status").equals("1")){
                       if(jsonObject!!.getString("CallStatus").equals("0")){
                          holder.tvStatus.visibility=View.GONE
-
-
+                         holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
                      }
-                     if(jsonObject!!.getString("CallStatus").equals("2")){
+                       else if(jsonObject!!.getString("CallStatus").equals("2")){
                          Log.i("Status",jsonObject!!.getString("CallStatus"))
                         holder.tvStatus.text = "Not Connected"
                          holder.tvStatus.visibility=View.VISIBLE
                       //  holder.tvStatus.setBackgroundResource(R.drawable.bg1)
                          holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_connected, 0, 0, 0)
-                    }else if(jsonObject!!.getString("CallStatus").equals("1")){
+                         holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
+
+                     }else if(jsonObject!!.getString("CallStatus").equals("1")){
                          Log.i("Status",jsonObject!!.getString("CallStatus"))
                         holder.tvStatus.text = "Attended"
                          holder.tvStatus.visibility=View.VISIBLE
@@ -166,9 +169,11 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                          Log.i("Status",jsonObject!!.getString("CallStatus"))
                         holder.tvStatus.text = "Not Attended"
                          holder.tvStatus.visibility=View.VISIBLE
-
+                         holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
                          // holder.tvStatus.setBackgroundResource(R.drawable.bg4)
                          holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_attend, 0, 0, 0)
+                    }else{
+                         holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
                     }
                 }
 
