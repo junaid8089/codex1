@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -69,6 +70,7 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
             jsonObject = jsonArray.getJSONObject(position)
+            Log.i("Array",jsonObject.toString())
             if (holder is PledgelistAdapter.MainViewHolder) {
                 //   if (jsonObject!!.getString("IsShareAc") == "1") {
 
