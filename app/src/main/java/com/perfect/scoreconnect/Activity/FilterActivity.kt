@@ -1398,7 +1398,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         intent.putExtra("strPendingInstname", strPendingInstname)
                         intent.putExtra("PendingInstcriteria", PendingInstcriteria)
                         intent.putExtra("MemberNumber", strMemberNo)
-                        intent.putExtra("MemberNumber", strMemberNo)
+                       // intent.putExtra("MemberNumber", strMemberNo)
                         intent.putExtra("CustomerName", etxt_custname.text.toString())
                         intent.putExtra("DueDate", etxt_duedate!!.text.toString())
                         startActivity(intent)

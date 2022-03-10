@@ -200,6 +200,31 @@
                             android:layout_weight="1"
                             android:text="Member Loan" />
                     </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llmember"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textStyle="bold"
+                            android:text="Member Number"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" : "/>
+
+                        <TextView
+                            android:id="@+id/tvmember"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="" />
+                    </LinearLayout>
                     <LinearLayout
                             android:id="@+id/llmodule"
                             android:layout_width="match_parent"
@@ -222,7 +247,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Member Loan" />
+                                android:text="" />
                     </LinearLayout>
                     <LinearLayout
                             android:id="@+id/llaccount"
@@ -361,6 +386,52 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="5"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/llcstnme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textStyle="bold"
+                            android:text="Customer Name"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" : "/>
+                        <TextView
+                            android:id="@+id/tvcustnme"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="5"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/llduedte"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:textStyle="bold"
+                            android:text="Due Date"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" : "/>
+                        <TextView
+                            android:id="@+id/tvduedte"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="5"/>
                     </LinearLayout>
                     <LinearLayout
                             android:id="@+id/llmobile"
