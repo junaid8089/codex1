@@ -56,31 +56,26 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
         android:orientation="horizontal"
         android:background="@color/color_home"
         android:gravity="center"
-        android:paddingTop="1dp"
-        android:weightSum="2"
-        android:paddingBottom="5dp"
-        android:paddingRight="5dp"
         android:layout_gravity="center">
         <ImageView
             android:id="@+id/imgv_bnkicon"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_weight="1.5"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:background="@drawable/bankicon"
-            android:layout_marginLeft="35dp" />
+            android:layout_marginLeft="5dp" />
         <TextView
             android:id="@+id/txtv_bnkname"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textStyle="bold"
             android:maxLines="3"
-            android:layout_weight="0.5"
+            android:layout_marginLeft="5dp"
             android:layout_marginRight="5dp"
             android:textSize="15sp"
-            android:gravity="bottom|center_horizontal"
             android:textColor="@color/colorPrimary"
             android:text="PERFECT SCORE BANK HEAD OFICE"
             />
@@ -162,23 +157,41 @@
                     android:orientation="vertical">
 <!--                    android:background="@drawable/home_defaulters_list"-->
 
-                    <ImageView
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_defaulters_list"
-                        android:visibility="visible" />
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_horizontal"
+                            android:padding="10dp"
+                            android:src="@drawable/grid_defaulterslist" />
 
+                        <TextView
+                            android:id="@+id/tvdefaulterslistcount"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="55dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/countbg"
+                            android:gravity="center"
+                            android:text=""
+                            android:visibility="gone"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="13dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2.5"
                         android:text="Defaulters List"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
-                        android:layout_marginBottom="2dp"
+                        android:layout_marginBottom="5dp"
                         android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
@@ -197,23 +210,40 @@
                     android:layout_height="match_parent"
                     android:orientation="vertical">
 <!--                    android:background="@drawable/home_todolist"-->
-
-                    <ImageView
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:visibility="visible"
-                        android:layout_weight="1"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_todolist" />
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_horizontal"
+                            android:padding="10dp"
+                            android:src="@drawable/grid_todolist" />
 
+                        <TextView
+                            android:id="@+id/tvtodolistcount"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="55dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/countbg"
+                            android:gravity="center"
+                            android:text=""
+                            android:visibility="gone"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="13dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2.5"
                         android:text="To Do List"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
-                        android:layout_marginBottom="2dp"
+                        android:layout_marginBottom="5dp"
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:textColor="@color/black"
@@ -233,30 +263,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="vertical">
-<!--                    android:background="@drawable/home_notification"-->
-<!--<RelativeLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_weight="1">
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center_horizontal"
-        android:src="@drawable/home_notification"
-        android:visibility="visible" />
-
-    <TextView
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="5dp"
-        android:background="@drawable/countbg"
-        android:gravity="center"
-        android:text="1"
-        android:textColor="@color/colorWhite"
-        android:textStyle="bold" />
-</RelativeLayout>-->
-
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -264,8 +270,9 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:padding="10dp"
                             android:layout_gravity="center_horizontal"
-                            android:src="@drawable/home_notification" />
+                            android:src="@drawable/grid_notification" />
 
                         <TextView
                             android:id="@+id/tvnotificationcount"
@@ -287,11 +294,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"
-                        android:gravity="center"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="2.5"
+                        android:gravity="center"
                         android:text="Notification"
-                        android:layout_weight="1.7"
                         android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
@@ -318,14 +326,32 @@
                     android:orientation="vertical">
 <!--                    android:background="@drawable/home_deman_list"-->
 
-                    <ImageView
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_deman_list" />
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_horizontal"
+                            android:padding="10dp"
+                            android:src="@drawable/todolist_grid" />
 
+                        <TextView
+                            android:id="@+id/tvdemandncount"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="55dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/countbg"
+                            android:gravity="center"
+                            android:text=""
+                            android:visibility="gone"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="13dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -333,10 +359,10 @@
                         android:textColor="@color/black"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2.5"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
-                        android:layout_marginBottom="2dp"
+                        android:layout_marginBottom="5dp"
                         android:textSize="11dp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -355,23 +381,42 @@
                     android:orientation="vertical">
 <!--                    android:background="@drawable/home_loan_applicaionlist"-->
 
-                    <ImageView
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_loan_applicaionlist" />
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_horizontal"
+                            android:padding="5dp"
+                            android:src="@drawable/grid_sitevisit" />
 
+                        <TextView
+                            android:id="@+id/tvsiteverificationcount"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="55dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/countbg"
+                            android:gravity="center"
+                            android:text=""
+                            android:visibility="gone"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="13dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"
                         android:layout_marginLeft="10dp"
                         android:layout_marginRight="10dp"
+                        android:layout_marginBottom="5dp"
                         android:gravity="center"
                         android:text="Site Verification List"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2"
                         android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
@@ -396,8 +441,9 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
+                        android:padding="10dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_reminder" />
+                        android:src="@drawable/grid_reminder" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -406,9 +452,10 @@
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:textSize="11dp"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
+                        android:layout_marginBottom="5dp"
                         android:textColor="@color/black"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -433,14 +480,33 @@
                     android:orientation="vertical">
 <!--                    android:background="@drawable/home_reports"-->
 
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_reports" />
 
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="10dp"
+                            android:layout_gravity="center_horizontal"
+                            android:src="@drawable/grid_report" />
+
+                        <TextView
+                            android:id="@+id/tvreportcount"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_marginLeft="55dp"
+                            android:layout_marginBottom="7dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/countbg"
+                            android:gravity="center"
+                            android:text=""
+                            android:visibility="gone"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="13dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -449,7 +515,8 @@
                         android:gravity="center"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
-                        android:layout_weight="1.7"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="2.5"
                         android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
@@ -474,19 +541,21 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
+                        android:padding="8dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_offline" />
+                        android:src="@drawable/grid_offline" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Offline"
-                        android:textColor="@color/black"
                         android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_weight="1.7"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_weight="2.5"
+                        android:gravity="center"
+                        android:text="Offline"
+                        android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -510,8 +579,9 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
+                        android:padding="5dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/home_dashboard" />
+                        android:src="@drawable/dashboard_grid" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -520,9 +590,10 @@
                         android:textColor="@color/black"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:layout_weight="1.7"
+                        android:layout_weight="2.5"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
+                        android:layout_marginBottom="5dp"
                         android:textSize="11dp"
                         android:textStyle="bold"  />
 <!--                    Account Search-->

@@ -191,6 +191,8 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                                     var jobj = jObject.getJSONObject("DemandListDetails")
                                     var jsonArray = jobj.getJSONArray("DemandList")
+                                    tvTitle!!.text= ""+jsonArray.length().toString()+""
+
                                     if (jsonArray.length() != 0) {
                                         for (i in 0 until jsonArray.length()) {
                                             val jsonObject = jsonArray.getJSONObject(i)

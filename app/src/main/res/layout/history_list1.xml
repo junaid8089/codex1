@@ -35,7 +35,6 @@
 
                 <TextView
                     android:id="@+id/tvBrachName"
-                    android:text="HEAD OFFICE"
                     android:maxLines="1"
                     android:textSize="18sp"
                     android:textStyle="bold"
@@ -69,10 +68,8 @@
 
                 <TextView
                     android:id="@+id/tvLoanType"
-                    android:text="Loan Type : Surety Loan"
                     android:maxLines="1"
                     android:textSize="15sp"
-                    android:textStyle="bold"
                     android:layout_gravity="center"
                     android:gravity="left"
                     android:layout_weight="1"
@@ -96,10 +93,8 @@
 
                     <TextView
                         android:id="@+id/tvLoanNo"
-                        android:text="Loan Number : 001001009042"
                         android:maxLines="1"
                         android:textSize="15sp"
-                        android:textStyle="bold"
                         android:layout_gravity="center"
                         android:gravity="left"
                         android:layout_weight="1"
@@ -108,10 +103,8 @@
 
                     <TextView
                         android:id="@+id/tvLoanAmount"
-                        android:text="Loan Amount : 200020"
                         android:maxLines="1"
                         android:textSize="15sp"
-                        android:textStyle="bold"
                         android:layout_gravity="center"
                         android:gravity="left"
                         android:layout_weight="1"

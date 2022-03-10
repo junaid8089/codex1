@@ -102,12 +102,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var mMinute:Int = 0
 
 
+    internal var tvdefaulterslistcount: TextView? = null
+    internal var tvtodolistcount: TextView? = null
+    internal var tvdemandncount: TextView? = null
+    internal var tvsiteverificationcount: TextView? = null
+    internal var tvreportcount: TextView? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         this.window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_main)
         nav_view.setNavigationItemSelectedListener(this)
+
+        tvdefaulterslistcount = findViewById<TextView>(R.id.tvdefaulterslistcount)
+        tvtodolistcount = findViewById<TextView>(R.id.tvtodolistcount)
+        tvdemandncount = findViewById<TextView>(R.id.tvdemandncount)
+        tvsiteverificationcount = findViewById<TextView>(R.id.tvsiteverificationcount)
+        tvreportcount = findViewById<TextView>(R.id.tvreportcount)
+
         tvHeaderdata = findViewById<TextView>(R.id.tvHeaderdata)
         tvnotificationcount = findViewById<TextView>(R.id.tvnotificationcount)
         profile_image = findViewById<CircleImageView>(R.id.profile_image)

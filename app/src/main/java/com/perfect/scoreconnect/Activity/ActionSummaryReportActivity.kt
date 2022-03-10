@@ -25,6 +25,9 @@ import org.json.JSONArray
 class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
 
     val TAG : String? ="ActionSummaryReportActivity";
+
+    private var reporttype:String?=""
+
     @SuppressLint("LongLogTag")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +36,7 @@ class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
         setRegViews()
 
         Log.e(TAG,"Start  33 ");
-        val reporttype = intent.getStringExtra("reporttype")
+        reporttype = intent.getStringExtra("reporttype")
         tv_typereport.text = reporttype
         val listString = intent.getStringExtra("jarray")
         getConsolatedList(listString)
@@ -46,6 +49,9 @@ class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
 
     private fun getConsolatedList(listString: String) {
         val reportJobjArrayList = JSONArray(listString)
+        tv_typereport.text = reporttype
+        txtHeader.text = ""+reportJobjArrayList.length().toString()+""
+
         if(reportJobjArrayList.length()>0){
             val lLayout = GridLayoutManager(this@ActionSummaryReportActivity, 1)
             rvActionSummarylist!!.layoutManager = lLayout as RecyclerView.LayoutManager?

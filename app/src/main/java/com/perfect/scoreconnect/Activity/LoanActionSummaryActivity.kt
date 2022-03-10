@@ -25,10 +25,13 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
     private var tvcustname: TextView?=null
     private var tvaccno: TextView?=null
     private var tvmemberno: TextView?=null
+    private var tvTitle: TextView?=null
 
     var AccountNo : String = ""
     var Custname : String = ""
     var MemberNo : String =""
+    var count : Int = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
@@ -51,6 +54,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
        // MemberNo = intent.getStringExtra("ShaNumber")
         MemberNo = memberno.toString()
 
+        tvTitle  = findViewById(R.id.tvTitle)
         tvcustname  = findViewById(R.id.tvcustname)
         tvmemberno     = findViewById(R.id.tvmemberno)
         tvaccno     = findViewById(R.id.tvaccno)
@@ -62,6 +66,16 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
         tvmemberno!!.text = "[ "+MemberNo+" ]"
 
         val callsummaryJobjArrayList = JSONArray(message)
+
+        for(i in 0..callsummaryJobjArrayList.length()-1)
+        {
+           val jsonObject = callsummaryJobjArrayList.getJSONObject(i)
+           val jarray = jsonObject!!.getJSONArray("loanData")
+            count+=jarray.length()
+
+        }
+        val strCount=count.toString()
+        tvTitle!!.text= ""+strCount+""
 
         if(callsummaryJobjArrayList.length()>0) {
             val lLayout = GridLayoutManager(this@LoanActionSummaryActivity, 1)

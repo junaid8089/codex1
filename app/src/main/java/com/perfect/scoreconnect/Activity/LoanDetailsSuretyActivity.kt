@@ -14,6 +14,7 @@ import android.widget.TextView
 import com.perfect.scoreconnect.Adapter.SuretyListAdapter
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_demandlist.*
 import kotlinx.android.synthetic.main.activity_loan_details_surety.*
 import kotlinx.android.synthetic.main.activity_loan_details_surety.imHome
 import kotlinx.android.synthetic.main.activity_loan_details_surety.imback
@@ -30,6 +31,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
     var list : String =""
     var FK_OdMonUsers : Int? = null
     var custid:String=""
+    private var tvTitle: TextView?=null
     private var tvcustname: TextView?=null
     private var tvaccno: TextView?=null
     private var tvmemberno: TextView?=null
@@ -70,6 +72,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         MemberNo = memberno.toString()
         list= listString
 
+        tvTitle  = findViewById(R.id.tvTitle)
         tvcustname  = findViewById(R.id.tvcustname)
         tvaccno     = findViewById(R.id.tvaccno)
         tvmemberno     = findViewById(R.id.tvmemberno)
@@ -80,6 +83,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         val suretyJobjArrayList = JSONArray(listString)
         val personalJobjArrayList = JSONArray(listString1)
 
+        tvTitle!!.text= ""+suretyJobjArrayList.length().toString()+""
 
         if(suretyJobjArrayList.length()>0){
                 val lLayout = GridLayoutManager(this@LoanDetailsSuretyActivity, 1)

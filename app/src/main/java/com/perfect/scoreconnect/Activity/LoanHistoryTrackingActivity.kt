@@ -12,11 +12,9 @@ import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.View.GONE
-import android.view.View.VISIBLE
 import android.view.WindowManager
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
-import com.perfect.scoreconnect.Adapter.LoanDuelistAdapter
 import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
@@ -29,6 +27,7 @@ import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
 import kotlinx.android.synthetic.main.activity_loan_details.tv_address
 import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
 import kotlinx.android.synthetic.main.activity_loan_details.tv_name
+import kotlinx.android.synthetic.main.activity_loan_history_traking.tvTitle
 import kotlinx.android.synthetic.main.activity_loan_history_traking.*
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
@@ -76,8 +75,6 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_loan_history_traking)
-
-
 
         SubModule   = intent.getStringExtra("SubModule")
         AccountNo = intent.getStringExtra("AccountNo")
@@ -194,6 +191,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                     txtvheading.text = "* Data showing as on "+ dateFormat.format(Date())
 
                                     val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                    tvTitle!!.text= ""+jarray.length().toString()+""
+
                                     val lLayout = GridLayoutManager(this@LoanHistoryTrackingActivity, 1)
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)

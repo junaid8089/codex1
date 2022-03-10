@@ -19,6 +19,7 @@ import com.perfect.scoreconnect.Adapter.LoanAppAdapter
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_demandlist.*
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_application.rvOverduelist
@@ -115,6 +116,8 @@ class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
                                 if (jObject.getString("StatusCode") == "0") {
                                     var jobj = jObject.getJSONObject("LoanApplicationList")
                                     var jsonArray = jobj.getJSONArray("LoanApplicationListDetails")
+                                    tvTitle!!.text= ""+jsonArray.length().toString()+""
+
                                     if (jsonArray.length() != 0) {
                                         adapter = LoanAppAdapter(this@LoanApplicationActivity,jsonArray)
                                         rvOverduelist!!.setHasFixedSize(true)
