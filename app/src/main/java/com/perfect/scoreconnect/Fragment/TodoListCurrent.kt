@@ -34,6 +34,7 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_notification_status.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -65,6 +66,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
     private var strAdminMode:String?=""
     protected var tvAdminMode: TextView? = null
     protected var tvReminder: TextView? = null
+    protected var tvTitle: TextView? = null
     var sharedPreferences: SharedPreferences? =null
 
     internal var etdate: EditText? = null
@@ -135,6 +137,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 
         tvReminder = rootView!!.findViewById(R.id.tvReminder) as TextView
         tvAdminMode = rootView!!.findViewById(R.id.tvAdminMode) as TextView
+        tvTitle = rootView!!.findViewById(R.id.tvTitle) as TextView
         tvReminder!!.setOnClickListener(this)
         tvAdminMode!!.setOnClickListener(this)
     }
@@ -226,6 +229,8 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListCurrentAndPendingData")
+                                    tvTitle!!.text= "Count : "+jarray.length().toString()
+
                                     if(jarray.length()>0) {
                                     val lLayout = GridLayoutManager(activity, 1)
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?

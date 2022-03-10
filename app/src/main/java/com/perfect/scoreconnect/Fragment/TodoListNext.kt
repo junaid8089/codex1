@@ -108,6 +108,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
     private var searchNamesArrayList3 = java.util.ArrayList<BranchtypeModel>()
     private var sadapter3: BranchtypeListAdapter? = null
 
+    protected var tvTitle: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,6 +133,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
     private fun setRegViews(rootView: View?) {
         tvReminder = rootView!!.findViewById(R.id.tvReminder) as TextView
         tvAdminMode = rootView!!.findViewById(R.id.tvAdminMode) as TextView
+        tvTitle = rootView!!.findViewById(R.id.tvTitle) as TextView
         tvReminder!!.setOnClickListener(this)
         tvAdminMode!!.setOnClickListener(this)
     }
@@ -221,6 +223,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListFutureData")
+                                    tvTitle!!.text= "Count : "+jarray.length().toString()
                                     if(jarray.length()>0) {
                                     val lLayout = GridLayoutManager(activity, 1)
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?

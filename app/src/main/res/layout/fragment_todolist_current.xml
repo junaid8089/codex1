@@ -67,10 +67,22 @@
 
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_gravity="left"
+            android:gravity="center"
+            android:textColor="@color/redDark"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textStyle="bold"
+            android:textSize="15dp"
+            android:layout_width="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_height="wrap_content"/>
         <android.support.v7.widget.RecyclerView
-                android:id="@+id/rvOverduelist"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_below="@+id/layoutTop" />
+            android:id="@+id/rvOverduelist"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/layoutTop" />
 
 </LinearLayout>

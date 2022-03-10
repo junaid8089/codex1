@@ -23,10 +23,12 @@ object Config {
 
 
 //QA
-  /*  val CERT_NAME = "perfectdemo.pem"  //QA
+/*
+    val CERT_NAME = "perfectdemo.pem"  //QA
     val BASE_URL = "https://202.164.150.65:14262/ScoreconnectQA/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreconnectQA/"
-    val IMAGE_URL = "https://202.164.150.65:14262/ScoreconnectQA/"*/
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreconnectQA/"
+*/
 
 
     // DEMO NEW

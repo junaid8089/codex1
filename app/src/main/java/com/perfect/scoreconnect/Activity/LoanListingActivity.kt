@@ -108,6 +108,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var mMonth: Int = 0
     private var mDay: Int = 0
 
+    private var tvTitle: TextView?=null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //MultiDex.install(this)
@@ -270,6 +272,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun setRegViews() {
 
+        tvTitle = findViewById<TextView>(R.id.tvTitle)
         etxt_custname = findViewById<EditText>(R.id.etxt_custname)
         imSort= findViewById<ImageView>(R.id.imSort)
 
@@ -1099,7 +1102,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
 
                                     val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
-
+                                    tvTitle!!.text= ""+jarray.length().toString()+""
                                     val lLayout = GridLayoutManager(this@LoanListingActivity, 1)
                                     rvOverduelist!!.layoutManager =
                                         lLayout as RecyclerView.LayoutManager?

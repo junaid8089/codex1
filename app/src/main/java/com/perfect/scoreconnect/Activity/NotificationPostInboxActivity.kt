@@ -23,6 +23,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_demandlist.*
 import kotlinx.android.synthetic.main.activity_notification.imHome
 import kotlinx.android.synthetic.main.activity_notification.imback
 import kotlinx.android.synthetic.main.activity_notification_post_inbox.*
@@ -131,6 +132,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                 val jobj = jObject.getJSONObject("AdminSendNotificationList")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jsArray = jobj.getJSONArray("AdminSendNotificationListDetails")
+                                    txtHeader!!.text= ""+jsArray.length().toString()+""
                                     if(jsArray.length()>0){
 
                                         val lLayout = GridLayoutManager(this@NotificationPostInboxActivity, 1)

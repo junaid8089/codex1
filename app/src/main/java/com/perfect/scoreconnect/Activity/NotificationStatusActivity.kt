@@ -21,9 +21,11 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.onItemClickListener
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_notification_post_inbox.*
 import kotlinx.android.synthetic.main.activity_notification_status.*
 import kotlinx.android.synthetic.main.activity_notification_status.imHome
 import kotlinx.android.synthetic.main.activity_notification_status.imback
+import kotlinx.android.synthetic.main.activity_notification_status.txtHeader
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -116,6 +118,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                 val jobjt = jObject.getJSONObject("NotificationDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jsArray = jobjt.getJSONArray("NotificationInfo")
+                                    txtHeader!!.text= ""+jsArray.length().toString()+""
                                     if(jsArray.length()>0){
 
                                             for( i in 0 until  jsArray.length()){
