@@ -287,7 +287,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             tvCallDays.text=last_call
         }
         setRegViews()
-        getList(strduedate!!)
+        getList()
         sharedPreferences = getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
 
 
@@ -548,7 +548,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                 Toast.LENGTH_SHORT
                         ).show()
                     } else {
-                        getList(strduedate!!)
+                        getList()
                         alertDialogSort.dismiss()
                     }
 
@@ -1009,7 +1009,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun getList(strduedate: String) {
+    private fun getList() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanListingActivity, R.style.Progress)
@@ -1066,14 +1066,14 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
-                        /* if(strduedate.equals(""))
+                         if(strduedate.equals(""))
                         {
                             requestObject1.put("DueDate", "")
                         }
                         else
-                        {*/
+                        {
                         requestObject1.put("DueDate", tvduedte.text.toString())
-                        // }
+                         }
 
 
                         requestObject1.put("Mode", strMode)
