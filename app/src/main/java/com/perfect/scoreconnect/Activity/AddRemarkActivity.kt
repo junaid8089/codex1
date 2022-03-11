@@ -80,6 +80,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var tvcustname:TextView?=null
     private var tvaccno:TextView?=null
     private var tvmemberno:TextView?=null
+    private var imacustnote:ImageView?=null
+    private var imagentnote:ImageView?=null
     var Accno : String = ""
     var Custname : String = ""
     var MemberNo : String =""
@@ -143,6 +145,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         tvcustname  = findViewById(R.id.tvcustname)
         tvaccno     = findViewById(R.id.tvaccno)
         tvmemberno     = findViewById(R.id.tvmemberno)
+        imacustnote     = findViewById(R.id.imacustnote)
+        imagentnote     = findViewById(R.id.imagentnote)
+
+        imacustnote!!.setOnClickListener(this)
+        imagentnote!!.setOnClickListener(this)
+
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+Accno
         tvmemberno!!.text = "[ "+MemberNo+" ]"
@@ -161,6 +169,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             tv_CallDuration.setText("0")
             tv_date.setOnClickListener(this)
             tv_time.setOnClickListener(this)
+
+
+
+
+
             val sdf = SimpleDateFormat("dd-MM-yyyy")
             val currentDate = sdf.format(Date())
             tv_date.setText(currentDate)
@@ -245,11 +258,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 getCallStatus()
             }
-            R.id.tv_agentnote -> {
+            R.id.imagentnote -> {
                 // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getAgentNote()
             }
-            R.id.tv_custnote -> {
+            R.id.imacustnote -> {
                 // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getCustomerNote()
             }
