@@ -277,32 +277,57 @@
                             android:layout_marginLeft="20dp"
                             android:layout_marginRight="20dp"
                             android:orientation="horizontal">
-
-                            <android.support.design.widget.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
-                                android:id="@+id/til_agentnote"
+                            <RelativeLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1">
 
-                                <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_agentnote"
+                                <android.support.design.widget.TextInputLayout
+                                    style="@style/TextInputLayoutStyle"
+                                    android:id="@+id/til_agentnote"
                                     android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:drawableRight="@drawable/arrowright"
-                                    android:hint="Agent Note *"
-                                    android:digits="@string/digitsEnglish"
-                                    android:inputType="textPersonName"
-                                    android:padding="10dp"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-                            </android.support.design.widget.TextInputLayout>
-                            <ImageView
-                                android:id="@+id/imagentnote"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/noteicon"/>
+                                    android:layout_height="wrap_content">
+
+                                    <android.support.design.widget.TextInputEditText
+                                        android:id="@+id/tv_agentnote"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:hint="Agent Note *"
+                                        android:inputType="textPersonName"
+                                        android:padding="10dp"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                </android.support.design.widget.TextInputLayout>
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_alignParentRight="true"
+                                    android:gravity="center"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="20dp"
+                                    android:layout_marginRight="20dp">
+
+                                <Switch
+                                    android:id="@+id/agentswitchlang"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:switchMinWidth="56dp"
+                                    android:text="E/മ"
+                                    android:textStyle="bold"
+                                    android:checked="false"
+                                    android:textOff="OFF"
+                                    android:textOn="ON"/>
+
+                                    <ImageView
+                                        android:id="@+id/imagentnote"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:padding="3dp"
+                                        android:src="@drawable/arrowright"/></LinearLayout>
+
+                            </RelativeLayout>
                         </LinearLayout>
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -311,36 +336,80 @@
                             android:layout_marginLeft="20dp"
                             android:layout_marginRight="20dp"
                             android:orientation="horizontal">
-
-                            <android.support.design.widget.TextInputLayout
-                                android:id="@+id/til_custnote"
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
+                            <RelativeLayout
                                 android:layout_width="match_parent"
-                                android:hint="Customer Note"
                                 android:layout_height="wrap_content"
-                                android:textColorHint="@color/greydark" >
-
-                                <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_custnote"
+                                android:layout_weight="1">
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_alignParentLeft="true"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="5dp"
+                                    android:layout_marginRight="5dp">
+                                <ImageView
+                                        android:id="@+id/immaster"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:padding="3dp"
+                                        android:src="@drawable/notemaster"/>
+                                </LinearLayout>
+                                <android.support.design.widget.TextInputLayout
+                                    android:id="@+id/til_custnote"
+                                    style="@style/TextInputLayoutStyle"
+                                    android:layout_weight="1"
                                     android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:inputType="textPersonName"
-                                    android:padding="10dp"
-                                    android:hint=""
-                                    android:digits="@string/digitsEnglish"
-                                    android:drawableRight="@drawable/arrowright"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-                                <!--                            android:hint="Customer Note"-->
-                            </android.support.design.widget.TextInputLayout>
-                            <ImageView
-                                android:id="@+id/imacustnote"
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/noteicon"/>
+                                    android:hint="Customer Note"
+                                    android:layout_height="wrap_content"
+                                    android:textColorHint="@color/greydark" >
+
+                                    <android.support.design.widget.TextInputEditText
+                                        android:id="@+id/tv_custnote"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:digits="@string/digitsEnglish"
+                                        android:hint=""
+                                        android:text="gjhvghv"
+                                        android:inputType="textPersonName"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                    <!--                            android:hint="Customer Note"-->
+                                </android.support.design.widget.TextInputLayout>
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_alignParentRight="true"
+                                    android:gravity="center"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="20dp"
+                                    android:layout_marginRight="20dp">
+
+                                <Switch
+                                    android:id="@+id/customerswitchlang"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:switchMinWidth="56dp"
+                                    android:text="E/മ"
+                                    android:textStyle="bold"
+                                    android:checked="false"
+                                    android:textOff="OFF"
+                                    android:textOn="ON"/>
+
+                                    <ImageView
+                                        android:id="@+id/imacustnote"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:padding="3dp"
+                                        android:src="@drawable/arrowright"/></LinearLayout>
+
+                            </RelativeLayout>
                         </LinearLayout>
+
 
                         <LinearLayout
                             android:layout_width="match_parent"
