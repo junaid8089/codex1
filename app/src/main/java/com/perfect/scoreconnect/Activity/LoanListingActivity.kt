@@ -191,7 +191,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         }
         if (getIntent().hasExtra("DueDate")) {
             strduedate = intent.getStringExtra("DueDate")
-           // strduedate = "05-03-2018"
+          //  strduedate = "09-03-2022"
 
 
             Log.i("DUE", strduedate);

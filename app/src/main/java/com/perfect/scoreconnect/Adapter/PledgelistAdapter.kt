@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
 import android.content.Intent
+import android.opengl.Visibility
 import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
 import android.util.Log
@@ -47,6 +48,11 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
         internal val txtv_Submodule1: TextView
         internal val txtv_acccod1: TextView
         internal var txtv_pldgd1: TextView? = null
+        internal var txtv_Acntno: TextView? = null
+        internal var txtv_branch: TextView? = null
+        internal var txtv_cusno: TextView? = null
+        internal var txtv_Custname: TextView? = null
+        internal var txtv_scheme: TextView? = null
         internal  val lnLayout: LinearLayout
 
 
@@ -55,6 +61,15 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
             txtv_Submodule1 = view.findViewById<View>(R.id.txtv_Submodule1) as TextView
             txtv_acccod1 = view.findViewById<View>(R.id.txtv_acccod1) as TextView
             txtv_pldgd1 = view.findViewById<View>(R.id.txtv_pldgd1) as TextView
+
+            txtv_Custname=view.findViewById<View>(R.id.txtv_Custname) as TextView
+            txtv_Acntno =view.findViewById<View>(R.id.txtv_Acntno) as TextView
+            txtv_branch=view.findViewById<View>(R.id.txtv_branch) as TextView
+            txtv_cusno=view.findViewById<View>(R.id.txtv_cusno) as TextView
+            txtv_scheme=view.findViewById<View>(R.id.txtv_scheme) as TextView
+
+
+
 
             lnLayout = view.findViewById<View>(R.id.lnLayout) as LinearLayout
         }
@@ -77,6 +92,20 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
                 holder.txtv_Submodule1.text =jsonObject!!.getString("secSubmodule")
                 holder.txtv_acccod1.text = "Account code : "+jsonObject!!.getString("AccountCodeSec")
                 holder.txtv_pldgd1!!.text = "Pledged :  "+jsonObject!!.getString("Pledged")
+
+
+                holder.txtv_pldgd1!!.visibility=View.GONE
+                holder.txtv_acccod1!!.visibility=View.GONE
+
+                holder.txtv_Custname!!.text = "CustomerName :  "+jsonObject!!.getString("secCusName")
+                holder.txtv_Acntno!!.text = "A/C No :  "+jsonObject!!.getString("secAccNo")
+                holder.txtv_branch!!.text = "Branch :  "+jsonObject!!.getString("secBranch")
+                holder.txtv_cusno!!.text = "Customer No :  "+jsonObject!!.getString("secCusno")
+                holder.txtv_scheme!!.text = "Scheme :  "+jsonObject!!.getString("TypeShortName")
+
+
+
+
 
                 var submod = holder.txtv_Submodule1.text.toString()
                 var accod = holder.txtv_acccod1.text.toString()

@@ -1409,7 +1409,7 @@
                                             android:layout_marginRight="5dp"
                                             android:padding="10dp"
                                             android:layout_gravity="center_horizontal"
-                                            android:src="@drawable/calndr"
+                                            android:src="@drawable/pledge"
                                             />
 
                                         <TextView
