@@ -104,6 +104,13 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                             "Last call: Today"
                     }
                 }*/
+
+                    if(jsonObject!!.getString("LoanNew").equals("true")){
+                        holder.imNew.visibility=View.VISIBLE
+                    }else{
+
+                        holder.imNew.visibility=View.INVISIBLE
+                    }
                 if(jsonObject!!.getString("LastCallDays").equals("0")) {
                     holder.tvLastcall.visibility=View.GONE
                 }else if(jsonObject!!.getString("LastCallDays").equals("-5")) {
@@ -934,6 +941,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         internal var lnLayout: LinearLayout
         internal var llNeedsitevisit: LinearLayout
         internal var imgNotification: ImageView
+        internal var imNew: ImageView
         internal var checkbox: CheckBox
         internal var rl_main: CardView
 
@@ -951,6 +959,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
             llNeedsitevisit = v.findViewById<View>(R.id.llNeedsitevisit) as LinearLayout
             imgNotification = v.findViewById<View>(R.id.imgNotification) as ImageView
+            imNew = v.findViewById<View>(R.id.imNew) as ImageView
             checkbox = v.findViewById<View>(R.id.checkbox) as CheckBox
 
             dbHelper = DBHandler(context)
