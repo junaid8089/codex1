@@ -320,6 +320,15 @@
                                     android:textOn="ON"/>
 
                                     <ImageView
+                                        android:id="@+id/imagentsave"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:layout_marginLeft="5dp"
+                                        android:layout_marginRight="5dp"
+                                        android:padding="3dp"
+                                        android:src="@drawable/ic_save"/>
+                                    <ImageView
                                         android:id="@+id/imagentnote"
                                         android:layout_width="30dp"
                                         android:layout_height="30dp"
@@ -401,6 +410,16 @@
                                     android:textOff="OFF"
                                     android:textOn="ON"/>
 
+
+                                    <ImageView
+                                        android:id="@+id/imcustsave"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:layout_marginLeft="5dp"
+                                        android:layout_marginRight="5dp"
+                                        android:padding="3dp"
+                                        android:src="@drawable/ic_save"/>
                                     <ImageView
                                         android:id="@+id/imacustnote"
                                         android:layout_width="30dp"
@@ -419,6 +438,7 @@
                             android:orientation="horizontal"
                             android:layout_marginTop="10dp"
                             android:layout_marginLeft="20dp"
+                            android:visibility="gone"
                             android:layout_marginRight="20dp">
 
                             <CheckBox
@@ -426,6 +446,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Master"
+                                android:visibility="gone"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
