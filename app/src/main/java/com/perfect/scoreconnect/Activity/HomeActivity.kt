@@ -127,6 +127,16 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setRegViews()
 
 
+        tvdefaulterslistcount!!.visibility = VISIBLE
+        tvtodolistcount!!.visibility = VISIBLE
+        tvdemandncount!!.visibility = VISIBLE
+        tvsiteverificationcount!!.visibility = VISIBLE
+        tvreportcount!!.visibility = VISIBLE
+        tvtodolistcount!!.setText("20")
+        tvdefaulterslistcount!!.setText("200")
+        tvdemandncount!!.setText("40")
+        tvsiteverificationcount!!.setText("2")
+        tvreportcount!!.setText("80")
 
 
        if (checkCamera()){} else{

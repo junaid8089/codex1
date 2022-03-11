@@ -120,8 +120,6 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_loan_listing)
 
 
-
-
         if (getIntent().hasExtra("strUserId")) {
             strUserId = intent.getStringExtra("strUserId")
         }
