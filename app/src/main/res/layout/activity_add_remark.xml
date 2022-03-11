@@ -341,6 +341,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1">
                                 <LinearLayout
+                                    android:id="@+id/im_down"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:orientation="horizontal"
@@ -360,10 +361,9 @@
                                 <android.support.design.widget.TextInputLayout
                                     android:id="@+id/til_custnote"
                                     style="@style/TextInputLayoutStyle"
-                                    android:layout_weight="1"
                                     android:layout_width="match_parent"
                                     android:hint="Customer Note"
-                                    android:layout_height="wrap_content"
+                                    android:layout_height="90dp"
                                     android:textColorHint="@color/greydark" >
 
                                     <android.support.design.widget.TextInputEditText
@@ -373,7 +373,9 @@
                                         android:background="@drawable/custom_edt_txt_account_border"
                                         android:digits="@string/digitsEnglish"
                                         android:hint=""
-                                        android:text="gjhvghv"
+                                        android:singleLine="true"
+                                        android:maxLines="3"
+                                        android:text="gjhvgfg dfg  gdfgdfhfghfhbfghfhfghhdfhfghfhhfgdfgdfgdfh f"
                                         android:inputType="textPersonName"
                                         android:textColorHint="@color/colorPrimaryDark" />
                                     <!--                            android:hint="Customer Note"-->
