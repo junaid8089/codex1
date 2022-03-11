@@ -25,8 +25,7 @@ import android.text.method.PasswordTransformationMethod
 import android.util.Base64
 import android.util.Log
 import android.view.*
-import android.view.View.GONE
-import android.view.View.VISIBLE
+import android.view.View.*
 import android.widget.*
 import com.bumptech.glide.Glide
 import com.google.gson.GsonBuilder
@@ -127,16 +126,6 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setRegViews()
 
 
-        tvdefaulterslistcount!!.visibility = VISIBLE
-        tvtodolistcount!!.visibility = VISIBLE
-        tvdemandncount!!.visibility = VISIBLE
-        tvsiteverificationcount!!.visibility = VISIBLE
-        tvreportcount!!.visibility = VISIBLE
-        tvtodolistcount!!.setText("20")
-        tvdefaulterslistcount!!.setText("200")
-        tvdemandncount!!.setText("40")
-        tvsiteverificationcount!!.setText("2")
-        tvreportcount!!.setText("80")
 
 
        if (checkCamera()){} else{
@@ -1605,6 +1594,40 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 val jobjt = jObject.getJSONObject("BankDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     txtv_bnkname!!.text = jobjt.getString("BraBankTitle")
+
+                                    if(jobjt.getString("DefaultersListCount").length>0){
+                                        tvdefaulterslistcount!!.visibility = VISIBLE
+                                        tvdefaulterslistcount!!.setText(jobjt.getString("DefaultersListCount"))
+                                    }else{
+                                        tvdefaulterslistcount!!.visibility = INVISIBLE
+                                    }
+                                    if(jobjt.getString("DemandListCount").length>0){
+                                        tvdemandncount!!.visibility = VISIBLE
+                                        tvdemandncount!!.setText(jobjt.getString("DemandListCount"))
+                                    }else{
+                                        tvdemandncount!!.visibility = INVISIBLE
+                                    }
+                                    if(jobjt.getString("TodoListCount").length>0){
+                                        tvtodolistcount!!.visibility = VISIBLE
+                                        tvtodolistcount!!.setText(jobjt.getString("TodoListCount"))
+                                    }else{
+                                        tvtodolistcount!!.visibility = INVISIBLE
+                                    }
+                                    if(jobjt.getString("SiteVisitCout").length>0){
+                                        tvsiteverificationcount!!.visibility = VISIBLE
+                                        tvsiteverificationcount!!.setText(jobjt.getString("SiteVisitCout"))
+                                    }else{
+                                        tvsiteverificationcount!!.visibility = INVISIBLE
+                                    }
+                                    if(jobjt.getString("ReportCount").length>0){
+                                        tvreportcount!!.visibility = VISIBLE
+                                        tvreportcount!!.setText(jobjt.getString("ReportCount"))
+                                    }else{
+                                        tvreportcount!!.visibility = INVISIBLE
+                                    }
+
+
+
                                     var img = jobjt.getString("BankLogo")
                                     val tokens = StringTokenizer(img, "\\")
                                     val first = tokens.nextToken()
