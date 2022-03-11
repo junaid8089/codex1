@@ -82,6 +82,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var tvmemberno:TextView?=null
     private var imacustnote:ImageView?=null
     private var imagentnote:ImageView?=null
+    private var immaster:ImageView?=null
+    private var imagentsave:ImageView?=null
+    private var imcustsave:ImageView?=null
+    private var im_down:LinearLayout?=null
     var Accno : String = ""
     var Custname : String = ""
     var MemberNo : String =""
@@ -122,6 +126,14 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
     private var adapter: CustomerNoteListAdapter? = null
     private var switchlang: Switch?=null
+    private var agentswitchlang: Switch?=null
+    private var customerswitchlang: Switch?=null
+
+
+    var RemarksTypeParty : String = "2"
+    var RemarksTypeUser : String = "2"
+    var SaveNoteParty : String = "false"
+    var SaveNoteUser : String = "false"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -147,9 +159,16 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         tvmemberno     = findViewById(R.id.tvmemberno)
         imacustnote     = findViewById(R.id.imacustnote)
         imagentnote     = findViewById(R.id.imagentnote)
+        immaster     = findViewById(R.id.immaster)
+        imagentsave     = findViewById(R.id.imagentsave)
+        imcustsave     = findViewById(R.id.imcustsave)
+        im_down     = findViewById(R.id.im_down)
 
         imacustnote!!.setOnClickListener(this)
         imagentnote!!.setOnClickListener(this)
+        im_down!!.setOnClickListener(this)
+        imagentsave!!.setOnClickListener(this)
+        imcustsave!!.setOnClickListener(this)
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+Accno
@@ -196,10 +215,31 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 s: CharSequence, start: Int,
                 count: Int, after: Int
             ) {
-                if (cBoxAbove.isChecked) {
+//                if (cBoxAbove.isChecked) {
+//                    tv_custnote.text = tv_agentnote.text
+//                }
+                if (RemarksMode.equals("0")){
                     tv_custnote.text = tv_agentnote.text
                 }
                 // cBoxAbove.isChecked = false
+            }
+
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
+            }
+        })
+
+        tv_custnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {}
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+             //  RemarksMode = "1"
             }
 
             override fun onTextChanged(
@@ -214,6 +254,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 RemarksType = "1"
                 RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
                 tv_custnote.isEnabled = true
                 tv_agentnote.setText("")
                 tv_custnote.setText("")
@@ -228,6 +269,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_agentnote.setText("")
                 tv_custnote.setText("")
                 RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
                 tv_custnote.isEnabled = true
                 til_agentnote.hint = "Agent Note * "
                 til_custnote.hint = "Customer Note "
@@ -242,6 +284,82 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
             }
         }
+
+        agentswitchlang = findViewById<View>(R.id.agentswitchlang) as Switch
+        agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "1"
+                RemarksTypeParty = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                tv_agentnote.setText("")
+                // tv_custnote.setText("")
+                til_agentnote.hint = "ഏജൻറ് നോട്ട് * "
+                //  til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_agentnote.setTypeface(face)
+                //   tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "2"
+                RemarksTypeParty = "2"
+                tv_agentnote.setText("")
+                //  tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                til_agentnote.hint = "Agent Note * "
+                // til_custnote.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                tv_agentnote.setTypeface(face)
+              //  tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
+
+        customerswitchlang = findViewById<View>(R.id.customerswitchlang) as Switch
+        customerswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "1"
+                RemarksTypeUser = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                 tv_custnote.setText("")
+                til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+                RemarksType = "2"
+                RemarksTypeUser = "2"
+                tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                 til_custnote.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+
+                  tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
+
     }
 
 
@@ -266,6 +384,86 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 // Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity,v)
                 getCustomerNote()
             }
+            R.id.im_down -> {
+                Log.e(TAG,"immaster  351  "+RemarksMode)
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
+
+                val txt = tv_agentnote.text.toString()
+                Log.e(TAG,"RemarksByUser   357   "+RemarksTypeParty+"   "+txt)
+                if (RemarksMode.equals("1")){
+                    RemarksMode = "0"
+                    tv_custnote.isEnabled = false
+                    immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+
+                    if (RemarksTypeParty.equals("1")){
+                        til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText(txt)
+                    }
+
+                    if (RemarksTypeParty.equals("2")){
+                        til_custnote.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText(txt)
+                    }
+                }
+                else{
+                    immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    RemarksMode = "1"
+                    tv_custnote.isEnabled = true
+
+                    if (RemarksTypeParty.equals("1")){
+                        til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText("")
+                    }
+
+                    if (RemarksTypeParty.equals("2")){
+                        til_custnote.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText("")
+                    }
+                }
+
+
+
+               // tv_custnote.isEnabled = false
+
+            }
+
+            R.id.imagentsave -> {
+            //    imagentsave!!.colorFilter = resources.getColor()
+                if (SaveNoteParty.equals("false")){
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteParty = "true"
+                }
+                else{
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteParty = "false"
+                }
+
+            }
+
+            R.id.imcustsave -> {
+                if (SaveNoteUser.equals("false")){
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteUser = "true"
+                }
+                else{
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteUser = "false"
+                }
+
+            }
+
             R.id.tv_risk -> {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 getRisk()
@@ -386,12 +584,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     } else {
                         tv_custnote.setText(txt)
                         tv_custnote.isEnabled = false
-                        RemarksMode = "0"
+                       // RemarksMode = "0"
                     }
                 } else {
                     tv_custnote.setText("")
                     tv_custnote.isEnabled = true
-                    RemarksMode = "1"
+                  //  RemarksMode = "1"
                 }
 
 
@@ -440,7 +638,18 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     fun offlineActions() {
         dbHelper = DBHandler(this)
         if (ArrayList(dbHelper.readAllData()).size == 0) {
-            saveDataItems()
+
+            Log.e(TAG, "requestObject1 792   "
+                    +"\n"+"RemarksTypeParty   "+RemarksTypeParty
+                    +"\n"+"tv_agentnote   "+tv_agentnote.text.toString()
+                    +"\n"+"RemarksTypeParty   "+RemarksTypeUser
+                    +"\n"+"tv_custnote   "+tv_custnote.text.toString()
+                    +"\n"+"SaveNoteParty   "+SaveNoteParty
+                    +"\n"+"SaveNoteUser   "+SaveNoteUser
+                    +"\n"+"RemarksMode   "+RemarksMode)
+
+
+         //   saveDataItems()
         }
         else {
             val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
@@ -1236,6 +1445,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("RemarksMode", RemarksMode)
 
                         Log.e(TAG, "requestObject1 792   " + requestObject1)
+                        Log.e(TAG, "requestObject1 792   "
+                        +"\n"+"RemarksTypeParty   "+RemarksTypeParty
+                                +"\n"+"RemarksTypeParty   "+RemarksTypeUser
+                                +"\n"+"SaveNoteParty   "+SaveNoteParty
+                                +"\n"+"SaveNoteUser   "+SaveNoteUser
+                                +"\n"+"RemarksMode   "+RemarksMode)
 
                     } catch (e: Exception) {
                         e.printStackTrace()
@@ -1696,6 +1911,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("RemarksType", RemarksType)
 
+                        Log.e(TAG,"requestObject1  1699   "+requestObject1)
+
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1922,6 +2139,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("RemarksType", RemarksType)
 
+                        Log.e(TAG,"requestObject1  1927   "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
