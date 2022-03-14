@@ -15,6 +15,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.StrictMode
 import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
@@ -2583,7 +2584,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                                     downloadFile(filename1, filename2)
 
-                                } else if (jObject.getString("StatusCode") == "1") {
+                                }
+                                else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(
@@ -2609,7 +2611,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                } else {
+                                }
+                                else {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(
                                         this@LoanDetailsActivity,
@@ -2783,8 +2786,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun shareStatement(filePath: String) {
 
-      //  val builder = VmPolicy.Builder()
-     //   StrictMode.setVmPolicy(builder.build())
+        val builder = StrictMode.VmPolicy.Builder()
+        StrictMode.setVmPolicy(builder.build())
 
 //        val sharingIntent = Intent(Intent.ACTION_SEND)
 //       // val screenshotUri = Uri.fromFile(filePath)
