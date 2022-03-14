@@ -43,6 +43,29 @@
                    android:layout_width="match_parent"
                    android:layout_height="wrap_content"/>
 
+               <LinearLayout
+                   android:orientation="vertical"
+                   android:gravity="right"
+                   android:layout_gravity="right"
+                   android:textStyle="bold"
+                   android:layout_weight="1"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content">
+                   <TextView
+                       android:id="@+id/txtv_cusno"
+                       android:text=""
+                       android:textColor="@color/black"
+                       android:textSize="11dp"
+                       android:layout_gravity="center"
+                       android:gravity="left"
+                       android:layout_weight="1"
+                       android:layout_width="match_parent"
+                       android:layout_height="wrap_content"/>
+
+
+
+               </LinearLayout>
+
                <TextView
                    android:id="@+id/txtv_Custname"
                    android:text=""
@@ -54,6 +77,8 @@
 
            </LinearLayout>
 
+
+
            <LinearLayout
                android:orientation="vertical"
                android:gravity="right"
@@ -63,8 +88,9 @@
                android:layout_weight="1"
                android:layout_width="match_parent"
                android:layout_height="wrap_content">
+
                <TextView
-                   android:id="@+id/txtv_cusno"
+                   android:id="@+id/txtv_memberno"
                    android:text=""
                    android:textColor="@color/black"
                    android:layout_gravity="center"

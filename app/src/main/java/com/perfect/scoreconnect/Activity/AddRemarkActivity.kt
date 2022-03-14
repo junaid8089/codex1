@@ -221,8 +221,6 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 if (RemarksMode.equals("0")){
                     tv_custnote.text = tv_agentnote.text
                 }
-
-
                 // cBoxAbove.isChecked = false
             }
 
