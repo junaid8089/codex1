@@ -649,7 +649,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     +"\n"+"RemarksMode   "+RemarksMode)
 
 
-         //   saveDataItems()
+            saveDataItems()
         }
         else {
             val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
@@ -1440,17 +1440,26 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
                         requestObject1.put("CallType", CallType)
-                        requestObject1.put("SaveNote", SaveNote)
-                        requestObject1.put("RemarksType", RemarksType)
-                        requestObject1.put("RemarksMode", RemarksMode)
 
-                        Log.e(TAG, "requestObject1 792   " + requestObject1)
-                        Log.e(TAG, "requestObject1 792   "
-                        +"\n"+"RemarksTypeParty   "+RemarksTypeParty
-                                +"\n"+"RemarksTypeParty   "+RemarksTypeUser
-                                +"\n"+"SaveNoteParty   "+SaveNoteParty
-                                +"\n"+"SaveNoteUser   "+SaveNoteUser
-                                +"\n"+"RemarksMode   "+RemarksMode)
+                        requestObject1.put("SaveNoteParty", SaveNoteParty) // true/false
+                        requestObject1.put("RemarksTypeUser", RemarksTypeUser) // eng 2 /mal 1
+                        requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1
+                        requestObject1.put("RemarksTypeParty", RemarksTypeParty)// eng 2 /mal 1
+                        requestObject1.put("SaveNoteUser", SaveNoteUser)  //true/false
+
+//                        {"FK_OdMonUsers":"13","Token":"C6C3E4E4-4A2E-4DFE-B9A2-3BCD9A42EF0F","TransDate":"2022-03-09","SubModule":"TLML","FK_Account":"1057","RemarksByParty":"tst",
+//                            "RemarksByUser":"????????","NextActDate":"2022-03-09","ActionMode":"1","ActionReqNotice":0,"ActionReqSitevisit":"0","ActionTime":"15:15:00","ActionDuration":"20",
+//                            "CallStatus":"1","VoiceNote":"","AccountRiskType":"2","OdmdtlCollectionAmount":"0","CuslocLongitude":"","CuslocLatitude":"","CuslocLocName":"","CuslocLandMark1":"",
+//                            "CuslocLandMark2":"","OdmdtlAckMenthod":"0","CustomerMessage":"","BankKey":"-500","ReqTypeMode":"1","CallType":"2","SaveNoteParty":"false",
+//                            "RemarksTypeUser":"2","RemarksMode":"0","RemarksTypeParty":"1","SaveNoteUser":"true"}
+
+//                        Log.e(TAG, "requestObject1 792   " + requestObject1)
+//                        Log.e(TAG, "requestObject1 792   "
+//                        +"\n"+"RemarksTypeParty   "+RemarksTypeParty
+//                                +"\n"+"RemarksTypeUser   "+RemarksTypeUser
+//                                +"\n"+"SaveNoteParty   "+SaveNoteParty
+//                                +"\n"+"SaveNoteUser   "+SaveNoteUser
+//                                +"\n"+"RemarksMode   "+RemarksMode)
 
                     } catch (e: Exception) {
                         e.printStackTrace()
