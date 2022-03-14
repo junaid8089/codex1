@@ -3242,7 +3242,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
-                                Log.e(TAG, "HHHHHHHH   " + response.body())
+                                Log.e(TAG, "HHHHHHHH 3245  " + response.body())
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
                                 if (jObject.getString("StatusCode") == "0") {
