@@ -876,6 +876,10 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         return sslContext.socketFactory
     }
 
+    override fun onBackPressed() {
+       // super.onBackPressed()
+        finishAffinity()
+    }
 }
 
 
