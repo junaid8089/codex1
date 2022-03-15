@@ -2770,7 +2770,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         //pDialog.dismiss()
                         //  StatementPopup(filePath,"1")
                         progressDown!!.dismiss()
-                        shareStatement(filePath)
+                       // shareStatement(filePath)
+
+                        downloadLocation(filePath)
                     }
 
                     override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
@@ -2808,6 +2810,66 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     }
 
+    private fun downloadLocation(filePath: String) {
+        try {
+//            val dialog1 = Dialog(this)
+//            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+//            dialog1 .setCancelable(false)
+//            dialog1 .setContentView(R.layout.statement_location)
+//            dialog1.setCancelable(false)
+//            val btn_Yes = dialog1 .findViewById(R.id.btn_Yes) as Button
+//            val tv_location = dialog1 .findViewById(R.id.tv_location) as TextView
+//
+//            tv_location.text = filePath
+//            btn_Yes.setOnClickListener {
+//                dialog1.dismiss()
+//              //  finish()
+//
+//            }
+//            dialog1.show()
+
+            val builder = AlertDialog.Builder(this)
+            //set title for alert dialog
+            builder.setTitle("Download successfully")
+            //set message for alert dialog
+            builder.setMessage(""+filePath)
+           // builder.setIcon(android.R.drawable.ic_dialog_alert)
+
+
+            //performing positive action
+            builder.setPositiveButton("OK"){dialogInterface, which ->
+              //  Toast.makeText(applicationContext,"clicked yes",Toast.LENGTH_LONG).show()
+                val pdfFile = File(filePath, "")
+                val uri = Uri.fromFile(pdfFile)
+                dialogInterface.dismiss()
+                val intent = Intent(Intent.ACTION_GET_CONTENT)
+              //  val uri = Uri.parse(Environment.getExternalStorageDirectory().path + File.separator + "myFolder" + File.separator)
+               // intent.setDataAndType(uri, "text/csv")
+                intent.putExtra(Intent.EXTRA_STREAM, uri)
+                intent.type = "application/pdf"
+                startActivity(Intent.createChooser(intent, "Open folder"))
+            }
+            //performing cancel action
+//            builder.setNeutralButton("Cancel"){dialogInterface , which ->
+//               // Toast.makeText(applicationContext,"clicked cancel\n operation cancel",Toast.LENGTH_LONG).show()
+//
+//            }
+//            //performing negative action
+//            builder.setNegativeButton("No"){dialogInterface, which ->
+//                Toast.makeText(applicationContext,"clicked No",Toast.LENGTH_LONG).show()
+//            }
+//            // Create the AlertDialog
+
+            val alertDialog: AlertDialog = builder.create()
+            // Set other dialog properties
+            alertDialog.setCancelable(false)
+            alertDialog.show()
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     private fun shareStatement(filePath: String) {
 
         val builder = StrictMode.VmPolicy.Builder()
@@ -2820,17 +2882,39 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        startActivity(Intent.createChooser(sharingIntent, "Share via"))
 
 
+        Log.e(TAG,"filePath   2779   "+filePath)
         val pdfFile = File(filePath, "")
         val uri = Uri.fromFile(pdfFile)
       //  val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", pdfFile)
+        if (pdfFile.exists()) {
+            //Do something
+            Log.e(TAG,"pdfFile   27791   "+pdfFile)
+            Log.e(TAG,"uri   277912   "+uri)
+        }
 
 
-        val shareIntent = Intent()
-        shareIntent.action = Intent.ACTION_SEND
-        shareIntent.type = "application/pdf"
-        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
-        startActivity(Intent.createChooser(shareIntent, "Share via"))
-        //startActivity(shareIntent);
+
+//        val shareIntent = Intent()
+//        shareIntent.action = Intent.ACTION_SEND
+//        shareIntent.type = "application/pdf"
+//        shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+//        startActivity(Intent.createChooser(shareIntent, "Share via"))
+//        //startActivity(shareIntent);
+
+
+
+//        try {
+//            val shareIntent = Intent()
+//            shareIntent.action = Intent.ACTION_VIEW
+//            shareIntent.type = "application/pdf"
+//            shareIntent.putExtra(Intent.EXTRA_STREAM, uri)
+//            shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+//            shareIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+//            startActivity(Intent.createChooser(shareIntent, "Share via"))
+//        }
+//        catch (e :  Exception){
+//            Log.e(TAG,"Exception  27793   "+e.toString())
+//        }
 
 
 
