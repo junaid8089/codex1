@@ -1417,8 +1417,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("TransDate", transDate)
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
-                        requestObject1.put("RemarksByParty", tv_agentnote.text.toString())
-                        requestObject1.put("RemarksByUser", tv_custnote.text.toString())
+                        requestObject1.put("RemarksByParty", tv_custnote.text.toString()) // customer
+                        requestObject1.put("RemarksByUser", tv_agentnote.text.toString()) // agent
                         requestObject1.put("NextActDate", nxtDate)
                         requestObject1.put("ActionMode", "1")
                         requestObject1.put("ActionReqNotice", cNotice)/*2*/
@@ -1441,11 +1441,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
                         requestObject1.put("CallType", CallType)
 
-                        requestObject1.put("SaveNoteParty", SaveNoteParty) // true/false
-                        requestObject1.put("RemarksTypeUser", RemarksTypeUser) // eng 2 /mal 1
-                        requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1
-                        requestObject1.put("RemarksTypeParty", RemarksTypeParty)// eng 2 /mal 1
-                        requestObject1.put("SaveNoteUser", SaveNoteUser)  //true/false
+                        requestObject1.put("SaveNoteParty", SaveNoteUser) // true/false  // customer
+                        requestObject1.put("RemarksTypeUser", RemarksTypeParty) // eng 2 /mal 1  // agent
+                        requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1  // agent
+                        requestObject1.put("RemarksTypeParty", RemarksTypeUser)// eng 2 /mal 1 // customer
+                        requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
 
 //                        {"FK_OdMonUsers":"13","Token":"C6C3E4E4-4A2E-4DFE-B9A2-3BCD9A42EF0F","TransDate":"2022-03-09","SubModule":"TLML","FK_Account":"1057","RemarksByParty":"tst",
 //                            "RemarksByUser":"????????","NextActDate":"2022-03-09","ActionMode":"1","ActionReqNotice":0,"ActionReqSitevisit":"0","ActionTime":"15:15:00","ActionDuration":"20",
@@ -1453,7 +1453,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 //                            "CuslocLandMark2":"","OdmdtlAckMenthod":"0","CustomerMessage":"","BankKey":"-500","ReqTypeMode":"1","CallType":"2","SaveNoteParty":"false",
 //                            "RemarksTypeUser":"2","RemarksMode":"0","RemarksTypeParty":"1","SaveNoteUser":"true"}
 
-//                        Log.e(TAG, "requestObject1 792   " + requestObject1)
+                        Log.e(TAG, "requestObject1 792   " + requestObject1)
 //                        Log.e(TAG, "requestObject1 792   "
 //                        +"\n"+"RemarksTypeParty   "+RemarksTypeParty
 //                                +"\n"+"RemarksTypeUser   "+RemarksTypeUser
@@ -1813,13 +1813,15 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            if (RemarksType.equals("1")){
+           // if (RemarksType.equals("1")){
+            if (RemarksTypeParty.equals("1")){
                 tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
                 etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായി തിരയുക"
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-            if (RemarksType.equals("2")){
+          //  if (RemarksType.equals("2")){
+            if (RemarksTypeParty.equals("2")){
                 tv_popuptitle.setText("Choose Agent Note")
                 etxtsearch!!.hint = "Search for agent note"
                 val face = Typeface.createFromAsset(assets, "english.ttf")
@@ -1844,7 +1846,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
 
-            if (RemarksType.equals("1")){
+          //  if (RemarksType.equals("1")){
+            if (RemarksTypeUser.equals("1")){
                 tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
                 etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായി തിരയുക"
 //
@@ -1855,7 +1858,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-            if (RemarksType.equals("2")){
+          //  if (RemarksType.equals("2")){
+            if (RemarksTypeUser.equals("2")){
                 tv_popuptitle.setText("Choose Customer Note")
                 etxtsearch!!.hint="search for customer note"
 
@@ -1918,7 +1922,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-                        requestObject1.put("RemarksType", RemarksType)
+                       // requestObject1.put("RemarksType", RemarksType)
+                        requestObject1.put("RemarksType", RemarksTypeParty)
+                        requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
 
                         Log.e(TAG,"requestObject1  1699   "+requestObject1)
 
@@ -2146,7 +2152,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-                        requestObject1.put("RemarksType", RemarksType)
+                       // requestObject1.put("RemarksType", RemarksType)
+                        requestObject1.put("RemarksType", RemarksTypeParty)
+                        requestObject1.put("RemarksTypeParty", RemarksTypeUser)
 
                         Log.e(TAG,"requestObject1  1927   "+requestObject1)
 
@@ -2167,6 +2175,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
+                                Log.e(TAG,"response  2178   "+response.body())
                                 val jObject = JSONObject(response.body())
                                 if (jObject.getInt("StatusCode").equals(0)) {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")

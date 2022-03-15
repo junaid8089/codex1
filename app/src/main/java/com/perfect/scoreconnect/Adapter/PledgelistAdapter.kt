@@ -53,6 +53,7 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
         internal var txtv_cusno: TextView? = null
         internal var txtv_Custname: TextView? = null
         internal var txtv_scheme: TextView? = null
+        internal var txtv_memberno: TextView? = null
         internal  val lnLayout: LinearLayout
 
 
@@ -67,6 +68,7 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
             txtv_branch=view.findViewById<View>(R.id.txtv_branch) as TextView
             txtv_cusno=view.findViewById<View>(R.id.txtv_cusno) as TextView
             txtv_scheme=view.findViewById<View>(R.id.txtv_scheme) as TextView
+            txtv_memberno=view.findViewById<View>(R.id.txtv_memberno) as TextView
 
 
 
@@ -102,6 +104,7 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
                 holder.txtv_branch!!.text = "Branch :  "+jsonObject!!.getString("secBranch")
                 holder.txtv_cusno!!.text = "Customer No :  "+jsonObject!!.getString("secCusno")
                 holder.txtv_scheme!!.text = "Scheme :  "+jsonObject!!.getString("TypeShortName")
+                holder.txtv_memberno!!.text = "Member Number :  "+jsonObject!!.getString("MemberNumebr")
 
 
 
