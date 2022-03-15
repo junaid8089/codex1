@@ -15,14 +15,17 @@ import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.text.DateFormat
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
 
-class DueListAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+class DueListAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var dat: String) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
     internal var jsonObject: JSONObject? = null
+    internal var dates: String? = null
     private var progressDialog: ProgressDialog? = null
     var subjectStr : String ="Intimation"
 
@@ -38,12 +41,24 @@ class DueListAdapter(internal var context: Context, internal var jsonArray: JSON
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
             jsonObject = jsonArray.getJSONObject(position)
+            dates=dat
             if (holder is MainViewHolder) {
                 if(jsonObject!!.getString("Key").equals("NetAmount")) {
-                    val date = Calendar.getInstance().time
-                    val df = SimpleDateFormat("dd-MM-yyyy")
-                    val formattedDate = df.format(date)
-                    holder.tvkey!!.text = "Due As On $formattedDate"
+                    val date1 = dates
+                    try {
+
+                        val df = SimpleDateFormat("dd-MM-yyyy")
+                        val date: Date = df.parse(date1)
+
+                        val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
+                        val output = outputFormatter.format(date)
+
+                        System.out.println(date)
+                        holder.tvkey!!.text = "Due As On $output"
+                    } catch (e: ParseException) {
+                        e.printStackTrace()
+                    }
+
                     holder.tvvalue!!.setText(jsonObject!!.getString("Value"))
                     holder.v_sep!!.setVisibility(View.VISIBLE)
                     holder.tvkey!!.setTextColor(Color.parseColor("#B22222"))

@@ -20,7 +20,6 @@ import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
-import android.support.v4.content.FileProvider
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
@@ -77,6 +76,7 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DateFormat
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
@@ -973,8 +973,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
              tv_dueamount= layout.findViewById<TextView>(R.id.tv_dueamount)
             r1 = layout.findViewById<TextView>(R.id.rad_last_month)
 
-            txtv_slctperd!!.setText("Due Details as on " + dat)
-          //  rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
+
+
+            val df = SimpleDateFormat("dd-MM-yyyy")
+            val dates: Date = df.parse(dat)
+
+            val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
+            val output = outputFormatter.format(dates)
+
+            txtv_slctperd!!.setText("Due Details as on " + output)
+
+
+            //  rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
             r2 = layout.findViewById<TextView>(R.id.rad_last_6_month)
           //  rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
 
@@ -993,7 +1003,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             val lLayout = GridLayoutManager(this@LoanDetailsActivity, 1)
             rv_split_details!!.layoutManager = lLayout
             rv_split_details!!.setHasFixedSize(true)
-            val adapter = DueListAdapter(this@LoanDetailsActivity, date)
+            val adapter = DueListAdapter(this@LoanDetailsActivity, date,dat)
             rv_split_details!!.adapter = adapter
 
 
@@ -1352,10 +1362,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (!personalJobjArrayList.getJSONObject(0)
                                             .getString("CusMobile").isEmpty()
                                     ) {
-                                      //  tv_mob_no.text = "Mobile No : " + "9048060983"
-                                          tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                         mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                       // mobileno = "9048060983"
+                                        tv_mob_no.text = "Mobile No : " + "7034992220"
+                                        //  tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                       //  mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                        mobileno = "7034992220"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
                                             .isEmpty()
