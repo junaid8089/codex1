@@ -1619,12 +1619,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     }else{
                                         tvsiteverificationcount!!.visibility = INVISIBLE
                                     }
-                                    if(jobjt.getString("ReportCount").length>0){
-                                        tvreportcount!!.visibility = VISIBLE
-                                        tvreportcount!!.setText(jobjt.getString("ReportCount"))
-                                    }else{
-                                        tvreportcount!!.visibility = INVISIBLE
-                                    }
+//                                    if(jobjt.getString("ReportCount").length>0){
+//                                        tvreportcount!!.visibility = VISIBLE
+//                                        tvreportcount!!.setText(jobjt.getString("ReportCount"))
+//                                    }else{
+//                                        tvreportcount!!.visibility = INVISIBLE
+//                                    }
 
 
 
