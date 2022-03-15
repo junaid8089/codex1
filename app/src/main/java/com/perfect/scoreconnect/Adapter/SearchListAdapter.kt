@@ -39,7 +39,15 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
                 holder.tvName.text = jsonObject!!.getString("CustomerName")
-                holder.tvLoanNum.text = "Loan Account : "+jsonObject!!.getString("AccountNumber")
+                if(jsonObject!!.getString("SubModule").equals("PDDD"))
+                {
+                    holder.tvLoanNum.text = "A/C No : "+jsonObject!!.getString("AccountNumber")
+                }
+                else
+                {
+                    holder.tvLoanNum.text = "Loan Account : "+jsonObject!!.getString("AccountNumber")
+                }
+
 
 
                 holder.lnLayout.setTag(position)
