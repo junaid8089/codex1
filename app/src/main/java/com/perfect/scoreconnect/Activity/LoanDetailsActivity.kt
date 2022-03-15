@@ -127,6 +127,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ShaNumber : String = ""
     private var txtv_custno: TextView? = null
     private var llduedates: LinearLayout? = null
+    private var llmsgcalldetail: LinearLayout? = null
+    private var llbottom: LinearLayout? = null
+
     private var llgdsdetls: LinearLayout? = null
     var rad_last_month: RadioButton? = null
     var rad_last_3_month: RadioButton? = null
@@ -228,6 +231,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         tvtrackercount = findViewById(R.id.tvtrackercount)
         llduedates= findViewById(R.id.llduedates)
         llgdsdetls= findViewById(R.id.llgdsdetls)
+        llmsgcalldetail= findViewById(R.id.llmsgcalldetail)
+        llbottom= findViewById(R.id.llbottom)
 
         txtv_custno= findViewById(R.id.txtv_custno)
         txtv_noofinst= findViewById(R.id.txtv_noofinst)
@@ -1585,6 +1590,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
                                 } else if (jObject.getString("StatusCode") == "1") {
+
+                                    llbottom!!.visibility=View.GONE
+                                    llmsgcalldetail!!.visibility=View.GONE
+                                    btn_more!!.visibility=View.GONE
                                     progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(
@@ -1612,6 +1621,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
+                                    llbottom!!.visibility=View.GONE
+                                    llmsgcalldetail!!.visibility=View.GONE
+                                    btn_more!!.visibility=View.GONE
+                                    progressDialog!!.dismiss()
+
                                     val dialogBuilder = android.app.AlertDialog.Builder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme

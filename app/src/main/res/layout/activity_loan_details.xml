@@ -188,6 +188,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
+                            android:id="@+id/llmsgcalldetail"
                             android:layout_weight="1">
 
                             <TextView
@@ -1446,6 +1447,7 @@
         android:layout_height="50dp"
         android:layout_alignParentBottom="true"
         android:layout_weight="1"
+        android:id="@+id/llbottom"
         android:background="@color/colorWhite">
 
         <TextView
