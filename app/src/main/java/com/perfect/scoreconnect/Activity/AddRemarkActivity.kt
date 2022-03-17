@@ -9,13 +9,13 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
-import android.database.Cursor
 import android.graphics.Color
 import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.provider.CallLog
+import android.provider.CallLog.Calls.LIMIT_PARAM_KEY
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
@@ -218,7 +218,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 //                if (cBoxAbove.isChecked) {
 //                    tv_custnote.text = tv_agentnote.text
 //                }
-                if (RemarksMode.equals("0")){
+                if (RemarksMode.equals("0")) {
                     tv_custnote.text = tv_agentnote.text
                 }
                 // cBoxAbove.isChecked = false
@@ -239,7 +239,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 s: CharSequence, start: Int,
                 count: Int, after: Int
             ) {
-             //  RemarksMode = "1"
+                //  RemarksMode = "1"
             }
 
             override fun onTextChanged(
@@ -385,17 +385,17 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 getCustomerNote()
             }
             R.id.im_down -> {
-                Log.e(TAG,"immaster  351  "+RemarksMode)
+                Log.e(TAG, "immaster  351  " + RemarksMode)
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
 
                 val txt = tv_agentnote.text.toString()
-                Log.e(TAG,"RemarksByUser   357   "+RemarksTypeParty+"   "+txt)
-                if (RemarksMode.equals("1")){
+                Log.e(TAG, "RemarksByUser   357   " + RemarksTypeParty + "   " + txt)
+                if (RemarksMode.equals("1")) {
                     RemarksMode = "0"
                     tv_custnote.isEnabled = false
                     immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
 
-                    if (RemarksTypeParty.equals("1")){
+                    if (RemarksTypeParty.equals("1")) {
                         til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
                         val face = Typeface.createFromAsset(assets, "karthika.ttf")
                         tv_custnote.setTypeface(face)
@@ -403,20 +403,19 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         tv_custnote.setText(txt)
                     }
 
-                    if (RemarksTypeParty.equals("2")){
+                    if (RemarksTypeParty.equals("2")) {
                         til_custnote.hint = "Customer Note "
                         val face = Typeface.createFromAsset(assets, "english.ttf")
                         tv_custnote.setTypeface(face)
                         customerswitchlang!!.isChecked = false
                         tv_custnote.setText(txt)
                     }
-                }
-                else{
+                } else {
                     immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
                     RemarksMode = "1"
                     tv_custnote.isEnabled = true
 
-                    if (RemarksTypeParty.equals("1")){
+                    if (RemarksTypeParty.equals("1")) {
                         til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
                         val face = Typeface.createFromAsset(assets, "karthika.ttf")
                         tv_custnote.setTypeface(face)
@@ -424,7 +423,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         tv_custnote.setText("")
                     }
 
-                    if (RemarksTypeParty.equals("2")){
+                    if (RemarksTypeParty.equals("2")) {
                         til_custnote.hint = "Customer Note "
                         val face = Typeface.createFromAsset(assets, "english.ttf")
                         tv_custnote.setTypeface(face)
@@ -434,18 +433,16 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 }
 
 
-
-               // tv_custnote.isEnabled = false
+                // tv_custnote.isEnabled = false
 
             }
 
             R.id.imagentsave -> {
-            //    imagentsave!!.colorFilter = resources.getColor()
-                if (SaveNoteParty.equals("false")){
+                //    imagentsave!!.colorFilter = resources.getColor()
+                if (SaveNoteParty.equals("false")) {
                     imagentsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
                     SaveNoteParty = "true"
-                }
-                else{
+                } else {
                     imagentsave!!.setColorFilter(getResources().getColor(R.color.greydark));
                     SaveNoteParty = "false"
                 }
@@ -453,11 +450,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             }
 
             R.id.imcustsave -> {
-                if (SaveNoteUser.equals("false")){
+                if (SaveNoteUser.equals("false")) {
                     imcustsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
                     SaveNoteUser = "true"
-                }
-                else{
+                } else {
                     imcustsave!!.setColorFilter(getResources().getColor(R.color.greydark));
                     SaveNoteUser = "false"
                 }
@@ -584,12 +580,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     } else {
                         tv_custnote.setText(txt)
                         tv_custnote.isEnabled = false
-                       // RemarksMode = "0"
+                        // RemarksMode = "0"
                     }
                 } else {
                     tv_custnote.setText("")
                     tv_custnote.isEnabled = true
-                  //  RemarksMode = "1"
+                    //  RemarksMode = "1"
                 }
 
 
@@ -639,14 +635,16 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         dbHelper = DBHandler(this)
         if (ArrayList(dbHelper.readAllData()).size == 0) {
 
-            Log.e(TAG, "requestObject1 792   "
-                    +"\n"+"RemarksTypeParty   "+RemarksTypeParty
-                    +"\n"+"tv_agentnote   "+tv_agentnote.text.toString()
-                    +"\n"+"RemarksTypeParty   "+RemarksTypeUser
-                    +"\n"+"tv_custnote   "+tv_custnote.text.toString()
-                    +"\n"+"SaveNoteParty   "+SaveNoteParty
-                    +"\n"+"SaveNoteUser   "+SaveNoteUser
-                    +"\n"+"RemarksMode   "+RemarksMode)
+            Log.e(
+                TAG, "requestObject1 792   "
+                        + "\n" + "RemarksTypeParty   " + RemarksTypeParty
+                        + "\n" + "tv_agentnote   " + tv_agentnote.text.toString()
+                        + "\n" + "RemarksTypeParty   " + RemarksTypeUser
+                        + "\n" + "tv_custnote   " + tv_custnote.text.toString()
+                        + "\n" + "SaveNoteParty   " + SaveNoteParty
+                        + "\n" + "SaveNoteUser   " + SaveNoteUser
+                        + "\n" + "RemarksMode   " + RemarksMode
+            )
 
 
             saveDataItems()
@@ -1097,15 +1095,21 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             val sb = StringBuffer()
             val contacts = CallLog.Calls.CONTENT_URI
-            val managedCursor: Cursor = this.managedQuery(
+           /* val managedCursor = getContentResolver().query(
+                CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(LIMIT_PARAM_KEY, "1")
+                    .build(),
+                null, null, null, null);*/
+
+              val managedCursor = contentResolver.query(CallLog.Calls.CONTENT_URI, null, null, null, null)
+           /* val managedCursor: Cursor = managedQuery(
                 CallLog.Calls.CONTENT_URI,
                 null,
                 null,
                 null,
                 null
-            )
+            )*/
           //  val managedCursor: Cursor = managedQuery(CallLog.Calls.CONTENT_URI, null, null, null, null)
-          /*  val managedCursor = applicationContext.contentResolver
+            /*val managedCursor = applicationContext.contentResolver
                     .query(
                             contacts,
                             null,
@@ -1126,6 +1130,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 callDuration         = managedCursor.getString(duration)
                 var dir: String?     = null
                 dircode              = callType.toInt()
+
+
                 when (dircode) {
                     CallLog.Calls.OUTGOING_TYPE -> dir = "OUTGOING"
                     CallLog.Calls.REJECTED_TYPE -> dir = "Rejected"
@@ -1157,21 +1163,33 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_date.setText(datevalue)
                 tv_time.setText(shortTimeStr)
                 tv_CallDuration.setText(callDuration/*+"(in Second)"*/)
+                Log.i("calldetl",callDuration+"\n"+dircode+"\n"+callType )
                 if(callDuration.equals("0")){
                    // strCallStatus = "3"
                     strCallStatus = "2"
                     tv_callStatus.setText("Not Connected")
 
 
-                }else if(dir=="MISSED"){
-                  //  strCallStatus = "2"
+                }
+                else if(!callDuration.equals("0")&& dir=="OUTGOING" ){
+                    //  strCallStatus = "2"
                     strCallStatus = "3"
                     tv_callStatus.setText("Not Attended")
 
-                }else {
+                }
+                else if(!callDuration.equals("0")&& dir=="Rejected"){
+                    //  strCallStatus = "2"
+                    strCallStatus = "3"
+                    tv_callStatus.setText("Not Attended")
+
+                }
+                else {
                     strCallStatus = "1"
                     tv_callStatus.setText("Attended")
                 }
+                Log.i("DIR", dir)
+
+
 
             }
         }
@@ -1417,7 +1435,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("TransDate", transDate)
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
-                        requestObject1.put("RemarksByParty", tv_custnote.text.toString()) // customer
+                        requestObject1.put(
+                            "RemarksByParty",
+                            tv_custnote.text.toString()
+                        ) // customer
                         requestObject1.put("RemarksByUser", tv_agentnote.text.toString()) // agent
                         requestObject1.put("NextActDate", nxtDate)
                         requestObject1.put("ActionMode", "1")
@@ -1442,9 +1463,15 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("CallType", CallType)
 
                         requestObject1.put("SaveNoteParty", SaveNoteUser) // true/false  // customer
-                        requestObject1.put("RemarksTypeUser", RemarksTypeParty) // eng 2 /mal 1  // agent
+                        requestObject1.put(
+                            "RemarksTypeUser",
+                            RemarksTypeParty
+                        ) // eng 2 /mal 1  // agent
                         requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1  // agent
-                        requestObject1.put("RemarksTypeParty", RemarksTypeUser)// eng 2 /mal 1 // customer
+                        requestObject1.put(
+                            "RemarksTypeParty",
+                            RemarksTypeUser
+                        )// eng 2 /mal 1 // customer
                         requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
 
 //                        {"FK_OdMonUsers":"13","Token":"C6C3E4E4-4A2E-4DFE-B9A2-3BCD9A42EF0F","TransDate":"2022-03-09","SubModule":"TLML","FK_Account":"1057","RemarksByParty":"tst",
@@ -1777,7 +1804,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         })
     }
 
-    @Throws(CertificateException::class, KeyStoreException::class,  IOException::class, NoSuchAlgorithmException::class,  KeyManagementException::class )
+    @Throws(
+        CertificateException::class,
+        KeyStoreException::class,
+        IOException::class,
+        NoSuchAlgorithmException::class,
+        KeyManagementException::class
+    )
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
         //  InputStream caInput = getResources().openRawResource(Common.getCertificateAssetName());
@@ -1922,11 +1955,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-                       // requestObject1.put("RemarksType", RemarksType)
+                        // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
 
-                        Log.e(TAG,"requestObject1  1699   "+requestObject1)
+                        Log.e(TAG, "requestObject1  1699   " + requestObject1)
 
 
                     } catch (e: Exception) {
@@ -2152,11 +2185,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-                       // requestObject1.put("RemarksType", RemarksType)
+                        // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeParty", RemarksTypeUser)
 
-                        Log.e(TAG,"requestObject1  1927   "+requestObject1)
+                        Log.e(TAG, "requestObject1  1927   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -2175,7 +2208,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
-                                Log.e(TAG,"response  2178   "+response.body())
+                                Log.e(TAG, "response  2178   " + response.body())
                                 val jObject = JSONObject(response.body())
                                 if (jObject.getInt("StatusCode").equals(0)) {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
