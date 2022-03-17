@@ -144,6 +144,16 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ll_download: LinearLayout? = null
     var ll_view: LinearLayout? = null
 
+    var ll1: LinearLayout? = null
+    var lllasttransamt: LinearLayout? = null
+    var lllasttransdate: LinearLayout? = null
+    var llSanction: LinearLayout? = null
+    var llnofinst: LinearLayout? = null
+    var ll6: LinearLayout? = null
+    var ll7: LinearLayout? = null
+    var ll8: LinearLayout? = null
+    var ll9: LinearLayout? = null
+
     var FromDate: String = ""
     var ToDate: String = ""
     var docType: String = ""
@@ -208,6 +218,24 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         getPersonalDetail()
         gettrackerListcount()
 
+
+
+        if (SubModule.equals("PDDD")) {
+
+            llbottom!!.visibility = View.GONE
+            llmsgcalldetail!!.visibility = View.GONE
+            btn_due_info!!.visibility = View.GONE
+            llduedates!!.visibility = View.GONE
+            llgdsdetls!!.visibility = View.GONE
+            ll6!!.visibility = View.GONE
+            llnofinst!!.visibility = View.GONE
+            ll7!!.visibility = View.GONE
+            ll8!!.visibility = View.GONE
+            llSanction!!.visibility = View.GONE
+            ll9!!.visibility = View.GONE
+            lllasttransdate!!.visibility = View.GONE
+            lllasttransamt!!.visibility = View.GONE
+        }
     }
 
 
@@ -236,6 +264,16 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         txtv_custno= findViewById(R.id.txtv_custno)
         txtv_noofinst= findViewById(R.id.txtv_noofinst)
+
+        ll1= findViewById(R.id.ll1)
+        lllasttransamt= findViewById(R.id.lllasttransamt)
+        lllasttransdate= findViewById(R.id.lllasttransdate)
+        llSanction= findViewById(R.id.llSanction)
+        llnofinst= findViewById(R.id.llnofinst)
+        ll6= findViewById(R.id.ll6)
+        ll7= findViewById(R.id.ll7)
+        ll8= findViewById(R.id.ll8)
+        ll9= findViewById(R.id.ll9)
 
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
@@ -741,6 +779,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 Log.e(TAG, "llacountshare  ")
                 //  AccountShare()
                 val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
+
+                intent.putExtra("ID_Customer", ID_Customer)
                 startActivity(i)
             }
 
@@ -897,7 +937,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.statement_popup, null)
             builder.setCancelable(false)
-
             rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
             rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
             rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
@@ -918,6 +957,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             edt_fromDate!!.setOnClickListener(this)
             edt_toDate!!.setOnClickListener(this)
 
+            if(SubModule.equals("PDDD")) {
+                ll_download!!.visibility = View.GONE
+            }else{
+                ll_download!!.visibility = View.VISIBLE
+
+            }
 
             builder.setView(layout)
             val alertDialog = builder.create()
@@ -1425,6 +1470,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         tvPenal.setText("Forfeit")
                                         llIntPeriod.visibility = View.GONE
                                         llROI.visibility = View.GONE
+                                    }  else if (SubModule.equals("PDDD")) {
+                                        llIntPeriod.visibility = View.GONE
+                                        llROI.visibility = View.GONE
                                     } else {
                                         tvSanction.setText("Sanction Amount")
                                         tvbalance.setText("Principal Balance")
@@ -1580,7 +1628,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     ) {
 
                                         /*if (securitypledgeArrayList.equals("")||securitypledgeArrayList.equals("null")) {*/
-                                        llgdsdetls!!.visibility = View.VISIBLE
+                                            if(SubModule.equals("PDDD")) {
+                                                llgdsdetls!!.visibility = View.GONE
+                                            }else{
+                                                llgdsdetls!!.visibility = View.VISIBLE
+
+                                            }
                                         //   tvSurety!!.visibility=View.GONE
                                         //   tvNotices!!.visibility=View.GONE
                                     } else {
@@ -1590,37 +1643,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     }
 
 
-                                } else if (jObject.getString("StatusCode") == "1") {
-
-                                    llbottom!!.visibility = View.GONE
-                                    llmsgcalldetail!!.visibility = View.GONE
-                                    btn_more!!.visibility = View.GONE
-                                    progressDialog!!.dismiss()
-
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
-                                            this@LoanDetailsActivity,
-                                            R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        dialog.dismiss()
-                                                        dologoutchanges()
-                                                        startActivity(
-                                                                Intent(
-                                                                        this@LoanDetailsActivity,
-                                                                        LoginActivity::class.java
-                                                                )
-                                                        )
-
-                                                    })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-                                } else {
+                                }
+                                else {
                                     progressDialog!!.dismiss()
                                     llbottom!!.visibility = View.GONE
                                     llmsgcalldetail!!.visibility = View.GONE

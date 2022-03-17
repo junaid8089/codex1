@@ -108,7 +108,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
              //  val dateValue ="29-12-2021 00:00:00"
                 if(!dateValue.equals(""))
                 {
-                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm:ss")
+               /*     val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm:ss")
 
                     var date: Date? = null
                     try {
@@ -119,12 +119,13 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     }
 
                     val formatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
-                    val today: String = formatter.format(date)
+                    val today: String = formatter.format(date)*/
 
                    /* val dateFormatter = SimpleDateFormat("dd-MM-yyyy")
                     val sa = dateFormatter.format(date)*/
 
-                    holder.tvDate.text = "Date:"+today
+                   // holder.tvDate.text = "Date:"+today
+                    holder.tvDate.text = "Date:"+dateValue
 
                 }
                 else{
