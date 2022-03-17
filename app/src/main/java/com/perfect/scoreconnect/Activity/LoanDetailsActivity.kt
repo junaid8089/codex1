@@ -35,10 +35,12 @@ import com.coolerfall.download.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
+import com.perfect.scoreconnect.Adapter.ShareListInfoAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
+import com.perfect.scoreconnect.Model.Share
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
 import kotlinx.android.synthetic.main.activity_add_remark_admin.*
@@ -60,6 +62,7 @@ import kotlinx.android.synthetic.main.duedate_popup.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -778,10 +781,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             R.id.llacountshare -> {
                 Log.e(TAG, "llacountshare  ")
                 //  AccountShare()
-                val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
+//                val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
+//
+//                intent.putExtra("ID_Customer", ID_Customer)
+//                startActivity(i)
 
-                intent.putExtra("ID_Customer", ID_Customer)
-                startActivity(i)
+                getAccountShare()
             }
 
             R.id.llduedates -> {
@@ -3406,9 +3411,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     i.putExtra("pledge", jObject.toString())
 
                                     startActivity(i)
-
-
-                                } else if (jObject.getString("StatusCode") == "1") {
+                               } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(
@@ -3462,7 +3465,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 e.printStackTrace()
                             }
                         }
-
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(
@@ -3491,8 +3493,144 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 mySnackbar.show()
             }
         }
-
     }
 
 
+    private fun getAccountShare() {
+
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                try {
+                    val sdf = SimpleDateFormat("dd-MM-yyyy")
+                    val currentDate = sdf.format(Date())
+
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put(
+                            "FK_OdMonUsers", FK_OdMonUsers.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("Reqmode", "23")
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("SubModule", SubModule)
+                        requestObject1.put("SubMode", "1")
+                        requestObject1.put("AccStatus", "1")
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("FK_Account", FK_Account)
+
+                        Log.e("TAG", "requestObject1  DuedetrequestObject1  Duedet   " + requestObject1)
+
+                    } catch (e: Exception) {
+
+                        e.printStackTrace()
+                    }
+
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getAccntshare(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                //    progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.i("ResponseAccShare", response.body())
+
+
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt = jObject.getJSONObject("CustomerLoanAndDepositDetails")
+                                    val jarray = jobjt.getJSONArray("CustomerLoanAndDepositDetailsList")
+                                    val jsonObject = jarray.getJSONObject(0)
+                                    if (jarray!!.length() != 0) {
+                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                                        val layout: View = inflater1.inflate(R.layout.share_popup4, null)
+                                        val tv_msg = layout.findViewById<TextView>(R.id.txtv_name)
+                                        val tv_acc = layout.findViewById<TextView>(R.id.txtv_acc)
+                                        val tv_cancel = layout.findViewById<TextView>(R.id.tv_cancel)
+                                        val tv_share = layout.findViewById<TextView>(R.id.tv_share)
+                                        tv_msg.text = "Beneficiary Name : ${jsonObject.getString("Name")}"
+                                        tv_acc.text = "Account Type : ${jsonObject.getString("LoanType")}"+
+                                                      "\nBranch Name : ${jsonObject.getString("BranchName")}"+
+                                                      "\nBeneficiary Account : ${jsonObject.getString("FundTransferAccount")}"+
+                                                      "\nIFSC Code : ${jsonObject.getString("IFSCCode")}"
+                                        builder.setView(layout)
+                                        val alertDialog = builder.create()
+                                        tv_cancel.setOnClickListener { alertDialog.dismiss() }
+                                        tv_share.setOnClickListener {
+                                            val sendIntent = Intent()
+                                            sendIntent.action = Intent.ACTION_SEND
+                                            sendIntent.putExtra(Intent.EXTRA_TEXT,"${tv_msg.text}"+ "\n${tv_acc.text}")
+                                            sendIntent.type = "text/plain"
+                                            startActivity(sendIntent)
+                                            alertDialog.dismiss()
+                                        }
+                                        alertDialog.show()
+                                    }
+                                } else {
+                                    try {
+                                        val jobj: JSONObject = jObject.getJSONObject("CustomerLoanAndDepositDetails")
+                                        val ResponseMessage = jobj.getString("ResponseMessage")
+                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        builder.setMessage(ResponseMessage) //                                builder.setMessage("No data found.")
+                                            .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
+                                        val alert = builder.create()
+                                        alert.show()
+                                    } catch (e: JSONException) {
+                                        val EXMessage: String = jObject.getString("EXMessage")
+                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        builder.setMessage(EXMessage) //                                builder.setMessage("No data found.")
+                                            .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
+                                        val alert = builder.create()
+                                        alert.show()
+                                    }
+                                }
+                            } catch (e: Exception) {
+                                //  progressDialog!!.dismiss()
+
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        }
+                    })
+
+                } catch (e: Exception) {
+
+                    e.printStackTrace()
+
+                }
+            }
+            false -> {
+
+            }
+        }
+    }
 }
