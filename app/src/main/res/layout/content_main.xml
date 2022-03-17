@@ -187,7 +187,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:text="Defaulters List"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
@@ -239,7 +239,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:text="To Do List"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
@@ -297,7 +297,7 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="5dp"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:gravity="center"
                         android:text="Notification"
                         android:textColor="@color/black"
@@ -359,7 +359,7 @@
                         android:textColor="@color/black"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="5dp"
@@ -389,7 +389,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_gravity="center_horizontal"
-                            android:padding="5dp"
+                            android:padding="10dp"
                             android:src="@drawable/grid_sitevisit" />
 
                         <TextView
@@ -516,7 +516,7 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="5dp"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:textColor="@color/black"
                         android:textSize="11dp"
                         android:textStyle="bold" />
@@ -541,7 +541,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
-                        android:padding="8dp"
+                        android:padding="10dp"
                         android:layout_gravity="center_horizontal"
                         android:src="@drawable/grid_offline" />
 
@@ -552,7 +552,7 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="5dp"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:gravity="center"
                         android:text="Offline"
                         android:textColor="@color/black"
@@ -579,7 +579,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
-                        android:padding="5dp"
+                        android:padding="10dp"
                         android:layout_gravity="center_horizontal"
                         android:src="@drawable/dashboard_grid" />
 
@@ -590,7 +590,7 @@
                         android:textColor="@color/black"
                         android:layout_gravity="center"
                         android:gravity="center"
-                        android:layout_weight="2.5"
+                        android:layout_weight="2"
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="5dp"

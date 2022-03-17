@@ -108,8 +108,11 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         setRegViews(rootView)
 
         hideAdminMode()
+
+
         return rootView
     }
+
     private fun hideAdminMode() {
         Log.e("TAG","Userpref   ")
         val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
@@ -230,6 +233,34 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         val currentDate = sdf.format(Date())
         tv_fromdate.setText(""+currentDate)
         tv_todate.setText(""+currentDate)
+
+
+/*        val SubModule = context!!.getSharedPreferences(Config.SHARED_PREF9, 0)
+        strSubModule= SubModule.getString("SubModule", null)
+        if(!strSubModule.equals("null")) {
+            if (strSubModule.equals("TLML")) {
+
+                strModule = "Member Loan"
+                strSubModule = "TLML"
+                edt_txt_module.setText(""+strModule)
+            }
+            if (strSubModule.equals("TLOD")) {
+
+                strModule = "Cash Credit Loan"
+                strSubModule = "TLOD"
+                edt_txt_module.setText(strModule)
+            }
+            if (strSubModule.equals("ODGD")) {
+                strModule = "Group Deposit Scheme"
+                strSubModule = "ODGD"
+                edt_txt_module.setText(strModule)
+            }
+            if (strSubModule.equals("SLJL")) {
+                strModule = "Jewel Loan"
+                strSubModule = "SLJL"
+                edt_txt_module.setText(""+strModule)
+            }
+        }*/
 
     }
 
