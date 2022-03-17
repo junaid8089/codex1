@@ -1413,9 +1413,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                     .getString("CusMobile").isEmpty()
                                     ) {
                                         tv_mob_no.text = "Mobile No : " + "9048060983"
-                                        //  tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                        //  mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                        mobileno = "9048060983"
+                                          //tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                      //    mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                       mobileno = "9048060983"
                                         //  mobileno = "7034992220"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
@@ -2401,7 +2401,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
-                    val sdf = SimpleDateFormat("dd/M/yyyy hh:mm:ss")
+                    val sdf = SimpleDateFormat("dd-MM-yyyy")
                     val currentDate = sdf.format(Date())
 
                     val client = OkHttpClient.Builder()
@@ -2440,7 +2440,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                         requestObject1.put("FromDate", currentDate)
                         requestObject1.put("ToDate", date)
-                        requestObject1.put("FK_Account", ID_Customer)
+                     //   requestObject1.put("FK_Account", ID_Customer)
+                        requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
                         Log.e("TAG", "requestObject1  Duedet   " + requestObject1)
