@@ -24,6 +24,7 @@ object Config {
     val IMAGE_URL = "https://202.164.150.65:14262/SCIOSAPI/"*/
 
 //DEMO
+
 /*
 val CERT_NAME = "scoreconnectserver.pem"  //DEMO
 
@@ -31,6 +32,7 @@ val CERT_NAME = "scoreconnectserver.pem"  //DEMO
     val STATEMENT_URL = "https://40.81.77.56:14024/ScoreConnect/"
     val IMAGE_URL = "https://40.81.77.56:14024/ScoreConnect/"
 */
+
 
 //QA
 

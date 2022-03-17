@@ -105,6 +105,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                 holder.tvAgentnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByUser")
 
                 val dateValue = jsonObject!!.getString("ReqDate")
+             //  val dateValue ="29-12-2021 00:00:00"
                 if(!dateValue.equals(""))
                 {
                     val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm:ss")

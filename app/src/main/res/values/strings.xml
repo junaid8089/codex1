@@ -292,10 +292,10 @@
     <string name="digitsEnglish">abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789 &amp;amp</string>
 
     // DEMO
-    <string name="BankKey">-500</string>
+   <string name="BankKey">-500</string>
     <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
 
-   <!-- <string name="BankKey"></string>
+ <!--  <string name="BankKey"></string>
     <string name="BankName"></string>-->
 
     <!-- <string name="BankKey">P.922</string>-->

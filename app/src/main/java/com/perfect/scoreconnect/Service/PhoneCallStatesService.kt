@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Service
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Service
 import android.content.Context
@@ -57,6 +58,7 @@ class PhoneCallStatesService : Service() {
         telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
     }
 
+    @SuppressLint("WrongConstant")
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
 
         SubModule   = intent.getStringExtra("SubModule")
