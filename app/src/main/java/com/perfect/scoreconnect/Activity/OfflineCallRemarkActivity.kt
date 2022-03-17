@@ -103,14 +103,15 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         tv_time.setText(currentTime)
         Accno       = intent.getStringExtra("AccountNo")
         Custname    = intent.getStringExtra("Custname")
-        membernumb = intent.getStringExtra("membernumb")
+
+     //   membernumb = intent.getStringExtra("membernumb")
 
 
 
         tvcustname = findViewById(R.id.tvcustname)
         tvaccno = findViewById(R.id.tvaccno)
-//        tvcustname!!.text = Custname
-        tvcustname!!.text = Custname + "\n("+ membernumb+")"
+       tvcustname!!.text = Custname
+     //   tvcustname!!.text = Custname + "\n("+ membernumb+")"
         tvaccno!!.text = Accno
         SubModule   = intent.getStringExtra("SubModule")
         FK_Account  = intent.getStringExtra("FK_Account")

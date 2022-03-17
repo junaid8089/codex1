@@ -76,9 +76,14 @@ class PhoneCallStatesService : Service() {
 
                 val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
                 personalJobDet = personalJob.getString("personalJobjArrayList","")
-                Log.e(TAG,"personalJobjArrayList  336   "+personalJobDet);
+
+                  //  Log.e(TAG,"personalJobjArrayList  336   "+personalJobDet);
+
+
                 ScCall = recCall.getString("SCall", "")
-                Log.e(TAG,"onStartCommand  72 "+CallRecord);
+
+                   // Log.e(TAG,"onStartCommand  72 "+CallRecord);
+
 
                 if (ScCall!!.isNotEmpty()){
                     if (state!!.equals(TelephonyManager.CALL_STATE_IDLE)){
@@ -88,7 +93,7 @@ class PhoneCallStatesService : Service() {
                             ScCall=""
                             when(ConnectivityUtils.isConnected(applicationContext)){
                                 true->{
-                                    Log.e(TAG,"CALL_STATE_IDLE  83  ");
+                                  //  Log.e(TAG,"CALL_STATE_IDLE  83  ");
                                     // Internet Available
                                     val intent = Intent(applicationContext, AddRemarkActivity::class.java)
                                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -106,7 +111,8 @@ class PhoneCallStatesService : Service() {
 
                                 }
                                 false->{
-                                    Log.e(TAG,"CALL_STATE_IDLE  99  "+TelephonyManager.CALL_STATE_IDLE);
+
+                                  //  Log.e(TAG,"CALL_STATE_IDLE  99  "+TelephonyManager.CALL_STATE_IDLE);
                                     //No internet
                                     val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
                                     intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -120,6 +126,7 @@ class PhoneCallStatesService : Service() {
                                     intOffline.putExtra("CallType", "1")
                                     intOffline.putExtra("ReqTypeMode", "1")
                                     applicationContext.startActivity(intOffline)
+                                    
                                 }
                             }
 
@@ -245,7 +252,7 @@ class PhoneCallStatesService : Service() {
   //      mRecorder!!.setAudioSource(MediaRecorder.AudioSource.VOICE_CALL)  // add
 //        mRecorder!!.setAudioSource(MediaRecorder.AudioSource.VOICE_COMMUNICATION) // add
         val manufacturer = Build.MANUFACTURER
-        Log.e(TAG,"MANUFACTURER   "+manufacturer)
+      //  Log.e(TAG,"MANUFACTURER   "+manufacturer)
 //        mRecorder!!.setAudioSource(MediaRecorder.AudioSource.MIC) // hide
 //   //     mRecorder!!.setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION) // add
 //        mRecorder!!.setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP) // hIDE
