@@ -3,6 +3,9 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_details.xml" value="0.2037037037037037" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_accntinfo.xml" value="0.22447916666666667" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_overdueinfo.xml" value="0.33" />
         <entry key="..\:/Projects/SCORECONNECT/app/src/main/res/layout/activity_add_remark.xml" value="0.20520833333333333" />
         <entry key="..\:/Projects/SCORECONNECT/app/src/main/res/layout/activity_loan_details.xml" value="0.2962962962962963" />
         <entry key="..\:/Projects/SCORECONNECT/app/src/main/res/layout/activity_main.xml" value="0.190625" />

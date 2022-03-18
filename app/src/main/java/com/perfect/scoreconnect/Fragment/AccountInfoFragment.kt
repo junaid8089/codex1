@@ -39,8 +39,28 @@ import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_loan_details.*
+import kotlinx.android.synthetic.main.activity_loan_details.llSanction
+import kotlinx.android.synthetic.main.activity_loan_details.lllasttransamt
+import kotlinx.android.synthetic.main.activity_loan_details.lllasttransdate
+import kotlinx.android.synthetic.main.activity_loan_details.llnofinst
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Period
+import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_no
+import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_type
+import kotlinx.android.synthetic.main.activity_loan_details.tv_branch
+import kotlinx.android.synthetic.main.activity_loan_details.tv_due_date
+import kotlinx.android.synthetic.main.activity_loan_details.tv_insta_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_insta_period
+import kotlinx.android.synthetic.main.activity_loan_details.tv_lasttransamt
+import kotlinx.android.synthetic.main.activity_loan_details.tv_lasttransdate
+import kotlinx.android.synthetic.main.activity_loan_details.tv_loan_roi
+import kotlinx.android.synthetic.main.activity_loan_details.tv_paid_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_sanc_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_start_date
+import kotlinx.android.synthetic.main.activity_loan_details.txtv_custno
+import kotlinx.android.synthetic.main.activity_loan_details.txtv_noofinst
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import kotlinx.android.synthetic.main.activity_loan_listing.tvheading
+import kotlinx.android.synthetic.main.fragment_accntinfo.*
 import kotlinx.android.synthetic.main.sitevisitstatus_popup.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -70,7 +90,7 @@ import javax.net.ssl.*
 
 class AccountInfoFragment : Fragment(), View.OnClickListener {
 
-    val TAG : String ="TodoListFragment";
+    val TAG : String ="AccountInfoFragment";
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
@@ -143,6 +163,19 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
     private var searchNamesArrayList3 = java.util.ArrayList<BranchtypeModel>()
     private var sadapter3: BranchtypeListAdapter? = null
 
+    private var llIntPeriod: LinearLayout?=null
+    private var llROI: LinearLayout?=null
+
+    private var ll_totalperiod: LinearLayout?=null
+    private var llnofinst: LinearLayout?=null
+    private var ll_instalmentamnt: LinearLayout?=null
+    private var ll_duedate: LinearLayout?=null
+    private var llSanction: LinearLayout?=null
+    private var ll_paidamnt: LinearLayout?=null
+    private var lllasttransdate: LinearLayout?=null
+    private var lllasttransamt: LinearLayout?=null
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -158,6 +191,33 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
         val s2 = st.nextToken()
         val s3 = st.nextToken()
         Log.i("Values", s1+"\n"+s2+"\n"+s3)
+
+        llIntPeriod = rootView.findViewById(R.id.llIntPeriod)
+        llROI = rootView.findViewById(R.id.llROI)
+
+        ll_totalperiod = rootView.findViewById(R.id.ll_totalperiod)
+        llnofinst = rootView.findViewById(R.id.llnofinst)
+        ll_instalmentamnt = rootView.findViewById(R.id.ll_instalmentamnt)
+        ll_duedate = rootView.findViewById(R.id.ll_duedate)
+        llSanction = rootView.findViewById(R.id.llSanction)
+        ll_paidamnt = rootView.findViewById(R.id.ll_paidamnt)
+        lllasttransdate = rootView.findViewById(R.id.lllasttransdate)
+        lllasttransamt = rootView.findViewById(R.id.lllasttransamt)
+
+        if (s1.equals("ODGD")) {
+            llIntPeriod!!.visibility = View.GONE
+            llROI!!.visibility = View.GONE
+        }
+        else if (s1.equals("PDDD")){
+            ll_totalperiod!!.visibility = View.GONE
+            llnofinst!!.visibility = View.GONE
+            ll_instalmentamnt!!.visibility = View.GONE
+            ll_duedate!!.visibility = View.GONE
+            llSanction!!.visibility = View.GONE
+            ll_paidamnt!!.visibility = View.GONE
+            lllasttransdate!!.visibility = View.GONE
+            lllasttransamt!!.visibility = View.GONE
+        }
 
        /* if(s1!=""&& s1!="0" && s2!="0"  && s2!="" && s3!=""&& s3!="0")
         {
@@ -227,7 +287,8 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG, "requestObject1   " + requestObject1)
+                        Log.e(TAG, "requestObject1 230   " + requestObject1)
+                        Log.e(TAG, "s2  230  " + s2)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -249,7 +310,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
-                                Log.e(TAG, "NEWW   " + response.body())
+                                Log.e(TAG, "NEWW 253  " + response.body())
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
                                 if (jObject.getString("StatusCode") == "0") {
