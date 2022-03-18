@@ -209,7 +209,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         setRegViews()
         tv_agentnote.addTextChangedListener(object : TextWatcher {
 
-            override fun afterTextChanged(s: Editable) {}
+            override fun afterTextChanged(s: Editable) {
+
+            }
 
             override fun beforeTextChanged(
                 s: CharSequence, start: Int,
@@ -218,9 +220,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 //                if (cBoxAbove.isChecked) {
 //                    tv_custnote.text = tv_agentnote.text
 //                }
-                if (RemarksMode.equals("0")) {
-                    tv_custnote.text = tv_agentnote.text
-                }
+
+
                 // cBoxAbove.isChecked = false
             }
 
@@ -228,6 +229,19 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 s: CharSequence, start: Int,
                 before: Int, count: Int
             ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                if (strAgeNote.equals("")){
+                    if (RemarksMode.equals("0")) {
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                        tv_custnote.setText("")
+                    }
+
+                }
+
+                if (RemarksMode.equals("0")) {
+                    tv_custnote.text = tv_agentnote.text
+                }
             }
         })
 
@@ -240,12 +254,29 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 count: Int, after: Int
             ) {
                 //  RemarksMode = "1"
+
+
+
             }
 
             override fun onTextChanged(
                 s: CharSequence, start: Int,
                 before: Int, count: Int
             ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                val strCusNote = tv_custnote.text.toString()
+
+                if (!strAgeNote.equals("")){
+                    if (strAgeNote.equals(strCusNote)){
+                        RemarksMode = "0"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    }else{
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    }
+                }
+
+
             }
         })
         switchlang = findViewById<View>(R.id.switchlang) as Switch
@@ -392,7 +423,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 Log.e(TAG, "RemarksByUser   357   " + RemarksTypeParty + "   " + txt)
                 if (RemarksMode.equals("1")) {
                     RemarksMode = "0"
-                    tv_custnote.isEnabled = false
+                  //  tv_custnote.isEnabled = false
                     immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
 
                     if (RemarksTypeParty.equals("1")) {
