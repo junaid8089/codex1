@@ -45,6 +45,9 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
                     holder.imsitevisit.visibility = View.INVISIBLE
                     holder.imaddremark.visibility = View.INVISIBLE
                 }
+                else if (jsonObject!!.getString("SubModule").equals("ODGD")){
+                    holder.tvLoanNum.text = "A/C No : "+jsonObject!!.getString("AccountNumber")
+                }
                 else
                 {
                     holder.tvLoanNum.text = "Loan Account : "+jsonObject!!.getString("AccountNumber")

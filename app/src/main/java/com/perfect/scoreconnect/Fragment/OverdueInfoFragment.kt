@@ -65,7 +65,7 @@ import javax.net.ssl.*
 
 class OverdueInfoFragment : Fragment(), View.OnClickListener {
 
-    val TAG : String ="TodoListFragment";
+    val TAG : String ="OverdueInfoFragment";
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
@@ -129,6 +129,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
         val rootView = inflater.inflate(R.layout.fragment_overdueinfo, container, false)
         val activity: GDSDetailsActivity? = activity as GDSDetailsActivity?
         val submod: String = activity!!.sendSubmod()
+        Log.e(TAG,"submod  132   "+submod)
         val st = StringTokenizer(submod, ",")
         val s1 = st.nextToken()
         val s2 = st.nextToken()
@@ -207,7 +208,8 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG, "requestObject1   " + requestObject1)
+                        Log.e(TAG, "requestObject1  230  " + requestObject1)
+                        Log.e(TAG, "s2  230  " + s2)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -447,7 +449,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                                             "" + loanDueJobjArrayList.getJSONObject(0).getInt(
                                                     "Period"
                                             )*/
-                                    //    tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
+                                        tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
 
                                   /*  val SanctionAmount =
                                             loanDueJobjArrayList.getJSONObject(0).getString(
@@ -566,6 +568,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
+                                Log.e(TAG,"Exception  571   "+e.toString())
                             }
                         }
 

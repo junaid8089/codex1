@@ -110,14 +110,20 @@ class PledgelistAdapter(internal var context: Context, internal var jsonArray: J
 
 
 
-                var submod = holder.txtv_Submodule1.text.toString()
-                var accod = holder.txtv_acccod1.text.toString()
-                var pldg = holder.txtv_pldgd1!!.text.toString()
 
+//                var submod = holder.txtv_Submodule1.text.toString()
+//                var accod = holder.txtv_acccod1.text.toString()
+//                var pldg = holder.txtv_pldgd1!!.text.toString()
 
                 holder.lnLayout.setTag(position)
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
                     try {
+
+                        var jsonObject1 = jsonArray.getJSONObject(position)
+                        var submod =jsonObject1!!.getString("secSubmodule")
+                        var accod = jsonObject1!!.getString("AccountCodeSec")
+                        var pldg = jsonObject1!!.getString("Pledged")
+
                         jsonObject = jsonArray.getJSONObject(position)
                         val i = Intent(context, GDSDetailsActivity::class.java)
                         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

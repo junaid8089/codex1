@@ -174,6 +174,7 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/ll_totalperiod"
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -269,6 +270,7 @@
                 android:layout_height="wrap_content" />
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_instalmentamnt"
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -300,6 +302,7 @@
                 android:layout_height="wrap_content" />
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_duedate"
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -335,15 +338,16 @@
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+
             <TextView
                 android:id="@+id/tvSanction"
-                android:text="Sanction Amount"
-                android:layout_weight="1"
-                android:textSize="15sp"
-                android:layout_gravity="center"
-                android:gravity="left"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:gravity="left"
+                android:text="Sanction Amount"
+                android:textSize="15sp" />
             <TextView
                 android:text=":"
                 android:textSize="15sp"
@@ -364,6 +368,7 @@
                 android:layout_height="wrap_content" />
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_paidamnt"
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="match_parent">

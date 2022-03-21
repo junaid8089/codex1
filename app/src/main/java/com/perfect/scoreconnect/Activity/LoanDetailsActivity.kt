@@ -21,6 +21,7 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.CardView
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Base64
@@ -117,6 +118,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var txtv_submodle: TextView? = null
     var txtv_slctperd: TextView? = null
     var rv_split_details: RecyclerView? = null
+    var card_acountshare: CardView? = null
 
     var Custname : String = ""
     var CusNumber : String = ""
@@ -264,6 +266,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         llgdsdetls= findViewById(R.id.llgdsdetls)
         llmsgcalldetail= findViewById(R.id.llmsgcalldetail)
         llbottom= findViewById(R.id.llbottom)
+        card_acountshare= findViewById(R.id.card_acountshare)
 
         txtv_custno= findViewById(R.id.txtv_custno)
         txtv_noofinst= findViewById(R.id.txtv_noofinst)
@@ -280,6 +283,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
+
 
 
 
@@ -1488,6 +1492,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         llROI.visibility = View.VISIBLE
                                     }
 
+                                    var EnableAccountShare = loanDueJobjArrayList.getJSONObject(0).getString("EnableAccountShare")
+
+                                    if (EnableAccountShare.equals("true")){
+                                        card_acountshare!!.visibility=View.VISIBLE
+                                    }else{
+                                        card_acountshare!!.visibility=View.GONE
+                                    }
                                     tv_branch.text =
                                             loanDueJobjArrayList.getJSONObject(0).getString(
                                                     "BraName"
@@ -2868,15 +2879,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             //performing positive action
             builder.setPositiveButton("OK"){ dialogInterface, which ->
               //  Toast.makeText(applicationContext,"clicked yes",Toast.LENGTH_LONG).show()
-                val pdfFile = File(filePath, "")
-                val uri = Uri.fromFile(pdfFile)
+
                 dialogInterface.dismiss()
-                val intent = Intent(Intent.ACTION_GET_CONTENT)
-              //  val uri = Uri.parse(Environment.getExternalStorageDirectory().path + File.separator + "myFolder" + File.separator)
-               // intent.setDataAndType(uri, "text/csv")
-                intent.putExtra(Intent.EXTRA_STREAM, uri)
-                intent.type = "application/pdf"
-                startActivity(Intent.createChooser(intent, "Open folder"))
+
+//                val pdfFile = File(filePath, "")
+//                val uri = Uri.fromFile(pdfFile)
+//                val intent = Intent(Intent.ACTION_GET_CONTENT)
+//              //  val uri = Uri.parse(Environment.getExternalStorageDirectory().path + File.separator + "myFolder" + File.separator)
+//               // intent.setDataAndType(uri, "text/csv")
+//                intent.putExtra(Intent.EXTRA_STREAM, uri)
+//                intent.type = "application/pdf"
+//                startActivity(Intent.createChooser(intent, "Open folder"))
+
             }
             //performing cancel action
 //            builder.setNeutralButton("Cancel"){dialogInterface , which ->
@@ -3356,7 +3370,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG, "requestObject1   " + requestObject1)
+                        Log.e(TAG, "requestObject1 33661  " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -3379,7 +3393,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
-                                Log.e(TAG, "HHHHHHHH 3245  " + response.body())
+                                Log.e(TAG, "response 33662  " + response.body())
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
                                 if (jObject.getString("StatusCode") == "0") {
@@ -3403,14 +3417,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     rvOverduelist!!.setHasFixedSize(true)
                                     val adapter = LoanDuelistAdapter(applicationContext, jarray)
                                     rvOverduelist!!.adapter = adapter*/
+                                    try {
+                                        Log.e(TAG, "response 33663  " + jObject.toString())
+                                        val i = Intent(this@LoanDetailsActivity, PledgedDetailsActivity::class.java)
+                                        i.putExtra("pledge", jObject.toString())
+                                        startActivity(i)
+                                    }catch (e: Exception){
+                                        Log.e(TAG, "Exception 33664  " + e.toString())
+                                    }
 
-                                    val i = Intent(
-                                            this@LoanDetailsActivity,
-                                            PledgedDetailsActivity::class.java
-                                    )
-                                    i.putExtra("pledge", jObject.toString())
-
-                                    startActivity(i)
                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
