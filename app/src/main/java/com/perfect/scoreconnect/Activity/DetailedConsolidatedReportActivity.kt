@@ -52,10 +52,11 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_detailed_consolidated_report)
         setRegViews()
-        getConsolatedList(intent.getStringExtra("strsubmode"),intent.getStringExtra("strBranchcode"),intent.getStringExtra("strSubModule"),intent.getStringExtra("strfromdate"),intent.getStringExtra("strtodate"))
+        getConsolatedList(intent.getStringExtra("strsubmode"),intent.getStringExtra("strBranchcode"),intent.getStringExtra("strSubModule"),intent.getStringExtra("strfromdate"),intent.getStringExtra("strtodate"),intent.getStringExtra("struserid"))
+        Log.i("USERID",intent.getStringExtra("struserid"))
     }
 
-    private fun getConsolatedList(strsubmode: String?,strBranchcode: String?, strSubModule: String?, strfromdate: String?, strtodate: String?) {
+    private fun getConsolatedList(strsubmode: String?,strBranchcode: String?, strSubModule: String?, strfromdate: String?, strtodate: String?,struserid: String?) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@DetailedConsolidatedReportActivity, R.style.Progress)
@@ -91,9 +92,12 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         requestObject1.put("BranchCode",strBranchcode)
                         requestObject1.put("FromDate",strfromdate)
                         requestObject1.put("Todate",strtodate)
+                        requestObject1.put("User_ID",struserid)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e("TAG", "requestObject12   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -114,6 +118,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.e("TAG", "response detail   " + response.body())
                                 val jobjt = jObject.getJSONObject("FromTodateConsolidatedDetailsRpt")
                                 if (jObject.getString("StatusCode") == "0") {
 

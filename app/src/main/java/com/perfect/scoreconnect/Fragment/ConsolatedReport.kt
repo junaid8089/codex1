@@ -596,6 +596,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strBranchcode",strBranchTypecode )
                 i.putExtra("strfromdate",strfromdate )
                 i.putExtra("strtodate",strtodate)
+                i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
             R.id.llNoAction->{
@@ -605,6 +606,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strBranchcode",strBranchTypecode )
                 i.putExtra("strfromdate",strfromdate )
                 i.putExtra("strtodate",strtodate)
+                i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
             R.id.llDuring->{
@@ -614,6 +616,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strBranchcode",strBranchTypecode )
                 i.putExtra("strfromdate",strfromdate )
                 i.putExtra("strtodate",strtodate)
+                i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
             R.id.llFutureAction->{
@@ -623,6 +626,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strBranchcode",strBranchTypecode )
                 i.putExtra("strfromdate",strfromdate )
                 i.putExtra("strtodate",strtodate)
+                i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
             R.id.llTotal->{
@@ -632,6 +636,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strBranchcode",strBranchTypecode )
                 i.putExtra("strfromdate",strfromdate )
                 i.putExtra("strtodate",strtodate)
+                i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
         }
@@ -1391,20 +1396,20 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
 
 
                                             val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
-//                                            val AssigneduserEditer = AssigneduserSP.edit()
-//                                            AssigneduserEditer.putString("strUserName", strUserName)
-//                                            AssigneduserEditer.commit()
-//
-//                                            val AssigneduseridSP = applicationContext.getSharedPreferences(Config.SHARED_PREF19,0)
-//                                            val AssigneduseridEditer = AssigneduseridSP.edit()
-//                                            AssigneduseridEditer.putString("strUserId", strUserId)
-//                                            AssigneduseridEditer.commit()
+                                           val AssigneduserEditer = AssigneduserSP.edit()
+                                            AssigneduserEditer.putString("strUserName", strUserName)
+                                            AssigneduserEditer.commit()
+
+                                            val AssigneduseridSP = context!!.getSharedPreferences(Config.SHARED_PREF19,0)
+                                            val AssigneduseridEditer = AssigneduseridSP.edit()
+                                            AssigneduseridEditer.putString("strUserId", strUserId)
+                                            AssigneduseridEditer.commit()
 //
 //                                            val FK_OdMonAssignmentUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF21,0)
 //                                            val FK_OdMonAssignmentUsersEditer = FK_OdMonAssignmentUsersSP.edit()
-//                                            FK_OdMonAssignmentUsersEditer.putString("FK_OdMonAssignmentUsers", strUserId)
+//                                            FK_OdMonAssignmentUsersEditer.putString("FK_OdMonAssignmentUsers", )
 //                                            FK_OdMonAssignmentUsersEditer.commit()
-
+                                           // strUserId
                                             dialog.dismiss()
 
                                             getModuleList()
