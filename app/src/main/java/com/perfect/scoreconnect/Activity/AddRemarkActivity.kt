@@ -1014,7 +1014,12 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                 cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
                                                 cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
                                                 sendackno = jsonObject.getString("sendackno"),
-                                                customermessage = jsonObject.getString("customermessage")
+                                                customermessage = jsonObject.getString("customermessage"),
+                                                savenoteparty = jsonObject.getString("savenoteparty"),
+                                                savenoteuser = jsonObject.getString("savenoteuser"),
+                                                remarktypeparty = jsonObject.getString("remarktypeparty"),
+                                                remarktypeuser = jsonObject.getString("remarktypeuser"),
+                                                remarkmode = jsonObject.getString("remarkmode")
                                             )
                                         )
                                     }

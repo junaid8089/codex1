@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
 import android.provider.BaseColumns
+import android.util.Log
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACCOUNT_RISK_TYPE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACC_HOLDER_NAME
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACC_LOAN_NUMBER
@@ -17,6 +18,8 @@ import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Comp
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACTION_REQ_SITE_VISIT
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACTION_SUB_MODULE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ACTION_TIME
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_AGENT_NOTE
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_AGENT_NOTE_TYPE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_ACCOUNT_RISK_TYPE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_ACC_HOLDER_NAME
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_ACC_LOAN_NUMBER
@@ -40,6 +43,11 @@ import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Comp
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_NEXT_ACTION_DATE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_REMARKS_BY_PARTY
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_REMARKS_BY_USER
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_REMARK_MODE
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_REMARK_TYPE_PARTY
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_REMARK_TYPE_USER
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_SAVE_NOTE_PARTY
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_SAVE_NOTE_USER
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_SEND_ACKNO
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_TRANS_DATE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_ARCH_VOICE_NOTE
@@ -50,6 +58,8 @@ import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Comp
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_COLLECTION_AMOUNT
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUSTOMER_MESSAGE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUSTOMER_NAME
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUSTOMER_NOTE
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUSTOMER_NOTE_TYPE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUS_ADDRESS
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUS_LOC_LANDMARK1
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_CUS_LOC_LANDMARK2
@@ -74,7 +84,12 @@ import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Comp
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_PRN_DUE_AMOUNT
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_REMARKS_BY_PARTY
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_REMARKS_BY_USER
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_REMARK_MODE
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_REMARK_TYPE_PARTY
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_REMARK_TYPE_USER
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_SANCTION_AMOUNT
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_SAVE_NOTE_PARTY
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_SAVE_NOTE_USER
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_SEND_ACKNO
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_START_DATE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.COLUMN_SUB_MODULE
@@ -88,7 +103,9 @@ import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Comp
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.TABLE_NAME_ARCH_SITE_VISIT
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.TABLE_NAME_OFFLINE
 import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.TABLE_NAME_SITE_VISIT
+import com.perfect.scoreconnect.Database.DBHandler.DBContract.CustomerEntry.Companion.TABLE_NOTE_HISTORY
 import com.perfect.scoreconnect.Model.AccountModel
+import com.perfect.scoreconnect.Model.NoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 
 
@@ -153,6 +170,11 @@ class
                 const val COLUMN_CUS_LOC_LANDMARK2      = "cusloclandmark2"
                 const val COLUMN_SEND_ACKNO             = "sendackno"
                 const val COLUMN_CUSTOMER_MESSAGE       = "customermessage"
+                const val COLUMN_SAVE_NOTE_PARTY        = "savenoteparty"
+                const val COLUMN_SAVE_NOTE_USER         = "savenoteuser"
+                const val COLUMN_REMARK_TYPE_PARTY      = "remarktypeparty"
+                const val COLUMN_REMARK_TYPE_USER       = "remarktypeuser"
+                const val COLUMN_REMARK_MODE            = "remarkmode"
 
                 const val TABLE_NAME_ARCH_SITE_VISIT         = "archsitevisittable"
                 const val COLUMN_ARCH_ACC_HOLDER_NAME        = "cusname"
@@ -181,6 +203,19 @@ class
                 const val COLUMN_ARCH_CUS_LOC_LANDMARK2      = "cusloclandmark2"
                 const val COLUMN_ARCH_SEND_ACKNO             = "sendackno"
                 const val COLUMN_ARCH_CUSTOMER_MESSAGE       = "customermessage"
+                const val COLUMN_ARCH_SAVE_NOTE_PARTY        = "savenoteparty"
+                const val COLUMN_ARCH_SAVE_NOTE_USER         = "savenoteuser"
+                const val COLUMN_ARCH_REMARK_TYPE_PARTY      = "remarktypeparty"
+                const val COLUMN_ARCH_REMARK_TYPE_USER       = "remarktypeuser"
+                const val COLUMN_ARCH_REMARK_MODE            = "remarkmode"
+
+                const val TABLE_NOTE_HISTORY                 = "NoteHistorytable"
+                const val COLUMN_AGENT_NOTE                  = "AgentNote"
+                const val COLUMN_CUSTOMER_NOTE               = "CustomerNote"
+                const val COLUMN_AGENT_NOTE_TYPE             = "AgentNoteType"
+                const val COLUMN_CUSTOMER_NOTE_TYPE          = "CustomerNoteType"
+
+
             }
         }
     }
@@ -242,7 +277,17 @@ class
                     COLUMN_CUS_LOC_LANDMARK1        + " TEXT," +
                     COLUMN_CUS_LOC_LANDMARK2        + " TEXT,"+
                     COLUMN_SEND_ACKNO               + " TEXT,"+
-                    COLUMN_CUSTOMER_MESSAGE         + " TEXT)"
+                    COLUMN_CUSTOMER_MESSAGE         + " TEXT,"+
+                    COLUMN_SAVE_NOTE_USER           + " TEXT," +
+                    COLUMN_SAVE_NOTE_PARTY          + " TEXT," +
+                    COLUMN_REMARK_TYPE_USER         + " TEXT,"+
+                    COLUMN_REMARK_TYPE_PARTY        + " TEXT,"+
+                    COLUMN_REMARK_MODE              + " TEXT)"
+
+
+
+
+
         db?.execSQL(SQL_CREATE_ACTION_ENTRIES)
 
         val SQL_CREATE_ARCH_ACTION_ENTRIES =
@@ -272,15 +317,41 @@ class
                     COLUMN_ARCH_CUS_LOC_LANDMARK1        + " TEXT," +
                     COLUMN_ARCH_CUS_LOC_LANDMARK2        + " TEXT,"+
                     COLUMN_ARCH_SEND_ACKNO               + " TEXT,"+
-                    COLUMN_ARCH_CUSTOMER_MESSAGE         + " TEXT)"
+                    COLUMN_ARCH_CUSTOMER_MESSAGE         + " TEXT,"+
+                    COLUMN_ARCH_SAVE_NOTE_USER           + " TEXT," +
+                    COLUMN_ARCH_SAVE_NOTE_PARTY          + " TEXT," +
+                    COLUMN_ARCH_REMARK_TYPE_USER         + " TEXT,"+
+                    COLUMN_ARCH_REMARK_TYPE_PARTY        + " TEXT,"+
+                    COLUMN_ARCH_REMARK_MODE              + " TEXT)"
+
         db?.execSQL(SQL_CREATE_ARCH_ACTION_ENTRIES)
+
+
+        val SQL_CREATE_TABLE_NOTE_HISTORY =
+            "CREATE TABLE " + TABLE_NOTE_HISTORY  + " (" +
+                    COLUMN_AGENT_NOTE             + " TEXT," +
+                    COLUMN_CUSTOMER_NOTE          + " TEXT," +
+                    COLUMN_AGENT_NOTE_TYPE        + " TEXT," +
+                    COLUMN_CUSTOMER_NOTE_TYPE     + " TEXT)"
+
+        db?.execSQL(SQL_CREATE_TABLE_NOTE_HISTORY)
+
+
+
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
-        db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_OFFLINE)
-        db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_SITE_VISIT)
-        db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_ARCH_SITE_VISIT)
-        onCreate(db)
+
+        try {
+            db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_OFFLINE)
+            db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_SITE_VISIT)
+            db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NAME_ARCH_SITE_VISIT)
+            db?.execSQL("DROP TABLE IF EXISTS "+ TABLE_NOTE_HISTORY)
+            onCreate(db)
+        }catch (e : Exception){
+            Log.e("DBHANDLER","Exception  317   "+e.toString())
+        }
+
     }
 
     override fun onDowngrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
@@ -318,6 +389,20 @@ class
         values.put(COLUMN_MEMBER_NUMB,      user.membernumb)
         val newRowId = db.insert(TABLE_NAME_OFFLINE,null,values)
         return true
+    }
+
+    @Throws(SQLiteConstraintException::class)
+    fun insertNote(note: NoteModel):Boolean {
+
+        val db = writableDatabase
+        val values = ContentValues()
+        values.put(COLUMN_AGENT_NOTE,            note.agentnote)
+        values.put(COLUMN_CUSTOMER_NOTE,         note.customernote)
+        values.put(COLUMN_AGENT_NOTE_TYPE,       note.agentnotetype)
+        values.put(COLUMN_CUSTOMER_NOTE_TYPE,    note.customernotetype)
+        val newRowId = db.insert(TABLE_NOTE_HISTORY,null,values)
+        return true
+
     }
 
     fun readAllUsers(): ArrayList<AccountModel> {
@@ -703,13 +788,21 @@ class
     }
 
     companion object {
-        val DATABASE_VERSION = 1
+        val DATABASE_VERSION = 2
         val DATABASE_NAME = "FeedReader.db"
     }
 
     fun deleteOfflineData(): Boolean {
         val db = this.writableDatabase
         db.execSQL("DELETE FROM offlinetable")
+        db.close()
+        return true
+    }
+
+
+    fun deleteNoteHistoryData(): Boolean {
+        val db = this.writableDatabase
+        db.execSQL("DELETE FROM NoteHistorytable")
         db.close()
         return true
     }
@@ -730,36 +823,86 @@ class
 
     @Throws(SQLiteConstraintException::class)
     fun insertCusSiteVisit(siteVisit: SiteVisitModel):Boolean {
-        val db = writableDatabase
-        val values = ContentValues()
-        values.put(COLUMN_ACC_HOLDER_NAME,        siteVisit.cusname)
-        values.put(COLUMN_ACC_LOAN_NUMBER,        siteVisit.loannumber)
-        values.put(COLUMN_FK_OD_MON_USERS,        siteVisit.fkodmonusers)
-        values.put(COLUMN_TRANS_DATE,             siteVisit.transdate)
-        values.put(COLUMN_ACTION_SUB_MODULE,      siteVisit.submodule)
-        values.put(COLUMN_FK_ACCOUNT,             siteVisit.fkaccount)
-        values.put(COLUMN_REMARKS_BY_PARTY,       siteVisit.remarksbyparty)
-        values.put(COLUMN_REMARKS_BY_USER,        siteVisit.remarksbyuser)
-        values.put(COLUMN_NEXT_ACTION_DATE,       siteVisit.nextactiondate)
-        values.put(COLUMN_ACTION_MODE,            siteVisit.actionmode)
-        values.put(COLUMN_ACTION_REQ_NOTICE,      siteVisit.actionreqnotice)
-        values.put(COLUMN_ACTION_REQ_SITE_VISIT,  siteVisit.actionreqsitevisit)
-        values.put(COLUMN_ACTION_TIME,            siteVisit.actiontime)
-        values.put(COLUMN_ACTION_DURATION,        siteVisit.actionduration)
-        values.put(COLUMN_CALL_STATUS,            siteVisit.callstatus)
-        values.put(COLUMN_LANDMARK_IMG,           siteVisit.landmarkimg)
-        values.put(COLUMN_VOICE_NOTE,             siteVisit.voicenote)
-        values.put(COLUMN_ACCOUNT_RISK_TYPE,      siteVisit.accountrisktype)
-        values.put(COLUMN_COLLECTION_AMOUNT,      siteVisit.collectionamount)
-        values.put(COLUMN_CUS_LOC_LONGITUDE,      siteVisit.cusloclongitude)
-        values.put(COLUMN_CUS_LOC_LATITUDE,       siteVisit.cusloclatitude)
-        values.put(COLUMN_CUS_LOC_NAME,           siteVisit.cuslocname)
-        values.put(COLUMN_CUS_LOC_LANDMARK1,      siteVisit.cusloclandmark1)
-        values.put(COLUMN_CUS_LOC_LANDMARK2,      siteVisit.cusloclandmark2)
-        values.put(COLUMN_SEND_ACKNO,             siteVisit.sendackno)
-        values.put(COLUMN_CUSTOMER_MESSAGE,       siteVisit.customermessage)
-        val newRowId = db.insert(TABLE_NAME_SITE_VISIT,null,values)
-        return true
+
+        try {
+
+            Log.e("DBHandler","INSERT    768  "
+            +"\nCOLUMN_ACC_HOLDER_NAME          "+siteVisit.cusname
+            +"\nCOLUMN_ACC_LOAN_NUMBER          "+siteVisit.loannumber
+            +"\nCOLUMN_FK_OD_MON_USERS          "+siteVisit.fkodmonusers
+            +"\nCOLUMN_TRANS_DATE               "+siteVisit.transdate
+            +"\nCOLUMN_ACTION_SUB_MODULE        "+siteVisit.submodule
+            +"\nCOLUMN_FK_ACCOUNT               "+siteVisit.fkaccount
+            +"\nCOLUMN_REMARKS_BY_PARTY         "+siteVisit.remarksbyparty
+            +"\nCOLUMN_REMARKS_BY_USER          "+siteVisit.remarksbyuser
+            +"\nCOLUMN_NEXT_ACTION_DATE         "+siteVisit.nextactiondate
+            +"\nCOLUMN_ACTION_MODE              "+siteVisit.actionmode
+            +"\nCOLUMN_ACTION_REQ_NOTICE        "+siteVisit.actionreqnotice
+            +"\nCOLUMN_ACTION_REQ_SITE_VISIT    "+siteVisit.actionreqsitevisit
+            +"\nCOLUMN_ACTION_TIME              "+siteVisit.actiontime
+            +"\nCOLUMN_ACTION_DURATION          "+siteVisit.actionduration
+            +"\nCOLUMN_CALL_STATUS              "+siteVisit.callstatus
+            +"\nCOLUMN_LANDMARK_IMG             "+siteVisit.landmarkimg
+            +"\nCOLUMN_VOICE_NOTE               "+siteVisit.voicenote
+            +"\nCOLUMN_ACCOUNT_RISK_TYPE        "+siteVisit.accountrisktype
+            +"\nCOLUMN_COLLECTION_AMOUNT        "+siteVisit.collectionamount
+            +"\nCOLUMN_CUS_LOC_LONGITUDE        "+siteVisit.cusloclongitude
+            +"\nCOLUMN_CUS_LOC_LATITUDE         "+siteVisit.cusloclatitude
+            +"\nCOLUMN_CUS_LOC_NAME             "+siteVisit.cuslocname
+            +"\nCOLUMN_CUS_LOC_LANDMARK1        "+siteVisit.cusloclandmark1
+            +"\nCOLUMN_CUS_LOC_LANDMARK2        "+siteVisit.cusloclandmark2
+            +"\nCOLUMN_SEND_ACKNO               "+siteVisit.sendackno
+            +"\nCOLUMN_CUSTOMER_MESSAGE         "+siteVisit.customermessage
+            +"\nCOLUMN_SAVE_NOTE_PARTY          "+siteVisit.savenoteparty
+            +"\nCOLUMN_SAVE_NOTE_USER           "+siteVisit.savenoteuser
+            +"\nCOLUMN_REMARK_TYPE_PARTY        "+siteVisit.remarktypeparty
+            +"\nCOLUMN_REMARK_TYPE_USER         "+siteVisit.remarktypeuser
+            +"\nCOLUMN_REMARK_MODE              "+siteVisit.remarkmode)
+
+
+            val db = writableDatabase
+            val values = ContentValues()
+            values.put(COLUMN_ACC_HOLDER_NAME,        siteVisit.cusname)
+            values.put(COLUMN_ACC_LOAN_NUMBER,        siteVisit.loannumber)
+            values.put(COLUMN_FK_OD_MON_USERS,        siteVisit.fkodmonusers)
+            values.put(COLUMN_TRANS_DATE,             siteVisit.transdate)
+            values.put(COLUMN_ACTION_SUB_MODULE,      siteVisit.submodule)
+            values.put(COLUMN_FK_ACCOUNT,             siteVisit.fkaccount)
+            values.put(COLUMN_REMARKS_BY_PARTY,       siteVisit.remarksbyparty)
+            values.put(COLUMN_REMARKS_BY_USER,        siteVisit.remarksbyuser)
+            values.put(COLUMN_NEXT_ACTION_DATE,       siteVisit.nextactiondate)
+            values.put(COLUMN_ACTION_MODE,            siteVisit.actionmode)
+            values.put(COLUMN_ACTION_REQ_NOTICE,      siteVisit.actionreqnotice)
+            values.put(COLUMN_ACTION_REQ_SITE_VISIT,  siteVisit.actionreqsitevisit)
+            values.put(COLUMN_ACTION_TIME,            siteVisit.actiontime)
+            values.put(COLUMN_ACTION_DURATION,        siteVisit.actionduration)
+            values.put(COLUMN_CALL_STATUS,            siteVisit.callstatus)
+            values.put(COLUMN_LANDMARK_IMG,           siteVisit.landmarkimg)
+            values.put(COLUMN_VOICE_NOTE,             siteVisit.voicenote)
+            values.put(COLUMN_ACCOUNT_RISK_TYPE,      siteVisit.accountrisktype)
+            values.put(COLUMN_COLLECTION_AMOUNT,      siteVisit.collectionamount)
+            values.put(COLUMN_CUS_LOC_LONGITUDE,      siteVisit.cusloclongitude)
+            values.put(COLUMN_CUS_LOC_LATITUDE,       siteVisit.cusloclatitude)
+            values.put(COLUMN_CUS_LOC_NAME,           siteVisit.cuslocname)
+            values.put(COLUMN_CUS_LOC_LANDMARK1,      siteVisit.cusloclandmark1)
+            values.put(COLUMN_CUS_LOC_LANDMARK2,      siteVisit.cusloclandmark2)
+            values.put(COLUMN_SEND_ACKNO,             siteVisit.sendackno)
+            values.put(COLUMN_CUSTOMER_MESSAGE,       siteVisit.customermessage)
+            values.put(COLUMN_SAVE_NOTE_PARTY,       siteVisit.savenoteparty)
+            values.put(COLUMN_SAVE_NOTE_USER,        siteVisit.savenoteuser)
+            values.put(COLUMN_REMARK_TYPE_PARTY,     siteVisit.remarktypeparty)
+            values.put(COLUMN_REMARK_TYPE_USER,      siteVisit.remarktypeuser)
+            values.put(COLUMN_REMARK_MODE,           siteVisit.remarkmode)
+
+            val newRowId = db.insert(TABLE_NAME_SITE_VISIT,null,values)
+            Log.e("DBHandler","Success    768  ")
+            return true
+        }catch (e :Exception){
+
+            Log.e("DBHandler","Exception    768  "+e.toString())
+            return false
+        }
+
     }
 
     fun readAllData(): ArrayList<SiteVisitModel> {
@@ -798,6 +941,12 @@ class
         var cusloclandmark2       : String
         var sendackno             : String
         var customermessage       : String
+        var savenoteparty         : String
+        var savenoteuser          : String
+        var remarktypeparty       : String
+        var remarktypeuser        : String
+        var remarkmode            : String
+
 
         if (cursor!!.moveToFirst()) {
             while (!cursor.isAfterLast){
@@ -827,10 +976,19 @@ class
                 cusloclandmark2     = cursor.getString(cursor.getColumnIndex(COLUMN_CUS_LOC_LANDMARK2))
                 sendackno           = cursor.getString(cursor.getColumnIndex(COLUMN_SEND_ACKNO))
                 customermessage     = cursor.getString(cursor.getColumnIndex(COLUMN_CUSTOMER_MESSAGE))
+                savenoteparty     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_PARTY))
+                savenoteuser     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_USER))
+                remarktypeparty     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_PARTY))
+                remarktypeuser     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_USER))
+                remarkmode     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_MODE))
+
+
+
                 users.add(SiteVisitModel(cusname, loannumber, fkodmonusers, transdate, submodule, fkaccount, remarksbyparty,
                     remarksbyuser, nextactiondate, actionmode, actionreqnotice, actionreqsitevisit, actiontime,
                     actionduration, callstatus, landmarkimg, voicenote, accountrisktype, collectionamount, cusloclongitude,
-                    cusloclatitude, cuslocname, cusloclandmark1, cusloclandmark2,sendackno,customermessage))
+                    cusloclatitude, cuslocname, cusloclandmark1, cusloclandmark2,sendackno,customermessage,
+                    savenoteparty,savenoteuser,remarktypeparty,remarktypeuser,remarkmode))
                 cursor.moveToNext()
             }
         }
@@ -907,6 +1065,11 @@ class
         var cusloclandmark2       : String
         var sendackno             : String
         var customermessage       : String
+        var savenoteparty         : String
+        var savenoteuser          : String
+        var remarktypeparty       : String
+        var remarktypeuser        : String
+        var remarkmode            : String
 
         if (cursor!!.moveToFirst()) {
             while (!cursor.isAfterLast){
@@ -936,10 +1099,17 @@ class
                 cusloclandmark2     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_CUS_LOC_LANDMARK2))
                 sendackno           = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_SEND_ACKNO))
                 customermessage     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_CUSTOMER_MESSAGE))
+                savenoteparty     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_PARTY))
+                savenoteuser     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_USER))
+                remarktypeparty     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_PARTY))
+                remarktypeuser     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_USER))
+                remarkmode     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_MODE))
+
                 users.add(SiteVisitModel(cusname, loannumber, fkodmonusers, transdate, submodule, fkaccount, remarksbyparty,
                     remarksbyuser, nextactiondate, actionmode, actionreqnotice, actionreqsitevisit, actiontime,
                     actionduration, callstatus, landmarkimg, voicenote, accountrisktype, collectionamount, cusloclongitude,
-                    cusloclatitude, cuslocname, cusloclandmark1, cusloclandmark2,sendackno,customermessage))
+                    cusloclatitude, cuslocname, cusloclandmark1, cusloclandmark2,sendackno,customermessage,
+                    savenoteparty,savenoteuser,remarktypeparty,remarktypeuser,remarkmode))
                 cursor.moveToNext()
             }
         }

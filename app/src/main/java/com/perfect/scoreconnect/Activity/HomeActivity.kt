@@ -151,6 +151,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     fun offlineActions(){
         dbHelper = DBHandler(this)
+        Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
         if (ArrayList(dbHelper.readAllData()).size != 0){
             syncData()
         }
@@ -497,6 +498,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     jsonObject1.put("CuslocLandMark2", cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
                                     jsonObject1.put("OdmdtlAckMenthod", cursor.getInt(cursor.getColumnIndex("sendackno")))
 
+
+
                                 } catch (e: JSONException) {
                                     e.printStackTrace()
                                 }
@@ -513,6 +516,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                         requestObject1.put("OffLineData", jsonArray)
 
+                        Log.e(TAG,"requestObject1 SYNC  5181     "+requestObject1)
+
                     } catch (e: Exception) {
                         e.printStackTrace()
                     }
@@ -524,6 +529,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         ) {
                             try {
                                 val jObject = JSONObject(response.body())
+                                Log.e(TAG,"response SYNC  5182     "+response.body())
                                 if (jObject.getString("StatusCode") == "0") {
                                     var i = 0
                                     var size: Int = jsnarray.length()
@@ -556,7 +562,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                                         cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
                                                         cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
                                                         sendackno = jsonObject.getString("sendackno"),
-                                                        customermessage = jsonObject.getString("customermessage")
+                                                        customermessage = jsonObject.getString("customermessage"),
+                                                        savenoteparty = jsonObject.getString("savenoteparty"),
+                                                        savenoteuser = jsonObject.getString("savenoteuser"),
+                                                        remarktypeparty = jsonObject.getString("remarktypeparty"),
+                                                        remarktypeuser = jsonObject.getString("remarktypeuser"),
+                                                        remarkmode = jsonObject.getString("remarkmode")
+
                                                 )
                                         )
                                     }
