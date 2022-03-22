@@ -53,7 +53,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
         setContentView(R.layout.activity_detailed_consolidated_report)
         setRegViews()
         getConsolatedList(intent.getStringExtra("strsubmode"),intent.getStringExtra("strBranchcode"),intent.getStringExtra("strSubModule"),intent.getStringExtra("strfromdate"),intent.getStringExtra("strtodate"),intent.getStringExtra("struserid"))
-        Log.i("USERID",intent.getStringExtra("struserid"))
+        Log.i("USERID",intent.getStringExtra("struserid")+"\n"+intent.getStringExtra("strfromdate")+"\n"+intent.getStringExtra("strtodate"))
     }
 
     private fun getConsolatedList(strsubmode: String?,strBranchcode: String?, strSubModule: String?, strfromdate: String?, strtodate: String?,struserid: String?) {
@@ -92,6 +92,8 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         requestObject1.put("BranchCode",strBranchcode)
                         requestObject1.put("FromDate",strfromdate)
                         requestObject1.put("Todate",strtodate)
+
+
                         requestObject1.put("User_ID",struserid)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))

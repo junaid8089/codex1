@@ -424,6 +424,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 // long timestamp = convertDateToTimestamp(callDayTime);
                 // long timestamp = convertDateToTimestamp(callDayTime);
                 val callDuration = managedCursor.getString(duration)
+                Log.i("CALLDURATION", callDuration);
                 var dir: String? = null
                 val dircode = callType.toInt()
                 when (dircode) {
@@ -497,7 +498,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 Log.i("CALLDATE", callDayTime1);
                 // long timestamp = convertDateToTimestamp(callDayTime);
                 // long timestamp = convertDateToTimestamp(callDayTime);
-                val callDuration = managedCursor.getString(duration1)
+                val callDuration1 = managedCursor.getString(duration1)
                 var dir: String? = null
                 val dircode = callType1.toInt()
                 when (dircode) {
@@ -505,7 +506,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     CallLog.Calls.INCOMING_TYPE -> dir = "INCOMING"
                     CallLog.Calls.MISSED_TYPE -> dir = "MISSED"
                 }
-                sb.append("\nPhone Number:--- $phNumber1 \nCall Type:--- $dir \nCall Date:--- $callDayTime1 \nCall duration in sec :--- $callDuration")
+                sb.append("\nPhone Number1:--- $phNumber1 \nCall Type:--- $dir \nCall Date:--- $callDayTime1 \nCall duration in sec :--- $callDuration1")
                 sb.append("\n----------------------------------")
 
 
@@ -526,7 +527,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 tv_date.setText(formateDate)
                 tv_time.setText(shortTimeStr)
 
-                tv_CallDuration.setText(callDuration/*+"(in Second)"*/)
+                tv_CallDuration.setText(callDuration1/*+"(in Second)"*/)
                 if(callDuration.equals("0"))
                 {
                     strCallStatus = "2"
@@ -2584,6 +2585,14 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             }
         }
     }
+    override fun onResume() {  // After a pause OR at startup
+        super.onResume()
+        getCallDetails()
+    }
 
+    override fun onRestart() {
+        super.onRestart()
+        getCallDetails()
+    }
 }
 

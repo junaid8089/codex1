@@ -39,6 +39,7 @@ import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_branch
 import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_module
 import kotlinx.android.synthetic.main.fragment_consolated_report.tv_fromdate
 import kotlinx.android.synthetic.main.fragment_consolated_report.tv_todate
+import kotlinx.android.synthetic.main.spinner_item.view.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -297,8 +298,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                         requestObject1.put("Submode","0")
                         requestObject1.put("SubModule",strSubModule)
                         requestObject1.put("BranchCode",strBranchTypecode)
-                        requestObject1.put("FromDate",strfromdate)
-                        requestObject1.put("Todate",strtodate)
+                        requestObject1.put("FromDate",tv_fromdate.text.toString())
+                        requestObject1.put("Todate",tv_todate.text.toString())
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
@@ -594,8 +595,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strsubmode","1" )
                 i.putExtra("strSubModule",strSubModule )
                 i.putExtra("strBranchcode",strBranchTypecode )
-                i.putExtra("strfromdate",strfromdate )
-                i.putExtra("strtodate",strtodate)
+                i.putExtra("strfromdate",tv_fromdate.text.toString())
+                i.putExtra("strtodate",tv_todate.text.toString())
                 i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
@@ -604,8 +605,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strsubmode","2" )
                 i.putExtra("strSubModule",strSubModule )
                 i.putExtra("strBranchcode",strBranchTypecode )
-                i.putExtra("strfromdate",strfromdate )
-                i.putExtra("strtodate",strtodate)
+                i.putExtra("strfromdate",tv_fromdate.text.toString())
+                i.putExtra("strtodate",tv_todate.text.toString())
                 i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
@@ -614,8 +615,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strsubmode","3" )
                 i.putExtra("strSubModule",strSubModule )
                 i.putExtra("strBranchcode",strBranchTypecode )
-                i.putExtra("strfromdate",strfromdate )
-                i.putExtra("strtodate",strtodate)
+                i.putExtra("strfromdate",tv_fromdate.text.toString())
+                i.putExtra("strtodate",tv_todate.text.toString())
                 i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
@@ -624,8 +625,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strsubmode","4" )
                 i.putExtra("strSubModule",strSubModule )
                 i.putExtra("strBranchcode",strBranchTypecode )
-                i.putExtra("strfromdate",strfromdate )
-                i.putExtra("strtodate",strtodate)
+                i.putExtra("strfromdate",tv_fromdate.text.toString())
+                i.putExtra("strtodate",tv_todate.text.toString())
                 i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
@@ -634,8 +635,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 i.putExtra("strsubmode","5" )
                 i.putExtra("strSubModule",strSubModule )
                 i.putExtra("strBranchcode",strBranchTypecode )
-                i.putExtra("strfromdate",strfromdate )
-                i.putExtra("strtodate",strtodate)
+                i.putExtra("strfromdate",tv_fromdate.text.toString())
+                i.putExtra("strtodate",tv_todate.text.toString())
                 i.putExtra("struserid",strUserId)
                 startActivity(i)
             }
