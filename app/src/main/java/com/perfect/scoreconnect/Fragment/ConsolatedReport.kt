@@ -265,6 +265,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
     }
 
     private fun getConsolatedList() {
+
+        llconsolatedlist.visibility = View.GONE
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
                 progressDialog = ProgressDialog(activity, R.style.Progress)
@@ -716,6 +718,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
         edt_txt_branch.text=null
         tv_fromdate.text=null
         tv_todate.text=null
+
+        val sdf = SimpleDateFormat("dd-M-yyyy")
+        val currentDate = sdf.format(Date())
+        tv_fromdate.setText(""+currentDate)
+        tv_todate.setText(""+currentDate)
+        llconsolatedlist.visibility = View.GONE
+        hideAdminMode()
+
 
     }
 
@@ -1386,6 +1396,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
+                                            llconsolatedlist.visibility = View.GONE
                                             Config.Utils.hideSoftKeyBoard(context!!,view)
                                             array_sort4.get(position).UserName
                                             edt_txt_assignedto!!.setText(array_sort4[position].UserName)
@@ -1395,15 +1406,17 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                                             Log.e("TAG","strUserIdstrUserName   "+strUserName+"  "+strUserId);
 
 
-                                            val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
-                                           val AssigneduserEditer = AssigneduserSP.edit()
-                                            AssigneduserEditer.putString("strUserName", strUserName)
-                                            AssigneduserEditer.commit()
+//                                            val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
+//                                           val AssigneduserEditer = AssigneduserSP.edit()
+//                                            AssigneduserEditer.putString("strUserName", strUserName)
+//                                            AssigneduserEditer.commit()
+//
+//                                            val AssigneduseridSP = context!!.getSharedPreferences(Config.SHARED_PREF19,0)
+//                                            val AssigneduseridEditer = AssigneduseridSP.edit()
+//                                            AssigneduseridEditer.putString("strUserId", strUserId)
+//                                            AssigneduseridEditer.commit()
 
-                                            val AssigneduseridSP = context!!.getSharedPreferences(Config.SHARED_PREF19,0)
-                                            val AssigneduseridEditer = AssigneduseridSP.edit()
-                                            AssigneduseridEditer.putString("strUserId", strUserId)
-                                            AssigneduseridEditer.commit()
+
 //
 //                                            val FK_OdMonAssignmentUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF21,0)
 //                                            val FK_OdMonAssignmentUsersEditer = FK_OdMonAssignmentUsersSP.edit()
