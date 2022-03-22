@@ -52,8 +52,10 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.callduration.text = jsonObject!!.getString("ActDuration")+" Seconds"
                     holder.callAgentnote.typeface = face
                     holder.callCustnote.typeface = face
-                    holder.callAgentnote.text = jsonObject!!.getString("RemarksByParty")
-                    holder.callCustnote.text = jsonObject!!.getString("RemarksByUser")
+//                    holder.callAgentnote.text = jsonObject!!.getString("RemarksByParty")
+//                    holder.callCustnote.text = jsonObject!!.getString("RemarksByUser")
+                    holder.callAgentnote.text = jsonObject!!.getString("RemarksByUser")
+                    holder.callCustnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.callCustMentnDate.text = jsonObject!!.getString("NextActDate")
 
                     if(jsonObject!!.getString("VoiceNote") == "0"){
@@ -104,8 +106,10 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.sitevisitedby.text = jsonObject!!.getString("SiteVisitedCusName")
                     holder.siteAgentnote.typeface = face
                     holder.callAgentnote.typeface = face
-                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
+//                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
+//                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByUser")
                     holder.siteCustnote.text = jsonObject!!.getString("RemarksByUser")
+                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.siteNextActionDate.text = jsonObject!!.getString("NextActDate")
                     holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
                     holder.siteLoc.text = "Location : "+jsonObject!!.getString("CuslocLocName")+"\n[ Latitude : "+jsonObject!!.getString("CuslocLatitude")+", Longitude : "+jsonObject!!.getString("CuslocLongitude")+" ]"
