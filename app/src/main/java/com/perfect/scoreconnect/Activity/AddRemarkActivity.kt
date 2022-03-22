@@ -1118,6 +1118,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                             )
                                         )
                                     )
+                                    jsonObject1.put("SaveNoteUser", cursor.getString(cursor.getColumnIndex("savenoteparty")))
+                                    jsonObject1.put("RemarksTypeUser", cursor.getString(cursor.getColumnIndex("remarktypeparty")))
+                                    jsonObject1.put("RemarksTypeParty", cursor.getString(cursor.getColumnIndex("remarktypeuser")))
+                                    jsonObject1.put("RemarksMode", cursor.getString(cursor.getColumnIndex("remarkmode")))
+                                    jsonObject1.put("SaveNoteParty", cursor.getString(cursor.getColumnIndex("savenoteuser")))
 
                                 } catch (e: JSONException) {
                                     e.printStackTrace()

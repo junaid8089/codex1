@@ -888,10 +888,10 @@ class
             values.put(COLUMN_CUS_LOC_LANDMARK2,      siteVisit.cusloclandmark2)
             values.put(COLUMN_SEND_ACKNO,             siteVisit.sendackno)
             values.put(COLUMN_CUSTOMER_MESSAGE,       siteVisit.customermessage)
-            values.put(COLUMN_SAVE_NOTE_PARTY,       siteVisit.savenoteparty)
-            values.put(COLUMN_SAVE_NOTE_USER,        siteVisit.savenoteuser)
-            values.put(COLUMN_REMARK_TYPE_PARTY,     siteVisit.remarktypeparty)
-            values.put(COLUMN_REMARK_TYPE_USER,      siteVisit.remarktypeuser)
+            values.put(COLUMN_SAVE_NOTE_PARTY,       siteVisit.savenoteuser)  //agent
+            values.put(COLUMN_SAVE_NOTE_USER,        siteVisit.savenoteparty)  //customer
+            values.put(COLUMN_REMARK_TYPE_PARTY,     siteVisit.remarktypeuser)
+            values.put(COLUMN_REMARK_TYPE_USER,      siteVisit.remarktypeparty)
             values.put(COLUMN_REMARK_MODE,           siteVisit.remarkmode)
 
             val newRowId = db.insert(TABLE_NAME_SITE_VISIT,null,values)
