@@ -2656,9 +2656,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     Log.e(TAG, "filename  20081   " + filename)
                                     Log.e(TAG, "filename1  20082   " + filename1)
 
-                                    val strNew: String? =
-                                            filename.substringAfterLast("ScoreConnectAPI\\")
+//                                    val strNew: String? =
+//                                            filename.substringAfterLast("ScoreConnectAPI\\")
+                                    val strNew1: String? =
+                                        filename.substringAfterLast("\\Statement")
 //                                    val strNew: String? = filename.substringAfterLast("NBFC\\")
+                                    val strNew = "\\Statement"+strNew1
                                     Log.e(TAG, "strNew  20083   " + strNew)
 
                                     //  val filename2: String = Config.STATEMENT_URL + "" + strNew + "\\"+filename1
