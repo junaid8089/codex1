@@ -189,6 +189,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                     jsonObject1.put("SaveNoteParty", cursor.getString(cursor.getColumnIndex("savenoteuser")))
 
 
+                                    Log.e("TAG","jsonObject1   1921    "+jsonObject1)
 
                                 }
                                 catch (e: JSONException) {
@@ -221,6 +222,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                         ) {
                             try {
                                 val jObject = JSONObject(response.body())
+                                Log.e("TAG","response   1922    "+response.body())
                                 if (jObject.getString("StatusCode") == "0") {
                                     var i = 0
                                     var size:Int = jsnarray.length()
