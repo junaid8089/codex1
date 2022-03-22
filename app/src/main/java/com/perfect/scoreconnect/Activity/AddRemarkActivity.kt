@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
+import android.database.Cursor
 import android.graphics.Color
 import android.graphics.Typeface
 import android.media.MediaPlayer
@@ -205,7 +206,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
         else if(request==false){
             tv_CallDuration.keyListener=null
-            getCallHystory()
+           // getCallHystory()
+            getCallDetails()
         }
         setRegViews()
         tv_agentnote.addTextChangedListener(object : TextWatcher {
@@ -400,7 +402,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         val contacts = CallLog.Calls.CONTENT_URI
 
         try {
-            val managedCursor:Cursor
+            val managedCursor: Cursor
 
              managedCursor = contentResolver.query(CallLog.Calls.CONTENT_URI, null, null, null, CallLog.Calls.DATE + " DESC limit 1;")
          //   Log.i("CURSOR", managedCursor.toString())
