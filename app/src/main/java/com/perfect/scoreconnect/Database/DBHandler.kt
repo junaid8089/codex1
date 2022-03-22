@@ -1025,6 +1025,14 @@ class
         values.put(COLUMN_ARCH_CUS_LOC_LANDMARK2,      siteVisit.cusloclandmark2)
         values.put(COLUMN_ARCH_SEND_ACKNO,             siteVisit.sendackno)
         values.put(COLUMN_ARCH_CUSTOMER_MESSAGE,       siteVisit.customermessage)
+        values.put(COLUMN_ARCH_SAVE_NOTE_USER,         siteVisit.savenoteuser)
+        values.put(COLUMN_ARCH_SAVE_NOTE_PARTY,        siteVisit.savenoteparty)
+        values.put(COLUMN_ARCH_REMARK_TYPE_USER,       siteVisit.remarktypeuser)
+        values.put(COLUMN_ARCH_REMARK_TYPE_PARTY,      siteVisit.remarktypeparty)
+        values.put(COLUMN_ARCH_REMARK_MODE,            siteVisit.remarkmode)
+
+
+
         val newRowId = db.insert(TABLE_NAME_ARCH_SITE_VISIT,null,values)
         return true
     }
@@ -1099,11 +1107,11 @@ class
                 cusloclandmark2     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_CUS_LOC_LANDMARK2))
                 sendackno           = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_SEND_ACKNO))
                 customermessage     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_CUSTOMER_MESSAGE))
-                savenoteparty     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_PARTY))
-                savenoteuser     = cursor.getString(cursor.getColumnIndex(COLUMN_SAVE_NOTE_USER))
-                remarktypeparty     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_PARTY))
-                remarktypeuser     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_TYPE_USER))
-                remarkmode     = cursor.getString(cursor.getColumnIndex(COLUMN_REMARK_MODE))
+                savenoteparty     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_SAVE_NOTE_PARTY))
+                savenoteuser     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_SAVE_NOTE_USER))
+                remarktypeparty     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_REMARK_TYPE_PARTY))
+                remarktypeuser     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_REMARK_TYPE_USER))
+                remarkmode     = cursor.getString(cursor.getColumnIndex(COLUMN_ARCH_REMARK_MODE))
 
                 users.add(SiteVisitModel(cusname, loannumber, fkodmonusers, transdate, submodule, fkaccount, remarksbyparty,
                     remarksbyuser, nextactiondate, actionmode, actionreqnotice, actionreqsitevisit, actiontime,

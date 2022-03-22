@@ -22,7 +22,7 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.DecimalRemover
+import com.perfect.scoreconnect.Helper.DecimalRemover1
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board_details_single.*
 import okhttp3.OkHttpClient
@@ -199,7 +199,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
                                 barChart!!.setDescription("") // set the description
                                 val data = BarData(labels, bardataset)
                                 barChart!!.setData(data) // set the data and list of lables into chart
-                                barChart!!.data.setValueFormatter(DecimalRemover(DecimalFormat("########")))
+                                barChart!!.data.setValueFormatter(DecimalRemover1(DecimalFormat("########")))
                                 barChart!!.getAxisRight().setEnabled(false);
                                 barChart!!.setDescription("") // set the description
                                 bardataset.setColors(color,this@DashBoardDetailsSingleActivity)
