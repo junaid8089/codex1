@@ -12,11 +12,11 @@ object Config {
 
 //    // DEVELOPMENT
 
- /* val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
+  /*val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
-    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
-*/
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"*/
+
 
    /* val CERT_NAME = "perfectdemo.pem"  //qa IOS
     val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"

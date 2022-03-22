@@ -1409,8 +1409,8 @@
                                         android:layout_height="match_parent"
                                         android:layout_gravity="center"
                                         android:gravity="left"
-                                        android:padding="10dp"
                                         android:visibility="gone"
+                                        android:padding="10dp"
                                         android:orientation="horizontal">
 
                                         <ImageView

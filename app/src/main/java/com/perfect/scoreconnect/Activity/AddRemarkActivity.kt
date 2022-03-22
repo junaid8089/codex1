@@ -484,37 +484,37 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             .build(),
                     null, null, null, null)
 
-            val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
-            val type = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
-            val date = managedCursor.getColumnIndex(CallLog.Calls.DATE)
-            val duration = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
+            val number1 = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val type1 = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
+            val date1 = managedCursor.getColumnIndex(CallLog.Calls.DATE)
+            val duration1 = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
             sb.append("Call Details :")
 
             while (managedCursor.moveToNext()) {
                 val rowDataCall = HashMap<String, String>()
 
-                val phNumber = managedCursor.getString(number)
-                val callType = managedCursor.getString(type)
-                val callDate = managedCursor.getString(date)
-                val callDayTime = Date(java.lang.Long.valueOf(callDate)).toString()
-                Log.i("CALLDATE", callDayTime);
+                val phNumber1 = managedCursor.getString(number1)
+                val callType1 = managedCursor.getString(type1)
+                val callDate1 = managedCursor.getString(date1)
+                val callDayTime1 = Date(java.lang.Long.valueOf(callDate1)).toString()
+                Log.i("CALLDATE", callDayTime1);
                 // long timestamp = convertDateToTimestamp(callDayTime);
                 // long timestamp = convertDateToTimestamp(callDayTime);
-                val callDuration = managedCursor.getString(duration)
+                val callDuration = managedCursor.getString(duration1)
                 var dir: String? = null
-                val dircode = callType.toInt()
+                val dircode = callType1.toInt()
                 when (dircode) {
                     CallLog.Calls.OUTGOING_TYPE -> dir = "OUTGOING"
                     CallLog.Calls.INCOMING_TYPE -> dir = "INCOMING"
                     CallLog.Calls.MISSED_TYPE -> dir = "MISSED"
                 }
-                sb.append("\nPhone Number:--- $phNumber \nCall Type:--- $dir \nCall Date:--- $callDayTime \nCall duration in sec :--- $callDuration")
+                sb.append("\nPhone Number:--- $phNumber1 \nCall Type:--- $dir \nCall Date:--- $callDayTime1 \nCall duration in sec :--- $callDuration")
                 sb.append("\n----------------------------------")
 
 
                 var date: Date? = null
                 val formatter = SimpleDateFormat("EEE MMM dd HH:mm:ss zzzz yyyy")
-                val temp = callDayTime
+                val temp = callDayTime1
                 try {
                     date = formatter.parse(temp)
                     val sdf = SimpleDateFormat("hh:mm aa")

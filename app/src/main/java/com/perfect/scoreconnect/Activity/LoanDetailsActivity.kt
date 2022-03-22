@@ -194,13 +194,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         accno = intent.getStringExtra("AccountNo")
         customername = intent.getStringExtra("Custname")
 
-        Log.e(TAG, "START  " + SubModule + "\n" + accno + "  " + customername)
+        Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + customername)
 
-        if (SubModule.equals("SLJL"))
-        {
-            tvSurety!!.visibility=View.GONE
-            tvNotices!!.visibility=View.GONE
-        }
+
 
 
         val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
@@ -220,6 +216,19 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
         setRegViews()
+
+
+        if (SubModule.equals("SLJL"))
+        {
+            tvSurety!!.visibility=View.GONE
+            tvNotices!!.visibility=View.GONE
+
+
+        }
+
+
+
+
         getPersonalDetail()
         gettrackerListcount()
 
@@ -283,7 +292,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
-
 
 
 
@@ -390,6 +398,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.GONE
                 more_infotab.visibility = View.VISIBLE
+
+                if (SubModule.equals("SLJL"))
+                {
+                    llstatement!!.visibility=View.GONE
+                    llgdsdetls!!.visibility=View.GONE
+
+                }
+
+
             }
             R.id.call_lonee -> {
                 /* if(mobileno.isEmpty()){
@@ -3374,12 +3391,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(
+                      /*  val mySnackbar = Snackbar.make(
                                 findViewById(R.id.rl_main),
                                 " Some technical issues.",
                                 Snackbar.LENGTH_SHORT
                         )
-                        mySnackbar.show()
+                        mySnackbar.show()*/
                     }
                     val body = RequestBody.create(
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
