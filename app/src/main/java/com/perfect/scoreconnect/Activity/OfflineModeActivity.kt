@@ -24,6 +24,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.AccountModel
+import com.perfect.scoreconnect.Model.NoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_loan_listing.*
@@ -53,7 +54,7 @@ import kotlin.collections.ArrayList
 
 class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 
-
+    public var TAG : String = "OfflineModeActivity"
     private var progressDialog: ProgressDialog? = null
     lateinit var dbHelper : DBHandler
     private var result:Boolean? = null
@@ -349,32 +350,36 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                         )
                                     }
 
-                                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm a")
-                                    val currentDate = sdf.format(Date())
-                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
-                                    val currentDateEditer = currentDateSP.edit()
-                                    currentDateEditer.putString("LastSync", currentDate)
-                                    currentDateEditer.commit()
+                                    NoteSync()
 
-                                    tvLastsync.setText("Last Synced On : " + currentDate)
+//                                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm a")
+//                                    val currentDate = sdf.format(Date())
+//                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+//                                    val currentDateEditer = currentDateSP.edit()
+//                                    currentDateEditer.putString("LastSync", currentDate)
+//                                    currentDateEditer.commit()
+//
+//                                    tvLastsync.setText("Last Synced On : " + currentDate)
+//
+//
+//                                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                                        this@OfflineModeActivity,
+//                                        R.style.MyDialogTheme
+//                                    )
+//                                    dialogBuilder.setMessage("Data synchronized Successfully.")
+//                                        .setCancelable(false)
+//                                        .setPositiveButton(
+//                                            "OK",
+//                                            DialogInterface.OnClickListener { dialog, id ->
+//                                                dialog.dismiss()
+//                                            })
+//                                    val alert = dialogBuilder.create()
+//                                    alert.show()
+//                                    val pbutton =
+//                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                    pbutton.setTextColor(Color.RED)
 
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@OfflineModeActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage("Data synchronized Successfully.")
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
                                 }
 
                                else if(jObject.getString("StatusCode") == "1") {
@@ -455,6 +460,203 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                 mySnackbar.show()
             }
         }
+    }
+
+    private fun NoteSync() {
+
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this@OfflineModeActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+                    val sharedPref1: SharedPreferences =
+                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                    var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
+                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", "25")
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        // requestObject1.put("RemarksType", RemarksType)
+
+//                        {"FK_OdMonUsers":"13","Token":"56B6FADE-BB32-477F-A9CC-90016806AA04",
+//                            "Reqmode":"25","BankKey":"-500"}
+
+                        Log.e(TAG, "requestObject1  506   " + requestObject1)
+                    }
+                    catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT)
+                        mySnackbar.show()
+                    }
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getAgentNoteHistoryDetailedList(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>)
+                        {
+                            try {
+                                progressDialog!!.dismiss()
+                                Log.e(TAG, "response  5062   " + response.body())
+                                val jObject = JSONObject(response.body())
+
+                                if (jObject.getString("StatusCode") == "0") {
+                                    dbHelper.deleteNoteHistoryData()
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetailedList")
+                                    val jobjtArray = jobjt.getJSONArray("AgentNoteHistoryList")
+
+                                    Log.e(TAG,"jobjtArray  5063 "+jobjtArray)
+
+                                    for (i in 0..jobjtArray.length()-1) {
+                                        val jsonObject=jobjtArray.getJSONObject(i)
+                                        result =  dbHelper.insertNote(
+                                            NoteModel(agentnote    = jsonObject.getString("AgentNote"),
+                                                customernote       = jsonObject.getString("CustomerNote"),
+                                                agentnotetype      = jsonObject.getString("AgentNoteType"),
+                                                customernotetype   = jsonObject.getString("CustomerType")
+                                            )
+                                        )
+                                    }
+
+
+
+
+                                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm a")
+                                    val currentDate = sdf.format(Date())
+                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+                                    val currentDateEditer = currentDateSP.edit()
+                                    currentDateEditer.putString("LastSync", currentDate)
+                                    currentDateEditer.commit()
+
+                                    tvLastsync.setText("Last Synced On : " + currentDate)
+
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@OfflineModeActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage("Data synchronized Successfully.")
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton =
+                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+
+
+                                }
+
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Token Mismatch")
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@OfflineModeActivity, LoginActivity::class.java))
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+
+                                else {
+                                    progressDialog!!.dismiss()
+                                    /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT)
+                                    mySnackbar.show()*/
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@OfflineModeActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage("Data synchronization failed.")
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton =
+                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT)
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+
     }
 
 
@@ -647,3 +849,4 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 }
+

@@ -157,5 +157,8 @@ interface ApiInterface {
     @POST("User/AgentNoteHistoryDetails")
     fun getAgentNoteHistoryDetails(@Body body: RequestBody):Call<String>
 
+    @POST("User/AgentNoteHistoryDetailedList")
+    fun getAgentNoteHistoryDetailedList(@Body body: RequestBody):Call<String>
+
 }
 

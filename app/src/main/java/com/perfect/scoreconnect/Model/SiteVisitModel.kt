@@ -25,4 +25,9 @@ class SiteVisitModel (val cusname               : String,
                       val cusloclandmark1       : String,
                       val cusloclandmark2       : String,
                       val sendackno             : String,
-                      val customermessage       : String)
+                      val customermessage       : String,
+                      val savenoteparty         : String,
+                      val savenoteuser          : String,
+                      val remarktypeparty       : String,
+                      val remarktypeuser        : String,
+                      val remarkmode            : String)

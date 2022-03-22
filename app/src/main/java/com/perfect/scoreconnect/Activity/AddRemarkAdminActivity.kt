@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.ProgressDialog
@@ -11,27 +12,33 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Build
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.design.widget.TextInputLayout
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.util.Base64
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.ListView
-import android.widget.TextView
+import android.widget.*
 import com.bumptech.glide.Glide
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
+import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
+import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Model.AgentNoteModel
+import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_add_remark.*
 import kotlinx.android.synthetic.main.activity_add_remark.chkNotice
 import kotlinx.android.synthetic.main.activity_add_remark.chkVisit
 import kotlinx.android.synthetic.main.activity_add_remark.imHome
@@ -83,7 +90,7 @@ import javax.net.ssl.*
 
 class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
-    val TAG: String="AddRemarkActivity"
+    val TAG: String="AddRemarkAdminActivity"
     lateinit var dbHelper : DBHandler
     private var strRisktype:String?=""
 
@@ -131,6 +138,37 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     var emailid : String =""
 
 
+    var RemarksType : String = "2"
+    var RemarksMode : String = "1"
+    var RemarksTypeParty : String = "2"
+    var RemarksTypeUser : String = "2"
+    var SaveNoteParty : String = "false"
+    var SaveNoteUser : String = "false"
+
+    private var switchlang: Switch?=null
+    private var agentswitchlang: Switch?=null
+    private var customerswitchlang: Switch?=null
+    private var imagentsave: ImageView?=null
+    private var imcustsave: ImageView?=null
+    private var im_down: LinearLayout?=null
+    private var imacustnote: ImageView?=null
+    private var imagentnote: ImageView?=null
+    private var immaster: ImageView?=null
+
+    private var til_agentnote: TextInputLayout?=null
+    private var til_custnote: TextInputLayout?=null
+    private var ll_custnote: LinearLayout?=null
+
+    private var etxtsearch: EditText? =null
+    private var list_view: ListView?=null
+    private var array_sort =ArrayList<AgentNoteModel>()
+    private var agentNote_ArrayList = ArrayList<AgentNoteModel>()
+    private var sadapter: AgentNoteListAdapter? = null
+    private var textlength = 0
+    private var arraysort =ArrayList<CustomerNoteModel>()
+    private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
+    private var adapter: CustomerNoteListAdapter? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(
@@ -159,6 +197,153 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+Accno
+
+        tv_agentnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {
+
+            }
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+//                if (cBoxAbove.isChecked) {
+//                    tv_custnote.text = tv_agentnote.text
+//                }
+
+
+                // cBoxAbove.isChecked = false
+            }
+
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                if (strAgeNote.equals("")){
+                    if (RemarksMode.equals("0")) {
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                        tv_custnote.setText("")
+                    }
+
+                }
+
+                if (RemarksMode.equals("0")) {
+                    tv_custnote.text = tv_agentnote.text
+                }
+            }
+        })
+
+        tv_custnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {}
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+                //  RemarksMode = "1"
+
+
+
+            }
+
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                val strCusNote = tv_custnote.text.toString()
+
+                if (!strAgeNote.equals("")){
+                    if (strAgeNote.equals(strCusNote)){
+                        RemarksMode = "0"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    }else{
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    }
+                }
+
+
+            }
+        })
+
+        agentswitchlang = findViewById<View>(R.id.agentswitchlang) as Switch
+        agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                RemarksType = "1"
+                RemarksTypeParty = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                tv_agentnote.setText("")
+                // tv_custnote.setText("")
+                til_agentnote!!.hint = "ഏജൻറ് നോട്ട് * "
+                //  til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_agentnote.setTypeface(face)
+                //   tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                RemarksType = "2"
+                RemarksTypeParty = "2"
+                tv_agentnote.setText("")
+                //  tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                til_agentnote!!.hint = "Agent Note * "
+                // til_custnote.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                tv_agentnote.setTypeface(face)
+                //  tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
+
+        customerswitchlang = findViewById<View>(R.id.customerswitchlang) as Switch
+        customerswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                RemarksType = "1"
+                RemarksTypeUser = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                tv_custnote.setText("")
+                til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                RemarksType = "2"
+                RemarksTypeUser = "2"
+                tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                til_custnote!!.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+
+                tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
 
 
 
@@ -198,6 +383,23 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         llResets.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
 
+
+        imacustnote     = findViewById(R.id.imacustnote)
+        imagentnote     = findViewById(R.id.imagentnote)
+        immaster     = findViewById(R.id.immaster)
+        imagentsave     = findViewById(R.id.imagentsave)
+        imcustsave     = findViewById(R.id.imcustsave)
+        im_down     = findViewById(R.id.im_down)
+
+        til_agentnote     = findViewById(R.id.til_agentnote)
+        til_custnote     = findViewById(R.id.til_custnote)
+        ll_custnote     = findViewById(R.id.ll_custnote)
+
+        imacustnote!!.setOnClickListener(this)
+        imagentnote!!.setOnClickListener(this)
+        im_down!!.setOnClickListener(this)
+        imagentsave!!.setOnClickListener(this)
+        imcustsave!!.setOnClickListener(this)
 
 
 
@@ -252,6 +454,90 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
             R.id.btnSubmit ->{
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity,v)
                 checkValidation()
+            }
+
+            R.id.imagentnote -> {
+                // Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity,v)
+                getAgentNote()
+            }
+            R.id.imacustnote -> {
+                // Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity,v)
+                getCustomerNote()
+            }
+            R.id.im_down -> {
+                Log.e(TAG, "immaster  351  " + RemarksMode)
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+
+                val txt = tv_agentnote.text.toString()
+                Log.e(TAG, "RemarksByUser   357   " + RemarksTypeParty + "   " + txt)
+                if (RemarksMode.equals("1")) {
+                    RemarksMode = "0"
+                    //  tv_custnote.isEnabled = false
+                    immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+
+                    if (RemarksTypeParty.equals("1")) {
+                        til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText(txt)
+                    }
+
+                    if (RemarksTypeParty.equals("2")) {
+                        til_custnote!!.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText(txt)
+                    }
+                } else {
+                    immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    RemarksMode = "1"
+                    tv_custnote.isEnabled = true
+
+                    if (RemarksTypeParty.equals("1")) {
+                        til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText("")
+                    }
+
+                    if (RemarksTypeParty.equals("2")) {
+                        til_custnote!!.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText("")
+                    }
+                }
+
+
+                // tv_custnote.isEnabled = false
+
+            }
+
+            R.id.imagentsave -> {
+                //    imagentsave!!.colorFilter = resources.getColor()
+                if (SaveNoteParty.equals("false")) {
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteParty = "true"
+                } else {
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteParty = "false"
+                }
+
+            }
+
+            R.id.imcustsave -> {
+                if (SaveNoteUser.equals("false")) {
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteUser = "true"
+                } else {
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteUser = "false"
+                }
+
             }
         }
     }
@@ -718,8 +1004,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
-                        requestObject1.put("RemarksByParty", tv_agentnote.text.toString())
-                        requestObject1.put("RemarksByUser", tv_custnote.text.toString())
+                        requestObject1.put("RemarksByParty", tv_custnote.text.toString())
+                        requestObject1.put("RemarksByUser", tv_agentnote.text.toString())
                         requestObject1.put("NextActDate", nxtDate )
                         requestObject1.put("ActionMode", "0")
                         requestObject1.put("ActionReqNotice", cNotice)
@@ -739,6 +1025,16 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("CallType", "0")
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
+
+                        requestObject1.put("SaveNoteParty", SaveNoteUser) // true/false  // customer
+                        requestObject1.put("RemarksTypeUser", RemarksTypeParty) // eng 2 /mal 1  // agent
+                        requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1  // agent
+                        requestObject1.put("RemarksTypeParty", RemarksTypeUser)// eng 2 /mal 1 // customer
+                        requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
+
+                        Log.e(TAG,"requestObject1  10351    "+requestObject1)
+
+
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -760,7 +1056,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                             response: Response<String>
                         ) {
                             try {
-
+                                Log.e(TAG,"response  10352    "+response.body())
                                 progressDialog!!.dismiss()
                                 val jObject1 = JSONObject(response.body())
                                 val jobjt1 = jObject1.getJSONObject("OdMonActionDetailsList")
@@ -1035,7 +1331,12 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                                 cusloclandmark1     = jsonObject.getString("cusloclandmark1"),
                                                 cusloclandmark2     = jsonObject.getString("cusloclandmark2"),
                                                 sendackno           = jsonObject.getString("sendackno"),
-                                                customermessage     = jsonObject.getString("customermessage")
+                                                customermessage     = jsonObject.getString("customermessage"),
+                                                savenoteparty = jsonObject.getString("savenoteparty"),
+                                                savenoteuser = jsonObject.getString("savenoteuser"),
+                                                remarktypeparty = jsonObject.getString("remarktypeparty"),
+                                                remarktypeuser = jsonObject.getString("remarktypeuser"),
+                                                remarkmode = jsonObject.getString("remarkmode")
                                             )
                                         )
                                     }
@@ -1215,4 +1516,540 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         cNotice = 0
 
     }
+
+
+    private fun getAgentNote() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
+            list_view = layout.findViewById(R.id.list_view)
+            etxtsearch  = layout.findViewById(R.id.etsearch)
+            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+            // if (RemarksType.equals("1")){
+            if (RemarksTypeParty.equals("1")){
+                tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായി തിരയുക"
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            //  if (RemarksType.equals("2")){
+            if (RemarksTypeParty.equals("2")){
+                tv_popuptitle.setText("Choose Agent Note")
+                etxtsearch!!.hint = "Search for agent note"
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            getAgentNoteList(alertDialog)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun getCustomerNote() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
+            list_view = layout.findViewById(R.id.list_view)
+            etxtsearch  = layout.findViewById(R.id.etsearch)
+            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+
+            //  if (RemarksType.equals("1")){
+            if (RemarksTypeUser.equals("1")){
+                tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായി തിരയുക"
+//
+//                val mystring = resources.getString(R.string.digitsMalayalam)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+
+
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            //  if (RemarksType.equals("2")){
+            if (RemarksTypeUser.equals("2")){
+                tv_popuptitle.setText("Choose Customer Note")
+                etxtsearch!!.hint="search for customer note"
+
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            getCustomerNoteList(alertDialog)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun getAgentNoteList(dialog: AlertDialog) {
+
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
+                        val sharedPref: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        requestObject1.put(
+                            "FK_OdMonUsers", sharedPref.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", "24")
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        // requestObject1.put("RemarksType", RemarksType)
+                        requestObject1.put("RemarksType", RemarksTypeParty)
+                        requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
+
+                        Log.e(TAG, "requestObject1  1699   " + requestObject1)
+
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                    }
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        @SuppressLint("NewApi")
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                if (jObject.getInt("StatusCode").equals(0)) {
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
+
+                                    if (jobjt.getString("AgentNoteHistoryDetail") == "null") {
+                                    } else {
+
+                                        val jarray = jobjt.getJSONArray("AgentNoteHistoryDetail")
+                                        array_sort = java.util.ArrayList<AgentNoteModel>()
+                                        agentNote_ArrayList = ArrayList<AgentNoteModel>()
+                                        for (k in 0 until jarray.length()) {
+                                            val jsonObject = jarray.getJSONObject(k)
+
+                                            agentNote_ArrayList.add(
+                                                AgentNoteModel(
+                                                    jsonObject.getString("AgentNote"),
+                                                    jsonObject.getString("NoteType")
+                                                )
+                                            )
+                                            array_sort.add(
+                                                AgentNoteModel(
+                                                    jsonObject.getString("AgentNote"),
+                                                    jsonObject.getString("NoteType")
+                                                )
+                                            )
+                                        }
+                                        sadapter = AgentNoteListAdapter(
+                                            this@AddRemarkAdminActivity,
+                                            array_sort
+                                        )
+                                        list_view!!.setAdapter(sadapter)
+                                        list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+                                            // Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity,view)
+                                            array_sort.get(position).AgentNote
+                                            tv_agentnote.setText(array_sort[position].AgentNote)
+                                            // strBranchtype=array_sort[position].AgentNote
+                                            // strBranchTypecode=array_sort[position].BranchCode
+                                            dialog.dismiss()
+                                        })
+                                    }
+                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                                        override fun afterTextChanged(p0: Editable?) {
+                                        }
+
+                                        override fun beforeTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
+                                        }
+
+                                        override fun onTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
+
+                                            list_view!!.setVisibility(View.VISIBLE)
+                                            textlength = etxtsearch!!.text.length
+                                            array_sort.clear()
+                                            for (i in agentNote_ArrayList.indices) {
+                                                if (textlength <= agentNote_ArrayList[i].AgentNote!!.length) {
+                                                    if (agentNote_ArrayList[i].AgentNote!!.toLowerCase()
+                                                            .trim().contains(
+                                                                etxtsearch!!.text.toString()
+                                                                    .toLowerCase()
+                                                                    .trim { it <= ' ' })
+                                                    ) {
+                                                        array_sort.add(agentNote_ArrayList[i])
+                                                    }
+                                                }
+                                            }
+                                            sadapter = AgentNoteListAdapter(
+                                                this@AddRemarkAdminActivity,
+                                                array_sort
+                                            )
+                                            list_view!!.adapter = sadapter
+                                        }
+                                    })
+                                } else if (jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkAdminActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkAdminActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                } else {
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkAdminActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+    }
+
+    private fun getCustomerNoteList(dialog: AlertDialog) {
+
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val TokenSP = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF3,
+                            0
+                        )
+                        val sharedPref: SharedPreferences = getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        requestObject1.put(
+                            "FK_OdMonUsers", sharedPref.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", "24")
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        // requestObject1.put("RemarksType", RemarksType)
+                        requestObject1.put("RemarksType", RemarksTypeParty)
+                        requestObject1.put("RemarksTypeParty", RemarksTypeUser)
+
+                        Log.e(TAG, "requestObject1  1927   " + requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                    }
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        @SuppressLint("NewApi")
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+                                Log.e(TAG, "response  2178   " + response.body())
+                                val jObject = JSONObject(response.body())
+                                if (jObject.getInt("StatusCode").equals(0)) {
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
+
+                                    if (jobjt.getString("CustomerNoteHistoryDetails") == "null") {
+                                    } else {
+
+                                        val jarray =
+                                            jobjt.getJSONArray("CustomerNoteHistoryDetails")
+                                        arraysort = java.util.ArrayList<CustomerNoteModel>()
+                                        customerNote_ArrayList = ArrayList<CustomerNoteModel>()
+                                        for (k in 0 until jarray.length()) {
+                                            val jsonObject = jarray.getJSONObject(k)
+
+                                            customerNote_ArrayList.add(
+                                                CustomerNoteModel(
+                                                    jsonObject.getString("CustomerNote"),
+                                                    jsonObject.getString("NoteType")
+                                                )
+                                            )
+                                            arraysort.add(
+                                                CustomerNoteModel(
+                                                    jsonObject.getString("CustomerNote"),
+                                                    jsonObject.getString("NoteType")
+                                                )
+                                            )
+                                        }
+                                        adapter = CustomerNoteListAdapter(
+                                            this@AddRemarkAdminActivity,
+                                            arraysort
+                                        )
+                                        list_view!!.setAdapter(adapter)
+                                        list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+                                            // Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity,view)
+                                            arraysort.get(position).CustomerNote
+                                            tv_custnote.setText(arraysort[position].CustomerNote)
+                                            // strBranchtype=array_sort[position].AgentNote
+                                            // strBranchTypecode=array_sort[position].BranchCode
+                                            dialog.dismiss()
+                                        })
+                                    }
+                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                                        override fun afterTextChanged(p0: Editable?) {
+                                        }
+
+                                        override fun beforeTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
+                                        }
+
+                                        override fun onTextChanged(
+                                            p0: CharSequence?,
+                                            p1: Int,
+                                            p2: Int,
+                                            p3: Int
+                                        ) {
+
+                                            list_view!!.setVisibility(View.VISIBLE)
+                                            textlength = etxtsearch!!.text.length
+                                            arraysort.clear()
+                                            for (i in customerNote_ArrayList.indices) {
+                                                if (textlength <= customerNote_ArrayList[i].CustomerNote!!.length) {
+                                                    if (customerNote_ArrayList[i].CustomerNote!!.toLowerCase()
+                                                            .trim().contains(
+                                                                etxtsearch!!.text.toString()
+                                                                    .toLowerCase()
+                                                                    .trim { it <= ' ' })
+                                                    ) {
+                                                        arraysort.add(customerNote_ArrayList[i])
+                                                    }
+                                                }
+                                            }
+                                            adapter = CustomerNoteListAdapter(
+                                                this@AddRemarkAdminActivity,
+                                                arraysort
+                                            )
+                                            list_view!!.adapter = adapter
+                                        }
+                                    })
+                                } else if (jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkAdminActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@AddRemarkAdminActivity,
+                                                        LoginActivity::class.java
+                                                    )
+                                                )
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                } else {
+                                    val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@AddRemarkAdminActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    this@AddRemarkAdminActivity.findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+    }
+
+
 }

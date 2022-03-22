@@ -9,9 +9,12 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.database.Cursor
+import android.database.sqlite.SQLiteException
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Typeface
 import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
@@ -21,27 +24,30 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
 import android.support.annotation.RequiresApi
+import android.support.design.widget.TextInputLayout
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
 import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.ListView
-import android.widget.Toast
+import android.widget.*
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
+import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
+import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.RoundedImageView
+import com.perfect.scoreconnect.Model.AgentNoteModel
+import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_addremark.*
@@ -107,6 +113,38 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
     internal var transactionlist = ArrayList<SiteVisitModel>()
 
+    var RemarksType : String = "2"
+    var RemarksMode : String = "1"
+    var RemarksTypeParty : String = "2"
+    var RemarksTypeUser : String = "2"
+    var SaveNoteParty : String = "false"
+    var SaveNoteUser : String = "false"
+
+    private var switchlang: Switch?=null
+    private var agentswitchlang: Switch?=null
+    private var customerswitchlang: Switch?=null
+    private var imagentsave:ImageView?=null
+    private var imcustsave:ImageView?=null
+    private var im_down:LinearLayout?=null
+    private var imacustnote:ImageView?=null
+    private var imagentnote:ImageView?=null
+    private var immaster:ImageView?=null
+
+    private var til_agentnote: TextInputLayout?=null
+    private var til_custnote: TextInputLayout?=null
+    private var ll_custnote: LinearLayout?=null
+
+    //ofline
+    private var etxtsearch:EditText? =null
+    private var list_view: ListView?=null
+    private var array_sort =ArrayList<AgentNoteModel>()
+    private var agentNote_ArrayList = ArrayList<AgentNoteModel>()
+    private var sadapter: AgentNoteListAdapter? = null
+    private var arraysort =ArrayList<CustomerNoteModel>()
+    private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
+    private var adapter: CustomerNoteListAdapter? = null
+    private var textlength = 0
+
 
     @RequiresApi(Build.VERSION_CODES.O)
     public override fun onCreate(savedInstanceState: Bundle?) {
@@ -153,6 +191,154 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
         checkLocationPermission()
 
+        tv_agentnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {
+
+            }
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+//                if (cBoxAbove.isChecked) {
+//                    tv_custnote.text = tv_agentnote.text
+//                }
+
+
+                // cBoxAbove.isChecked = false
+            }
+
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                if (strAgeNote.equals("")){
+                    if (RemarksMode.equals("0")) {
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                        tv_custnote.setText("")
+                    }
+
+                }
+
+                if (RemarksMode.equals("0")) {
+                    tv_custnote.text = tv_agentnote.text
+                }
+            }
+        })
+
+        tv_custnote.addTextChangedListener(object : TextWatcher {
+
+            override fun afterTextChanged(s: Editable) {}
+
+            override fun beforeTextChanged(
+                s: CharSequence, start: Int,
+                count: Int, after: Int
+            ) {
+                //  RemarksMode = "1"
+
+
+
+            }
+
+            override fun onTextChanged(
+                s: CharSequence, start: Int,
+                before: Int, count: Int
+            ) {
+                val strAgeNote = tv_agentnote.text.toString()
+                val strCusNote = tv_custnote.text.toString()
+
+                if (!strAgeNote.equals("")){
+                    if (strAgeNote.equals(strCusNote)){
+                        RemarksMode = "0"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    }else{
+                        RemarksMode = "1"
+                        immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    }
+                }
+
+
+            }
+        })
+
+
+        agentswitchlang = findViewById<View>(R.id.agentswitchlang) as Switch
+        agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity, v)
+                RemarksType = "1"
+                RemarksTypeParty = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                tv_agentnote.setText("")
+                // tv_custnote.setText("")
+                til_agentnote!!.hint = "ഏജൻറ് നോട്ട് * "
+                //  til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_agentnote.setTypeface(face)
+                //   tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity, v)
+                RemarksType = "2"
+                RemarksTypeParty = "2"
+                tv_agentnote.setText("")
+                //  tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                til_agentnote!!.hint = "Agent Note * "
+                // til_custnote.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                tv_agentnote.setTypeface(face)
+                //  tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
+
+        customerswitchlang = findViewById<View>(R.id.customerswitchlang) as Switch
+        customerswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
+            if (isChecked) {
+                Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity, v)
+                RemarksType = "1"
+                RemarksTypeUser = "1"
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                tv_custnote.setText("")
+                til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                tv_custnote.setTypeface(face)
+            } else {
+                Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity, v)
+                RemarksType = "2"
+                RemarksTypeUser = "2"
+                tv_custnote.setText("")
+                RemarksMode = "1"
+                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                //  tv_custnote.isEnabled = true
+                til_custnote!!.hint = "Customer Note "
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+
+                tv_custnote.setTypeface(face)
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+//                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
+//                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+
+            }
+        }
+
     }
 
     private fun setRegViews() {
@@ -175,6 +361,23 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         ll_location!!.setOnClickListener(this)
         llReset.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
+
+        imacustnote     = findViewById(R.id.imacustnote)
+        imagentnote     = findViewById(R.id.imagentnote)
+        immaster     = findViewById(R.id.immaster)
+        imagentsave     = findViewById(R.id.imagentsave)
+        imcustsave     = findViewById(R.id.imcustsave)
+        im_down     = findViewById(R.id.im_down)
+
+        til_agentnote     = findViewById(R.id.til_agentnote)
+        til_custnote     = findViewById(R.id.til_custnote)
+        ll_custnote     = findViewById(R.id.ll_custnote)
+
+        imacustnote!!.setOnClickListener(this)
+        imagentnote!!.setOnClickListener(this)
+        im_down!!.setOnClickListener(this)
+        imagentsave!!.setOnClickListener(this)
+        imcustsave!!.setOnClickListener(this)
 
     }
 
@@ -311,7 +514,359 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
             R.id.imback->{
                 onBackPressed()
             }
+
+            R.id.imagentnote -> {
+                // Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity,v)
+                getAgentNote()
+            }
+            R.id.imacustnote -> {
+                // Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity,v)
+                getCustomerNote()
+            }
+            R.id.im_down -> {
+
+                Log.e(TAG, "immaster  351  " + RemarksMode)
+                Config.Utils.hideSoftKeyBoard(this@OfflineSitevisitRemarkActivity, v)
+
+                val txt = tv_agentnote.text.toString()
+                Log.e(TAG, "RemarksByUser   357   " + RemarksTypeParty + "   " + txt)
+                if (RemarksMode.equals("1")) {
+                    RemarksMode = "0"
+                    //  tv_custnote.isEnabled = false
+                    immaster!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+
+                    if (RemarksTypeParty.equals("1")) {
+                        til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText(txt)
+                    }
+
+                    if (RemarksTypeParty.equals("2")) {
+                        til_custnote!!.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText(txt)
+                    }
+                } else {
+                    immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    RemarksMode = "1"
+                    tv_custnote.isEnabled = true
+
+                    if (RemarksTypeParty.equals("1")) {
+                        til_custnote!!.hint = "കസ്റ്റമർ നോട്ട് "
+                        val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = true
+                        tv_custnote.setText("")
+                    }
+
+                    if (RemarksTypeParty.equals("2")) {
+                        til_custnote!!.hint = "Customer Note "
+                        val face = Typeface.createFromAsset(assets, "english.ttf")
+                        tv_custnote.setTypeface(face)
+                        customerswitchlang!!.isChecked = false
+                        tv_custnote.setText("")
+                    }
+                }
+
+
+
+
+            }
+
+            R.id.imagentsave -> {
+
+                if (SaveNoteParty.equals("false")) {
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteParty = "true"
+                } else {
+                    imagentsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteParty = "false"
+                }
+
+            }
+
+            R.id.imcustsave -> {
+                if (SaveNoteUser.equals("false")) {
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.colorPrimary));
+                    SaveNoteUser = "true"
+                } else {
+                    imcustsave!!.setColorFilter(getResources().getColor(R.color.greydark));
+                    SaveNoteUser = "false"
+                }
+
+            }
         }
+    }
+
+
+
+
+
+
+
+
+    private fun getAgentNote() {
+
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
+            list_view = layout.findViewById(R.id.list_view)
+            etxtsearch  = layout.findViewById(R.id.etsearch)
+            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+            // if (RemarksType.equals("1")){
+            if (RemarksTypeParty.equals("1")){
+                tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായി തിരയുക"
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            //  if (RemarksType.equals("2")){
+            if (RemarksTypeParty.equals("2")){
+                tv_popuptitle.setText("Choose Agent Note")
+                etxtsearch!!.hint = "Search for agent note"
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            getAgentNoteList(alertDialog)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+    }
+
+
+
+    private fun getCustomerNote() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.agentnote_popup, null)
+            list_view = layout.findViewById(R.id.list_view)
+            etxtsearch  = layout.findViewById(R.id.etsearch)
+            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+
+            //  if (RemarksType.equals("1")){
+            if (RemarksTypeUser.equals("1")){
+                tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായി തിരയുക"
+//
+//                val mystring = resources.getString(R.string.digitsMalayalam)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+
+
+                val face = Typeface.createFromAsset(assets, "karthika.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            //  if (RemarksType.equals("2")){
+            if (RemarksTypeUser.equals("2")){
+                tv_popuptitle.setText("Choose Customer Note")
+                etxtsearch!!.hint="search for customer note"
+
+//                val mystring = resources.getString(R.string.digitsEnglish)
+//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+                val face = Typeface.createFromAsset(assets, "english.ttf")
+                etxtsearch!!.setTypeface(face)
+            }
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            getCustomerNoteList(alertDialog)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun getAgentNoteList(dialog: AlertDialog) {
+
+        val db = dbHelper.writableDatabase
+        var cursor: Cursor? = null
+        array_sort = ArrayList<AgentNoteModel>()
+        agentNote_ArrayList = ArrayList<AgentNoteModel>()
+        try {
+            cursor = db.rawQuery("select * from NoteHistorytable where AgentNoteType='"+RemarksTypeParty+"' and AgentNote != '' " ,null)
+            Log.e(TAG,"cursor  601   "+cursor.count)
+            if (cursor!!.moveToFirst()) {
+                while (!cursor.isAfterLast){
+
+                    agentNote_ArrayList.add(
+                        AgentNoteModel(
+                            cursor.getString(cursor.getColumnIndex("AgentNote")),
+                            cursor.getString(cursor.getColumnIndex("AgentNoteType"))
+                        )
+                    )
+                    array_sort.add(
+                        AgentNoteModel(
+                            cursor.getString(cursor.getColumnIndex("AgentNote")),
+                            cursor.getString(cursor.getColumnIndex("AgentNoteType"))
+                        )
+                    )
+                    cursor.moveToNext()
+                }
+            }
+
+            sadapter = AgentNoteListAdapter(
+                this@OfflineSitevisitRemarkActivity,
+                array_sort
+            )
+            list_view!!.setAdapter(sadapter)
+            list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+                // Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,view)
+                array_sort.get(position).AgentNote
+                tv_agentnote.setText(array_sort[position].AgentNote)
+                // strBranchtype=array_sort[position].AgentNote
+                // strBranchTypecode=array_sort[position].BranchCode
+                dialog.dismiss()
+            })
+
+            etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(p0: Editable?) {
+                }
+
+                override fun beforeTextChanged(
+                    p0: CharSequence?,
+                    p1: Int,
+                    p2: Int,
+                    p3: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    p0: CharSequence?,
+                    p1: Int,
+                    p2: Int,
+                    p3: Int
+                ) {
+
+                    list_view!!.setVisibility(View.VISIBLE)
+                    textlength = etxtsearch!!.text.length
+                    array_sort.clear()
+                    for (i in agentNote_ArrayList.indices) {
+                        if (textlength <= agentNote_ArrayList[i].AgentNote!!.length) {
+                            if (agentNote_ArrayList[i].AgentNote!!.toLowerCase()
+                                    .trim().contains(
+                                        etxtsearch!!.text.toString()
+                                            .toLowerCase()
+                                            .trim { it <= ' ' })
+                            ) {
+                                array_sort.add(agentNote_ArrayList[i])
+                            }
+                        }
+                    }
+                    sadapter = AgentNoteListAdapter(
+                        this@OfflineSitevisitRemarkActivity,
+                        array_sort
+                    )
+                    list_view!!.adapter = sadapter
+                }
+            })
+
+
+        }
+        catch (e: SQLiteException) {
+
+        }
+    }
+
+    private fun getCustomerNoteList(dialog: AlertDialog) {
+
+        val db = dbHelper.writableDatabase
+        var cursor: Cursor? = null
+        arraysort = ArrayList<CustomerNoteModel>()
+        customerNote_ArrayList = ArrayList<CustomerNoteModel>()
+
+        try {
+            cursor = db.rawQuery("select * from NoteHistorytable where CustomerNoteType='"+RemarksTypeUser+"' and CustomerNote != '' " ,null)
+            Log.e(TAG,"cursor  601   "+cursor.count)
+            if (cursor!!.moveToFirst()) {
+                while (!cursor.isAfterLast){
+
+                    customerNote_ArrayList.add(
+                        CustomerNoteModel(
+                            cursor.getString(cursor.getColumnIndex("CustomerNote")),
+                            cursor.getString(cursor.getColumnIndex("CustomerNoteType"))
+                        )
+                    )
+                    arraysort.add(
+                        CustomerNoteModel(
+                            cursor.getString(cursor.getColumnIndex("CustomerNote")),
+                            cursor.getString(cursor.getColumnIndex("CustomerNoteType"))
+                        )
+                    )
+                    cursor.moveToNext()
+                }
+            }
+
+            adapter = CustomerNoteListAdapter(
+                this@OfflineSitevisitRemarkActivity,
+                arraysort
+            )
+            list_view!!.setAdapter(adapter)
+            list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+                // Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,view)
+                arraysort.get(position).CustomerNote
+                tv_custnote.setText(arraysort[position].CustomerNote)
+                // strBranchtype=array_sort[position].AgentNote
+                // strBranchTypecode=array_sort[position].BranchCode
+                dialog.dismiss()
+            })
+
+            etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(p0: Editable?) {
+                }
+
+                override fun beforeTextChanged(
+                    p0: CharSequence?,
+                    p1: Int,
+                    p2: Int,
+                    p3: Int
+                ) {
+                }
+
+                override fun onTextChanged(
+                    p0: CharSequence?,
+                    p1: Int,
+                    p2: Int,
+                    p3: Int
+                ) {
+
+                    list_view!!.setVisibility(View.VISIBLE)
+                    textlength = etxtsearch!!.text.length
+                    arraysort.clear()
+                    for (i in customerNote_ArrayList.indices) {
+                        if (textlength <= customerNote_ArrayList[i].CustomerNote!!.length) {
+                            if (customerNote_ArrayList[i].CustomerNote!!.toLowerCase()
+                                    .trim().contains(
+                                        etxtsearch!!.text.toString()
+                                            .toLowerCase()
+                                            .trim { it <= ' ' })
+                            ) {
+                                arraysort.add(customerNote_ArrayList[i])
+                            }
+                        }
+                    }
+                    adapter = CustomerNoteListAdapter(
+                        this@OfflineSitevisitRemarkActivity,
+                        arraysort
+                    )
+                    list_view!!.adapter = adapter
+                }
+            })
+
+
+        }
+        catch (e: SQLiteException) {
+
+        }
+
     }
 
     private fun getRisk() {
@@ -457,7 +1012,12 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
             cusloclandmark1     = encode1,
             cusloclandmark2     = encode2,
             sendackno           = "",
-            customermessage     = ""
+            customermessage     = "",
+            savenoteparty       = SaveNoteUser,
+            savenoteuser        = SaveNoteParty,
+            remarktypeparty     = RemarksTypeUser,
+            remarktypeuser      = RemarksTypeParty,
+            remarkmode          = RemarksMode
         ))
 
         if (result!!.equals(true)){
