@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
+import android.database.Cursor
 import android.graphics.Color
 import android.graphics.Typeface
 import android.media.MediaPlayer
@@ -104,6 +105,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     var ReqTypeMode : String = ""
     var CallType : String = ""
     var dircode:Int?=null
+    var dir: String?     = null
     var AudioFile:String =""
     var dateFormatGmt:SimpleDateFormat?=null
     var request: Boolean? = null
@@ -204,7 +206,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
         else if(request==false){
             tv_CallDuration.keyListener=null
-            getCallHystory()
+           // getCallHystory()
+            getCallDetails()
         }
         setRegViews()
         tv_agentnote.addTextChangedListener(object : TextWatcher {
@@ -226,8 +229,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             }
 
             override fun onTextChanged(
-                s: CharSequence, start: Int,
-                before: Int, count: Int
+                    s: CharSequence, start: Int,
+                    before: Int, count: Int
             ) {
                 val strAgeNote = tv_agentnote.text.toString()
                 if (strAgeNote.equals("")){
@@ -391,6 +394,176 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
 
 
+    }
+
+    private fun getCallDetails() {
+        var context: Context
+        val sb = StringBuffer()
+        val contacts = CallLog.Calls.CONTENT_URI
+
+        try {
+            val managedCursor: Cursor
+
+             managedCursor = contentResolver.query(CallLog.Calls.CONTENT_URI, null, null, null, CallLog.Calls.DATE + " DESC limit 1;")
+         //   Log.i("CURSOR", managedCursor.toString())
+
+            val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val type = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
+            val date = managedCursor.getColumnIndex(CallLog.Calls.DATE)
+            val duration = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
+            sb.append("Call Details :")
+
+            while (managedCursor.moveToNext()) {
+                val rowDataCall = HashMap<String, String>()
+
+                val phNumber = managedCursor.getString(number)
+                val callType = managedCursor.getString(type)
+                val callDate = managedCursor.getString(date)
+                val callDayTime = Date(java.lang.Long.valueOf(callDate)).toString()
+                Log.i("CALLDATE", callDayTime);
+                // long timestamp = convertDateToTimestamp(callDayTime);
+                // long timestamp = convertDateToTimestamp(callDayTime);
+                val callDuration = managedCursor.getString(duration)
+                var dir: String? = null
+                val dircode = callType.toInt()
+                when (dircode) {
+                    CallLog.Calls.OUTGOING_TYPE -> dir = "OUTGOING"
+                    CallLog.Calls.INCOMING_TYPE -> dir = "INCOMING"
+                    CallLog.Calls.MISSED_TYPE -> dir = "MISSED"
+                }
+                sb.append("\nPhone Number:--- $phNumber \nCall Type:--- $dir \nCall Date:--- $callDayTime \nCall duration in sec :--- $callDuration")
+                sb.append("\n----------------------------------")
+
+
+                var date: Date? = null
+                val formatter = SimpleDateFormat("EEE MMM dd HH:mm:ss zzzz yyyy")
+                val temp = callDayTime
+                try {
+                    date = formatter.parse(temp)
+                    val sdf = SimpleDateFormat("hh:mm aa")
+                    shortTimeStr = sdf.format(date)
+                    Log.e("formated date ", date.toString() + "")
+                } catch (e: ParseException) {
+                    e.printStackTrace()
+                }
+
+
+                val formateDate = SimpleDateFormat("dd-MM-yyyy").format(date)
+                tv_date.setText(formateDate)
+                tv_time.setText(shortTimeStr)
+
+                tv_CallDuration.setText(callDuration/*+"(in Second)"*/)
+                if(callDuration.equals("0"))
+                {
+                    strCallStatus = "2"
+                    tv_callStatus.setText("Not Connected")
+                }
+                else {
+                    strCallStatus = "1"
+                    tv_callStatus.setText("Attended")
+
+                }
+
+                if(dir=="MISSED"){
+                    strCallStatus = "3"
+                    tv_callStatus.setText("Not Attended")
+
+                }
+
+            }
+            managedCursor.close()
+            System.out.println(sb)
+        }
+        catch (e: Exception)
+        {
+            val managedCursor: Cursor = getContentResolver().query(
+                    CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(LIMIT_PARAM_KEY, "1")
+                            .build(),
+                    null, null, null, null)
+
+            val number1 = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val type1 = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
+            val date1 = managedCursor.getColumnIndex(CallLog.Calls.DATE)
+            val duration1 = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
+            sb.append("Call Details :")
+
+            while (managedCursor.moveToNext()) {
+                val rowDataCall = HashMap<String, String>()
+
+                val phNumber1 = managedCursor.getString(number1)
+                val callType1 = managedCursor.getString(type1)
+                val callDate1 = managedCursor.getString(date1)
+                val callDayTime1 = Date(java.lang.Long.valueOf(callDate1)).toString()
+                Log.i("CALLDATE", callDayTime1);
+                // long timestamp = convertDateToTimestamp(callDayTime);
+                // long timestamp = convertDateToTimestamp(callDayTime);
+                val callDuration = managedCursor.getString(duration1)
+                var dir: String? = null
+                val dircode = callType1.toInt()
+                when (dircode) {
+                    CallLog.Calls.OUTGOING_TYPE -> dir = "OUTGOING"
+                    CallLog.Calls.INCOMING_TYPE -> dir = "INCOMING"
+                    CallLog.Calls.MISSED_TYPE -> dir = "MISSED"
+                }
+                sb.append("\nPhone Number:--- $phNumber1 \nCall Type:--- $dir \nCall Date:--- $callDayTime1 \nCall duration in sec :--- $callDuration")
+                sb.append("\n----------------------------------")
+
+
+                var date: Date? = null
+                val formatter = SimpleDateFormat("EEE MMM dd HH:mm:ss zzzz yyyy")
+                val temp = callDayTime1
+                try {
+                    date = formatter.parse(temp)
+                    val sdf = SimpleDateFormat("hh:mm aa")
+                    shortTimeStr = sdf.format(date)
+                    Log.e("formated date ", date.toString() + "")
+                } catch (e: ParseException) {
+                    e.printStackTrace()
+                }
+
+
+                val formateDate = SimpleDateFormat("dd-MM-yyyy").format(date)
+                tv_date.setText(formateDate)
+                tv_time.setText(shortTimeStr)
+
+                tv_CallDuration.setText(callDuration/*+"(in Second)"*/)
+                if(callDuration.equals("0"))
+                {
+                    strCallStatus = "2"
+                    tv_callStatus.setText("Not Connected")
+                }
+                else {
+                    strCallStatus = "1"
+                    tv_callStatus.setText("Attended")
+
+                }
+
+                if(dir=="MISSED"){
+                    strCallStatus = "3"
+                    tv_callStatus.setText("Not Attended")
+
+                }
+
+            }
+            managedCursor.close()
+            System.out.println(sb)
+
+
+      /*      tv_date.text!!.clear()
+         tv_time.text!!.clear()
+         //  tv_CallDuration.text!!.clear()
+         tv_callStatus.text!!.clear()
+         tv_CallDuration.setText("0")
+         tv_date.setOnClickListener(this)
+         tv_time.setOnClickListener(this)
+         val sdf = SimpleDateFormat("dd-MM-yyyy")
+         val currentDate = sdf.format(Date())
+         tv_date.setText(currentDate)
+         val sdf1 = SimpleDateFormat("hh:mm a")
+         val currentTime = sdf1.format(Date())
+         tv_time.setText(currentTime)
+         e.printStackTrace()*/
+        }
     }
 
 
