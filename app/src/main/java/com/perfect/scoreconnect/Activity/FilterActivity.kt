@@ -1564,7 +1564,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 date= dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
             }, mYear, mMonth, mDay
         )
-        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        //datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
+        datePickerDialog.datePicker.maxDate = System.currentTimeMillis()-1 * 24 * 60 * 60 * 1000
+
         val maxDate = Calendar.getInstance()
         maxDate.set(Calendar.DAY_OF_MONTH, mDay)
         maxDate.set(Calendar.MONTH, mMonth)
