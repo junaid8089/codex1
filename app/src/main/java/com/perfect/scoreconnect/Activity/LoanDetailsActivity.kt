@@ -1438,10 +1438,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (!personalJobjArrayList.getJSONObject(0)
                                                     .getString("CusMobile").isEmpty()
                                     ) {
-                                        tv_mob_no.text = "Mobile No : " + "9895741478"
+                                        tv_mob_no.text = "Mobile No : " + "7034992220"
                                          // tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
                                           //mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                       mobileno = "9895741478"
+                                       mobileno = "7034992220"
                                         //  mobileno = "7034992220"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
