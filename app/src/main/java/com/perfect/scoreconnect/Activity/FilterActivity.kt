@@ -30,9 +30,12 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.*
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_add_remark.*
 import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_branch
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
+import kotlinx.android.synthetic.main.activity_filter.imHome
+import kotlinx.android.synthetic.main.activity_filter.imback
 import kotlinx.android.synthetic.main.fragment_action_report.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -50,6 +53,9 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DateFormat
+import java.text.ParseException
+import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 import kotlin.collections.ArrayList
@@ -192,6 +198,36 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
                 }
             }
+
+
+            etxt_duedate.addTextChangedListener(object : TextWatcher {
+
+                override fun afterTextChanged(s: Editable) {
+
+                }
+
+                override fun beforeTextChanged(
+                    s: CharSequence, start: Int,
+                    count: Int, after: Int
+                ) {
+
+                }
+
+                override fun onTextChanged(
+                    s: CharSequence, start: Int,
+                    before: Int, count: Int
+                ) {
+                    val strduedate = etxt_duedate.text.toString()
+                    if (strduedate.equals("")){
+                        img_clear.visibility = View.GONE
+                    }else{
+                        img_clear.visibility = View.VISIBLE
+                    }
+                }
+            })
+
+
+
         }catch (e: Exception) {
             e.printStackTrace()
         }
@@ -1262,6 +1298,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_assignedto.keyListener=null
         edt_txt_cheked.setOnClickListener(this)
 
+        img_clear.setOnClickListener(this)
+
 
       /*  etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
             when (event.action) {
@@ -1434,7 +1472,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
 
                Config.Utils.hideSoftKeyBoard(this@FilterActivity,v)
-               dateSelector()
+              // dateSelector()
+               dateSelectorPopup()
 
             }
             R.id.edt_txt_assignedto -> {
@@ -1549,8 +1588,127 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             R.id.edt_txt_memberno_pop -> {
                 getMemberNoCode()
             }
+
+            R.id.img_clear -> {
+                etxt_duedate.setText("")
+                img_clear.visibility = View.GONE
+            }
+
+
         }
     }
+
+    private fun dateSelectorPopup() {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.due_date_popup, null)
+           // builder.setCancelable(false)
+
+            val txtv_txtv_date1 = layout.findViewById<TextView>(R.id.txtv_txtv_date1)
+            val txtv_txtv_date2 = layout.findViewById<TextView>(R.id.txtv_txtv_date2)
+            val txtv_txtv_date3 = layout.findViewById<TextView>(R.id.txtv_txtv_date3)
+            val txtv_txtv_date4 = layout.findViewById<TextView>(R.id.txtv_txtv_date4)
+
+            var datePicker = layout.findViewById<DatePicker>(R.id.datePicker)
+            var btn_ok = layout.findViewById<Button>(R.id.btn_ok)
+
+//            val mydate = "31-01-2014"
+//            val dateFormat: DateFormat = SimpleDateFormat("dd-MM-yyyy")
+//            val cal = Calendar.getInstance()
+//            cal.add(Calendar.DATE, -1)
+//            dateFormat.format(cal.time)
+//
+////            val yestr = dateFormat.format(mydate)
+////            Log.e(TAG,"yestr   1573   "+yestr)
+
+            val sDate = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
+         //   val sDate = "01/02/2014"
+            val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+            val date = dateFormat.parse(sDate)
+            val calendar = Calendar.getInstance()
+
+            datePicker.maxDate = calendar.timeInMillis
+
+            calendar.time = date
+            calendar.add(Calendar.DATE, -1)
+            val yesterday4 = dateFormat.format(calendar.time)
+
+            calendar.add(Calendar.DATE, -1)
+            val yesterday3 = dateFormat.format(calendar.time)
+
+            calendar.add(Calendar.DATE, -1)
+            val yesterday2 = dateFormat.format(calendar.time)
+
+            calendar.add(Calendar.DATE, -1)
+            val yesterday1 = dateFormat.format(calendar.time)
+
+            Log.e(TAG,"yesterday   1573   "+yesterday1+"   "+yesterday2)
+
+            txtv_txtv_date1.text = yesterday1
+            txtv_txtv_date2.text = yesterday2
+            txtv_txtv_date3.text = yesterday3
+            txtv_txtv_date4.text = yesterday4
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+
+            txtv_txtv_date1.setOnClickListener {
+                etxt_duedate.setText(yesterday1)
+                alertDialog.dismiss()
+            }
+
+            txtv_txtv_date2.setOnClickListener {
+                etxt_duedate.setText(yesterday2)
+                alertDialog.dismiss()
+            }
+
+            txtv_txtv_date3.setOnClickListener {
+                etxt_duedate.setText(yesterday3)
+                alertDialog.dismiss()
+            }
+
+            txtv_txtv_date4.setOnClickListener {
+                etxt_duedate.setText(yesterday4)
+                alertDialog.dismiss()
+            }
+
+            btn_ok.setOnClickListener {
+                var day = datePicker.dayOfMonth
+                var month = datePicker.month + 1
+                val year = datePicker.year
+
+                var  days = day.toString()
+                var  months = month.toString()
+
+                if (day.toString().length==1){
+                    days = "0"+day
+                }
+
+                if (month.toString().length==1){
+                    months = "0"+month
+                }
+                val strdate = ""+days+"-"+months+"-"+year
+//                val sDates = SimpleDateFormat(strdate, Locale.getDefault()).format(Date())
+//                val dates = dateFormat.parse(sDates)
+
+                Log.e(TAG,"strdate  1683   "+strdate+"   "+strdate)
+
+               // etxt_duedate.setText(""+day+"-"+month+"-"+year)
+                etxt_duedate.setText(""+strdate)
+                alertDialog.dismiss()
+            }
+
+
+            alertDialog.show()
+
+
+        }catch (e : Exception){
+
+            Log.e(TAG,"Exception   1573   "+e.toString())
+        }
+    }
+
     private fun dateSelector() {
         val c = Calendar.getInstance()
         mYear = c.get(Calendar.YEAR)
