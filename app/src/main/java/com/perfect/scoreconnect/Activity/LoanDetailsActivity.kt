@@ -513,6 +513,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         // mobileno="9895305794" // Sreedev
                         // mobileno="7012215831" // AKHI anand
                         //   mobileno="8075283549" // Ranjith
+
                         Log.e(TAG, "personalJobjArrayList  336   " + personalJobjArrayList);
 
                         if (swtrecCall.isChecked) {
@@ -2413,7 +2414,21 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         val datePickerDialog = DatePickerDialog(
                 this@LoanDetailsActivity,
                 DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                    date = dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+
+                    var  days = dayOfMonth.toString()
+                    var  months = (monthOfYear+1).toString()
+                    if (dayOfMonth.toString().length==1){
+                        days = "0"+dayOfMonth
+                    }
+
+                    if (months.length==1){
+                        months = "0"+months
+                    }
+
+                  //  date = days + "-" + months + "-" + year
+                    date = year.toString() + "-" + months + "-" + days
+
+                  //  date = dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
                     Log.i("Date",date)
                     getDuedetails(date)
                     // DueDetails(date)
@@ -2435,7 +2450,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
-                    val sdf = SimpleDateFormat("dd-MM-yyyy")
+                   // val sdf = SimpleDateFormat("dd-MM-yyyy")
+                   // val sdf = SimpleDateFormat("yyyy-MM-dd")
                     val currentDate = sdf.format(Date())
 
                     val client = OkHttpClient.Builder()
@@ -2473,7 +2489,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
                         requestObject1.put("FromDate", currentDate)
-                        requestObject1.put("ToDate", date)
+                       // requestObject1.put("ToDate", date)
+                        requestObject1.put("Todate", date)
                      //   requestObject1.put("FK_Account", ID_Customer)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
