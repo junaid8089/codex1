@@ -555,8 +555,12 @@ class
         val users = ArrayList<AccountModel>()
         val db = writableDatabase
         var cursor: Cursor? = null
+        Log.e("DBHANDLER ","getFitlerInstODData   558  "+strModule+"  "+"  "+strODStatus+"  "+strPendingInstalment+"  "+strOperation)
         try {
-            val q1 = "Select * FROM $TABLE_NAME_OFFLINE WHERE $COLUMN_SUB_MODULE='$strModule' AND $COLUMN_OD_STATUS='$strODStatus' AND $COLUMN_PENDING_INST $strOperation'$strPendingInstalment' ;"
+           // val q1 = "Select * FROM $TABLE_NAME_OFFLINE WHERE $COLUMN_SUB_MODULE='$strModule' AND $COLUMN_OD_STATUS='$strODStatus' AND $COLUMN_PENDING_INST $strOperation'$strPendingInstalment' ;"
+            val q1 = "Select * FROM $TABLE_NAME_OFFLINE WHERE $COLUMN_SUB_MODULE='$strModule' AND $COLUMN_OD_STATUS='$strODStatus' AND CAST($COLUMN_PENDING_INST AS INTEGER) $strOperation'$strPendingInstalment' ;"
+
+            Log.e("DBHANDLER","DBHANDLER  5582   "+q1)
             cursor = db.rawQuery(q1,null)
         }
         catch (e: SQLiteException) {

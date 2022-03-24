@@ -134,9 +134,12 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                                 try {
                                     progressDialog!!.dismiss()
+                                    Log.e("LandMarkImage","response  205 "+response.body())
                                     val jObject = JSONObject(response.body())
-                                    val jobjt = jObject.getJSONObject("CustomerLocationImages")
+
                                     if (jObject.getString("StatusCode") == "0") {
+
+                                        val jobjt = jObject.getJSONObject("CustomerLocationImages")
 
                                         val CusImage=jobjt.getString("LocationLandMark")
                                         if (!CusImage!!.isEmpty()) {
@@ -171,7 +174,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         progressDialog!!.dismiss()
 
                                         val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                     dialog, id -> dialog.dismiss()
@@ -186,7 +189,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                     }
                                     else {
                                         val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                     dialog, id -> dialog.dismiss()
@@ -202,6 +205,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         " Some technical issues.", Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
+                                    Log.e("LandMarkImage","Exception  205 "+e.toString())
                                     e.printStackTrace()
                                 }
                             }
@@ -211,6 +215,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
+                                Log.e("LandMarkImage","onFailure  205 "+t.message)
                             }
                         })
 
