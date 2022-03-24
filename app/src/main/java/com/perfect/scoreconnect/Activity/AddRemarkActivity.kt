@@ -286,6 +286,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
 
         agentswitchlang = findViewById<View>(R.id.agentswitchlang) as Switch
+
+        agentswitchlang!!.setText("E")
         agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
             if (isChecked) {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
@@ -300,6 +302,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 //  til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 tv_agentnote.setTypeface(face)
+                agentswitchlang!!.setText("മ")
+
                 //   tv_custnote.setTypeface(face)
             } else {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
@@ -314,6 +318,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 // til_custnote.hint = "Customer Note "
                 val face = Typeface.createFromAsset(assets, "english.ttf")
                 tv_agentnote.setTypeface(face)
+                agentswitchlang!!.setText("E")
               //  tv_custnote.setTypeface(face)
 //                val mystring = resources.getString(R.string.digitsEnglish)
 //                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
@@ -326,6 +331,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
 
         customerswitchlang = findViewById<View>(R.id.customerswitchlang) as Switch
+        customerswitchlang!!.setText("E")
         customerswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
             if (isChecked) {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
@@ -338,6 +344,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 tv_custnote.setTypeface(face)
+                customerswitchlang!!.setText("മ")
             } else {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 RemarksType = "2"
@@ -348,7 +355,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 //  tv_custnote.isEnabled = true
                  til_custnote.hint = "Customer Note "
                 val face = Typeface.createFromAsset(assets, "english.ttf")
-
+                customerswitchlang!!.setText("E")
                   tv_custnote.setTypeface(face)
 //                val mystring = resources.getString(R.string.digitsEnglish)
 //                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)

@@ -315,7 +315,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:switchMinWidth="56dp"
-                                    android:text="E/മ"
+                                    android:text=""
                                     android:textStyle="bold"
                                     android:checked="false"
                                     android:textOff="OFF"
@@ -417,7 +417,7 @@
                                             android:layout_height="wrap_content"
                                             android:checked="false"
                                             android:switchMinWidth="56dp"
-                                            android:text="E/മ"
+                                            android:text=""
                                             android:textOff="OFF"
                                             android:textOn="ON"
                                             android:textStyle="bold" />

@@ -120,6 +120,9 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             requestObject1.put("Reqmode", ReqMode)
                             requestObject1.put("FK_customer", fkId)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                            Log.i("tag", requestObject1.toString())
+
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
                             e.printStackTrace()
@@ -135,6 +138,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                 try {
                                     progressDialog!!.dismiss()
                                     val jObject = JSONObject(response.body())
+                                    Log.i("Response",response.body())
                                     val jobjt = jObject.getJSONObject("CustomerLocationImages")
                                     if (jObject.getString("StatusCode") == "0") {
 
