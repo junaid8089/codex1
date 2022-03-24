@@ -196,7 +196,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                     if (jsonArray.length() != 0) {
                                         for (i in 0 until jsonArray.length()) {
                                             val jsonObject = jsonArray.getJSONObject(i)
-                                            Log.e(TAG,"DemandAmount  "+ jsonObject.getString("MemberNumber"))
+                                           Log.e(TAG,"PendingInstalments  "+i+"   "+ jsonObject.getString("PendingInstalments"))
                                             DemandArrayList.add(
                                                 DemandListModel(
                                                     jsonObject.getString("SubModule"),
