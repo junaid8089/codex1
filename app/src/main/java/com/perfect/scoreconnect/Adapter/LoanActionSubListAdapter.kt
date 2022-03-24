@@ -115,6 +115,9 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.siteLoc.text = "Location : "+jsonObject!!.getString("CuslocLocName")+"\n[ Latitude : "+jsonObject!!.getString("CuslocLatitude")+", Longitude : "+jsonObject!!.getString("CuslocLongitude")+" ]"
                     holder.tvsitevisitdate.text =jsonObject!!.getString("SiteVisitedCusName")+"/"+jsonObject!!.getString("SendTime")
 
+                    holder.ll_actiondate.visibility = View.GONE
+                    holder.ll_collamount.visibility = View.GONE
+
                 }
                 if(jsonObject!!.getString("Status").equals("3")){
                     holder.llmsg.visibility=View.VISIBLE
@@ -291,6 +294,8 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
         internal var txtDuration:TextView
         internal var txtDue:TextView
         internal val txtCurrentDuration:TextView
+        internal val ll_actiondate:LinearLayout
+        internal val ll_collamount:LinearLayout
 
         init {
 //            tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
@@ -327,6 +332,9 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
             txtCurrentDuration = v.findViewById(R.id.tv_pass)as TextView
             playButton = v.findViewById(R.id.button_play)as ImageButton
             StopButton = v.findViewById(R.id.button_Stop)as ImageButton
+
+            ll_actiondate = v.findViewById(R.id.ll_actiondate)as LinearLayout
+            ll_collamount = v.findViewById(R.id.ll_collamount)as LinearLayout
         }
     }
 

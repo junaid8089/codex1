@@ -137,10 +137,14 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                                 try {
                                     progressDialog!!.dismiss()
+                                    Log.e("LandMarkImage","response  205 "+response.body())
                                     val jObject = JSONObject(response.body())
+
                                     Log.i("Response",response.body())
                                     val jobjt = jObject.getJSONObject("CustomerLocationImages")
                                     if (jObject.getString("StatusCode") == "0") {
+
+                                        val jobjt = jObject.getJSONObject("CustomerLocationImages")
 
                                         val CusImage=jobjt.getString("LocationLandMark")
                                         if (!CusImage!!.isEmpty()) {
