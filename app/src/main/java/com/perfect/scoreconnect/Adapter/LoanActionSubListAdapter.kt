@@ -108,7 +108,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.callAgentnote.typeface = face
 //                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
 //                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByUser")
-                    holder.siteCustnote.text = jsonObject!!.getString("RemarksByUser")
+                    holder.siteAgentnote.text = jsonObject!!.getString("RemarksByUser")
                     holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.siteNextActionDate.text = jsonObject!!.getString("NextActDate")
                     holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
