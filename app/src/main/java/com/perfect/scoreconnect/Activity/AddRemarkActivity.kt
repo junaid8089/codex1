@@ -283,42 +283,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
             }
         })
-        switchlang = findViewById<View>(R.id.switchlang) as Switch
-        switchlang!!.setOnCheckedChangeListener { v, isChecked ->
-            if (isChecked) {
-                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
-                RemarksType = "1"
-                RemarksMode = "1"
-                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
-                tv_custnote.isEnabled = true
-                tv_agentnote.setText("")
-                tv_custnote.setText("")
-                til_agentnote.hint = "ഏജൻറ് നോട്ട് * "
-                til_custnote.hint = "കസ്റ്റമർ നോട്ട് "
-                val face = Typeface.createFromAsset(assets, "karthika.ttf")
-                tv_agentnote.setTypeface(face)
-                tv_custnote.setTypeface(face)
-            } else {
-                Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
-                RemarksType = "2"
-                tv_agentnote.setText("")
-                tv_custnote.setText("")
-                RemarksMode = "1"
-                immaster!!.setColorFilter(getResources().getColor(R.color.greydark));
-                tv_custnote.isEnabled = true
-                til_agentnote.hint = "Agent Note * "
-                til_custnote.hint = "Customer Note "
-                val face = Typeface.createFromAsset(assets, "english.ttf")
-                tv_agentnote.setTypeface(face)
-                tv_custnote.setTypeface(face)
-                val mystring = resources.getString(R.string.digitsEnglish)
-                tv_agentnote.keyListener = DigitsKeyListener.getInstance(mystring)
-                tv_agentnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
-                tv_custnote.keyListener = DigitsKeyListener.getInstance(mystring)
-                tv_custnote.setRawInputType(InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
 
-            }
-        }
 
         agentswitchlang = findViewById<View>(R.id.agentswitchlang) as Switch
         agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->

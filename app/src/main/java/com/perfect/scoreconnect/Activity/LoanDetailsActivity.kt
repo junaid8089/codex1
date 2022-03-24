@@ -3067,6 +3067,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                             dialog.dismiss()
+
+
+
                         })
                     val alert = dialogBuilder.create()
                     alert.show()
@@ -3269,6 +3272,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                         startActivity(sendIntent)
                                                     }
                                                 }
+
+                                                getPersonalDetail()
+                                                gettrackerListcount()
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()

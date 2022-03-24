@@ -549,6 +549,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode",  "2")
                         //  requestObject1.put("LoanNumber", LoanNumber)
+
+                        Log.e("TAG","requestObject1  57331 "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -570,6 +572,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                             response: Response<String>
                         ) {
                             try {
+                                Log.e("TAG","response  57332  "+response.body())
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
@@ -1320,5 +1323,21 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
             }
         }
 
+    }
+
+    override fun onRestart() {
+//        super.onRestart()
+//        Log.e("TAG", "LoanApplicationDetailsActivity onRestart   13021")
+//        val recCall = this!!.getSharedPreferences(Config.SHARED_PREF24, 0)
+//        val mode = recCall.getString("callInfod", "")
+//        Log.e("TAG", "LoanApplicationDetailsActivity onRestart   13022    "+mode)
+//        if (mode.equals("0")) {
+//            finish()
+//            onBackPressed()
+//        }
+
+        super.onRestart();
+        finish();
+        startActivity(getIntent());
     }
 }

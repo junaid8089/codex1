@@ -1273,9 +1273,20 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                         .setPositiveButton(
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                val callInfo = applicationContext.getSharedPreferences(
+                                                    Config.SHARED_PREF24,
+                                                    0
+                                                )
+                                                val pCallInfo = callInfo.edit()
+                                                pCallInfo.putString("callInfod", "0")
+                                                pCallInfo.commit()
+
+
+                                                onBackPressed()
                                                 finish()
 
-                                                dialog.dismiss()
+
                                             })
                                     val alert1 = dialogBuilder1.create()
                                     alert1.show()
@@ -2456,6 +2467,8 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             }
         }
     }
+
+
 
 
 }
