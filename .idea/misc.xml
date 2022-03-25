@@ -14,7 +14,7 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_account_search.xml" value="0.2640625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_add_remark.xml" value="0.26979166666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_add_remark_admin.xml" value="0.25" />
-        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.22" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.2" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_filter.xml" value="0.23697916666666666" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_application.xml" value="0.11302083333333333" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_application_details.xml" value="0.33" />
@@ -28,9 +28,11 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/due_date_popup.xml" value="0.25" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/duedate_popup.xml" value="0.11145833333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_accntinfo.xml" value="0.22447916666666667" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_action_report.xml" value="0.13796296296296295" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_consolated_report.xml" value="0.24895833333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_overdueinfo.xml" value="0.33" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/loc_popup.xml" value="0.15833333333333333" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_listnext.xml" value="0.13796296296296295" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/search_list_account.xml" value="0.30885416666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/send_message.xml" value="0.2520833333333333" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/statement_popup.xml" value="0.30833333333333335" />

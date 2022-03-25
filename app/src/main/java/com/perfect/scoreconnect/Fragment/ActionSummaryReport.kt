@@ -155,15 +155,15 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     strSubType = "2"
                 }
                 if (position == 2) {
-                    strType = "Text Message Send Repor"
+                    strType = "Text Message Send Report"
                     strSubType = "3"
                 }
                 if (position == 3) {
-                    strType = "Email Send Repor"
+                    strType = "Email Send Report"
                     strSubType = "4"
                 }
                 if (position == 4) {
-                    strType = "Social Media Send Repor"
+                    strType = "Social Media Send Report"
                     strSubType = "5"
                 }
                 alertDialog.dismiss()
@@ -248,6 +248,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
                         val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+                        val strUserId = strUserIds.getString("strUserId", null)
+
                         requestObject1.put("Reqmode","3")
                         requestObject1.put("Submode",strSubType)
                         requestObject1.put("SubModule",strSubModule)
@@ -256,6 +259,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                         requestObject1.put("Todate",strtodate)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("User_ID", strUserId)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
                         Log.e("requestObject1","requestObject1  252   "+requestObject1)
