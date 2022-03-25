@@ -1050,9 +1050,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
              tv_dueamount= layout.findViewById<TextView>(R.id.tv_dueamount)
             r1 = layout.findViewById<TextView>(R.id.rad_last_month)
 
+
+
+            val df = SimpleDateFormat("yyyy-MM-dd")
             Log.e(TAG,"date  1053    "+dat)
             val df = SimpleDateFormat("yyyy-MM-dd")
             val dates: Date = df.parse(dat)
+            Log.i("Dates",dates.toString())
 
             val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
             val output = outputFormatter.format(dates)
@@ -2519,7 +2523,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 //    progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e("ResponseDue"," 2522    "+ response.body())
+                                Log.i("ResponseDue", response.body())
                                 val jobjt = jObject.getJSONObject("GetDueListOfAccountsDets")
                                 val jarray: JSONArray = jobjt.getJSONArray("Data")
                                 var typ = jobjt.getString("TypeName")

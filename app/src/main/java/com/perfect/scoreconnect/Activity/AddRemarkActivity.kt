@@ -2682,11 +2682,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             }
         }
     }
-    override fun onResume() {  // After a pause OR at startup
+  /*  override fun onResume() {  // After a pause OR at startup
         super.onResume()
-     //   getCallDetails()
+       getCallDetails()
     }
-
+*/
     override fun onRestart() {
         super.onRestart()
         getCallDetails()
