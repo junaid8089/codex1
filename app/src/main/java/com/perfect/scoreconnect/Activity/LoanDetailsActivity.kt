@@ -660,7 +660,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         TAG, "History" + "\n"
                         + "Callsummarydetails    " + actionSummaryJobjArrayList.toString() + "\n"
                         + "AccountNo    " + accno + "\n"
-                        + "Custname    " + Custname
+                        + "Custname    " + Custname+ "\n"
+                        + "personal    " + personalJobjArrayList.toString()
                 )
                 val intent = Intent(this, LoanActionSummaryActivity::class.java)
                 intent.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
@@ -668,6 +669,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
+
                 startActivity(intent)
 
 
@@ -1342,7 +1344,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG, "requestObject1   " + requestObject1)
+                        Log.e(TAG, "requestObject loanindividual   " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -1442,10 +1444,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (!personalJobjArrayList.getJSONObject(0)
                                                     .getString("CusMobile").isEmpty()
                                     ) {
-                                     //   tv_mob_no.text = "Mobile No : " + "7034992220"
+                                      //  tv_mob_no.text = "Mobile No : " + "8075283549"
                                           tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
                                           mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                     //  mobileno = "7034992220"
+                                      // mobileno = "8075283549"
                                         //  mobileno = "7034992220"
                                     }
                                     if (!personalJobjArrayList.getJSONObject(0).getString("Email")
