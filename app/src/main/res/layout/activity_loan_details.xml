@@ -1504,20 +1504,21 @@
             android:gravity="center"
             android:layout_gravity="center"
             android:text="Call Info" />
+
         <TextView
             android:id="@+id/more_info"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_gravity="center"
             android:layout_marginLeft=".5dp"
             android:layout_weight="1"
-            android:textStyle="bold"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
-            android:textColor="@color/colorWhite"
             android:background="@color/colorPrimaryDark"
             android:gravity="center"
-            android:layout_gravity="center"
-            android:text="History" />
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:text="History"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold" />
     </LinearLayout>
 </RelativeLayout>
 

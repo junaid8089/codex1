@@ -171,7 +171,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         mySnackbar.show()
                     }
 
-                    Log.e(TAG,"requestObject1   "+requestObject1)
+                    Log.e(TAG,"requestObject callstatus   "+requestObject1)
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getDemandList(body)
