@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -92,15 +93,19 @@ class DemandListAdapter(
             holder.tvStatus.text = "SiteVisited"
             holder.tvStatus.setBackgroundResource(R.drawable.bg2)
         }else if(listModel.status.equals("1")){
+
             if(listModel.callstatus.equals("2")){
                 holder.tvStatus.text = "Not Connected"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg1)
+                Log.e("TAG","12342   "+listModel.custmrname)
             }else if(listModel.callstatus.equals("1")){
                 holder.tvStatus.text = "Attended"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg3)
+                Log.e("TAG","12341   "+listModel.custmrname)
             }else if(listModel.callstatus.equals("3")){
                 holder.tvStatus.text = "Not Attended"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg4)
+                Log.e("TAG","12343   "+listModel.custmrname)
             }
            /* else if(listModel.callstatus.equals("0")){
                 holder.tvStatus.text = ""
@@ -206,5 +211,14 @@ class DemandListAdapter(
     }
 
     private fun blink() {}
+
+    override fun getItemId(position: Int): Long {
+        return position.toLong()
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return position
+    }
+
 
 }
