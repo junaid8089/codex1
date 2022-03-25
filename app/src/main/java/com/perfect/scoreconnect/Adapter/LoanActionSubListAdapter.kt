@@ -117,6 +117,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
 
                     holder.ll_actiondate.visibility = View.GONE
                     holder.ll_collamount.visibility = View.GONE
+                    holder.ll_custnote.visibility = View.GONE
 
                 }
                 if(jsonObject!!.getString("Status").equals("3")){
@@ -296,6 +297,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
         internal val txtCurrentDuration:TextView
         internal val ll_actiondate:LinearLayout
         internal val ll_collamount:LinearLayout
+        internal val ll_custnote:LinearLayout
 
         init {
 //            tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
@@ -335,6 +337,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
 
             ll_actiondate = v.findViewById(R.id.ll_actiondate)as LinearLayout
             ll_collamount = v.findViewById(R.id.ll_collamount)as LinearLayout
+            ll_custnote = v.findViewById(R.id.ll_custnote)as LinearLayout
         }
     }
 

@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
@@ -23,6 +24,7 @@ import org.json.JSONObject
 
 class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
 
+    val TAG : String = "LoanDetailsSuretyActivity"
     var SubModule : String = ""
     var FK_Account : String = ""
     var AccountNo : String = ""
@@ -82,6 +84,9 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
 
         val suretyJobjArrayList = JSONArray(listString)
         val personalJobjArrayList = JSONArray(listString1)
+
+//        Log.e(TAG,"suretyJobjArrayList    871   "+suretyJobjArrayList)
+//        Log.e(TAG,"personalJobjArrayList  872   "+personalJobjArrayList)
 
         tvTitle!!.text= ""+suretyJobjArrayList.length().toString()+""
 

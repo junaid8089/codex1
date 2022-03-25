@@ -63,8 +63,10 @@ class SuretyListAdapter(
     internal var listString: String):
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
+
+    internal val TAG : String = "SuretyListAdapter"
     internal var jsonObject: JSONObject? = null
-    internal var jsonObject1: JSONObject? = null
+   // internal var jsonObject1: JSONObject? = null
     private var progressDialog: ProgressDialog? = null
     var subjectStr : String ="Intimation"
 
@@ -79,11 +81,13 @@ class SuretyListAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
+            Log.e(TAG,"jsonArray   86   "+jsonArray.length())
             jsonObject = jsonArray.getJSONObject(position)
-            jsonObject1 = personalJobjArrayList.getJSONObject(position)
+          //  jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
 
-                holder.txtv_cusid.text        = "Customer Id : "+jsonObject1!!.getString("CusNumber")
+//                Log.e(TAG,"CusNumber   86   "+jsonObject1!!.getString("CusNumber"))
+                holder.txtv_cusid.text        = "Customer No : "+jsonObject!!.getString("Sec_CusNumber")
                 holder.tvsuretyname.text        = jsonObject!!.getString("Sec_CusName")
                 holder.tvsuretyaddress.text     = jsonObject!!.getString("Sec_ParentName")
                 holder.tv_CusAddress1.text      = jsonObject!!.getString("Sec_Cusaddress") + ", "+
@@ -164,8 +168,9 @@ class SuretyListAdapter(
 
 
 
-                    } catch (e: JSONException) {
+                    } catch (e: Exception) {
                         e.printStackTrace()
+                        Log.e(TAG,"Exception   1731   "+e.toString())
                     }
                 })
 
@@ -177,6 +182,7 @@ class SuretyListAdapter(
 
                     } catch (e: JSONException) {
                         e.printStackTrace()
+                        Log.e(TAG,"Exception   1732   "+e.toString())
                     }
                 })
 
@@ -220,6 +226,7 @@ class SuretyListAdapter(
 
                     } catch (e: JSONException) {
                         e.printStackTrace()
+                        Log.e(TAG,"Exception   1733   "+e.toString())
                     }
                 })
                 holder.tvlocation1.setTag(position)
@@ -292,11 +299,13 @@ class SuretyListAdapter(
 
                     } catch (e: JSONException) {
                         e.printStackTrace()
+                        Log.e(TAG,"Exception   1734   "+e.toString())
                     }
                 })
             }
         } catch (e: JSONException) {
             e.printStackTrace()
+            Log.e(TAG,"Exception   1735   "+e.toString())
         }
 
     }
@@ -349,6 +358,7 @@ class SuretyListAdapter(
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()*/
+                        Log.e(TAG,"Exception   1736   "+e.toString())
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
@@ -528,6 +538,7 @@ class SuretyListAdapter(
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()*/
+                                Log.e(TAG,"Exception   1737   "+e.toString())
                             }
                         }
 
@@ -547,6 +558,7 @@ class SuretyListAdapter(
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()*/
+                    Log.e(TAG,"Exception   1738   "+e.toString())
                 }
             }
             false -> {
@@ -618,6 +630,7 @@ class SuretyListAdapter(
                     }
                 } catch (e: CertificateException) {
                     Log.w("checkClientTrusted", e.toString())
+                    Log.e(TAG,"Exception   1739   "+e.toString())
                 }
 
             }
@@ -631,6 +644,7 @@ class SuretyListAdapter(
                     }
                 } catch (e: CertificateException) {
                     Log.w("checkServerTrusted", e.toString())
+                    Log.e(TAG,"Exception   17310   "+e.toString())
                 }
 
             }
@@ -698,6 +712,7 @@ class SuretyListAdapter(
         }
         catch (e: Exception) {
             e.printStackTrace()
+            Log.e(TAG,"Exception   17311   "+e.toString())
         }
 
     }
@@ -752,6 +767,7 @@ class SuretyListAdapter(
         } catch (e: PackageManager.NameNotFoundException) {
             Toast.makeText(context, "WhatsApp not Installed", Toast.LENGTH_SHORT)
                 .show()
+            Log.e(TAG,"Exception   1732   "+e.toString())
         }
     }
 
