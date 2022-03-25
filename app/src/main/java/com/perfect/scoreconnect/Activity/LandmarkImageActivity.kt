@@ -121,7 +121,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             requestObject1.put("FK_customer", fkId)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-                            Log.i("tag", requestObject1.toString())
+                            Log.e("tag","12441  "+ requestObject1.toString())
 
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
@@ -137,7 +137,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                                 try {
                                     progressDialog!!.dismiss()
-                                    Log.e("LandMarkImage","response  205 "+response.body())
+                                    Log.e("LandMarkImage","response  12442 "+response.body())
                                     val jObject = JSONObject(response.body())
 
                                     Log.i("Response",response.body())
