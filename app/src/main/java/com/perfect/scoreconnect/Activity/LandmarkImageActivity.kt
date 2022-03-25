@@ -144,7 +144,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                     val jobjt = jObject.getJSONObject("CustomerLocationImages")
                                     if (jObject.getString("StatusCode") == "0") {
 
-                                       
+
 
                                         val CusImage=jobjt.getString("LocationLandMark")
                                         if (!CusImage!!.isEmpty()) {
