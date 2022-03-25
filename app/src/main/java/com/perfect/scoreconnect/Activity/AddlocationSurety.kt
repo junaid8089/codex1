@@ -425,6 +425,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                             requestObject1.put("CuslocLandMark1", encode1)
                             requestObject1.put("CuslocLandMark2", encode2)
 
+                            Log.i("tag1",requestObject1.toString())
+
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
                             e.printStackTrace()
