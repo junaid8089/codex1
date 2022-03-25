@@ -47,7 +47,7 @@ class DueListAdapter(internal var context: Context, internal var jsonArray: JSON
                     val date1 = dates
                     try {
 
-                        val df = SimpleDateFormat("dd-MM-yyyy")
+                        val df = SimpleDateFormat("yyyy-MM-dd")
                         val date: Date = df.parse(date1)
 
                         val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
