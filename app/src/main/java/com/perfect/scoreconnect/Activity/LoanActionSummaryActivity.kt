@@ -12,6 +12,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import com.perfect.scoreconnect.Adapter.LoanActionMainListAdapter
+import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_loan_action_summary.*
 import kotlinx.android.synthetic.main.activity_loan_details.imHome
@@ -59,7 +60,10 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
         tvmemberno     = findViewById(R.id.tvmemberno)
         tvaccno     = findViewById(R.id.tvaccno)
 
-
+        val callInfo = applicationContext.getSharedPreferences(Config.SHARED_PREF24, 0)
+        val pCallInfo = callInfo.edit()
+        pCallInfo.putString("callInfod", "")
+        pCallInfo.commit()
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+AccountNo
