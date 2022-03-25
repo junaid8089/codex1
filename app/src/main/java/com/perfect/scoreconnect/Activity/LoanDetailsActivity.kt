@@ -1052,11 +1052,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
-            val df = SimpleDateFormat("dd-MM-yyyy")
+            val df = SimpleDateFormat("yyyy-MM-dd")
             val dates: Date = df.parse(dat)
+            Log.i("Dates",dates.toString())
 
-            val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
-            val output = outputFormatter.format(dates)
+           val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
+            val output = outputFormatter.format(dat)
+
+            Log.i("out",output.toString())
 
             txtv_slctperd!!.setText("Due Details as on " + output)
 
@@ -2530,6 +2533,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     val jsonObject = jarray.getJSONObject(0)
                                     val jsonObjectjarray = jsonObject.getJSONArray("Details")
                                     var dat = date
+                                    Log.i("Det",jsonObjectjarray.toString()+"\n"+dat)
                                     DueDetails(jsonObjectjarray, accno, dat, typ)
 
                                 }
