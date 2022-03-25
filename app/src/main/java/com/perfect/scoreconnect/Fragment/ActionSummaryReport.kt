@@ -155,15 +155,15 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     strSubType = "2"
                 }
                 if (position == 2) {
-                    strType = "Text Message Send Repor"
+                    strType = "Text Message Send Report"
                     strSubType = "3"
                 }
                 if (position == 3) {
-                    strType = "Email Send Repor"
+                    strType = "Email Send Report"
                     strSubType = "4"
                 }
                 if (position == 4) {
-                    strType = "Social Media Send Repor"
+                    strType = "Social Media Send Report"
                     strSubType = "5"
                 }
                 alertDialog.dismiss()
