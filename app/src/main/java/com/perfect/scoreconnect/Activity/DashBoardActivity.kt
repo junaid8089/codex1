@@ -206,7 +206,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "1")
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
+                        Log.e(TAG,"requestObject1   20911     "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialogTotal!!.dismiss()
@@ -496,8 +496,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "5")
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
-
+                        Log.e(TAG,"requestObject1   20915     "+requestObject1)
                     } catch (e: Exception) {
                         progressDialogFollow!!.dismiss()
                         e.printStackTrace()
@@ -715,7 +714,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "4")
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
+                        Log.e(TAG,"requestObject1   20914     "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialogVerification!!.dismiss()
@@ -935,8 +934,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "3")
-                        Log.e(TAG,"requestObject1   "+requestObject1)
-
+                        Log.e(TAG,"requestObject1   20913     "+requestObject1)
                     } catch (e: Exception) {
                         progressDialogSite!!.dismiss()
                         e.printStackTrace()
@@ -1154,8 +1152,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "2")
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
-
+                        Log.e(TAG,"requestObject1   20912     "+requestObject1)
                     } catch (e: Exception) {
                         progressDialogCall!!.dismiss()
                         e.printStackTrace()
