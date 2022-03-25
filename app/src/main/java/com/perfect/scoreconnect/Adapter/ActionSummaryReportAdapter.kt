@@ -45,8 +45,10 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                     holder.calltvusernameacc.text = jsonObject!!.getString("CustomerName")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccountNo")+"]"
                     holder.tvcalldate.text = jsonObject!!.getString("VisiteDate")+" "+jsonObject!!.getString("OdmdtlActTime")
                     holder.callduration.text = jsonObject!!.getString("OdmdtlActDur")+" Seconds"
-                    holder.callAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
-                    holder.callCustnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+//                    holder.callAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
+//                    holder.callCustnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+                    holder.callAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+                    holder.callCustnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
                     holder.callCustMentnDate.text = jsonObject!!.getString("OdmdtlNextActDate")
                     if(jsonObject!!.getString("OdmdtlActionReqSitevisit").equals("2")) {
                         holder.llneedSitevisite.visibility =View.VISIBLE
@@ -87,8 +89,10 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                         holder.sitevisitStatus.visibility =View.GONE
                     }
                     holder.sitecusname.text = jsonObject!!.getString("CustomerName")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccountNo")+"]"
-                    holder.siteAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
-                    holder.siteCustnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+//                    holder.siteAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
+//                    holder.siteCustnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+                    holder.siteAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
+                    holder.siteCustnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
                     holder.siteNextActionDate.text = jsonObject!!.getString("OdmdtlNextActDate")
                     holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
                     holder.tvsitevisitdate.text =jsonObject!!.getString("VisiteDate")+" "+jsonObject!!.getString("OdmdtlActTime")

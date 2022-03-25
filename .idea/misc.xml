@@ -10,6 +10,7 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/rounded_shape_left.xml" value="0.32447916666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/rounded_shape_right.xml" value="0.32447916666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/actionsub_list.xml" value="0.22" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/actionsummaryreport_list.xml" value="0.1" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_account_search.xml" value="0.2640625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_add_remark.xml" value="0.26979166666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_add_remark_admin.xml" value="0.25" />
@@ -25,6 +26,7 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/app_bar_main.xml" value="0.2703125" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/content_main.xml" value="0.2703125" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/due_date_popup.xml" value="0.25" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/duedate_popup.xml" value="0.11145833333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_accntinfo.xml" value="0.22447916666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_consolated_report.xml" value="0.24895833333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_overdueinfo.xml" value="0.33" />
