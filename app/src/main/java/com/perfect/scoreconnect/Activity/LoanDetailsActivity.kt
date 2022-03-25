@@ -1054,7 +1054,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             val df = SimpleDateFormat("yyyy-MM-dd")
             Log.e(TAG,"date  1053    "+dat)
-            val df = SimpleDateFormat("yyyy-MM-dd")
+
             val dates: Date = df.parse(dat)
             Log.i("Dates",dates.toString())
 
