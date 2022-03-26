@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -95,19 +96,12 @@ class DemandListAdapter(
             if(listModel.callstatus.equals("2")){
                 holder.tvStatus.text = "Not Connected"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg1)
-                holder.tvStatus.visibility =View.VISIBLE
             }else if(listModel.callstatus.equals("1")){
                 holder.tvStatus.text = "Attended"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg3)
-                holder.tvStatus.visibility =View.VISIBLE
             }else if(listModel.callstatus.equals("3")){
                 holder.tvStatus.text = "Not Attended"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg4)
-                holder.tvStatus.visibility =View.VISIBLE
-            }
-            else
-            {
-                holder.tvStatus.visibility =View.GONE
             }
            /* else if(listModel.callstatus.equals("0")){
                 holder.tvStatus.text = ""

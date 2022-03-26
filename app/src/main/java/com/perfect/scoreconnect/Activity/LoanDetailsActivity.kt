@@ -2308,8 +2308,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         val mode = recCall.getString("callInfod", "")
         if (mode.equals("0")){
-            finish()
-            onBackPressed()
+//            finish()
+//            onBackPressed()
+
+            getPersonalDetail()
+            gettrackerListcount()
         }
 
 

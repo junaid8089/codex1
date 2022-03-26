@@ -65,8 +65,8 @@
             android:id="@+id/imgv_bnkicon"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:background="@drawable/bankicon"
             android:layout_marginLeft="5dp" />
+<!--        android:background="@drawable/bankicon"-->
         <TextView
             android:id="@+id/txtv_bnkname"
             android:layout_width="wrap_content"
