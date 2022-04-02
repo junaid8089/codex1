@@ -49,63 +49,33 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
 
-                holder.tvBrachName.text = jsonObject!!.getString("Branch")
-                holder.tvLoanType.text = "Loan Type : "+jsonObject!!.getString("LoanType")
-                holder.tvLoanNo.text = "Loan Account : "+jsonObject!!.getString("LoanNumber")
-                holder.tvLoanAmount.text = "Loan Amount : "+jsonObject!!.getString("LoanAmount")
-
-                if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
-                    //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
-                    if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
-                        holder.imgAction.setBackgroundResource(R.drawable.action_court)
+                if(jsonObject!!.getString("DirectLiability").equals("True")) {
+                    holder.tvBrachName.text = jsonObject!!.getString("Branch")
+                    holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
+                    holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
+                    holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
+                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
+                        //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
+                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
+                            holder.imgAction.setBackgroundResource(R.drawable.action_court)
+                        }
+                    } else if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
+                        holder.imgAction.setBackgroundResource(R.drawable.action_closed)
+                    } else {
+                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
                     }
-                }else if(jsonObject!!.getString("ClosedDate").isNotEmpty()){
-                    holder.imgAction.setBackgroundResource(R.drawable.action_closed)
+                    holder.lnLayout.setOnClickListener(View.OnClickListener {
+                        Log.e("HHHHH", "ADAPETR_HISTORY  " + jsonArray.getJSONObject(position)!!.getString("LoanAmount"))
+                        historypop(jsonArray.getJSONObject(position)!!.getString("LoanType"), jsonArray.getJSONObject(position)!!.getString("LoanNumber"),
+                                jsonArray.getJSONObject(position)!!.getString("Branch"), jsonArray.getJSONObject(position)!!.getString("Date"),
+                                jsonArray.getJSONObject(position)!!.getString("period"), jsonArray.getJSONObject(position)!!.getString("DueDate"),
+                                jsonArray.getJSONObject(position)!!.getString("LoanAmount"), jsonArray.getJSONObject(position)!!.getString("ClosedDate"),
+                                jsonArray.getJSONObject(position)!!.getString("CourtExpense"), jsonArray.getJSONObject(position)!!.getString("LoanPurpose"),
+                                jsonArray.getJSONObject(position)!!.getString("OneTimeSettlement"))
+                    })
                 }else{
-                    holder.imgAction.setBackgroundResource(R.drawable.action_active)
+                    holder.lnLayout.visibility=View.GONE
                 }
-
-                holder.lnLayout.setOnClickListener(View.OnClickListener {
-
-                    Log.e("HHHHH","ADAPETR_HISTORY  "+jsonArray.getJSONObject(position)!!.getString("LoanAmount"))
-//                    Log.e("HHHHH","ADAPETR_HISTORY  "+"\n"+jsonObject!!.getString("Branch")+
-//                            "\n"+jsonObject!!.getString("LoanType")+"\n"+jsonObject!!.getString("LoanAmount"));
-                //    Toast.makeText(context,"Clicks"+position+"  "+jsonArray.getJSONObject(position)!!.getString("LoanAmount"),Toast.LENGTH_LONG).show()
-                    historypop(jsonArray.getJSONObject(position)!!.getString("LoanType"),jsonArray.getJSONObject(position)!!.getString("LoanNumber"),
-                        jsonArray.getJSONObject(position)!!.getString("Branch"),jsonArray.getJSONObject(position)!!.getString("Date"),
-                        jsonArray.getJSONObject(position)!!.getString("period"),jsonArray.getJSONObject(position)!!.getString("DueDate"),
-                        jsonArray.getJSONObject(position)!!.getString("LoanAmount"),jsonArray.getJSONObject(position)!!.getString("ClosedDate"),
-                        jsonArray.getJSONObject(position)!!.getString("CourtExpense"),jsonArray.getJSONObject(position)!!.getString("LoanPurpose"),
-                        jsonArray.getJSONObject(position)!!.getString("OneTimeSettlement"))
-                })
-
-
-//                holder.tvLoanid.text = jsonObject!!.getString("LoanType")
-//                holder.tvName.text = jsonObject!!.getString("LoanNumber")
-//                holder.tvAmount.text = jsonObject!!.getString("Branch")
-//                holder.tvPending.text = jsonObject!!.getString("Date")
-//                holder.tvLastcall.text = jsonObject!!.getString("period")
-//                holder.tvLastvisit.text = jsonObject!!.getString("DueDate")
-//                holder.tvLoanAmount.text = "₹ "+jsonObject!!.getString("LoanAmount")
-//                holder.tvClosedDate.text = jsonObject!!.getString("ClosedDate")
-//                holder.tvCourtExpense.text = jsonObject!!.getString("CourtExpense")
-//                holder.tvLoanPurpose.text = jsonObject!!.getString("LoanPurpose")
-//                if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
-//                    holder.tvclosedate.setTextColor(Color.parseColor("#A71500"))
-//                    holder.tvClosedDate.setTextColor(Color.parseColor("#A71500"))
-//                }
-//
-//                if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
-//                    holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
-//                }
-//
-//
-//                if (jsonObject!!.getString("OneTimeSettlement") == "True"){
-//                    holder.tvOneTimeSettlement.text = "YES"
-//                }
-//                else{
-//                    holder.tvOneTimeSettlement.text = "NO"
-//                }
 
             }
         } catch (e: JSONException) {

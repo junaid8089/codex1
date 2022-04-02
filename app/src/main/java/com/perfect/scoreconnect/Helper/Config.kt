@@ -39,9 +39,12 @@ val CERT_NAME = "scoreconnectserver.pem"  //DEMO
 */
 
 
-//QA
+//kothamangalam
 
-
+   /* val CERT_NAME = "scoreconnectserver.pem"  //DEVELOPMENT
+    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/api/"
+    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
+    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"*/
 
 
 
@@ -101,6 +104,12 @@ val CERT_NAME = "scoreconnectserver.pem"  //DEMO
     //Kunnamangalam
 //     val CERT_NAME = "scoreconnectserver.pem"
 //      val BASE_URL = "https://59.96.23.239:14090/ScoreConnect/api/"
+
+//parappanangadi
+  /*  val CERT_NAME = "scoreconnectserver.pem"
+    val BASE_URL = "https://117.240.174.170:14090/ScoreConnectAPI/api/"
+    val STATEMENT_URL = "https://117.240.174.170:14090/ScoreConnectAPI/"
+    val IMAGE_URL = "https://117.240.174.170:14090/ScoreConnectAPI/"*/
 
 
     const val SHARED_PREF25 = "personalDet"

@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -16,6 +17,7 @@ import android.view.WindowManager
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
+import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter1
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -90,11 +92,13 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         CusNumber = intent.getStringExtra("CusNumber")
 
         setRegViews()
-        getList()
+
         tv_name.text        = Custname +"\n( Customer No : "+ CusNumber +")"
         tv_address.text     = address
         tv_CusAddress1.text = cusAddress1+", "+Place
         tv_Post.text        = Post+", "+District
+
+
         if(!CusMobile.isEmpty()) {
             tv_mob_no.text = CusMobile
         }
@@ -107,13 +111,19 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         else{
             tv_Email.visibility = GONE
         }
+        rvOverduelist.visibility=View.VISIBLE
+        getdirectList()
+
     }
 
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+        btn_drctliablty.setOnClickListener(this)
+        btn_indrctliablty.setOnClickListener(this)
     }
 
+    @SuppressLint("ResourceAsColor")
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.imHome->{
@@ -123,11 +133,178 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
             R.id.imback->{
                 onBackPressed()
             }
+
+            R.id.btn_drctliablty->{
+                rvOverduelist.visibility=View.VISIBLE
+                rvOverduelist1.visibility=View.GONE
+
+                btn_drctliablty.setBackgroundResource(R.color.colorWhite)
+                btn_drctliablty.setTextColor(resources.getColor(R.color.black))
+
+                btn_indrctliablty.setBackgroundResource(0)
+                btn_indrctliablty.setTextColor(resources.getColor(R.color.colorWhite))
+
+                getdirectList()
+            }
+            R.id.btn_indrctliablty->{
+                rvOverduelist.visibility=View.GONE
+                rvOverduelist1.visibility=View.VISIBLE
+
+                btn_indrctliablty.setBackgroundResource(R.color.colorWhite)
+                btn_indrctliablty.setTextColor(resources.getColor(R.color.black))
+
+                btn_drctliablty.setBackgroundResource(0)
+                btn_drctliablty.setTextColor(resources.getColor(R.color.colorWhite))
+
+                getIndirectList()
+            }
+        }
+    }
+
+    private fun getIndirectList() {
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try{
+                    val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                    val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                    val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("LoanNumber",AccountNo)
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                    } catch (e: Exception) {
+
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getLoanHistoryDetails(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.i("ResponseLiab2",response.body())
+                                val jobjt = jObject.getJSONObject("LoanHistoryDetails")
+                                if (jObject.getString("StatusCode") == "0") {
+
+
+
+
+                                    txtvheading.visibility= View.VISIBLE
+                                    val dateFormat = SimpleDateFormat("dd MMM yyyy")
+                                    txtvheading.text = "* Data showing as on "+ dateFormat.format(Date())
+
+                                    val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                    tvTitle!!.text= ""+jarray.length().toString()+""
+
+                                    val lLayout = GridLayoutManager(this@LoanHistoryTrackingActivity, 1)
+                                    rvOverduelist1!!.layoutManager = lLayout as RecyclerView.LayoutManager?
+                                    rvOverduelist1!!.setHasFixedSize(true)
+                                    val adapter = LoanHistoryTrackerAdapter1(this@LoanHistoryTrackingActivity, jarray)
+                                    rvOverduelist1!!.adapter = adapter
+                                }
+
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(Intent(this@LoanHistoryTrackingActivity, LoginActivity::class.java))
+
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                                else {
+                                    // val jobt = jobjt.getJSONObject("LoanHistoryDetails")
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                                finish()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
         }
     }
 
 
-    private fun getList() {
+    private fun getdirectList() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
@@ -182,8 +359,11 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.i("ResponseLiab",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
+
+
 
 
                                     txtvheading.visibility= View.VISIBLE

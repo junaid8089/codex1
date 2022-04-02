@@ -69,6 +69,7 @@
                 android:background="@drawable/ic_circle"
                 android:textColor="@color/redDark"/>
         </LinearLayout>
+
         <ImageView
             android:id="@+id/imHome"
             android:src="@drawable/ic_menu_home"
@@ -198,12 +199,82 @@
             android:gravity="left"
             android:textColor="@color/colorRed"/>
     </LinearLayout>
-    <android.support.v7.widget.RecyclerView
-        android:id="@+id/rvOverduelist"
-        android:layout_below="@+id/layoutTop"
-        android:layout_marginBottom="10dp"
-        android:layout_marginTop="10dp"
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/colorWhite"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_weight="2"
+            android:background="@color/greydark"
+            android:layout_margin="10dp">
+
+            <TextView
+                android:id="@+id/btn_drctliablty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="1dp"
+                android:layout_weight="1"
+                android:text="Direct Liability"
+                android:textStyle="bold"
+                android:padding="5dp"
+                android:textColor="@color/black"
+                android:background="@color/colorWhite"
+                android:layout_gravity="center"
+                android:gravity="center"/>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/colorWhite"/>
+
+            <TextView
+                android:id="@+id/btn_indrctliablty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="1dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:padding="5dp"
+                android:text="Indirect Liability"
+                android:textColor="@color/colorWhite"
+                android:textStyle="bold" />
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/colorWhite"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2">
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/rvOverduelist"
+            android:layout_below="@+id/layoutTop"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/rvOverduelist1"
+            android:layout_below="@+id/layoutTop"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
 
 </LinearLayout>
