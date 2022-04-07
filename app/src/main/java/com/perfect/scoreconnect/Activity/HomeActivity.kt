@@ -695,7 +695,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             }
             R.id.llreminder -> {
-                setReminder()
+                val intent = Intent(this, AccountSearchActivity::class.java)
+                startActivity(intent)
+               // setReminder()
             }
         }
     }

@@ -62,6 +62,27 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                     <TextView
+                            android:id="@+id/tvAddress"
+                            android:textColor="@color/black"
+                            android:textSize="12dp"
+                            android:layout_weight="1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+             </LinearLayout>
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:textStyle="bold"
+                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                    <TextView
                             android:id="@+id/tvLoanNum"
                             android:text="Loan Account:  "
                             android:textColor="@color/black"

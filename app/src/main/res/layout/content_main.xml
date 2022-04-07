@@ -443,12 +443,12 @@
                         android:visibility="visible"
                         android:padding="10dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/grid_reminder" />
+                        android:src="@drawable/acsearch" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Personal Reminder"
+                        android:text="Account Search"
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:textSize="11dp"
