@@ -446,7 +446,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("LoanNumber", edt_txt_acc_num.text)
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
-                        requestObject1.put("MemberNo", edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text)
+                        requestObject1.put("MemberNumber", edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
                         Log.e(TAG,"requestObject1  356  "+requestObject1)
@@ -743,6 +743,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
                                             dialog.dismiss()
+
                                         })
                                     }
                                     etxtsearch!!.addTextChangedListener(object : TextWatcher {
@@ -827,6 +828,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             }
         }
     }
+
     private fun checkLocationPermission():Boolean{
 
 
