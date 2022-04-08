@@ -223,14 +223,14 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                     pbutton.setTextColor(Color.RED)}*/
-
+                if(strModule!!.isNotEmpty()) {
                     if(edt_txt_mobile.text.toString().isEmpty()&&edt_txt_acc_num.text.toString().isEmpty()&&edt_txt_cus_name.text.toString().isEmpty()&&edt_txt_memberno.text.toString().isEmpty()){
                         val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Enter Customer Name, Mobile Number, Member Number or Account Number.")
-                            .setCancelable(false)
-                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                .setCancelable(false)
+                                .setPositiveButton("OK", DialogInterface.OnClickListener {
                                     dialog, id -> dialog.dismiss()
-                            })
+                                })
                         val alert = dialogBuilder.create()
                         alert.show()
                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -250,6 +250,17 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                             accountSearchList()
                         }
                     }
+                } else{
+                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please Select Module.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id -> dialog.dismiss()
+                            })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)}
             }
             R.id.edt_txt_module->{
                 strModule = ""
