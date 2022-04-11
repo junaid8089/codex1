@@ -39,6 +39,7 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
                 holder.tvName.text = jsonObject!!.getString("CustomerName")
+                holder.tvAddress.text = jsonObject!!.getString("Address")
                 if(jsonObject!!.getString("SubModule").equals("PDDD"))
                 {
                     holder.tvLoanNum.text = "A/C No : "+jsonObject!!.getString("AccountNumber")
@@ -124,10 +125,12 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         internal var tvLoanNum: TextView
         internal var tvName: TextView
+        internal var tvAddress: TextView
         internal var lnLayout: LinearLayout
         internal  var imsitevisit: ImageView
         internal  var imaddremark: ImageView
         init {
+            tvAddress = v.findViewById<View>(R.id.tvAddress) as TextView
             tvLoanNum = v.findViewById<View>(R.id.tvLoanNum) as TextView
             tvName = v.findViewById<View>(R.id.tvName) as TextView
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout

@@ -964,7 +964,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
 
         val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
-        edt_txt_assignedto!!.setText(""+strdata)
+      //  edt_txt_assignedto!!.setText(""+strdata)
 
         Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
         getModuleList()

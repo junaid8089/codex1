@@ -184,6 +184,15 @@
         * Customer Credibility Report\n
     </string>
 
+    <string-array name="modulesearch">
+        <item>All Loan</item>
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Jewel Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Daily Deposit</item>
+    </string-array>
+
     <string-array name="module">
         <item>Member Loan</item>
         <item>Cash Credit Loan</item>

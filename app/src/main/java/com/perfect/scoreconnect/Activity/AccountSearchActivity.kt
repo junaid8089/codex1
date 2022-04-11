@@ -36,6 +36,10 @@ import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_account_search.*
 import kotlinx.android.synthetic.main.activity_account_search.btnReset
+import kotlinx.android.synthetic.main.activity_account_search.edt_txt_branch
+import kotlinx.android.synthetic.main.activity_account_search.edt_txt_memberno
+import kotlinx.android.synthetic.main.activity_account_search.edt_txt_memberno_pop
+import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_mobile
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
 import kotlinx.android.synthetic.main.activity_filter.imHome
@@ -75,22 +79,29 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
     private var array_sort1 =ArrayList<BranchtypeModel>()
     private var searchNamesArrayList1 = ArrayList<BranchtypeModel>()
     private var sadapter1: BranchtypeListAdapter? = null
-
+    var spinner                 : Spinner?  = null
+    var Sharenamelist     : String?   = "A"
 
     @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_account_search)
+
+
+        edt_txt_memberno_pop.setOnClickListener(this)
+        edt_txt_memberno_pop.keyListener=null
+
+
         checkLocationPermission()
         try {
             setRegViews()
         }catch (e: Exception) {
             e.printStackTrace()
         }
-        edt_txt_module.setText("Member Loan")
+      /*  edt_txt_module.setText("Member Loan")
         strModule = "Member Loan"
-        strSubModule = "TLML"
+        strSubModule = "TLML"*/
     }
 
     @SuppressLint("InflateParams")
@@ -102,7 +113,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.module)
+            val listItem = resources.getStringArray(R.array.modulesearch)
             val adapter = ArrayAdapter(
                 this,
                 R.layout.spinner_item, android.R.id.text1, listItem
@@ -113,18 +124,26 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     val value = adapter.getItem(position)
                     edt_txt_module.setText(value)
                     if (position == 0) {
+                        strModule = "All Loan"
+                        strSubModule = "0000"
+                    }
+                    if (position == 1) {
                         strModule = "Member Loan"
                         strSubModule = "TLML"
                     }
-                    if (position == 1) {
+                    if (position == 2) {
                         strModule = "Cash Credit Loan"
                         strSubModule = "TLOD"
                     }
-                    if (position == 2) {
+                    if (position == 3) {
+                        strModule = "Jewel Loan"
+                        strSubModule = "SLJL"
+                    }
+                    if (position == 4) {
                         strModule = "Group Deposit Scheme"
                         strSubModule = "ODGD"
                     }
-                    if (position == 3) {
+                    if (position == 5) {
                         strModule = "Daily Deposit"
                         strSubModule = "PDDD"
                     }
@@ -153,7 +172,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
         when(v.id){
             R.id.btnSearch->{
                 Config.Utils.hideSoftKeyBoard(this@AccountSearchActivity,v)
-                if(strModule!!.isNotEmpty()) {
+              /*  if(strModule!!.isNotEmpty()) {
                     if(edt_txt_branch.text.toString().isEmpty()){
                         val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Enter Branch Name.")
@@ -203,6 +222,44 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     val alert = dialogBuilder.create()
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)}*/
+                if(strModule!!.isNotEmpty()) {
+                    if(edt_txt_mobile.text.toString().isEmpty()&&edt_txt_acc_num.text.toString().isEmpty()&&edt_txt_cus_name.text.toString().isEmpty()&&edt_txt_memberno.text.toString().isEmpty()){
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Please Enter Customer Name, Mobile Number, Member Number or Account Number.")
+                                .setCancelable(false)
+                                .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                    dialog, id -> dialog.dismiss()
+                                })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+                    }
+                    else {
+                        if (edt_txt_mobile.text.toString().isNotEmpty() || edt_txt_acc_num.text.toString().isNotEmpty()) {
+
+                            if (edt_txt_acc_num!!.text.toString().isNotEmpty() && edt_txt_acc_num!!.text.toString().length != 12) {
+                                edt_txt_acc_num.error = "Please Enter Valid Account Number"
+                            } else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
+                                edt_txt_mobile.error = "Please Enter Valid Mobile Number"
+                            } else {
+                                accountSearchList()
+                            }
+                        } else {
+                            accountSearchList()
+                        }
+                    }
+                } else{
+                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please Select Module.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id -> dialog.dismiss()
+                            })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                     pbutton.setTextColor(Color.RED)}
             }
             R.id.edt_txt_module->{
@@ -227,6 +284,52 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             R.id.imback->{
                 onBackPressed()
             }
+            R.id.edt_txt_memberno_pop -> {
+                getMemberNoCode()
+            }
+        }
+    }
+
+    private fun getMemberNoCode() {
+
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
+            val listView  = layout.findViewById<ListView>(R.id.listView)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            val listItem = resources.getStringArray(R.array.memberNoCode)
+            val adapter = ArrayAdapter(
+                this,
+                R.layout.spinner_item, android.R.id.text1, listItem
+            )
+            listView.setAdapter(adapter)
+            listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
+                // TODO Auto-generated method stub
+                val value = adapter.getItem(position)
+                edt_txt_memberno_pop.setText(value)
+                if (position == 0) {
+//                    strPendingInst = "0"
+//                    strPendingInstname="All"
+//                    llOverdue.visibility=View.GONE
+//                    gdfhdf
+                }
+                if (position == 1) {
+//                    strPendingInst = "2"
+//                    strPendingInstname="Full OD"
+//                    llOverdue.visibility=View.GON
+                }
+                if (position == 2) {
+//                    strPendingInst = "1"
+//                    strPendingInstname="Installment OD"
+//                    llOverdue.visibility=View.VISIBLE
+                }
+                alertDialog.dismiss()
+            })
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
@@ -236,10 +339,13 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_mobile.text     =null
         edt_txt_cus_name.text   =null
         edt_txt_branch.text   =null
+        edt_txt_memberno.text   =null
+        edt_txt_module.text   =null
+        edt_txt_memberno_pop.text   =null
 
-        edt_txt_module.setText("Member Loan")
+       /* edt_txt_module.setText("Member Loan")
         strModule = "Member Loan"
-        strSubModule = "TLML"
+        strSubModule = "TLML"*/
 
         strBranchtype=""
         strBranchTypecode=""
@@ -351,6 +457,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("LoanNumber", edt_txt_acc_num.text)
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
+                        requestObject1.put("MemberNumber", edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
                         Log.e(TAG,"requestObject1  356  "+requestObject1)
@@ -647,6 +754,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
                                             dialog.dismiss()
+
                                         })
                                     }
                                     etxtsearch!!.addTextChangedListener(object : TextWatcher {
@@ -731,6 +839,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             }
         }
     }
+
     private fun checkLocationPermission():Boolean{
 
 
