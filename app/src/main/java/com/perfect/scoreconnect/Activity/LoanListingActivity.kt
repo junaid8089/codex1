@@ -30,7 +30,7 @@ import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.UserList
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board.*

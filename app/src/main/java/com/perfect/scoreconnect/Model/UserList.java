@@ -1,6 +1,4 @@
-package com.perfect.scoreconnect.Helper;
-
-import com.perfect.scoreconnect.Model.UserDetailsListItem;
+package com.perfect.scoreconnect.Model;
 
 import java.util.ArrayList;
 

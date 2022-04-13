@@ -31,7 +31,7 @@ import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.UserList
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
@@ -669,25 +669,25 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                                         rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, LinearLayout.VERTICAL, false)
                                         Useradapter  = UserListViewAdapter(context!!,jArray,
-                                            UserList { ListData ->
-                                                val jsonData = JSONObject()
-                                                val userListData = context!!.getSharedPreferences(Config.SHARED_PREF22, 0)
-                                                if(ListData.size==0){
-                                                    userListData.edit().clear().apply()
-                                                }else {
-                                                    var mStringArray =
-                                                        arrayOfNulls<String>(ListData!!.size)
-                                                    mStringArray = ListData.toArray(mStringArray)
-                                                    for (i in 0 until mStringArray.size) {
-                                                        jsonData.put("User_ID", mStringArray[i])
+                                                UserList { ListData ->
+                                                    val jsonData = JSONObject()
+                                                    val userListData = context!!.getSharedPreferences(Config.SHARED_PREF22, 0)
+                                                    if (ListData.size == 0) {
+                                                        userListData.edit().clear().apply()
+                                                    } else {
+                                                        var mStringArray =
+                                                                arrayOfNulls<String>(ListData!!.size)
+                                                        mStringArray = ListData.toArray(mStringArray)
+                                                        for (i in 0 until mStringArray.size) {
+                                                            jsonData.put("User_ID", mStringArray[i])
+                                                        }
+                                                        jsArray.put(jsonData)
+                                                        userListData.edit()
+                                                                .putString("jsData", jsArray.toString())
+                                                                .apply()
                                                     }
-                                                    jsArray.put(jsonData)
-                                                    userListData.edit()
-                                                        .putString("jsData", jsArray.toString())
-                                                        .apply()
-                                                }
 
-                                            })
+                                                })
                                         rv_recycler_view.adapter = Useradapter
 
                                     }

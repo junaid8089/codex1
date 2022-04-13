@@ -1,29 +1,21 @@
 package com.perfect.scoreconnect.Adapter
 
-import android.content.ContentValues
 import android.content.Context
-import android.provider.CalendarContract
-import android.support.v7.widget.CardView
 import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
-import android.widget.CompoundButton
 import android.widget.TextView
-import android.widget.Toast
-import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.UserList
-import com.perfect.scoreconnect.Model.UserDetailsListItem
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.collections.ArrayList
 
-public class UserListViewAdapter( val mContext:Context,val userList:JSONArray,val userDataList:UserList) : RecyclerView.Adapter<UserListViewAdapter.ViewHolder>() {
+public class UserListViewAdapter( val mContext:Context,val userList:JSONArray,val userDataList: UserList) : RecyclerView.Adapter<UserListViewAdapter.ViewHolder>() {
 
-    var UserData:UserList?=null
+    var UserData: UserList?=null
     val jsonData = JSONObject()
     val jsArray = JSONArray()
     var lstChk = java.util.ArrayList<String>()
