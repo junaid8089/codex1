@@ -449,7 +449,13 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        if(edt_txt_memberno.text.toString().isEmpty()){
+                        if(edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
+                            memberno =""
+                        }
+                        else if(!edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
+                            memberno =""+edt_txt_memberno.text
+                        }
+                        else if(edt_txt_memberno.text.toString().isEmpty()&&!edt_txt_memberno_pop.text.toString().isEmpty()){
                             memberno =""
                         }else{
                         memberno =edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text
