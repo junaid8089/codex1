@@ -12,8 +12,6 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import com.perfect.scoreconnect.Adapter.ActionSummaryReportAdapter
-import com.perfect.scoreconnect.Adapter.LoanDuelistAdapter
-import com.perfect.scoreconnect.Adapter.SuretyListAdapter
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_action_summary_report.*
 import kotlinx.android.synthetic.main.activity_loan_details_surety.*

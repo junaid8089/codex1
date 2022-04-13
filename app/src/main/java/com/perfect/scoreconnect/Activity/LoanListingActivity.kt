@@ -1138,7 +1138,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                     rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = LoanDuelistAdapter(applicationContext, jarray)
+                                    val adapter = LoanDuelistAdapter(applicationContext, jarray, strUserName!!)
                                     rvOverduelist!!.adapter = adapter
 
 

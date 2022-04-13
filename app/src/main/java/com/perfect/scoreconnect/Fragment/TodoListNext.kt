@@ -125,7 +125,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
         hideAdminMode()
-        getNextTodueList(strUserId)
+        getNextTodueList(strUserId,strUserName)
 
         return rootView
     }
@@ -157,7 +157,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
     }
 
-    private fun getNextTodueList(strUserIds: String?) {
+    private fun getNextTodueList(strUserIds: String?, strUserName: String?) {
 
         rvOverduelist!!.adapter=null
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
@@ -228,7 +228,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     val lLayout = GridLayoutManager(activity, 1)
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray) }
+                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                     rvOverduelist!!.adapter = adapter
                                 }else{
                                     val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
@@ -694,7 +694,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
             }
             else{
                 alertDialog.dismiss()
-                getNextTodueList(strUserId)
+                getNextTodueList(strUserId,strUserName)
             }
 
 

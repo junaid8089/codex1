@@ -34,7 +34,6 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_notification_status.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -125,7 +124,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 
         setRegViews(rootView)
         hideAdminMode()
-        getcurrentList(strUserId)
+        getcurrentList(strUserId, strUserName)
 
       //  val viewPager = rootView.findViewById(R.id.viewPager) as ViewPager
        // setupViewPager(viewPager)
@@ -161,7 +160,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 
     }
 
-    private fun getcurrentList(strUserIds: String?) {
+    private fun getcurrentList(strUserIds: String?, strUserName: String?) {
 
         rvOverduelist!!.adapter=null
        // Toast.makeText(context,"HELO c",Toast.LENGTH_LONG).show()
@@ -236,7 +235,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
                                    // val adapter = activity?.let { ToDueListAdapter(it, jarray) }
-                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray) }
+                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                     rvOverduelist!!.adapter = adapter
                                     }else{
                                         val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
@@ -700,7 +699,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
             }
             else{
                 alertDialog.dismiss()
-                getcurrentList(strUserId)
+                getcurrentList(strUserId,strUserName)
             }
 
 

@@ -34,7 +34,6 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_loan_listing.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -125,7 +124,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         setRegViews(rootView)
         hideAdminMode()
         Log.e(TAG,"onCreateViewFragment")
-        getpreviousList(strUserId)
+        getpreviousList(strUserId,strUserName)
         return rootView
     }
 
@@ -159,7 +158,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
     }
 
 
-    private fun getpreviousList(strUserId: String?) {
+    private fun getpreviousList(strUserId: String?, strUserName: String?) {
         rvOverduelist!!.adapter=null
         Log.e(TAG," getpreviousList Start ")
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
@@ -241,7 +240,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                                         Log.e(TAG,"jarrayLenght 235  "+jarray.length())
                                         //  val adapter = activity?.let { ToDueListAdapter(it, jarray) }
                                         val adapter =
-                                            activity?.let { ToDueListNextAdapter(it, jarray) }
+                                            activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                         rvOverduelist!!.adapter = adapter
                                     }else{
                                         val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
@@ -714,7 +713,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
             }
             else{
                 alertDialog.dismiss()
-                getpreviousList(strUserId)
+                getpreviousList(strUserId,strUserName)
             }
 
 

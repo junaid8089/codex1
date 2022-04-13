@@ -44,7 +44,6 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.security.AccessController.getContext
 import java.security.KeyStore
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
@@ -56,7 +55,7 @@ import java.util.*
 import javax.net.ssl.*
 
 
-class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var strUsername: String) :
 
 
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -93,18 +92,12 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
-               /* if(!jsonObject!!.getString("LastCallDays").equals("-1")) {
-                    if(!jsonObject!!.getString("LastCallDays").equals("0")) {
 
-                        holder.tvLastcall.text =
-                            "Last call: " + jsonObject!!.getString("LastCallDays") + " Days ago."
-                    }
-                    else{
-                        holder.tvLastcall.text =
-                            "Last call: Today"
-                    }
-                }*/
-
+                if(strUsername.equals("ALL")) {
+                    holder.tvAssignee.text ="Assign To: "+jsonObject!!.getString("AgentName")
+                }else {
+                    holder.tvAssignee.visibility=View.GONE
+                }
                     if(jsonObject!!.getString("LoanNew").equals("true")){
                         holder.imNew.visibility=View.VISIBLE
                     }else{
@@ -124,7 +117,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     holder.tvLastvisit.text =
                         "Last Site visited On: " + jsonObject!!.getString("LastSiteVisitDate")
                 }
-                holder.tvLoanid.text = "Loan Account : "+jsonObject!!.getString("AccountNo")
+                holder.tvLoanid.text = "A/C No : "+jsonObject!!.getString("AccountNo")
                 holder.tvName.text = jsonObject!!.getString("Custname")
                 holder.tvMemberNo.text = "[ "+jsonObject!!.getString("MemberNumber")+" ]"
                 if (jsonObject!!.getInt("PendingInstalments") == 0 ){
@@ -937,6 +930,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         internal var tvLastvisit: TextView
         internal var tvStatus: TextView
         internal var tvPending: TextView
+        internal var tvAssignee: TextView
         internal var llValues: LinearLayout
         internal var lnLayout: LinearLayout
         internal var llNeedsitevisit: LinearLayout
@@ -955,6 +949,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
             tvLastvisit = v.findViewById<View>(R.id.tvLastvisit) as TextView
             tvStatus = v.findViewById<View>(R.id.tvStatus) as TextView
             tvPending = v.findViewById<View>(R.id.tvPending) as TextView
+            tvAssignee = v.findViewById<View>(R.id.tvAssignee) as TextView
             llValues = v.findViewById<View>(R.id.llValues) as LinearLayout
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
             llNeedsitevisit = v.findViewById<View>(R.id.llNeedsitevisit) as LinearLayout
