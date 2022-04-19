@@ -1441,6 +1441,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                        // intent.putExtra("MemberNumber", strMemberNo)
                         intent.putExtra("CustomerName", etxt_custname.text.toString())
                         intent.putExtra("DueDate", etxt_duedate!!.text.toString())
+                        intent.putExtra("strBranchTypecode", strBranchTypecode)
                       //  intent.putExtra("DueDate", "09-03-2022")
                         startActivity(intent)
                         // resetAll()
