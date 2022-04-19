@@ -19,7 +19,7 @@ interface ApiInterface {
     @POST("User/BannerPerformanceListdetails")
     fun getBannerPerformanceList(@Body body: RequestBody): Call<String>
 
-    @POST("User/OdMonitoringProcessData")
+    @POST("User/+")
     fun getList(@Body body: RequestBody):Call<String>
 
     @POST("User/OTPVarification")

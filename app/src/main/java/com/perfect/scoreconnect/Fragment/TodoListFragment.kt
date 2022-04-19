@@ -124,7 +124,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         setRegViews(rootView)
         hideAdminMode()
         Log.e(TAG,"onCreateViewFragment")
-        getpreviousList(strUserId,strUserName)
+        getpreviousList(strUserId,strUserName,strBranchTypecode)
         return rootView
     }
 
@@ -158,7 +158,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
     }
 
 
-    private fun getpreviousList(strUserId: String?, strUserName: String?) {
+    private fun getpreviousList(strUserId: String?, strUserName: String?, strBranchCode: String?) {
         rvOverduelist!!.adapter=null
         Log.e(TAG," getpreviousList Start ")
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
@@ -199,6 +199,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                       //  val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", this.strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("BranchCode", strBranchCode)
 
                         Log.e(TAG,"requestObject1 201   "+requestObject1)
                     } catch (e: Exception) {
@@ -713,7 +714,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
             }
             else{
                 alertDialog.dismiss()
-                getpreviousList(strUserId,strUserName)
+                getpreviousList(strUserId,strUserName,strBranchTypecode)
             }
 
 

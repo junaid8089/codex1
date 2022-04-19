@@ -124,7 +124,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 
         setRegViews(rootView)
         hideAdminMode()
-        getcurrentList(strUserId, strUserName)
+        getcurrentList(strUserId, strUserName, strBranchTypecode)
 
       //  val viewPager = rootView.findViewById(R.id.viewPager) as ViewPager
        // setupViewPager(viewPager)
@@ -160,7 +160,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 
     }
 
-    private fun getcurrentList(strUserIds: String?, strUserName: String?) {
+    private fun getcurrentList(strUserIds: String?, strUserName: String?, strBranchCode: String?) {
 
         rvOverduelist!!.adapter=null
        // Toast.makeText(context,"HELO c",Toast.LENGTH_LONG).show()
@@ -203,7 +203,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
-
+                        requestObject1.put("BranchCode", strBranchCode)
                         Log.e(TAG,"requestObject1 current  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -699,7 +699,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
             }
             else{
                 alertDialog.dismiss()
-                getcurrentList(strUserId,strUserName)
+                getcurrentList(strUserId,strUserName,strBranchTypecode)
             }
 
 

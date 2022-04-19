@@ -125,7 +125,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
         hideAdminMode()
-        getNextTodueList(strUserId,strUserName)
+        getNextTodueList(strUserId,strUserName,strBranchTypecode)
 
         return rootView
     }
@@ -157,7 +157,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
     }
 
-    private fun getNextTodueList(strUserIds: String?, strUserName: String?) {
+    private fun getNextTodueList(strUserIds: String?, strUserName: String?, strBranchCode: String?) {
 
         rvOverduelist!!.adapter=null
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
@@ -199,6 +199,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
+                        requestObject1.put("BranchCode", strBranchCode)
                         Log.e(TAG,"requestObject1 next  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -694,7 +695,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
             }
             else{
                 alertDialog.dismiss()
-                getNextTodueList(strUserId,strUserName)
+                getNextTodueList(strUserId,strUserName,strBranchTypecode)
             }
 
 

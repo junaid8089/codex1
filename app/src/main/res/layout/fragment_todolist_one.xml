@@ -27,7 +27,7 @@
                             android:layout_gravity="right"
                             android:gravity="center"
                             android:text="Select User"
-                            android:visibility="gone"
+                            android:visibility="visible"
                             android:textColor="@color/colorWhite"
                             android:paddingLeft="10dp"
                             android:paddingRight="10dp"
