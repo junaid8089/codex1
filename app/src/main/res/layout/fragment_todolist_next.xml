@@ -76,6 +76,7 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:textStyle="bold"
+            android:visibility="gone"
             android:textSize="15dp"
             android:layout_width="wrap_content"
             android:layout_marginLeft="10dp"
