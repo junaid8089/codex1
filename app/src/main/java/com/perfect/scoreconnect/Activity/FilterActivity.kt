@@ -2161,7 +2161,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             edt_txt_assignedto.setText(array_sort4[position].UserName)
                                             strUserName = array_sort4[position].UserName
                                             strUserId = array_sort4[position].User_ID
-                                        //    strBranchTypecode = array_sort4[position].BranchCode
+                                            strBranchTypecode = array_sort4[position].BranchCode
 
                                             Log.e(TAG, "strUserIdstrUserName   " + strUserName + "  " + strUserId);
                                             Log.e(TAG, "strUserIdstrUserName   13564    " + strBranchTypecode + "  " + strUserId);
