@@ -1353,7 +1353,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val strUserIds =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
             strUserId = strUserIds.getString("strUserId", null)
 
-            Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
+            Log.e(TAG, "Branch  13561 " + strBranchTypecode + "  User   " + strUserId)
             getModuleList()
             rb_staff!!.visibility=View.GONE
             rb_branch!!.visibility=View.GONE
@@ -1377,7 +1377,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
      //   edt_txt_assignedto.setText("" + strdata)
 
-        Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
+        Log.e(TAG, "Branch  13562  " + strBranchTypecode + "  User   " + strUserId)
         getModuleList()
 
     }
@@ -1949,7 +1949,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         edt_txt_assignedto.setText("")
                                         strUserId = ""
                                         strUserName = ""
-                                        Log.e(TAG, "strBranchTypecode  1695   " + strBranchTypecode)
+                                        Log.e(TAG, "strBranchTypecode  13563   " + strBranchTypecode)
 
                                     })
                                 }
@@ -2161,9 +2161,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             edt_txt_assignedto.setText(array_sort4[position].UserName)
                                             strUserName = array_sort4[position].UserName
                                             strUserId = array_sort4[position].User_ID
-                                            strBranchTypecode = array_sort4[position].BranchCode
+                                        //    strBranchTypecode = array_sort4[position].BranchCode
 
                                             Log.e(TAG, "strUserIdstrUserName   " + strUserName + "  " + strUserId);
+                                            Log.e(TAG, "strUserIdstrUserName   13564    " + strBranchTypecode + "  " + strUserId);
 
 
                                             val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18, 0)
