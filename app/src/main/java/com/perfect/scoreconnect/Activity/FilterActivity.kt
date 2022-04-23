@@ -2161,10 +2161,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             edt_txt_assignedto.setText(array_sort4[position].UserName)
                                             strUserName = array_sort4[position].UserName
                                             strUserId = array_sort4[position].User_ID
-                                            strBranchTypecode = array_sort4[position].BranchCode
-
+                                            if (AdminFilterType.equals("2")){
+                                                strBranchTypecode = array_sort4[position].BranchCode
+                                            }
                                             Log.e(TAG, "strUserIdstrUserName   " + strUserName + "  " + strUserId);
-                                            Log.e(TAG, "strUserIdstrUserName   13564    " + strBranchTypecode + "  " + strUserId);
+                                            Log.e(TAG, "strUserIdstrUserName   135642    " + strBranchTypecode + "  " + AdminFilterType);
 
 
                                             val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18, 0)
