@@ -30,7 +30,7 @@ import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.UserList
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board.*
@@ -84,6 +84,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     var strPendingInstname : String = ""
     var PendingInstcriteria : String = ""
     var strCustname : String = ""
+    var strBranchTypecode : String = ""
     lateinit var dbHelper : DBHandler
     var lstChk = ArrayList<String>()
     var sharedPreferences: SharedPreferences? =null
@@ -195,6 +196,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
 
             Log.i("DUE", strduedate);
+        }
+        if (getIntent().hasExtra("strBranchTypecode")) {
+            strBranchTypecode = intent.getStringExtra("strBranchTypecode")
         }
 
        // strduedate="5-4-2018"
@@ -1067,6 +1071,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
+                        requestObject1.put("BranchCode", strBranchTypecode)
                          if(strduedate.equals(""))
                         {
                             requestObject1.put("DueDate", "")
@@ -1138,7 +1143,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                     rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = LoanDuelistAdapter(applicationContext, jarray)
+                                    val adapter = LoanDuelistAdapter(applicationContext, jarray, strUserName!!)
                                     rvOverduelist!!.adapter = adapter
 
 

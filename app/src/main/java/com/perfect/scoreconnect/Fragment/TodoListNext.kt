@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.support.design.widget.Snackbar
+import android.support.design.widget.TextInputLayout
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
 import android.support.v7.widget.GridLayoutManager
@@ -27,13 +28,14 @@ import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.LoginActivity
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
 import com.perfect.scoreconnect.Adapter.ToDueListNextAdapter
+import com.perfect.scoreconnect.Adapter.UserAdapter
 import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
-import com.perfect.scoreconnect.Model.UserModel
+import com.perfect.scoreconnect.Model.UserlistModel
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -63,6 +65,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
 
+    private var AdminFilterType:String?="1"
     private var strAdminMode:String?=""
     protected var tvAdminMode: TextView? = null
     protected var tvReminder: TextView? = null
@@ -97,9 +100,9 @@ class TodoListNext: Fragment(), View.OnClickListener {
     private var searchNamesArrayList = ArrayList<AreaModel>()
 
     private var list_view4: ListView?=null
-    private var array_sort4 = java.util.ArrayList<UserModel>()
-    private var searchNamesArrayList4 = java.util.ArrayList<UserModel>()
-    private var sadapter4: UserListAdapter? = null
+    private var array_sort4 = java.util.ArrayList<UserlistModel>()
+    private var searchNamesArrayList4 = java.util.ArrayList<UserlistModel>()
+    private var sadapter4: UserAdapter? = null
 
     private var etxtsearch:EditText? =null
     private var llsearchs:LinearLayout? =null
@@ -125,7 +128,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
         hideAdminMode()
-        getNextTodueList(strUserId)
+        getNextTodueList(strUserId,strUserName,strBranchTypecode)
 
         return rootView
     }
@@ -157,7 +160,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
     }
 
-    private fun getNextTodueList(strUserIds: String?) {
+    private fun getNextTodueList(strUserIds: String?, strUserName: String?, strBranchCode: String?) {
 
         rvOverduelist!!.adapter=null
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
@@ -199,6 +202,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
+                        requestObject1.put("BranchCode", strBranchCode)
                         Log.e(TAG,"requestObject1 next  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -228,7 +232,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     val lLayout = GridLayoutManager(activity, 1)
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray) }
+                                    val adapter = activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                     rvOverduelist!!.adapter = adapter
                                 }else{
                                     val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
@@ -497,12 +501,12 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
             R.id.edt_txt_assignedto->{
                 Config.Utils.hideSoftKeyBoard(context!!,v)
-                if (strBranchTypecode!!.isEmpty()){
+                /*if (strBranchTypecode!!.isEmpty()){
                     Toast.makeText(context,"Select Branch ", Toast.LENGTH_LONG).show()
                 }else{
                     getUser()
-                }
-
+                }*/
+                getUser()
             }
         }
     }
@@ -668,6 +672,10 @@ class TodoListNext: Fragment(), View.OnClickListener {
         ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
         ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
 
+        val rb_staff = layout.findViewById<RadioButton>(R.id.rb_staff)
+        val rb_branch = layout.findViewById<RadioButton>(R.id.rb_branch)
+        val llbranch = layout.findViewById<TextInputLayout>(R.id.llbranch)
+
         edt_txt_branch!!.setOnClickListener(this)
         edt_txt_branch!!.keyListener=null
         edt_txt_assignedto!!.setOnClickListener(this)
@@ -675,32 +683,85 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
         val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
         val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
-        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
-        edt_txt_name!!.setText(""+strdata)
+//        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
+//        edt_txt_name!!.setText(""+strdata)
+        headerData()
 
         builder.setView(layout)
         val alertDialog = builder.create()
+        if(Designation.getString("Designation", null).equals("Administrator")){
+            rb_staff.visibility= View.VISIBLE
+            rb_branch.visibility= View.VISIBLE
+        }else{
+            rb_staff.visibility= View.GONE
+            rb_branch.visibility= View.GONE
+        }
 
+        rb_staff!!.setOnClickListener(View.OnClickListener {
+            AdminFilterType = "2"
+            llbranch.visibility= View.GONE
+            edt_txt_assignedto!!.setText("")
+            strUserId=""
+            strUserName=""
+
+        })
+        rb_branch!!.setOnClickListener(View.OnClickListener {
+            AdminFilterType = "1"
+            llbranch.visibility= View.VISIBLE
+            edt_txt_assignedto!!.setText("")
+            strUserId=""
+            strUserName=""
+            headerData()
+        })
         ll_cancel!!.setOnClickListener(View.OnClickListener {
             alertDialog.dismiss()
         })
         ll_ok!!.setOnClickListener(View.OnClickListener {
 
-            if (strBranchTypecode!!.isEmpty()){
-                Toast.makeText(context,"Select Branch",Toast.LENGTH_LONG).show()
+            if(AdminFilterType.equals("1")) {
+                if (strBranchTypecode!!.isEmpty()) {
+                    Toast.makeText(context, "Select Branch", Toast.LENGTH_LONG).show()
+                } else if (strUserId!!.isEmpty()) {
+                    Toast.makeText(context, "Select User", Toast.LENGTH_LONG).show()
+                } else {
+                    alertDialog.dismiss()
+                    getNextTodueList(strUserId, strUserName, strBranchTypecode)
+                }
             }
-            else if (strUserId!!.isEmpty()){
-                Toast.makeText(context,"Select USer",Toast.LENGTH_LONG).show()
-            }
-            else{
-                alertDialog.dismiss()
-                getNextTodueList(strUserId)
+            else if(AdminFilterType.equals("2")) {
+                if (strUserId!!.isEmpty()) {
+                    Toast.makeText(context, "Select User", Toast.LENGTH_LONG).show()
+                } else {
+                    alertDialog.dismiss()
+                    getNextTodueList(strUserId, strUserName, strBranchTypecode)
+                }
             }
 
 
         })
 
         alertDialog.show()
+    }
+
+    private fun headerData() {
+        val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
+        val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
+        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
+        edt_txt_name!!.setText("" + strdata)
+
+        val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
+        edt_txt_branch!!.setText("" + CustBranchSP.getString("Branch", null))
+
+        val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+        strBranchTypecode = CustBranchCode.getString("BranchCode", null)
+
+        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+        strUserId = strUserIds.getString("strUserId", null)
+        //   edt_txt_assignedto.setText("" + strdata)
+
+        Log.e(TAG, "Branch  13562  " + strBranchTypecode + "  User   " + strUserId)
+
+
     }
 
     private fun getBranchType() {
@@ -977,7 +1038,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
                         requestObject1.put("Reqmode", "10")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
-                        requestObject1.put("BranchCode", strBranchTypecode) // Add
+                        requestObject1.put("BranchCode", strBranchTypecode)
+                        requestObject1.put("AdminFilterType", AdminFilterType)// Add
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
                         Log.e(TAG,"BRANCH_CODE  "+BranchCodesp.getString("BranchCode", null))
@@ -1009,25 +1071,29 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     else {
                                         val jarray = jobj.getJSONArray("UserDetailsList")
                                         //  array_sort = java.util.ArrayList<AreaModel>()
-                                        array_sort4 = ArrayList<UserModel>()
-                                        searchNamesArrayList4 = ArrayList<UserModel>()
+                                        array_sort4 = ArrayList<UserlistModel>()
+                                        searchNamesArrayList4 = ArrayList<UserlistModel>()
                                         for (k in 0 until jarray.length()) {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList4.add(
-                                                UserModel(
+                                                    UserlistModel(
                                                     jsonObject.getString("User_ID"),
+                                                        jsonObject.getString("BranchCode"),
+                                                        jsonObject.getString("Branch"),
                                                     jsonObject.getString("UserName")
                                                 )
                                             )
                                             array_sort4.add(
-                                                UserModel(
+                                                    UserlistModel(
                                                     jsonObject.getString("User_ID"),
+                                                        jsonObject.getString("BranchCode"),
+                                                        jsonObject.getString("Branch"),
                                                     jsonObject.getString("UserName")
                                                 )
                                             )
                                         }
-                                        sadapter4 = UserListAdapter(context!!, array_sort4)
+                                        sadapter4 = UserAdapter(context!!, array_sort4)
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -1036,6 +1102,9 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                             edt_txt_assignedto!!.setText(array_sort4[position].UserName)
                                             strUserName=array_sort4[position].UserName
                                             strUserId=array_sort4[position].User_ID
+                                            if (AdminFilterType.equals("2")){
+                                                strBranchTypecode=array_sort4[position].BranchCode
+                                            }
 //
 //                                            val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
 //                                            val AssigneduserEditer = AssigneduserSP.edit()
@@ -1078,7 +1147,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                     }
                                                 }
                                             }
-                                            sadapter4 = UserListAdapter(context!!, array_sort4)
+                                            sadapter4 = UserAdapter(context!!, array_sort4)
                                             list_view4!!.adapter = sadapter4
                                         }
                                     })

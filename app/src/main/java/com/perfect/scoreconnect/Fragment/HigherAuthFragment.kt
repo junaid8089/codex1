@@ -20,7 +20,7 @@ import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Helper.UserList
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.fragment_higher_auth.*
@@ -320,33 +320,33 @@ class HigherAuthFragment : Fragment() {
 
                                         rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, LinearLayout.VERTICAL, false)
                                         Useradapter  = UserListViewAdapter(context!!,jArray,
-                                            UserList { ListData ->
+                                                UserList { ListData ->
 
-                                                val userListData = context!!.getSharedPreferences(Config.SHARED_PREF22, 0)
-                                                if(ListData.size==0){
-                                                    userListData.edit().clear().apply()
-                                                }else {
-                                                    var mStringArray =
-                                                        arrayOfNulls<String>(ListData!!.size)
-                                                    mStringArray = ListData.toArray(mStringArray)
+                                                    val userListData = context!!.getSharedPreferences(Config.SHARED_PREF22, 0)
+                                                    if (ListData.size == 0) {
+                                                        userListData.edit().clear().apply()
+                                                    } else {
+                                                        var mStringArray =
+                                                                arrayOfNulls<String>(ListData!!.size)
+                                                        mStringArray = ListData.toArray(mStringArray)
 
-                                                    jsArray = JSONArray();
-                                                    for (i in 0 until mStringArray.size) {
+                                                        jsArray = JSONArray();
+                                                        for (i in 0 until mStringArray.size) {
 
-                                                        val jsonData = JSONObject()
-                                                        jsonData.put("User_ID", mStringArray[i])
-                                                        jsArray.put(jsonData)
+                                                            val jsonData = JSONObject()
+                                                            jsonData.put("User_ID", mStringArray[i])
+                                                            jsArray.put(jsonData)
+                                                        }
+
+                                                        userListData.edit()
+                                                                .putString("jsData", jsArray.toString())
+                                                                .apply()
+                                                        val jsData = userListData.getString("jsData", null)
+
+                                                        Log.e("ListData", "ListData   348    " + jsData);
                                                     }
 
-                                                    userListData.edit()
-                                                        .putString("jsData", jsArray.toString())
-                                                        .apply()
-                                                    val jsData = userListData.getString("jsData",null)
-
-                                                    Log.e("ListData","ListData   348    "+jsData);
-                                                }
-
-                                            })
+                                                })
                                         rv_recycler_view.adapter = Useradapter
 
                                     }

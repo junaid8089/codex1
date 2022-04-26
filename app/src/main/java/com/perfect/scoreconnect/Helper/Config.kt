@@ -18,7 +18,7 @@ object Config {
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
 
 
-   /* val CERT_NAME = "perfectdemo.pem"  //QA
+    /*val CERT_NAME = "perfectdemo.pem"  //QA
     val BASE_URL = "https://202.164.150.65:14262/ScoreconnectQA/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreconnectQA/"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreconnectQA/"*/
@@ -30,14 +30,12 @@ object Config {
 
 //DEMO
 
-
 /*
 val CERT_NAME = "scoreconnectserver.pem"  //DEMO
 
     val BASE_URL = "https://40.81.77.56:14024/ScoreConnect/api/"
     val STATEMENT_URL = "https://40.81.77.56:14024/ScoreConnect/"
     val IMAGE_URL = "https://40.81.77.56:14024/ScoreConnect/"
-
 */
 
 

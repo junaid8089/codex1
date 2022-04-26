@@ -169,6 +169,13 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"/>
                     <TextView
+                            android:id="@+id/tvAssignee"
+                            android:text=" "
+                            android:textSize="13dp"
+                            android:layout_weight="1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"/>
+                    <TextView
                             android:id="@+id/tvLastvisit"
                             android:text=" "
                             android:textSize="13dp"

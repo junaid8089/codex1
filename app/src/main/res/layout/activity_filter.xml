@@ -122,9 +122,33 @@
                                 android:textColor="@color/black"
                                 android:textColorHint="@color/colorPrimaryDark" />
                         </android.support.design.widget.TextInputLayout>
+                        <RadioGroup
+                            android:id="@+id/rvfiltertype"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="13dp"
+                            android:paddingLeft="13dp"
+                            android:paddingRight="13dp"
+                            android:paddingBottom="3dp">
+                            <RadioButton
+                                android:id="@+id/rb_branch"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:checked="true"
+                                android:text="Branch Wise"/>
+                            <RadioButton
+                                android:id="@+id/rb_staff"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:text="Staff Wise"/>
 
+                        </RadioGroup>
                         <android.support.design.widget.TextInputLayout
                             style="@style/TextInputLayoutStyle"
+                            android:id="@+id/llbranch"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="10dp"

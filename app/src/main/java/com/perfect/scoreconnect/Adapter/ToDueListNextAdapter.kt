@@ -34,7 +34,7 @@ import java.text.*
 import java.util.*
 
 
-class ToDueListNextAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+class ToDueListNextAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var strUsername: String) :
 
 
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -76,6 +76,11 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
 
+                if(strUsername.equals("ALL")) {
+                    holder.tvAssignee.text ="Assign To: "+jsonObject!!.getString("AgentName")
+                }else {
+                    holder.tvAssignee.visibility=View.GONE
+                }
                 if(jsonObject!!.getString("LastCallDays").equals("0")) {
                     holder.tvLastcall.visibility=View.GONE
                 }else if(jsonObject!!.getString("LastCallDays").equals("-5")) {
@@ -433,9 +438,11 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         internal var checkbox: CheckBox
         internal var tvDate: TextView
         internal var txtv_Amt: TextView
+        internal var tvAssignee: TextView
 
 
         init {
+            tvAssignee = v.findViewById<View>(R.id.tvAssignee) as TextView
             tvDate = v.findViewById<View>(R.id.tvDate) as TextView
             txtv_Amt = v.findViewById<View>(R.id.txtv_Amt) as TextView
 

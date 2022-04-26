@@ -70,6 +70,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
     private var progressDialog      : ProgressDialog?           = null
     private var strModule           : String?                   = ""
     private var strSubModule        : String?                   = ""
+    private var memberno        : String?                   = ""
     private val MY_PERMISSIONS_REQUEST_LOCATION = 1
     private var strBranchTypecode:String?=""
     private var strBranchtype:String?=""
@@ -448,6 +449,17 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
+                        if(edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
+                            memberno =""
+                        }
+                        else if(!edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
+                            memberno =""+edt_txt_memberno.text
+                        }
+                        else if(edt_txt_memberno.text.toString().isEmpty()&&!edt_txt_memberno_pop.text.toString().isEmpty()){
+                            memberno =""
+                        }else{
+                        memberno =edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text
+                        }
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
@@ -457,7 +469,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("LoanNumber", edt_txt_acc_num.text)
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
-                        requestObject1.put("MemberNumber", edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text)
+                        requestObject1.put("MemberNumber", memberno)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
                         Log.e(TAG,"requestObject1  356  "+requestObject1)

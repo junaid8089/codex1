@@ -19,7 +19,7 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
-import android.view.View.OnTouchListener
+import android.view.View.*
 import android.view.WindowManager
 import android.widget.*
 import com.google.gson.GsonBuilder
@@ -33,6 +33,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_add_remark.*
 import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_branch
+import kotlinx.android.synthetic.main.activity_filter.llbranch
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
 import kotlinx.android.synthetic.main.activity_filter.imHome
 import kotlinx.android.synthetic.main.activity_filter.imback
@@ -122,15 +123,13 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private var strUserId:String?=""
 
     private var list_view4: ListView?=null
-    private var array_sort4 = java.util.ArrayList<UserModel>()
-    private var searchNamesArrayList4 = java.util.ArrayList<UserModel>()
-    private var sadapter4: UserListAdapter? = null
+    private var array_sort4 = java.util.ArrayList<UserlistModel>()
+    private var searchNamesArrayList4 = java.util.ArrayList<UserlistModel>()
+    private var sadapter4: UserAdapter? = null
     private var strAdminMode:String?=""
 
     private var strMemberNo:String?=""
-
-
-
+    private var AdminFilterType:String?="1"
 
 
 
@@ -145,18 +144,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_filter)
-        //  setValues()
+
+
         try {
             setRegViews()
-//            Log.e(TAG,"hideAdminMode 115")
-//            Toast.makeText(applicationContext,"Start ",Toast.LENGTH_LONG).show()
             hideAdminMode()
             etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
-              //  dateSelector()
                 false
             })
-//            headerData()
-//            getModuleList()
 
             Log.e("HHHHHH", "BASE_URL   " + Config.BASE_URL)
             val PendingInstalment = arrayListOf<String>()
@@ -227,6 +222,23 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             })
 
 
+            val rb_staff = findViewById<RadioButton>(R.id.rb_staff)
+            rb_staff.setOnClickListener{
+                AdminFilterType = "2"
+                llbranch.visibility= View.GONE
+                edt_txt_assignedto.setText("")
+                strUserId = ""
+                strUserName = ""
+            }
+            val rb_branch = findViewById<RadioButton>(R.id.rb_branch)
+            rb_branch.setOnClickListener{
+                AdminFilterType = "1"
+                llbranch.visibility= View.VISIBLE
+                edt_txt_assignedto.setText("")
+                strUserId = ""
+                strUserName = ""
+                hideAdminMode()
+            }
 
         }catch (e: Exception) {
             e.printStackTrace()
@@ -1318,6 +1330,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 !Userpref.getString("UserType", null)!!.isEmpty() &&
                 Userpref.getString("UserType", null) == "1" ) {
             admin_info_detail.visibility=View.VISIBLE
+            rb_staff!!.visibility=View.VISIBLE
+            rb_branch!!.visibility=View.VISIBLE
             strAdminMode ="ADMIN"
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
@@ -1329,6 +1343,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strAdminMode ="MANAGER"
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
+
+            rb_staff!!.visibility=View.GONE
+            rb_branch!!.visibility=View.GONE
         }
         else {
             val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
@@ -1337,8 +1354,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val strUserIds =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
             strUserId = strUserIds.getString("strUserId", null)
 
-            Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
+            Log.e(TAG, "Branch  13561 " + strBranchTypecode + "  User   " + strUserId)
             getModuleList()
+            rb_staff!!.visibility=View.GONE
+            rb_branch!!.visibility=View.GONE
         }
 
     }
@@ -1359,7 +1378,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
      //   edt_txt_assignedto.setText("" + strdata)
 
-        Log.e(TAG, "Branch  " + strBranchTypecode + "  User   " + strUserId)
+        Log.e(TAG, "Branch  13562  " + strBranchTypecode + "  User   " + strUserId)
         getModuleList()
 
     }
@@ -1410,6 +1429,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             intent.putExtra("MemberNumber", strMemberNo)
                             intent.putExtra("CustomerName", etxt_custname.text.toString())
                             intent.putExtra("DueDate", etxt_duedate!!.text.toString())
+                            intent.putExtra("strBranchTypecode", strBranchTypecode)
                            // intent.putExtra("DueDate", "09-03-2022")
                             startActivity(intent)
                             // resetAll()
@@ -1440,6 +1460,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                        // intent.putExtra("MemberNumber", strMemberNo)
                         intent.putExtra("CustomerName", etxt_custname.text.toString())
                         intent.putExtra("DueDate", etxt_duedate!!.text.toString())
+                        intent.putExtra("strBranchTypecode", strBranchTypecode)
                       //  intent.putExtra("DueDate", "09-03-2022")
                         startActivity(intent)
                         // resetAll()
@@ -1929,7 +1950,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         edt_txt_assignedto.setText("")
                                         strUserId = ""
                                         strUserName = ""
-                                        Log.e(TAG, "strBranchTypecode  1695   " + strBranchTypecode)
+                                        Log.e(TAG, "strBranchTypecode  13563   " + strBranchTypecode)
 
                                     })
                                 }
@@ -2077,7 +2098,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Reqmode", "10")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
-                        requestObject1.put("BranchCode", strBranchTypecode) // Add
+                        requestObject1.put("BranchCode", strBranchTypecode)
+                        requestObject1.put("AdminFilterType", AdminFilterType)
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
                         Log.e(TAG, "BRANCH_CODE  " + BranchCodesp.getString("BranchCode", null))
@@ -2109,25 +2131,29 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     } else {
                                         val jarray = jobj.getJSONArray("UserDetailsList")
                                         //  array_sort = java.util.ArrayList<AreaModel>()
-                                        array_sort4 = ArrayList<UserModel>()
-                                        searchNamesArrayList4 = ArrayList<UserModel>()
+                                        array_sort4 = ArrayList<UserlistModel>()
+                                        searchNamesArrayList4 = ArrayList<UserlistModel>()
                                         for (k in 0 until jarray.length()) {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList4.add(
-                                                    UserModel(
+                                                    UserlistModel(
                                                             jsonObject.getString("User_ID"),
+                                                            jsonObject.getString("BranchCode"),
+                                                            jsonObject.getString("Branch"),
                                                             jsonObject.getString("UserName")
                                                     )
                                             )
                                             array_sort4.add(
-                                                    UserModel(
+                                                    UserlistModel(
                                                             jsonObject.getString("User_ID"),
+                                                            jsonObject.getString("BranchCode"),
+                                                            jsonObject.getString("Branch"),
                                                             jsonObject.getString("UserName")
                                                     )
                                             )
                                         }
-                                        sadapter4 = UserListAdapter(this@FilterActivity, array_sort4)
+                                        sadapter4 = UserAdapter(this@FilterActivity, array_sort4)
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -2136,8 +2162,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             edt_txt_assignedto.setText(array_sort4[position].UserName)
                                             strUserName = array_sort4[position].UserName
                                             strUserId = array_sort4[position].User_ID
-
+                                            if (AdminFilterType.equals("2")){
+                                                strBranchTypecode = array_sort4[position].BranchCode
+                                            }
                                             Log.e(TAG, "strUserIdstrUserName   " + strUserName + "  " + strUserId);
+                                            Log.e(TAG, "strUserIdstrUserName   135642    " + strBranchTypecode + "  " + AdminFilterType);
 
 
                                             val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18, 0)
@@ -2182,7 +2211,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                                     }
                                                 }
                                             }
-                                            sadapter4 = UserListAdapter(this@FilterActivity, array_sort4)
+                                            sadapter4 = UserAdapter(this@FilterActivity, array_sort4)
                                             list_view4!!.adapter = sadapter4
                                         }
                                     })
@@ -2257,29 +2286,23 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     }
 
     private fun setValues() {
-
         val CustomerName = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         CustomerName.getString("CustomerName", null)
-
         val TypeCode = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
         val TypeName = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
         val ID_Area = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
         val AreaName = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
         val SubModule = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
-
-
         strAccounttype= TypeName.getString("TypeName", null)
         strTypecode=TypeCode.getString("TypeCode", null)
         if(!strAccounttype.equals("null")) {
             edt_txt_accType.setText(strAccounttype)
         }
-
         strAreaName= AreaName.getString("AreaName", null)
         strArea=ID_Area.getString("ID_Area", null)
         if(!strAreaName.equals("null")) {
             edt_txt_area.setText(strAreaName)
         }
-
         strSubModule= SubModule.getString("SubModule", null)
         if(!strSubModule.equals("null")) {
             if (strSubModule.equals("TLML")) {
@@ -2295,12 +2318,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_module.setText(strModule)
             }
         }
-
     }
 
-
     private fun resetAll() {
-
         edt_txt_callstatus.text=null
         edt_txt_sitevisit.text=null
         edt_txt_risktype.text=null
