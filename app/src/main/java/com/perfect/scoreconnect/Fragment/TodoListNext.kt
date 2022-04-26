@@ -1079,6 +1079,9 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                             edt_txt_assignedto!!.setText(array_sort4[position].UserName)
                                             strUserName=array_sort4[position].UserName
                                             strUserId=array_sort4[position].User_ID
+                                            if (AdminFilterType.equals("2")){
+                                                strBranchTypecode=array_sort4[position].BranchCode
+                                            }
 //
 //                                            val AssigneduserSP = context!!.getSharedPreferences(Config.SHARED_PREF18,0)
 //                                            val AssigneduserEditer = AssigneduserSP.edit()
