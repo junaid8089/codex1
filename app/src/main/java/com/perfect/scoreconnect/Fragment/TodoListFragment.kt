@@ -703,8 +703,10 @@ class TodoListFragment : Fragment(), View.OnClickListener {
 
         val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
         val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
-        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
-        edt_txt_name!!.setText(""+strdata)
+//        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
+//        edt_txt_name!!.setText(""+strdata)
+
+        headerData()
 
         builder.setView(layout)
         val alertDialog = builder.create()
@@ -731,6 +733,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
             edt_txt_assignedto!!.setText("")
             strUserId=""
             strUserName=""
+            headerData()
         })
         ll_cancel!!.setOnClickListener(View.OnClickListener {
             alertDialog.dismiss()
@@ -764,6 +767,27 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         })
 
         alertDialog.show()
+    }
+
+    private fun headerData() {
+        val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
+        val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
+        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
+        edt_txt_name!!.setText("" + strdata)
+
+        val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
+        edt_txt_branch!!.setText("" + CustBranchSP.getString("Branch", null))
+
+        val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+        strBranchTypecode = CustBranchCode.getString("BranchCode", null)
+
+        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+        strUserId = strUserIds.getString("strUserId", null)
+        //   edt_txt_assignedto.setText("" + strdata)
+
+        Log.e(TAG, "Branch  13562  " + strBranchTypecode + "  User   " + strUserId)
+
+
     }
 
     private fun getBranchType() {

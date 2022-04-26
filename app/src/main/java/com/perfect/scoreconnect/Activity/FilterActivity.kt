@@ -237,6 +237,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 edt_txt_assignedto.setText("")
                 strUserId = ""
                 strUserName = ""
+                hideAdminMode()
             }
 
         }catch (e: Exception) {
