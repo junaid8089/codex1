@@ -1344,8 +1344,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
 
-            rb_staff!!.visibility=View.GONE
-            rb_branch!!.visibility=View.GONE
+            rb_staff!!.visibility=View.VISIBLE
+            rb_branch!!.visibility=View.VISIBLE
         }
         else {
             val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)

@@ -698,6 +698,9 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
         if(Designation.getString("Designation", null).equals("Administrator")){
             rb_staff.visibility= View.VISIBLE
             rb_branch.visibility= View.VISIBLE
+        }else if(Designation.getString("Designation", null).equals("Manager")){
+            rb_staff.visibility= View.VISIBLE
+            rb_branch.visibility= View.VISIBLE
         }else{
             rb_staff.visibility= View.GONE
             rb_branch.visibility= View.GONE
