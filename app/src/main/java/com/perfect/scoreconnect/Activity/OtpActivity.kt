@@ -375,6 +375,11 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                     BranchCodeEditer.putString("BranchCode", jobjt.getString("BranchCode"))
                                     BranchCodeEditer.commit()
 
+                                    val AccountSearchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF27,0)
+                                    val AccountSearchEditer = AccountSearchSP.edit()
+                                    AccountSearchEditer.putString("AccountSearch", jobjt.getString("AccountSearch"))
+                                    AccountSearchEditer.commit()
+
                                    intent = Intent(applicationContext, SetMpinActivity::class.java)
                                     startActivity(intent)
                                     finish()

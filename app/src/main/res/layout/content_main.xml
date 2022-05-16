@@ -437,15 +437,17 @@
 <!--                    android:background="@drawable/home_reminder"-->
 
                     <ImageView
+                        android:id="@+id/imaccountsearch"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:visibility="visible"
                         android:padding="10dp"
                         android:layout_gravity="center_horizontal"
-                        android:src="@drawable/acsearch" />
+                        android:src="@drawable/grid_reminder" />
 
                     <TextView
+                        android:id="@+id/tvaccountsearch"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:text="Account Search"

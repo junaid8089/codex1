@@ -49,6 +49,7 @@ object Config {
     const val SHARED_PREF23 = "callRecord"
     const val SHARED_PREF24 = "callInfo"
     const val SHARED_PREF26 = "sslcertificate"
+    const val SHARED_PREF27 = "AccountSearch"
 
     object Utils {
         fun hideSoftKeyBoard(context: Context, view: View) {

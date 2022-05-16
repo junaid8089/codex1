@@ -35,7 +35,6 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.*
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import com.squareup.picasso.Picasso
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_contact_us.*
 import kotlinx.android.synthetic.main.activity_main.*
@@ -63,7 +62,6 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
-import kotlin.collections.ArrayList
 
 class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, View.OnClickListener  {
 
@@ -106,6 +104,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvdemandncount: TextView? = null
     internal var tvsiteverificationcount: TextView? = null
     internal var tvreportcount: TextView? = null
+    internal var tvaccountsearch: TextView? = null
+    internal var imaccountsearch: ImageView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -140,6 +140,16 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // todo akn notification badge
         getNotifListcount()
         val navMenus: Menu = nav_view.getMenu()
+        val AccountSearchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF27, 0)
+        if(AccountSearchSP.getString("AccountSearch", null).equals("true")){
+            navMenus.findItem(R.id.nav_accountsearch).isVisible = true
+            imaccountsearch!!.setImageResource(R.drawable.acsearch)
+            tvaccountsearch!!.text="Account Search"
+        }else{
+            navMenus.findItem(R.id.nav_accountsearch).isVisible = false
+            imaccountsearch!!.setImageResource(R.drawable.grid_reminder)
+            tvaccountsearch!!.text="Reminder"
+        }
     }
 
     private fun getVersionDetails() {
@@ -632,6 +642,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         txtv_bnkname = findViewById(R.id.txtv_bnkname)
         imgv_bnkicon= findViewById(R.id.imgv_bnkicon)
+        tvaccountsearch= findViewById(R.id.tvaccountsearch)
+        imaccountsearch= findViewById(R.id.imaccountsearch)
 
         btn_menu.setOnClickListener(this)
         lltodolist.setOnClickListener(this)
@@ -695,9 +707,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             }
             R.id.llreminder -> {
-                val intent = Intent(this, AccountSearchActivity::class.java)
-                startActivity(intent)
-               // setReminder()
+                val AccountSearchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF27, 0)
+                if(AccountSearchSP.getString("AccountSearch", null).equals("true")){
+                    val intent = Intent(this, AccountSearchActivity::class.java)
+                    startActivity(intent)
+                }else{
+                    setReminder()
+                }
             }
         }
     }
