@@ -165,14 +165,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             Userpref.getString("UserType", null) == "1" ) {
 
             imsiteapproval!!.setImageResource(R.drawable.grid_approval)
-            tvsiteapproval!!.text="Site Visit Approval"
+            tvsiteapproval!!.text="Approval"
         }
         else if (Userpref.getString("UserType", null) != null &&
             !Userpref.getString("UserType", null)!!.isEmpty() &&
             Userpref.getString("UserType", null) == "2" ) {
 
             imsiteapproval!!.setImageResource(R.drawable.grid_approval)
-            tvsiteapproval!!.text="Site Visit Approval"
+            tvsiteapproval!!.text="Approvals"
         }
         else {
 
@@ -317,7 +317,6 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             objData4.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
 
                                         } else if (jsObject.getString("Point").equals("5")) {
-
                                             objData5.put("id", "5")
                                             objData5.put("PerformanceName", jsObject.getString("PerformanceName"))
                                             objData5.put("Image", jsObject.getString("Image"))

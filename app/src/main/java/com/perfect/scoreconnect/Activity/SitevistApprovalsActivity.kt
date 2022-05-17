@@ -6,6 +6,7 @@ import android.support.v7.app.AppCompatActivity
 import android.view.View
 import android.view.WindowManager
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_loan_listing.*
 
 class SitevisitApprovalsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -29,6 +30,8 @@ class SitevisitApprovalsActivity : AppCompatActivity(), View.OnClickListener {
     private fun setRegViews() {
 
 
+        imback.setOnClickListener(this)
+        imHome.setOnClickListener(this)
 
     }
 
