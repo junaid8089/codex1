@@ -37,6 +37,7 @@ import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_contact_us.*
+import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.content_main.*
 import okhttp3.OkHttpClient
@@ -150,6 +151,35 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             imaccountsearch!!.setImageResource(R.drawable.grid_reminder)
             tvaccountsearch!!.text="Reminder"
         }
+
+        validateAdminMode()
+    }
+
+
+    private fun validateAdminMode() {
+        Log.e(TAG, "Userpref   ")
+        val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+        Log.e(TAG, "Userpref   " + Userpref.getString("UserType", null))
+        if (Userpref.getString("UserType", null) != null &&
+            !Userpref.getString("UserType", null)!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "1" ) {
+
+            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
+            tvsiteapproval!!.text="Site Visit Approval"
+        }
+        else if (Userpref.getString("UserType", null) != null &&
+            !Userpref.getString("UserType", null)!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "2" ) {
+
+            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
+            tvsiteapproval!!.text="Site Visit Approval"
+        }
+        else {
+
+            imsiteapproval!!.setImageResource(R.drawable.grid_offline)
+            tvsiteapproval!!.text="Offline"
+        }
+
     }
 
     private fun getVersionDetails() {
@@ -698,12 +728,33 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
             }
             R.id.lloffline -> {
-                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
-                val fromEditer = fromSP.edit()
-                fromEditer.putString("From", "HOME")
-                fromEditer.commit()
-                val intent = Intent(this, OfflineModeActivity::class.java)
-                startActivity(intent)
+
+                Log.e(TAG, "Userpref   ")
+                val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
+                Log.e(TAG, "Userpref   " + Userpref.getString("UserType", null))
+                if (Userpref.getString("UserType", null) != null &&
+                    !Userpref.getString("UserType", null)!!.isEmpty() &&
+                    Userpref.getString("UserType", null) == "1" ) {
+
+                    val intent = Intent(this, SitevisitApprovalActivity::class.java)
+                    startActivity(intent)
+                }
+                else if (Userpref.getString("UserType", null) != null &&
+                    !Userpref.getString("UserType", null)!!.isEmpty() &&
+                    Userpref.getString("UserType", null) == "2" ) {
+
+                    val intent = Intent(this, SitevisitApprovalActivity::class.java)
+                    startActivity(intent)
+                }
+                else {
+
+                    val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
+                    val fromEditer = fromSP.edit()
+                    fromEditer.putString("From", "HOME")
+                    fromEditer.commit()
+                    val intent = Intent(this, OfflineModeActivity::class.java)
+                    startActivity(intent)
+                }
 
             }
             R.id.llreminder -> {
