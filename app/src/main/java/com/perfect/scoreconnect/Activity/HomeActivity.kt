@@ -736,14 +736,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     !Userpref.getString("UserType", null)!!.isEmpty() &&
                     Userpref.getString("UserType", null) == "1" ) {
 
-                    val intent = Intent(this, SitevisitApprovalActivity::class.java)
+                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
                     startActivity(intent)
                 }
                 else if (Userpref.getString("UserType", null) != null &&
                     !Userpref.getString("UserType", null)!!.isEmpty() &&
                     Userpref.getString("UserType", null) == "2" ) {
 
-                    val intent = Intent(this, SitevisitApprovalActivity::class.java)
+                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
                     startActivity(intent)
                 }
                 else {
