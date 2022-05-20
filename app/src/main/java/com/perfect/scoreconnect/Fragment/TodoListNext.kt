@@ -2,7 +2,10 @@ package com.perfect.scoreconnect.Fragment
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.*
+import android.app.AlertDialog
+import android.app.DatePickerDialog
+import android.app.ProgressDialog
+import android.app.TimePickerDialog
 import android.content.*
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -29,7 +32,6 @@ import com.perfect.scoreconnect.Activity.LoginActivity
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
 import com.perfect.scoreconnect.Adapter.ToDueListNextAdapter
 import com.perfect.scoreconnect.Adapter.UserAdapter
-import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -59,18 +61,16 @@ import java.util.*
 import javax.net.ssl.*
 
 class TodoListNext: Fragment(), View.OnClickListener {
-
+    val callbackId = 42
     val TAG : String ="TodoListNext";
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
-
     private var AdminFilterType:String?="1"
     private var strAdminMode:String?=""
     protected var tvAdminMode: TextView? = null
     protected var tvReminder: TextView? = null
     var sharedPreferences: SharedPreferences? =null
-
     internal var etdate: EditText? = null
     internal var ettime: EditText? = null
     private var mYear: Int =0
@@ -129,6 +129,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         setRegViews(rootView)
         hideAdminMode()
         getNextTodueList(strUserId,strUserName,strBranchTypecode)
+       // getCalendarId()
 
         return rootView
     }
@@ -613,17 +614,17 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
     fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
         if (ActivityCompat.checkSelfPermission(
-                context!!,
+                activity!!,
                 Manifest.permission.WRITE_CALENDAR
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
-                context as Activity,
+                activity!!,
                 arrayOf(Manifest.permission.WRITE_CALENDAR),
                 1
             )
         }
-        val cr = context!!.contentResolver
+        val cr = activity!!.contentResolver
         val beginTime = Calendar.getInstance()
         beginTime.set(2019, 11 - 1, 28, 9, 30)
         val endTime = Calendar.getInstance()
@@ -633,6 +634,12 @@ class TodoListNext: Fragment(), View.OnClickListener {
         values.put(CalendarContract.Events.DTEND, endTime.timeInMillis)
         values.put(CalendarContract.Events.TITLE, Title)
         values.put(CalendarContract.Events.DESCRIPTION, "[ $descriptn ]")
+
+     /*   val calendarId = getCalendarId()
+        Log.i("Calender", calendarId.toString())
+        if(calendarId != null) {
+            values.put(CalendarContract.Events.CALENDAR_ID, calendarId)
+        }*/
         values.put(CalendarContract.Events.CALENDAR_ID, 1)
         val tz = TimeZone.getDefault()
         values.put(CalendarContract.Events.EVENT_TIMEZONE, tz.id)
@@ -646,7 +653,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
 
-        val builder = AlertDialog.Builder(context)
+        val builder = AlertDialog.Builder(activity)
         builder.setMessage("Due date reminder set on calender successfully.")
             .setCancelable(false)
             .setPositiveButton(
@@ -1213,5 +1220,58 @@ class TodoListNext: Fragment(), View.OnClickListener {
         }
 
     }
+    private fun getCalendarId(): Long? {
 
+        if (ActivityCompat.checkSelfPermission(
+                activity!!,
+                Manifest.permission.READ_CALENDAR
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                activity!!,
+                arrayOf(Manifest.permission.READ_CALENDAR),
+                1
+            )
+        }
+
+        val projection = arrayOf(CalendarContract.Calendars._ID, CalendarContract.Calendars.CALENDAR_DISPLAY_NAME)
+
+        var calCursor = activity!!.contentResolver.query(
+            CalendarContract.Calendars.CONTENT_URI,
+            projection,
+            CalendarContract.Calendars.VISIBLE + " = 1 AND " + CalendarContract.Calendars.IS_PRIMARY + "=1",
+            null,
+            CalendarContract.Calendars._ID + " ASC"
+        )
+        if (calCursor != null && calCursor.count <= 0) {
+            calCursor = activity!!.contentResolver.query(
+                CalendarContract.Calendars.CONTENT_URI,
+                projection,
+                CalendarContract.Calendars.VISIBLE + " = 1",
+                null,
+                CalendarContract.Calendars._ID + " ASC"
+            )
+        }
+        if (calCursor != null) {
+            if (calCursor.moveToFirst()) {
+                val calName: String
+                val calID: String
+                val nameCol = calCursor.getColumnIndex(projection[1])
+                val idCol = calCursor.getColumnIndex(projection[0])
+
+                calName = calCursor.getString(nameCol)
+                calID = calCursor.getString(idCol)
+
+                //    Log.d("Calendar name = $calName Calendar ID = $calID")
+
+                calCursor.close()
+                return calID.toLong()
+            }
+        }
+        return null
+
+
+
+
+    }
 }
