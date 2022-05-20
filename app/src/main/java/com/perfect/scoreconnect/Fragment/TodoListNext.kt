@@ -15,6 +15,7 @@ import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputLayout
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.text.Editable
@@ -122,6 +123,10 @@ class TodoListNext: Fragment(), View.OnClickListener {
         val rootView = inflater.inflate(R.layout.fragment_todolist_next, container, false)
 
         rvOverduelist = rootView.findViewById(R.id.rvOverduelist)
+
+
+
+
         sharedPreferences = context!!.getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
 
         val strUserIds = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
@@ -129,7 +134,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         setRegViews(rootView)
         hideAdminMode()
         getNextTodueList(strUserId,strUserName,strBranchTypecode)
-       // getCalendarId()
+        getCalendarId()
 
         return rootView
     }
@@ -516,6 +521,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
         try
         {
+
             val builder = android.app.AlertDialog.Builder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_popup, null)
@@ -613,17 +619,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
     }
 
     fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
-        if (ActivityCompat.checkSelfPermission(
-                activity!!,
-                Manifest.permission.WRITE_CALENDAR
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            ActivityCompat.requestPermissions(
-                activity!!,
-                arrayOf(Manifest.permission.WRITE_CALENDAR),
-                1
-            )
-        }
+
+
         val cr = activity!!.contentResolver
         val beginTime = Calendar.getInstance()
         beginTime.set(2019, 11 - 1, 28, 9, 30)
@@ -635,12 +632,12 @@ class TodoListNext: Fragment(), View.OnClickListener {
         values.put(CalendarContract.Events.TITLE, Title)
         values.put(CalendarContract.Events.DESCRIPTION, "[ $descriptn ]")
 
-     /*   val calendarId = getCalendarId()
+        val calendarId = getCalendarId()
         Log.i("Calender", calendarId.toString())
         if(calendarId != null) {
             values.put(CalendarContract.Events.CALENDAR_ID, calendarId)
-        }*/
-        values.put(CalendarContract.Events.CALENDAR_ID, 1)
+        }
+      //  values.put(CalendarContract.Events.CALENDAR_ID, 1)
         val tz = TimeZone.getDefault()
         values.put(CalendarContract.Events.EVENT_TIMEZONE, tz.id)
         values.put(CalendarContract.Events.EVENT_LOCATION, "India")
@@ -1274,4 +1271,5 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
 
     }
+
 }
