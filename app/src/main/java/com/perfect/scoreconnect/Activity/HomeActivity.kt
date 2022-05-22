@@ -1815,21 +1815,11 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
     }
-
     private fun checkcalenderpermission(): Boolean {
-        if (ContextCompat.checkSelfPermission(this!!, Manifest.permission.CAMERA)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CALENDAR)
             != PackageManager.PERMISSION_GRANTED) {
             // Permission is not granted
             return false;
-        }
-        return true;
-
-        if (ActivityCompat.checkSelfPermission(
-                this!!,
-                Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED
-        ) {
-            return false;
-
         }
         return true;
 
@@ -1843,4 +1833,6 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             1
         )
     }
+
+
 }

@@ -680,19 +680,10 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
     }
     private fun checkcalenderpermission(): Boolean {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CALENDAR)
             != PackageManager.PERMISSION_GRANTED) {
             // Permission is not granted
             return false;
-        }
-        return true;
-
-        if (ActivityCompat.checkSelfPermission(
-                this!!,
-                Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED
-        ) {
-            return false;
-
         }
         return true;
 
@@ -701,9 +692,10 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     private fun calenderpermission() {
 
         ActivityCompat.requestPermissions(
-            this,
+            this!!,
             arrayOf(Manifest.permission.READ_CALENDAR),
             1
         )
     }
+
 }
