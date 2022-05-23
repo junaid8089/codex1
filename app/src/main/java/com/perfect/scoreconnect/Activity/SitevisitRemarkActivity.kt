@@ -177,6 +177,13 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var imacustnote:ImageView?=null
     private var imagentnote:ImageView?=null
     private var immaster:ImageView?=null
+    private var img_image1:ImageView?=null
+    private var img_image2:ImageView?=null
+
+
+
+    private var imgv_fileupload:ImageView?=null
+    private var imgv_fileupload2:ImageView?=null
 
     private var til_agentnote: TextInputLayout?=null
     private var til_custnote: TextInputLayout?=null
@@ -409,14 +416,22 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         edt_txt_risktype.keyListener=null
         etxt_lat.keyListener           = null
         etxt_long.keyListener          = null
+        imgv_fileupload     = findViewById(R.id.imgv_fileupload)
+        imgv_fileupload2     = findViewById(R.id.imgv_fileupload2)
+
+
         edt_txt_risktype.setOnClickListener(this)
-        imgv_fileupload.setOnClickListener(this)
-        imgv_fileupload2.setOnClickListener(this)
+        imgv_fileupload!!.setOnClickListener(this)
+        imgv_fileupload2!!.setOnClickListener(this)
         ll_location!!.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
         llReset.setOnClickListener(this)
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+
+         img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+
+         img_image2 = findViewById(R.id.img_image2) as RoundedImageView
 
         imacustnote     = findViewById(R.id.imacustnote)
         imagentnote     = findViewById(R.id.imagentnote)
@@ -700,6 +715,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 this,
                 arrayOf<String>(Manifest.permission.CAMERA),
                 PERMISSION_REQUEST_CODE)
+
     }
 
     private fun checkCamera(): Boolean {
@@ -726,14 +742,33 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             tv_agentnote.error = "Please Enter Agent Note"
         }
         else {
-            offlineActions()
+          //  offlineActions()
+            dbHelper = DBHandler(this)
+            Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
+            if (ArrayList(dbHelper.readAllData()).size == 0) {
+                getAddRemark()
+            }
+            else {
+                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                dialogBuilder.setMessage("Please synchronize your offline data & continue.")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", DialogInterface.OnClickListener {
+                            dialog, id ->
+                        syncData()
+                        dialog.dismiss()
+                    })
+                val alert = dialogBuilder.create()
+                alert.show()
+                val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                nbutton.setTextColor(Color.MAGENTA)
+            }
 
         }
     }
 
 
     fun offlineActions() {
-        dbHelper = DBHandler(this)
+       /* dbHelper = DBHandler(this)
         Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
         if (ArrayList(dbHelper.readAllData()).size == 0) {
             getAddRemark()
@@ -751,7 +786,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             alert.show()
             val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
             nbutton.setTextColor(Color.MAGENTA)
-        }
+        }*/
     }
 
 
@@ -1100,7 +1135,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
-                progressDialog!!.setMessage("Loading please wait..")
+                //progressDialog!!.setMessage("Loading please wait..")
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
@@ -1568,16 +1603,16 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     data.getData()
                     if(strImage.equals("1")) {
 
-                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
-                        img_image1.setImageURI(contentURI)
+
+                        img_image1!!.setImageURI(contentURI)
                         image1 = getRealPathFromURI(selectedImageUri)
                         if (image1 != null) {
                         }
                     }
                     if(strImage.equals("2")) {
 
-                        val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
-                        img_image2.setImageURI(contentURI)
+
+                        img_image2!!.setImageURI(contentURI)
                         image2 = getRealPathFromURI(selectedImageUri)
                         if (image2 != null) {
                         }
@@ -1643,43 +1678,52 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     } catch (e: IOException) {
                         e.printStackTrace()
                     }
+                if (strImage.equals("1")) {
+                    image1 = destination!!.getAbsolutePath()
+                    destination = File(image1)
 
-                    if (strImage.equals("1")) {
-                        image1 = destination!!.getAbsolutePath()
-                        destination = File(image1)
+                    val myBitmap = BitmapFactory.decodeFile(destination.toString())
 
 
-                        val myBitmap = BitmapFactory.decodeFile(destination.toString())
-                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
-                        if (img_image1 != null) {
-                            img_image1!!.setImageBitmap(myBitmap)
-                        }
+                    if (img_image1 != null) {
                         img_image1!!.setImageBitmap(myBitmap)
-
-                        if (image1 != null) {
-
-                        }
                     }
+                    else {
+                        img_image1!!.setImageBitmap(myBitmap)
+                    }
+
+                    if (image1 != null) {
+
+                    }
+                }
+           /*     else {
+                    finish()
+                    startActivity(getIntent())
+                }*/
+
                     if (strImage.equals("2")) {
                         image2 = destination!!.getAbsolutePath()
                         destination = File(image2)
 
                         val myBitmap = BitmapFactory.decodeFile(destination.toString())
-                        val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
+
+
                         if (img_image2 != null) {
                             img_image2!!.setImageBitmap(myBitmap)
                         }
-                        img_image2!!.setImageBitmap(myBitmap)
+                        else {
+                            img_image2!!.setImageBitmap(myBitmap)
+                        }
 
                         if (image2 != null) {
 
                         }
                     }
                     // }
-                    else {
+                  /*  else {
                         finish()
                         startActivity(getIntent())
-                    }
+                    }*/
 
 
              //   }
@@ -2012,8 +2056,8 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         location                = ""
         encode1                 = ""
         encode2                 = ""
-        img_image1.setImageResource(R.drawable.placeholderimage)
-        img_image2.setImageResource(R.drawable.placeholderimage)
+        img_image1!!.setImageResource(R.drawable.placeholderimage)
+        img_image2!!.setImageResource(R.drawable.placeholderimage)
     }
 
 
@@ -2550,6 +2594,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             }
         }
     }
+
 
 
 

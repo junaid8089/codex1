@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.DatePickerDialog
@@ -8,10 +9,14 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputEditText
+import android.support.v4.app.ActivityCompat
+import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.text.Editable
@@ -98,7 +103,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     private var array_sort1 =ArrayList<AccounttypeModel>()
     private var searchNamesArrayList1 = ArrayList<AccounttypeModel>()
     private var sadapter1: AccounttypeListAdapter? = null
-
+    private val MY_PERMISSIONS_REQUEST_LOCATION = 1
 
     private var array_sort2 =ArrayList<ModuleModel>()
     private var searchNamesArrayList2 = ArrayList<ModuleModel>()
@@ -145,7 +150,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_filter)
 
-
+        checkLocationPermission()
         try {
             setRegViews()
             hideAdminMode()
@@ -2480,6 +2485,52 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         dbHelper.deleteOfflineData()
         dbHelper.deleteSiteVisitData()
         dbHelper.deleteArchSiteVisitData()
+    }
+    private fun checkLocationPermission():Boolean{
+
+
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) !== PackageManager.PERMISSION_GRANTED
+        ) {
+
+            // Should we show an explanation?
+            if (ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                )
+            ) {
+
+
+                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                dialog.setTitle("Allow application to access permissions")
+                    .setMessage("This app wants to change your app permissions.")
+                    .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
+                        //  val myIntent = Intent(Settings.Intent.ACTION_CALL)
+                        // val callIntent =  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        //startActivity(callIntent)
+                        startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:com.perfect.scoreconnect")));
+                    }
+                    .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
+
+                        val intent = Intent(applicationContext, HomeActivity::class.java)
+                        startActivity(intent)
+                    }
+                dialog.show()
+
+            } else {
+                // No explanation needed, we can request the permission.
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
+                    MY_PERMISSIONS_REQUEST_LOCATION
+                )
+            }
+            return false
+        } else {
+            return true
+        }
     }
 }
 

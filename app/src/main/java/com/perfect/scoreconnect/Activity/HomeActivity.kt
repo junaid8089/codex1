@@ -141,6 +141,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
         checkLocationPermission()
 
+
         getVersionDetails()
         headerData()
         offlineActions()
@@ -1578,6 +1579,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 this,
                 arrayOf<String>(Manifest.permission.CAMERA),
                 PERMISSION_REQUEST_CODE)
+
+        if (checkWrite()){} else{
+            requestwritePermission()
+        }
     }
 
     private fun checkLocationPermission():Boolean{
@@ -1833,6 +1838,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             1
         )
     }
+    private fun checkWrite(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Permission is not granted
+            return false;
+        }
+        return true;
+    }
 
+    private fun requestwritePermission() {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf<String>(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+            PERMISSION_REQUEST_CODE)
+
+    }
 
 }

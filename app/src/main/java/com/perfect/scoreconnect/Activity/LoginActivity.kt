@@ -87,7 +87,12 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             .build()
         mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         checkGPSStatus()
+        if (checkWrite()){} else{
+            requestwritePermission()
+        }
+
         checkLocationPermission()
+
         if(checkStorage()){}else{
             storagePermission()
         }
@@ -507,6 +512,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         } else {
             return true
         }
+
+
     }
     private fun requestPermission() {
 
@@ -697,5 +704,20 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             1
         )
     }
+    private fun checkWrite(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Permission is not granted
+            return false;
+        }
+        return true;
+    }
 
+    private fun requestwritePermission() {
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf<String>(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+            PERMISSION_REQUEST_CODE)
+    }
 }

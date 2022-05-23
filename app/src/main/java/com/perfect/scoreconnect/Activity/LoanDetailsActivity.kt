@@ -1464,7 +1464,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     val CusImage = personalJobjArrayList.getJSONObject(0).getString(
                                             "CusImage"
                                     )
-
+                                    Log.i("Image",CusImage)
                                     if (!CusImage!!.isEmpty()) {
                                         try {
                                             val decodedString = Base64.decode(
@@ -3700,4 +3700,5 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
         }
     }
+
 }

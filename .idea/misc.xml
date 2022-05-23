@@ -3,7 +3,10 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/GIT PROJECTS/SCONNCT MAY 19/app/src/main/res/layout/activity_add_remark.xml" value="0.17291666666666666" />
         <entry key="..\:/GIT PROJECTS/SCONNCT MAY 19/app/src/main/res/layout/activity_addremark.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/SCONNCT MAY 19/app/src/main/res/layout/activity_loan_details.xml" value="0.17291666666666666" />
+        <entry key="..\:/GIT PROJECTS/SCONNCT MAY 19/app/src/main/res/layout/activity_main.xml" value="0.3546875" />
         <entry key="..\:/GIT PROJECTS/SCONNCT MAY 19/app/src/main/res/layout/fragment_todolist_next.xml" value="0.17604166666666668" />
       </map>
     </option>
