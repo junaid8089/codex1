@@ -61,7 +61,6 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_address
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_mob_no
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_name
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_number
-import kotlinx.android.synthetic.main.activity_addremark.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
