@@ -12,6 +12,7 @@ import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputLayout
 import android.support.v4.app.ActivityCompat
 import android.support.v4.app.Fragment
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.text.Editable
@@ -126,6 +127,15 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         val strUserIds = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
+
+        if(checkcalenderpermission())
+        {
+
+        }
+        else
+        {
+            calenderpermission()
+        }
         hideAdminMode()
         Log.e(TAG,"onCreateViewFragment")
         getpreviousList(strUserId,strUserName,strBranchTypecode)
@@ -632,7 +642,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
     }
 
     fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int,  descriptn: String,  Title: String) {
-        if (ActivityCompat.checkSelfPermission(
+     /*   if (ActivityCompat.checkSelfPermission(
                 context!!,
                 Manifest.permission.WRITE_CALENDAR
             ) != PackageManager.PERMISSION_GRANTED
@@ -642,7 +652,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                 arrayOf(Manifest.permission.WRITE_CALENDAR),
                 1
             )
-        }
+        }*/
         val cr = context!!.contentResolver
         val beginTime = Calendar.getInstance()
         beginTime.set(2019, 11 - 1, 28, 9, 30)
@@ -1241,6 +1251,23 @@ class TodoListFragment : Fragment(), View.OnClickListener {
 
     }
 
+    private fun checkcalenderpermission(): Boolean {
+        if (ContextCompat.checkSelfPermission(activity!!, Manifest.permission.WRITE_CALENDAR)
+            != PackageManager.PERMISSION_GRANTED) {
+            // Permission is not granted
+            return false;
+        }
+        return true;
 
+    }
+
+    private fun calenderpermission() {
+
+        ActivityCompat.requestPermissions(
+            activity!!,
+            arrayOf(Manifest.permission.WRITE_CALENDAR),
+            1
+        )
+    }
 
 }

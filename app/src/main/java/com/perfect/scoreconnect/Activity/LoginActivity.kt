@@ -87,13 +87,22 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             .build()
         mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         checkGPSStatus()
-
+        checkLocationPermission()
         if(checkStorage()){}else{
             storagePermission()
         }
-        checkLocationPermission()
+
         if (checkCamera()){} else{
             requestPermission()
+        }
+
+        if(checkcalenderpermission())
+        {
+
+        }
+        else
+        {
+            calenderpermission()
         }
     }
 
@@ -505,6 +514,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             this,
             arrayOf<String>(Manifest.permission.CAMERA),
             PERMISSION_REQUEST_CODE)
+
     }
     private fun checkCamera(): Boolean {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
@@ -668,6 +678,24 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         }
 
 
+    }
+    private fun checkcalenderpermission(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CALENDAR)
+            != PackageManager.PERMISSION_GRANTED) {
+            // Permission is not granted
+            return false;
+        }
+        return true;
+
+    }
+
+    private fun calenderpermission() {
+
+        ActivityCompat.requestPermissions(
+            this!!,
+            arrayOf(Manifest.permission.READ_CALENDAR),
+            1
+        )
     }
 
 }

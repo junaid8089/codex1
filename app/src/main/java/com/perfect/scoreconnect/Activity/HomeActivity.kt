@@ -127,12 +127,20 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         setRegViews()
 
 
+        if(checkcalenderpermission())
+        {
 
+        }
+        else
+        {
+            calenderpermission()
+        }
 
        if (checkCamera()){} else{
             requestPermission()
         }
         checkLocationPermission()
+
         getVersionDetails()
         headerData()
         offlineActions()
@@ -154,6 +162,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         validateAdminMode()
     }
+
+
 
 
     private fun validateAdminMode() {
@@ -1337,7 +1347,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     fun addEvent(iyr: Int, imnth: Int, iday: Int, ihour: Int, imin: Int, descriptn: String, Title: String) {
-        if (ActivityCompat.checkSelfPermission(
+     /*   if (ActivityCompat.checkSelfPermission(
                         applicationContext,
                         Manifest.permission.WRITE_CALENDAR
                 ) != PackageManager.PERMISSION_GRANTED
@@ -1347,7 +1357,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     arrayOf(Manifest.permission.WRITE_CALENDAR),
                     1
             )
-        }
+        }*/
         val cr = contentResolver
         val beginTime = Calendar.getInstance()
         beginTime.set(2019, 11 - 1, 28, 9, 30)
@@ -1805,4 +1815,24 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
     }
+    private fun checkcalenderpermission(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CALENDAR)
+            != PackageManager.PERMISSION_GRANTED) {
+            // Permission is not granted
+            return false;
+        }
+        return true;
+
+    }
+
+    private fun calenderpermission() {
+
+        ActivityCompat.requestPermissions(
+            this!!,
+            arrayOf(Manifest.permission.READ_CALENDAR),
+            1
+        )
+    }
+
+
 }

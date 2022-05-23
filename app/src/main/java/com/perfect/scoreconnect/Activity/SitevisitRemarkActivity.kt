@@ -186,10 +186,10 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_sitevisitaddremark)
         setRegViews()
-     /*
+
         if (checkCamera()){} else{
             requestPermission()
-        }*/
+        }
 
         Log.e(TAG,"START  167")
 
@@ -1088,6 +1088,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
+                progressDialog!!.setMessage("Loading please wait..")
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
@@ -1224,12 +1225,29 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(
+                   /*     val mySnackbar = Snackbar.make(
                             findViewById(R.id.rl_main),
                             " Some technical issues.",
                             Snackbar.LENGTH_SHORT
                         )
-                        mySnackbar.show()
+                        mySnackbar.show()*/
+                        val dialogBuilder = android.app.AlertDialog.Builder(
+                            this@SitevisitRemarkActivity,
+                            R.style.MyDialogTheme
+                        )
+                        dialogBuilder.setMessage("Some technical issues.")
+                            .setCancelable(false)
+                            .setPositiveButton(
+                                "OK",
+                                DialogInterface.OnClickListener { dialog, id ->
+                                    dialog.dismiss()
+
+
+                                })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
                     }
                     val body = RequestBody.create(
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
@@ -1320,12 +1338,26 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 }
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(
+                          /*      val mySnackbar = Snackbar.make(
                                     findViewById(R.id.rl_main),
                                     "Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
-                                mySnackbar.show()
-                                e.printStackTrace()
+                                mySnackbar.show()*/
+                                val dialogBuilder = android.app.AlertDialog.Builder(
+                                    this@SitevisitRemarkActivity,
+                                    R.style.MyDialogTheme
+                                )
+                                dialogBuilder.setMessage("Some technical issues.")
+                                    .setCancelable(false)
+                                    .setPositiveButton(
+                                        "OK",
+                                        DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
+                                        })
+                                val alert = dialogBuilder.create()
+                                alert.show()
+                                val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                pbutton.setTextColor(Color.RED)
                             }
                         }
 
@@ -1336,6 +1368,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
+
                         }
                     })
                 } catch (e: Exception) {
@@ -1351,12 +1384,17 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 }
             }
             false -> {
-                val mySnackbar = Snackbar.make(
+           /*     val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
                     "No Internet Connection!!",
                     Snackbar.LENGTH_SHORT
                 )
-                mySnackbar.show()
+                mySnackbar.show()*/
+                val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+                builder.setMessage("") //                                builder.setMessage("No data found.")
+                    .setPositiveButton("No Internet Connection!!") { dialog, which -> dialog.dismiss() }
+                val alert = builder.create()
+                alert.show()
             }
         }
     }
@@ -1513,12 +1551,13 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
         } else if (requestCode == CAMERA) {
             try {
-                if (ContextCompat.checkSelfPermission(
+              /*  if (checkCamera()){*/
+            /*    if (ContextCompat.checkSelfPermission(
                         this,
                         Manifest.permission.WRITE_EXTERNAL_STORAGE
                     ) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    if (ActivityCompat.shouldShowRequestPermissionRationale(
+                ) {*/
+                   /* if (ActivityCompat.shouldShowRequestPermissionRationale(
                             this,
                             Manifest.permission.WRITE_EXTERNAL_STORAGE
                         )
@@ -1534,9 +1573,9 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
                             MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE
                         )
-                    }
-                } else {
-
+                    }*/
+             /*   } else {*/
+                 //   requestPermission()
                     val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
                     /* if(thumbnail!=null)
              {*/
@@ -1603,7 +1642,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     }
 
 
-                }
+             //   }
             }
             catch (e: IOException) {
                     e.printStackTrace()
@@ -1740,6 +1779,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
+
                     }
                     val body = RequestBody.create(
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
@@ -1830,7 +1870,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     "Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
-                                e.printStackTrace()
+
                             }
                         }
 
@@ -1841,6 +1881,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
+
                         }
                     })
                 } catch (e: Exception) {
@@ -2451,11 +2492,12 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(
+                   val mySnackbar = Snackbar.make(
                         this@SitevisitRemarkActivity.findViewById(R.id.rl_main),
                         " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
+
                 }
             }
             false -> {
