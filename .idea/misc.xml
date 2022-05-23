@@ -3,17 +3,18 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/activity_loan_listing.xml" value="0.36666666666666664" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/activity_main.xml" value="0.15" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/activity_notification.xml" value="0.36666666666666664" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/activity_siteapproval_listing.xml" value="0.18802083333333333" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/app_bar_main.xml" value="0.22" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/layout/content_main.xml" value="0.25" />
-        <entry key="..\:/ANUSREE/ANDROID/SC/app/src/main/res/menu/activity_main_drawer.xml" value="0.36666666666666664" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_add_remark.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_add_remark_admin.xml" value="0.3546875" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_addremark.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_addremark1.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_filter.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_loan_listing.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/activity_sitevisitaddremark.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/19-05-2022/app/src/main/res/layout/overdue_list.xml" value="0.17604166666666668" />
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">
