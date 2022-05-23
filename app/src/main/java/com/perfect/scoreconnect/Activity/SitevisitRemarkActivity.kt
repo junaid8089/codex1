@@ -1375,12 +1375,26 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(
+                          /*  val mySnackbar = Snackbar.make(
                                 findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
-                            mySnackbar.show()
-
+                            mySnackbar.show()*/
+                            val dialogBuilder = android.app.AlertDialog.Builder(
+                                this@SitevisitRemarkActivity,
+                                R.style.MyDialogTheme
+                            )
+                            dialogBuilder.setMessage("Some technical issues.")
+                                .setCancelable(false)
+                                .setPositiveButton(
+                                    "OK",
+                                    DialogInterface.OnClickListener { dialog, id ->
+                                        dialog.dismiss()
+                                    })
+                            val alert = dialogBuilder.create()
+                            alert.show()
+                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                            pbutton.setTextColor(Color.RED)
                         }
                     })
                 } catch (e: Exception) {
@@ -1391,8 +1405,22 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()*/
-                    Snackbar.make(findViewById(android.R.id.content), " Some technical issues.", Snackbar.LENGTH_LONG).show();
-
+                  //  Snackbar.make(findViewById(android.R.id.content), " Some technical issues.", Snackbar.LENGTH_LONG).show();
+                    val dialogBuilder = android.app.AlertDialog.Builder(
+                        this@SitevisitRemarkActivity,
+                        R.style.MyDialogTheme
+                    )
+                    dialogBuilder.setMessage("Some technical issues.")
+                        .setCancelable(false)
+                        .setPositiveButton(
+                            "OK",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                            })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)
                 }
             }
             false -> {
