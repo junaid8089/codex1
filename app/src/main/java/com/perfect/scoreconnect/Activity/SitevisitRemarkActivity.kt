@@ -66,7 +66,19 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_mob_no
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_name
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_number
 import kotlinx.android.synthetic.main.activity_mpin.*
-import kotlinx.android.synthetic.main.activity_sitevisitaddremark.*
+import kotlinx.android.synthetic.main.activity_addremark.*
+import kotlinx.android.synthetic.main.activity_addremark.tv_date
+import kotlinx.android.synthetic.main.activity_addremark.tv_time
+import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
+import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
+import kotlinx.android.synthetic.main.activity_addremark.etxt_long
+import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
+import kotlinx.android.synthetic.main.activity_addremark.tvcustname
+import kotlinx.android.synthetic.main.activity_addremark.tvaccno
+import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.imHome
+import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -191,7 +203,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
-        setContentView(R.layout.activity_sitevisitaddremark)
+        setContentView(R.layout.activity_addremark)
         setRegViews()
 
         if (checkCamera()){} else{

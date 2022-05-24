@@ -54,6 +54,8 @@ import kotlinx.android.synthetic.main.activity_addremark.*
 import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
 import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
 import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.imHome
 import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
 import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
 import kotlinx.android.synthetic.main.activity_addremark.tv_date
@@ -148,7 +150,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
-        setContentView(R.layout.activity_sitevisitaddremark)
+        setContentView(R.layout.activity_addremark)
 
 
         dbHelper = DBHandler(this)
