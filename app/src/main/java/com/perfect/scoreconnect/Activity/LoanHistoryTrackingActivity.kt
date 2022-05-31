@@ -197,6 +197,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
+                        Log.i("requestindirect",requestObject1.toString())
+
                     } catch (e: Exception) {
 
                         progressDialog!!.dismiss()
@@ -339,6 +341,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("LoanNumber",AccountNo)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.i("requestdirect",requestObject1.toString())
 
                     } catch (e: Exception) {
 

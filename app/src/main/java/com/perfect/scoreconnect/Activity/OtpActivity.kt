@@ -43,6 +43,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
     var FK_OdMonUsers: String=""
     var FK_Customer: String=""
+    private var varOtp:String=""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -183,8 +184,10 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
         })
         et_otp6.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(p0: Editable?) {
-                val varOtp =et_otp1.text.toString()+et_otp2.text.toString()+et_otp3.text.toString()+et_otp4.text.toString()+et_otp5.text.toString()+et_otp6.text.toString()
-                OtpVerification(varOtp)
+                varOtp =et_otp1.text.toString()+et_otp2.text.toString()+et_otp3.text.toString()+et_otp4.text.toString()+et_otp5.text.toString()+et_otp6.text.toString()
+                var s =varOtp
+                Log.i("OTP",s)
+                OtpVerification(s)
             }
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
@@ -210,7 +213,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun OtpVerification(OTP:String) {
+    private fun OtpVerification(varOtp: String) {
+        Log.i("otp2",varOtp)
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@OtpActivity, R.style.Progress)
@@ -242,8 +246,9 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Reqmode", "2")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers)
                         requestObject1.put("FK_Customer", FK_Customer)
-                        requestObject1.put("OTP", OTP)
+                        requestObject1.put("OTP", varOtp)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        Log.i("reqstOTP",requestObject1.toString())
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -262,6 +267,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.i("OTP Response",response.body())
                                 val jobjt = jObject.getJSONObject("UserLoginInfodet")
 
                                 et_otp1.text.clear()
