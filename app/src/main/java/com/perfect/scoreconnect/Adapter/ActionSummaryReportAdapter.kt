@@ -78,7 +78,7 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                     holder.llsite.visibility=View.VISIBLE
                     if(jsonObject!!.getString("OdmdtlActionReqSitevisit").equals("2")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE
-                        holder.sitevisitStatus.text ="Need To Visit"
+                        holder.sitevisitStatus.text ="Need Site Visit"
                     }
                     else if(jsonObject!!.getString("OdmdtlActionReqSitevisit").equals("3")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE

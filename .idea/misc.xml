@@ -3,8 +3,23 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_add_remark.xml" value="0.22" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_add_remark_admin.xml" value="0.22" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.22" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_addremark1.xml" value="0.11820652173913043" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_dash_board.xml" value="0.18" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_loan_action_summary.xml" value="0.22871376811594202" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_loan_history_traking.xml" value="0.3546875" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_locdetailsurety.xml" value="0.17604166666666668" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_otp.xml" value="0.3546875" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/branchtype_popup.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/demandlist.xml" value="0.22" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/loanapplicationlist.xml" value="0.1408514492753623" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/logout_popup.xml" value="0.17604166666666668" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/overdue_list.xml" value="0.1408514492753623" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/overdue_listnext.xml" value="0.1408514492753623" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/popup_loc.xml" value="0.25" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/searchuser_popup.xml" value="0.17604166666666668" />
       </map>
     </option>
   </component>

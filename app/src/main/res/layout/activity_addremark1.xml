@@ -398,7 +398,7 @@
                                         android:layout_gravity="center"
                                         android:gravity="center"
                                         android:layout_weight="1"
-                                        android:text="Get My Coordinates"
+                                        android:text="Get My Location"
                                         android:drawableRight="@drawable/ic_locationwhite"
                                         android:paddingRight="20dp"
                                        android:paddingLeft="20dp"

@@ -152,8 +152,10 @@
     </string>
     <string name="title_activity_loan_details_scroll">LoanDetailsScrollActivity</string>
     <string name="logoutAccnt">Logout Account</string>
+    <string name="location">Location</string>
     <string name="logoutAccntMsg">Are you sure, you want to Logout? It will permanently delete your  offline data.</string>
     <string name="yes">Yes</string>
+    <string name="locationmsg">Unable to Fetch Location,Please Try After Sometime</string>
     <string name="no">No</string>
     <string name="quitAccntMsg">Are you sure, you want to quit ?</string>
     <string name="quitacc">Quit Account</string>
@@ -239,7 +241,7 @@
 
     <string-array name="sitevisitstatus">
         <item>All</item>
-        <item>Need To Visit</item>
+        <item>Need Site Visit</item>
         <item>Site Visited</item>
     </string-array>
 

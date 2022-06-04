@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Activity
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
+import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -35,6 +36,7 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.view.WindowManager
 import android.widget.*
 import com.bumptech.glide.Glide
@@ -528,11 +530,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     }
 
     override fun onLocationChanged(location: Location) {
-        val msg = "Updated Location: " + java.lang.Double.toString(location.latitude) + "," + java.lang.Double.toString(location.longitude)
+
         // You can now create a LatLng Object for use with maps
         val latLng = LatLng(location.latitude, location.longitude)
          lat = location.latitude.toString()
          longi = location.longitude.toString()
+
+        val msg = "Updated Location: " + lat+"\n"+longi
+        Log.i("MSG",msg)
+
          getAddress()
     }
 
@@ -543,10 +549,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         geocoder = Geocoder(this, Locale.getDefault())
         val latitude: Double = lat.toDouble()//here lat is string
         val longitude: Double = longi.toDouble()//here long is string
+
+            Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
         addresses = geocoder.getFromLocation(latitude, longitude, 1)
         val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
         val city = addresses.get(0).getLocality()
-       location = address + "." + city}
+       location = address + "." + city
+            Log.i("Location",location);
+        }
+
         catch (e: Exception){
             e.printStackTrace()
         }
@@ -569,6 +580,51 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     ll_loc.visibility=View.VISIBLE
                     etxt_lat.text = Editable.Factory.getInstance().newEditable(lat)
                     etxt_long.text = Editable.Factory.getInstance().newEditable(longi)
+
+
+                }
+
+              if(lat.equals("0")&& longi .equals("0")){
+                    ll_loc.visibility=View.GONE
+                    try {
+                        val dialog1 = Dialog(this)
+                        dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                        dialog1 .setCancelable(false)
+                        dialog1 .setContentView(R.layout.popup_loc)
+                        val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                        val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                        btn_No.setOnClickListener {
+                            dialog1 .dismiss()
+                        }
+                        btn_Yes.setOnClickListener {
+                            dialog1.dismiss()
+
+                        }
+                        dialog1.show()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+                if(lat.equals("")&& longi .equals("")){
+                    ll_loc.visibility=View.GONE
+                    try {
+                        val dialog1 = Dialog(this)
+                        dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                        dialog1 .setCancelable(false)
+                        dialog1 .setContentView(R.layout.popup_loc)
+                        val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                        val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                        btn_No.setOnClickListener {
+                            dialog1 .dismiss()
+                        }
+                        btn_Yes.setOnClickListener {
+                            dialog1.dismiss()
+
+                        }
+                        dialog1.show()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
                 }
             }
             R.id.imgv_fileupload -> {

@@ -112,8 +112,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
     var colrChk = ArrayList<Int>()
     var lstKey = ArrayList<String>()
     var arrayList_details:ArrayList<DashModel> = ArrayList();
-    val color = intArrayOf(R.color.color_dash1, R.color.color_dash2, R.color.color_dash3, R.color.color_dash4,R.color.color_dash5)
-
+   // val color = intArrayOf(R.color.color_dash1, R.color.color_dash2, R.color.color_dash3, R.color.color_dash4,R.color.color_dash5)
+    val color = intArrayOf(R.color.red1, R.color.light_green, R.color.lightred, R.color.color_dash4,R.color.red1)
     var PieEntryLabels: ArrayList<String>? = null
     var entries: ArrayList<Entry>? = null
     var pieDataSet: PieDataSet? = null

@@ -94,7 +94,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.llsite.visibility=View.VISIBLE
                     if(jsonObject!!.getString("ActionReqSitevisit").equals("2")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE
-                        holder.sitevisitStatus.text ="Need To Visit"
+                        holder.sitevisitStatus.text ="Need Site Visit"
                     }
                     else if(jsonObject!!.getString("ActionReqSitevisit").equals("3")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE
@@ -428,7 +428,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.llsite.visibility=View.VISIBLE
                     if(jsonObject!!.getString("ActionReqSitevisit").equals("2")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE
-                        holder.sitevisitStatus.text ="Need To Visit"
+                        holder.sitevisitStatus.text ="Need Site Visit"
                     }
                     else if(jsonObject!!.getString("ActionReqSitevisit").equals("3")) {
                         holder.sitevisitStatus.visibility =View.VISIBLE
