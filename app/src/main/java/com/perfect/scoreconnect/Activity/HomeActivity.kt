@@ -171,25 +171,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.e(TAG, "Userpref   ")
         val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
         Log.e(TAG, "Userpref   " + Userpref.getString("UserType", null))
-        if (Userpref.getString("UserType", null) != null &&
-            !Userpref.getString("UserType", null)!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "1" ) {
-
-            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
-            tvsiteapproval!!.text="Approval"
-        }
-        else if (Userpref.getString("UserType", null) != null &&
-            !Userpref.getString("UserType", null)!!.isEmpty() &&
-            Userpref.getString("UserType", null) == "2" ) {
-
-            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
-            tvsiteapproval!!.text="Approvals"
-        }
-        else {
-
-            imsiteapproval!!.setImageResource(R.drawable.grid_offline)
-            tvsiteapproval!!.text="Offline"
-        }
+//        if (Userpref.getString("UserType", null) != null &&
+//            !Userpref.getString("UserType", null)!!.isEmpty() &&
+//            Userpref.getString("UserType", null) == "1" ) {
+//
+//            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
+//            tvsiteapproval!!.text="Approval"
+//        }
+//        else if (Userpref.getString("UserType", null) != null &&
+//            !Userpref.getString("UserType", null)!!.isEmpty() &&
+//            Userpref.getString("UserType", null) == "2" ) {
+//
+//            imsiteapproval!!.setImageResource(R.drawable.grid_approval)
+//            tvsiteapproval!!.text="Approvals"
+//        }
+//        else {
+//
+//            imsiteapproval!!.setImageResource(R.drawable.grid_offline)
+//            tvsiteapproval!!.text="Offline"
+//        }
 
     }
 
@@ -742,29 +742,37 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 Log.e(TAG, "Userpref   ")
                 val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
                 Log.e(TAG, "Userpref   " + Userpref.getString("UserType", null))
-                if (Userpref.getString("UserType", null) != null &&
-                    !Userpref.getString("UserType", null)!!.isEmpty() &&
-                    Userpref.getString("UserType", null) == "1" ) {
+//                if (Userpref.getString("UserType", null) != null &&
+//                    !Userpref.getString("UserType", null)!!.isEmpty() &&
+//                    Userpref.getString("UserType", null) == "1" ) {
+//
+//                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
+//                    startActivity(intent)
+//                }
+//                else if (Userpref.getString("UserType", null) != null &&
+//                    !Userpref.getString("UserType", null)!!.isEmpty() &&
+//                    Userpref.getString("UserType", null) == "2" ) {
+//
+//                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
+//                    startActivity(intent)
+//                }
+//                else {
+//
+//                    val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
+//                    val fromEditer = fromSP.edit()
+//                    fromEditer.putString("From", "HOME")
+//                    fromEditer.commit()
+//                    val intent = Intent(this, OfflineModeActivity::class.java)
+//                    startActivity(intent)
+//                }
 
-                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
-                    startActivity(intent)
-                }
-                else if (Userpref.getString("UserType", null) != null &&
-                    !Userpref.getString("UserType", null)!!.isEmpty() &&
-                    Userpref.getString("UserType", null) == "2" ) {
 
-                    val intent = Intent(this, SitevisitApprovalsActivity::class.java)
-                    startActivity(intent)
-                }
-                else {
-
-                    val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
-                    val fromEditer = fromSP.edit()
-                    fromEditer.putString("From", "HOME")
-                    fromEditer.commit()
-                    val intent = Intent(this, OfflineModeActivity::class.java)
-                    startActivity(intent)
-                }
+                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
+                val fromEditer = fromSP.edit()
+                fromEditer.putString("From", "HOME")
+                fromEditer.commit()
+                val intent = Intent(this, OfflineModeActivity::class.java)
+                startActivity(intent)
 
             }
             R.id.llreminder -> {

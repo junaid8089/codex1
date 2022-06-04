@@ -144,18 +144,25 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_add_remark)
-        Accno       = intent.getStringExtra("AccountNo")
-        Custname    = intent.getStringExtra("Custname")
-        val listString1 = intent.getStringExtra("personalJobjArrayList")
-        val list2 = JSONArray(listString1)
-        val jsonObject: JSONObject = list2.getJSONObject(0)
-        val memberno= jsonObject.get("ShaNumber")
-        MemberNo = memberno.toString()
-        if(intent.getStringExtra("audiofile")!=null){
-            AudioFile   = intent.getStringExtra("audiofile")
-        }else{
-            AudioFile = "";
+
+        try {
+            Accno       = intent.getStringExtra("AccountNo")
+            Custname    = intent.getStringExtra("Custname")
+            val listString1 = intent.getStringExtra("personalJobjArrayList")
+            val list2 = JSONArray(listString1)
+            val jsonObject: JSONObject = list2.getJSONObject(0)
+            val memberno= jsonObject.get("ShaNumber")
+            MemberNo = memberno.toString()
+            if(intent.getStringExtra("audiofile")!=null){
+                AudioFile   = intent.getStringExtra("audiofile")
+            }else{
+                AudioFile = "";
+            }
+        }catch (e:Exception){
+            Log.e(TAG,"Exception   162   "+e.toString())
         }
+
+
         tvcustname  = findViewById(R.id.tvcustname)
         tvaccno     = findViewById(R.id.tvaccno)
         tvmemberno     = findViewById(R.id.tvmemberno)

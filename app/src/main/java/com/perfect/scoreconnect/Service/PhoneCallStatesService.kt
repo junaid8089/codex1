@@ -84,7 +84,10 @@ class PhoneCallStatesService : Service() {
 
                 ScCall = recCall.getString("SCall", "")
 
-                   // Log.e(TAG,"onStartCommand  72 "+CallRecord);
+                    Log.e(TAG,"onStartCommand  72 "+CallRecord);
+
+
+
 
 
                 if (ScCall!!.isNotEmpty()){
@@ -95,25 +98,40 @@ class PhoneCallStatesService : Service() {
                             ScCall=""
                             when(ConnectivityUtils.isConnected(applicationContext)){
                                 true->{
+                                    Log.e(TAG,"CALL_STATE_IDLE   1531   ")
                                   //  Log.e(TAG,"CALL_STATE_IDLE  83  ");
                                     // Internet Available
-                                    val intent = Intent(applicationContext, AddRemarkActivity::class.java)
-                                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                    intent.putExtra("FK_Account", FK_Account)
-                                    intent.putExtra("personalJobjArrayList", personalJobDet)
-                                    intent.putExtra("SubModule", SubModule)
-                                    intent.putExtra("Custname", CusNam)
-                                    intent.putExtra("AccountNo", acctNo)
-                                    intent.putExtra("audiofile",fileName)
-                                    intent.putExtra("Request", false)
-                                    // intent.putExtra("Request", isRecord)
-                                    intent.putExtra("CallType", "1")
-                                    intent.putExtra("ReqTypeMode", "1")
-                                    applicationContext.startActivity(intent)
+                                    try {
+
+                                        Log.e(TAG,"onStartCommand  9000 "
+                                                +"\n"+"FK_Account   "+FK_Account
+                                                +"\n"+"personalJobDet   "+personalJobDet
+                                                +"\n"+"SubModule   "+SubModule
+                                                +"\n"+"acctNo   "+acctNo
+                                                +"\n"+"fileName   "+fileName
+                                                +"\n"+"false   ");
+                                        val intent = Intent(applicationContext, AddRemarkActivity::class.java)
+                                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                        intent.putExtra("FK_Account", FK_Account)
+                                        intent.putExtra("personalJobjArrayList", personalJobDet)
+                                        intent.putExtra("SubModule", SubModule)
+                                        intent.putExtra("Custname", CusNam)
+                                        intent.putExtra("AccountNo", acctNo)
+                                        intent.putExtra("audiofile",fileName)
+                                        intent.putExtra("Request", false)
+                                        // intent.putExtra("Request", isRecord)
+                                        intent.putExtra("CallType", "1")
+                                        intent.putExtra("ReqTypeMode", "1")
+                                        applicationContext.startActivity(intent)
+
+                                    }
+                                    catch (e: Exception){
+                                        Log.e(TAG,"Exception   118   "+e.toString())
+                                    }
 
                                 }
                                 false->{
-
+                                    Log.e(TAG,"CALL_STATE_IDLE   1532   ")
                                   //  Log.e(TAG,"CALL_STATE_IDLE  99  "+TelephonyManager.CALL_STATE_IDLE);
                                     //No internet
                                     val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
@@ -150,6 +168,7 @@ class PhoneCallStatesService : Service() {
 
                     if (state!!.equals(TelephonyManager.CALL_STATE_OFFHOOK)){
 
+                        Log.e(TAG,"CALL_STATE_OFFHOOK   1533   ")
                         if (!isOnCall){
                             isOnCall=true
                             val permission = ContextCompat.checkSelfPermission(applicationContext,
