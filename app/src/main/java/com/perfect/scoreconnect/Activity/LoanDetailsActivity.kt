@@ -513,6 +513,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         // mobileno="9895305794" // Sreedev
                         // mobileno="7012215831" // AKHI anand
                         //   mobileno="8075283549" // Ranjith
+//                        mobileno="8593005805" // Ranjith
+//                        mobileno="9744799045" // Ranjith
 
                         Log.e(TAG, "personalJobjArrayList  336   " + personalJobjArrayList);
 
