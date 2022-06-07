@@ -50,7 +50,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
     var mode :String = ""
     var tv_header : TextView? =null
     protected var barChart: BarChart? = null
-    val color = intArrayOf(R.color.color_dash1, R.color.color_dash2, R.color.color_dash3, R.color.color_dash4,R.color.color_dash5)
+    val color = intArrayOf(R.color.color_dash1, R.color.red1, R.color.red, R.color.red1,R.color.red1)
     var lstKey = java.util.ArrayList<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
