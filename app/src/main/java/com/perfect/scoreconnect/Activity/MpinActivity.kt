@@ -646,6 +646,8 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", FK_Customer.getString("FK_Customer", null))
                         requestObject1.put("MPIN", Mpin)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e("TAG","requestObject1  650   "+requestObject1)
                     }
                     catch (e: Exception) {
                         progressDialog!!.dismiss()
