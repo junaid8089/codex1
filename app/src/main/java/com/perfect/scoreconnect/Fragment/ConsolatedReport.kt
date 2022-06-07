@@ -872,7 +872,11 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
 //                                            }
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
-                                            getUser()
+                                          //  getUser()
+                                            edt_txt_assignedto!!.setText("")
+                                            strUserName=""
+                                            strUserId=""
+
                                             dialog.dismiss()
                                         })
                                     }
