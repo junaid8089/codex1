@@ -98,6 +98,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
     private var array_sort4 = java.util.ArrayList<UserModel>()
     private var sadapter4: UserListAdapter? = null
     private var strUserName:String?=""
+    private var adminBranch:String?=""
     private var searchNamesArrayList = ArrayList<AreaModel>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -566,10 +567,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                 Config.Utils.hideSoftKeyBoard(context!!,v)
                 strBranchTypecode=""
                 strBranchtype=""
+                adminBranch = "1"
                 getBranchType()
             }
             R.id.edt_txt_branch0->{
                 Config.Utils.hideSoftKeyBoard(context!!,v)
+                adminBranch = "0"
                 strBranchTypecode=""
                 strBranchtype=""
                 getBranchType()
@@ -863,6 +866,10 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                                             Config.Utils.hideSoftKeyBoard(context!!,view)
                                             array_sort1.get(position).BranchName
                                             edt_txt_branch.setText(array_sort1[position].BranchName)
+                                            edt_txt_branch0!!.setText(array_sort1[position].BranchName)
+//                                            if (adminBranch.equals("0")){
+//                                                edt_txt_branch0!!.setText(array_sort1[position].BranchName)
+//                                            }
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
                                             dialog.dismiss()

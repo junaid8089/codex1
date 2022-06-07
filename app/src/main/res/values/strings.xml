@@ -308,7 +308,7 @@
 <!--    DEVELOPEMET-->
 
 
-<string name="BankKey">-500</string>
+    <string name="BankKey">500</string>
     <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
 
 <!--    QA NEW IP-->
@@ -320,8 +320,57 @@
 <!--        <string name="BankKey"></string>-->
 <!--        <string name="BankName"></string>-->
 
+<!--    &lt;!&ndash;    MEPPAYYUR SCB&ndash;&gt;-->
+<!--            <string name="BankKey">D 2019</string>-->
+<!--            <string name="BankName">Meppayur Service Co-operative Bank Ltd., No.D.2019 HO CUM MAIN BRANCH</string>-->
 
+    <!--    KOTTUR SCB-->
+<!--    <string name="BankKey">F.450</string>-->
+<!--    <string name="BankName">The Kottur Service Co-operative Bank Ltd.No.F.450 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+
+<!--    CALICUTCITY-->
+<!--        <string name="BankKey"></string>-->
+<!--        <string name="BankName"></string>-->
+
+    <!--    CALICUTTOWN-->
+<!--            <string name="BankKey"></string>-->
+<!--            <string name="BankName">The Calicut Town Service Co-operative Bank Ltd.No.D.2665 HO CUM MAIN BRANCH</string>-->
+
+    <!--    MEPPAYYUR-->
 <!--    <string name="BankKey"></string>-->
+<!--    <string name="BankName">Meppayur Service Co-operative Bank Ltd., No.D.2019 HO CUM MAIN BRANCH </string>-->
+
+<!--    KAKKUR-->
+<!--    <string name="BankKey"></string>-->
+<!--    <string name="BankName">The Kakkur Service Co-operative Bank Ltd., No.LL.33, HO AND MAIN BRANCH</string>-->
+
+
+    <!--    PARAPPANAGADI-->
+<!--    <string name="BankKey"></string>-->
+<!--    <string name="BankName">The Parappanangadi Co-operative Service Bank Ltd., No.F.2302 HEAD OFFICE</string>-->
+
+<!--    MANNARKKAD SCB-->
+<!--    <string name="BankKey">P.922</string>-->
+<!--    <string name="BankName">The Mannarkkad Rural Service Co-Operative Bank Ltd. No. P.922, HO AND MAIN BRANCH</string>-->
+
+    <!--    KAYANNA SCB-->
+<!--    <string name="BankKey">F.761</string>-->
+<!--    <string name="BankName">The Kayanna Service Co-operative Bank Ltd.No.F.761 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    &lt;!&ndash;    THEKKUMBHAGAM SCB&ndash;&gt;-->
+<!--    <string name="BankKey">E.31</string>-->
+<!--    <string name="BankName">The Thekkumbhagam Service Co-operative Bank Ltd.No.E.31 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+    <!--    Kothamangalam SCB-->
+<!--    <string name="BankKey">No.583</string>-->
+<!--    <string name="BankName">Kothamangalam Service Co-operative Bank Ltd., No.583 MAIN BRANCH MAIN BRANCH</string>-->
+
+<!--&lt;!&ndash;    MEPPAYYUR TOWN&ndash;&gt;-->
+<!--    <string name="BankKey">F.1497 </string>-->
+<!--    <string name="BankName">The Meppayur Co-operative Town Bank Ltd</string>-->
+
+    <!--    <string name="BankKey"></string>-->
 <!--    <string name="BankName"></string>-->
 
  <!--  <string name="BankKey">No.583</string>
@@ -334,8 +383,6 @@
     <!--    <string name="BankKey">F.1497</string>-->
     <!-- <string name="BankKey">D.2665</string>--> //calicut town bank
     <!--        <string name="BankKey">P.922</string> //mannarkkad-->
-
-
     <!--    <string name="BankKey">D.2665</string> //The Calicut Town Service Co-operative Bank-->
     <!--    <string name="BankKey">F.1497</string> //The Meppayur Co-operative-->
 

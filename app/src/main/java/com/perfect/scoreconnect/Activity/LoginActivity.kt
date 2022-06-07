@@ -263,8 +263,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             requestObject1.put("IMEI", strIMEI)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-                            Log.e(TAG,"requestObject1  251  "+requestObject1)
-                            Log.e(TAG,"requestObject1  251  "+requestObject1)
+                            Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
+                            Log.e(TAG,"requestObject1   251  "+requestObject1)
 
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
