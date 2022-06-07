@@ -308,7 +308,7 @@
 <!--    DEVELOPEMET-->
 
 
-    <string name="BankKey">500</string>
+    <string name="BankKey">-500</string>
     <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
 
 <!--    QA NEW IP-->
