@@ -8,12 +8,16 @@
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.22" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_addremark1.xml" value="0.11820652173913043" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_dash_board.xml" value="0.18" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_filter.xml" value="0.17604166666666668" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_loan_action_summary.xml" value="0.22871376811594202" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_loan_history_traking.xml" value="0.3546875" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_locdetailsurety.xml" value="0.17604166666666668" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_otp.xml" value="0.3546875" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_report.xml" value="0.23324275362318841" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/branchtype_popup.xml" value="0.17604166666666668" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/demandlist.xml" value="0.22" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/fragment_action_report.xml" value="0.2" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/fragment_consolated_report.xml" value="0.23324275362318841" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/loanapplicationlist.xml" value="0.1408514492753623" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/logout_popup.xml" value="0.17604166666666668" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/overdue_list.xml" value="0.1408514492753623" />
@@ -26,7 +30,7 @@
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">

@@ -142,7 +142,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //    private var admin_info_detail: CardView?=null
 ////    private var edt_txt_name: EditText? =null
 ////    private var edt_txt_branch: EditText? =null
-////    private var edt_txt_assignedto: EditText? =null
+    private var edt_txt_assignedto: TextInputEditText? =null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -231,7 +231,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             rb_staff.setOnClickListener{
                 AdminFilterType = "2"
                 llbranch.visibility= View.GONE
-                edt_txt_assignedto.setText("")
+                edt_txt_assignedto!!.setText("")
                 strUserId = ""
                 strUserName = ""
             }
@@ -239,7 +239,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             rb_branch.setOnClickListener{
                 AdminFilterType = "1"
                 llbranch.visibility= View.VISIBLE
-                edt_txt_assignedto.setText("")
+                edt_txt_assignedto!!.setText("")
                 strUserId = ""
                 strUserName = ""
                 hideAdminMode()
@@ -1306,13 +1306,14 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_memberno_pop.keyListener=null
 
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
+        edt_txt_assignedto!!.findViewById<TextInputEditText>(R.id.edt_txt_assignedto)
         etxt_duedate!!.findViewById<EditText>(R.id.etxt_duedate)
         etxt_duedate!!.setOnClickListener(this)
         etxt_duedate!!.keyListener=null
         edt_txt_branch.setOnClickListener(this)
         edt_txt_branch.keyListener=null
-        edt_txt_assignedto.setOnClickListener(this)
-        edt_txt_assignedto.keyListener=null
+        edt_txt_assignedto!!.setOnClickListener(this)
+        edt_txt_assignedto!!.keyListener=null
         edt_txt_cheked.setOnClickListener(this)
 
         img_clear.setOnClickListener(this)
@@ -1952,7 +1953,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         strBranchtype = array_sort3[position].BranchName
                                         strBranchTypecode = array_sort3[position].BranchCode
                                         dialog.dismiss()
-                                        edt_txt_assignedto.setText("")
+                                        edt_txt_assignedto!!.setText("")
                                         strUserId = ""
                                         strUserName = ""
                                         Log.e(TAG, "strBranchTypecode  13563   " + strBranchTypecode)
@@ -2164,7 +2165,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                                             Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
                                             array_sort4.get(position).UserName
-                                            edt_txt_assignedto.setText(array_sort4[position].UserName)
+                                            edt_txt_assignedto!!.setText(array_sort4[position].UserName)
                                             strUserName = array_sort4[position].UserName
                                             strUserId = array_sort4[position].User_ID
                                             if (AdminFilterType.equals("2")){
