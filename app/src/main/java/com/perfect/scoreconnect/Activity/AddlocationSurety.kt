@@ -27,6 +27,7 @@ import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.util.Log
 import android.view.View
+import android.widget.ImageView
 import android.widget.Toast
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
@@ -108,6 +109,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     var fkodmonuser: String = ""
     var memberno: String = ""
     var accno: String = ""
+    private var img_image1: ImageView?=null
+    private var img_image2: ImageView?=null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_addremark1)
@@ -183,6 +186,10 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         etxt_long.keyListener          = null
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+
+        img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+
+        img_image2 = findViewById(R.id.img_image2) as RoundedImageView
     }
 
     private fun checkGPSStatus() {
@@ -350,8 +357,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         location                = ""
         encode1                 = ""
         encode2                 = ""
-        img_image1.setImageResource(R.drawable.placeholderimage)
-        img_image2.setImageResource(R.drawable.placeholderimage)
+        img_image1!!.setImageResource(R.drawable.placeholderimage)
+        img_image2!!.setImageResource(R.drawable.placeholderimage)
     }
 
     private fun customerlocationfetch(submodule: String, fkacnt: String, custname: String, memberno: String, accno: String, list: String) {
@@ -647,16 +654,16 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                     data.getData()
                     if(strImage.equals("1")) {
 
-                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
-                        img_image1.setImageURI(contentURI)
+
+                        img_image1!!.setImageURI(contentURI)
                         image1 = getRealPathFromURI(selectedImageUri)
                         if (image1 != null) {
                         }
                     }
                     if(strImage.equals("2")) {
 
-                        val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
-                        img_image2.setImageURI(contentURI)
+
+                        img_image2!!.setImageURI(contentURI)
                         image2 = getRealPathFromURI(selectedImageUri)
                         if (image2 != null) {
                         }
@@ -727,7 +734,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
 
                         val myBitmap = BitmapFactory.decodeFile(destination.toString())
-                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+
                         if (img_image1 != null) {
                             img_image1!!.setImageBitmap(myBitmap)
                         }

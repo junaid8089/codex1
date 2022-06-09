@@ -136,6 +136,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
             headerData()
         }
         else {
+            admin_info_detail!!.visibility=View.GONE
+
             val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17,0)
             strBranchTypecode = CustBranchCode.getString("BranchCode",null)
 

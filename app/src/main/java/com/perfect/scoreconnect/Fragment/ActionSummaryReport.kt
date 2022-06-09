@@ -98,7 +98,29 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val rootView = inflater.inflate(R.layout.fragment_action_report, container, false)
         setRegViews(rootView)
+        hideAssigne()
         return rootView
+    }
+
+    private fun hideAssigne() {
+        Log.e("TAG","Userpref   ")
+        val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+        Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
+        if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "1" ) {
+            edt_txt_assignedto!!.visibility=View.VISIBLE
+
+        }
+        else if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "2" ) {
+            edt_txt_assignedto!!.visibility=View.VISIBLE
+
+        }
+        else {
+            edt_txt_assignedto!!.visibility=View.GONE
+        }
     }
 
     private fun getModule() {
