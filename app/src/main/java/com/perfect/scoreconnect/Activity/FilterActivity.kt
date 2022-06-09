@@ -142,7 +142,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //    private var admin_info_detail: CardView?=null
 ////    private var edt_txt_name: EditText? =null
 ////    private var edt_txt_branch: EditText? =null
-    private var edt_txt_assignedto: TextInputEditText? =null
+    private var edt_txt_assignedto: EditText? =null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1306,7 +1306,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_memberno_pop.keyListener=null
 
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
-        edt_txt_assignedto!!.findViewById<TextInputEditText>(R.id.edt_txt_assignedto)
+        edt_txt_assignedto=findViewById<EditText>(R.id.edt_txt_assignedto)as EditText
         etxt_duedate!!.findViewById<EditText>(R.id.etxt_duedate)
         etxt_duedate!!.setOnClickListener(this)
         etxt_duedate!!.keyListener=null
@@ -1341,6 +1341,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strAdminMode ="ADMIN"
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
+            Log.i("CHECK",strAdminMode+"\n"+strUserId)
         }
         else if (Userpref.getString("UserType", null) != null &&
                 !Userpref.getString("UserType", null)!!.isEmpty() &&
@@ -1364,6 +1365,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             getModuleList()
             rb_staff!!.visibility=View.GONE
             rb_branch!!.visibility=View.GONE
+
         }
 
     }
