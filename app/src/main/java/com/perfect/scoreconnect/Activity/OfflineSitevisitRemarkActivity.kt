@@ -1096,32 +1096,63 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         if (requestCode == GALLERY) {
             if (data != null) {
                 val contentURI = data!!.data
-                try {
-                    var selectedImageUri: Uri = data.getData()
-                    data.getData()
-                    if(strImage.equals("1")) {
 
-                        val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
-                        img_image1.setImageURI(contentURI)
+                Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
+                val picturePath = getRealPathFromURI(contentURI)
+                Log.e(TAG,"picturePath   16601    "+picturePath)
+                val file = File(picturePath)
 
-                        image1 = getRealPathFromURI(selectedImageUri)
-                        if (image1 != null) {
+                if (file.exists()) {
+                    val bytes = file.length().toDouble()
+                    val kilobytes = bytes / 1024
+                    // converting file size to bytes to kb
+                    val megabytes = kilobytes / 1024
+                    // converting file size tolb to mb
+                    val gigabytes = megabytes / 1024
+                    Log.e(TAG,"bytes   166011    "+bytes)
+                    Log.e(TAG,"kilobytes   166012    "+kilobytes)
+                    Log.e(TAG,"megabytes   166013    "+megabytes)
 
+                    if (megabytes < 2){
+                        try {
+                            var selectedImageUri: Uri = data.getData()
+                            data.getData()
+                            if(strImage.equals("1")) {
+
+                                val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+                                img_image1.setImageURI(contentURI)
+
+                                image1 = getRealPathFromURI(selectedImageUri)
+                                if (image1 != null) {
+
+                                }
+                            }
+                            if(strImage.equals("2")) {
+
+                                val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
+                                img_image2.setImageURI(contentURI)
+                                image2 = getRealPathFromURI(selectedImageUri)
+                                if (image2 != null) {
+
+                                }
+                            }
+                        } catch (e: IOException) {
+                            e.printStackTrace()
+                            Toast.makeText(this@OfflineSitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
                         }
                     }
-                    if(strImage.equals("2")) {
-
-                        val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
-                        img_image2.setImageURI(contentURI)
-                        image2 = getRealPathFromURI(selectedImageUri)
-                        if (image2 != null) {
-
-                        }
+                    else{
+                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
                     }
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                    Toast.makeText(this@OfflineSitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
+
+                } else {
+                    Toast.makeText(applicationContext,"File does not exists!",Toast.LENGTH_SHORT).show()
+
                 }
+
+
+
+
 
             }
 

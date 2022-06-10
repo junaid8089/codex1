@@ -248,7 +248,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", FK_Customer)
                         requestObject1.put("OTP", varOtp)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        Log.i("reqstOTP",requestObject1.toString())
+                        Log.e("reqstOTP  2701  ",requestObject1.toString())
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -267,7 +267,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.i("OTP Response",response.body())
+                                Log.e("OTP Response  2702   ",response.body())
                                 val jobjt = jObject.getJSONObject("UserLoginInfodet")
 
                                 et_otp1.text.clear()

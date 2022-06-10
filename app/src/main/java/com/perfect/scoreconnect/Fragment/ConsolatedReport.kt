@@ -311,7 +311,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
 
-                        Log.e("TAG", "requestObject1   " + requestObject1)
+                        Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -332,7 +332,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.i("Response consolidate",response.body())
+                                Log.e("Response 3122  ",response.body())
                                 val jobjt = jObject.getJSONObject("FromTodateConsolidatedRpt")
                                 if (jObject.getString("StatusCode") == "0") {
                                     llconsolatedlist.visibility=View.VISIBLE

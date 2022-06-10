@@ -333,9 +333,14 @@
 <!--        <string name="BankKey"></string>-->
 <!--        <string name="BankName"></string>-->
 
+
     <!--    CALICUTTOWN-->
 <!--            <string name="BankKey"></string>-->
 <!--            <string name="BankName">The Calicut Town Service Co-operative Bank Ltd.No.D.2665 HO CUM MAIN BRANCH</string>-->
+
+    <!--    MANANTHAVADICUS-->
+<!--    <string name="BankKey">W.221</string>-->
+<!--    <string name="BankName">The Mananthavady Co-operative Urban Society Ltd.No.W.221 HEAD OFFICE CUM MAIN BRANCH</string>-->
 
     <!--    MEPPAYYUR-->
 <!--    <string name="BankKey"></string>-->

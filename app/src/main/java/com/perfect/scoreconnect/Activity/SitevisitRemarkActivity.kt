@@ -57,7 +57,6 @@ import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_add_remark.*
 import kotlinx.android.synthetic.main.activity_add_remark_admin.*
 import kotlinx.android.synthetic.main.activity_add_remark_admin.personal_img
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_CusAddress1
@@ -67,20 +66,19 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_address
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_mob_no
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_name
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_number
-import kotlinx.android.synthetic.main.activity_mpin.*
 import kotlinx.android.synthetic.main.activity_addremark.*
-import kotlinx.android.synthetic.main.activity_addremark.tv_date
-import kotlinx.android.synthetic.main.activity_addremark.tv_time
-import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
-import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
+import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
 import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
 import kotlinx.android.synthetic.main.activity_addremark.etxt_long
-import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
-import kotlinx.android.synthetic.main.activity_addremark.tvcustname
-import kotlinx.android.synthetic.main.activity_addremark.tvaccno
-import kotlinx.android.synthetic.main.activity_addremark.imback
 import kotlinx.android.synthetic.main.activity_addremark.imHome
-import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
+import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
+import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_date
+import kotlinx.android.synthetic.main.activity_addremark.tv_time
+import kotlinx.android.synthetic.main.activity_addremark.tvaccno
+import kotlinx.android.synthetic.main.activity_addremark.tvcustname
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -101,6 +99,7 @@ import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
+
 
 class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
 
@@ -1325,6 +1324,8 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
 
                         Log.e(TAG,"requestObject1  12261    "+requestObject1)
+                        Log.e(TAG,"requestObject1  12261    "+requestObject1)
+
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -1646,6 +1647,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         startActivityForResult(galleryIntent, GALLERY)
     }
 
+    @RequiresApi(Build.VERSION_CODES.KITKAT)
     public override fun onActivityResult(requestCode:Int, resultCode:Int, data: Intent?) {
 
         super.onActivityResult(requestCode, resultCode, data)
@@ -1654,28 +1656,56 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         if (requestCode == GALLERY) {
             if (data != null) {
                 val contentURI = data!!.data
-                try {
-                    var selectedImageUri: Uri = data.getData()
-                    data.getData()
-                    if(strImage.equals("1")) {
+
+                Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
+                val picturePath = getRealPathFromURI(contentURI)
+                Log.e(TAG,"picturePath   16601    "+picturePath)
+                val file = File(picturePath)
+
+                if (file.exists()) {
+                    val bytes = file.length().toDouble()
+                    val kilobytes = bytes / 1024
+                    // converting file size to bytes to kb
+                    val megabytes = kilobytes / 1024
+                    // converting file size tolb to mb
+                    val gigabytes = megabytes / 1024
+                    Log.e(TAG,"bytes   166011    "+bytes)
+                    Log.e(TAG,"kilobytes   166012    "+kilobytes)
+                    Log.e(TAG,"megabytes   166013    "+megabytes)
+
+                    if (megabytes < 2){
+                        try {
+                            var selectedImageUri: Uri = data.getData()
+                            // val bitmap1 = BitmapFactory.decodeFile(selectedImageUri.toString())
+                            data.getData()
+                            if(strImage.equals("1")) {
 
 
-                        img_image1!!.setImageURI(contentURI)
-                        image1 = getRealPathFromURI(selectedImageUri)
-                        if (image1 != null) {
+                                img_image1!!.setImageURI(contentURI)
+                                image1 = getRealPathFromURI(selectedImageUri)
+                                if (image1 != null) {
+                                }
+                            }
+                            if(strImage.equals("2")) {
+
+
+                                img_image2!!.setImageURI(contentURI)
+                                image2 = getRealPathFromURI(selectedImageUri)
+                                if (image2 != null) {
+                                }
+                            }
+                        } catch (e: IOException) {
+                            e.printStackTrace()
+                            Toast.makeText(this@SitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
                         }
                     }
-                    if(strImage.equals("2")) {
-
-
-                        img_image2!!.setImageURI(contentURI)
-                        image2 = getRealPathFromURI(selectedImageUri)
-                        if (image2 != null) {
-                        }
+                    else{
+                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
                     }
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                    Toast.makeText(this@SitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
+
+                } else {
+                    Toast.makeText(applicationContext,"File does not exists!",Toast.LENGTH_SHORT).show()
+
                 }
 
             }

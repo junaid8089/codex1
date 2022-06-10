@@ -197,7 +197,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-                        Log.i("requestindirect",requestObject1.toString())
+                        Log.e("requestindirect  2001 ",requestObject1.toString())
 
                     } catch (e: Exception) {
 
@@ -218,7 +218,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.i("ResponseLiab2",response.body())
+                                Log.e("ResponseLiab 2002 ",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
 
@@ -342,7 +342,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-                        Log.i("requestdirect",requestObject1.toString())
+                        Log.e("requestdirect  2001   ",requestObject1.toString())
 
                     } catch (e: Exception) {
 
@@ -363,7 +363,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.i("ResponseLiab",response.body())
+                                Log.e("ResponseLiab 2002  ",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
 

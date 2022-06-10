@@ -13,10 +13,10 @@ object Config {
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
 
 
- /*   val CERT_NAME = "perfectios.pem"  //DEVELOPMENT
-    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
-    val STATEMENT_URL = "https://202.164.150.65:14262/SCIOSAPI/"
-    val IMAGE_URL = "https://202.164.150.65:14262/SCIOSAPI/"*/
+//    val CERT_NAME = "perfectios.pem"  //DEVELOPMENT
+//    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
+//    val STATEMENT_URL = "https://202.164.150.65:14262/SCIOSAPI/"
+//    val IMAGE_URL = "https://202.164.150.65:14262/SCIOSAPI/"
 
  /*  val CERT_NAME = "scoreqa.pem"  //QA
     val BASE_URL = "https://112.133.227.123:14013/scoreconnect/api/"
@@ -87,6 +87,11 @@ object Config {
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 
 //    val CERT_NAME = "kothamangalam.pem"  //Kothamangalam SCB
+//    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/api/"
+//    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
+//    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
+
+//    val CERT_NAME = "mananthavadicus.pem"  //Mananthavadi CUS
 //    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/api/"
 //    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
