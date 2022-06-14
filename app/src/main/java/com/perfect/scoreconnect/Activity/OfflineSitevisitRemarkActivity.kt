@@ -1113,37 +1113,110 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
                     Log.e(TAG,"kilobytes   166012    "+kilobytes)
                     Log.e(TAG,"megabytes   166013    "+megabytes)
 
-                    if (megabytes < 2){
+//                    if (megabytes < 2){
                         try {
                             var selectedImageUri: Uri = data.getData()
-                            data.getData()
-                            if(strImage.equals("1")) {
+                          //  data.getData()
 
-                                val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
-                                img_image1.setImageURI(contentURI)
+                            val bitmap2 = BitmapFactory.decodeFile(file.absolutePath)
 
-                                image1 = getRealPathFromURI(selectedImageUri)
+                            val nh = (bitmap2.getHeight() * (512.0 / bitmap2.getWidth()))
+                            val scaled = Bitmap.createScaledBitmap(bitmap2, 512, nh.toInt(), true)
+//                            bitmap2!!.compress(Bitmap.CompressFormat.JPEG, 50, bytes2)
+//
+//
+                            val pixel2 = scaled.getPixel(0, 1)
+                            Log.e(TAG,"pixel2        169332  "+pixel2)
+
+                            destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+                                    getString(R.string.app_name),
+                                "IMG_" + System.currentTimeMillis() + ".jpg"
+                            )
+                            val fo: FileOutputStream
+
+                            try {
+                                if (!destination!!.getParentFile().exists()) {
+                                    destination!!.getParentFile().mkdirs()
+                                }
+                                if (!destination!!.exists()) {
+                                    destination!!.createNewFile()
+                                }
+                                fo = FileOutputStream(destination)
+                                scaled.compress(Bitmap.CompressFormat.PNG, 90, fo);
+//                                fo.write(bytes2.toByteArray())
+                                fo.flush()
+                                fo.close()
+                            } catch (e: FileNotFoundException) {
+                                e.printStackTrace()
+                            } catch (e: IOException) {
+                                e.printStackTrace()
+                            }
+
+                            if (strImage.equals("1")) {
+                                image1 = destination!!.getAbsolutePath()
+                                destination = File(image1)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                                if (img_image1 != null) {
+                                    img_image1!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image1!!.setImageBitmap(myBitmap)
+                                }
+
                                 if (image1 != null) {
 
                                 }
                             }
-                            if(strImage.equals("2")) {
 
-                                val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
-                                img_image2.setImageURI(contentURI)
-                                image2 = getRealPathFromURI(selectedImageUri)
+                            if (strImage.equals("2")) {
+                                image2 = destination!!.getAbsolutePath()
+                                destination = File(image2)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                                if (img_image2 != null) {
+                                    img_image2!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image2!!.setImageBitmap(myBitmap)
+                                }
+
                                 if (image2 != null) {
 
                                 }
                             }
+
+//                            if(strImage.equals("1")) {
+//
+//                                val img_image1 = findViewById(R.id.img_image1) as RoundedImageView
+//                                img_image1.setImageURI(contentURI)
+//
+//                                image1 = getRealPathFromURI(selectedImageUri)
+//                                if (image1 != null) {
+//
+//                                }
+//                            }
+//                            if(strImage.equals("2")) {
+//
+//                                val img_image2 = findViewById(R.id.img_image2) as RoundedImageView
+//                                img_image2.setImageURI(contentURI)
+//                                image2 = getRealPathFromURI(selectedImageUri)
+//                                if (image2 != null) {
+//
+//                                }
+//                            }
                         } catch (e: IOException) {
                             e.printStackTrace()
                             Toast.makeText(this@OfflineSitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
                         }
-                    }
-                    else{
-                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
-                    }
+//                    }
+//                    else{
+//                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
+//                    }
 
                 } else {
                     Toast.makeText(applicationContext,"File does not exists!",Toast.LENGTH_SHORT).show()
