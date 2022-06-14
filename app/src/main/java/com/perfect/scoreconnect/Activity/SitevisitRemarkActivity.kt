@@ -1673,40 +1673,187 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     Log.e(TAG,"kilobytes   166012    "+kilobytes)
                     Log.e(TAG,"megabytes   166013    "+megabytes)
 
-                    if (megabytes < 2){
+//                    if (megabytes < 2){
                         try {
                             var selectedImageUri: Uri = data.getData()
-                            // val bitmap1 = BitmapFactory.decodeFile(selectedImageUri.toString())
-                            data.getData()
-                            if(strImage.equals("1")) {
+
+//                            val bitmap1 = BitmapFactory.decodeFile(file.absolutePath)
+//                            val stream = ByteArrayOutputStream()
+//                            bitmap1!!.compress(Bitmap.CompressFormat.JPEG, 90, stream)
+//                            val image = stream.toByteArray()
+//                            Log.e(TAG,"image        1689100    "+image)
+//
+//                            val pixel1 = bitmap1.getPixel(0, 0)
+//                            Log.e(TAG,"pixel        1689111    "+pixel1)
+
+                            val bitmap2 = BitmapFactory.decodeFile(file.absolutePath)
+                            Log.e(TAG,"WIDTH HEIGHT  16890    "+bitmap2.width+"     "+bitmap2.height)
+
+                            val pixel = bitmap2.getPixel(0, 1)
+                            Log.e(TAG,"pixel        169331    "+pixel)
+
+                            val redValue = Color.red(pixel)
+                            val blueValue = Color.blue(pixel)
+                            val greenValue = Color.green(pixel)
+
+                            Log.e(TAG,"redValue     16892    "+redValue)
+                            Log.e(TAG,"blueValue    16892    "+blueValue)
+                            Log.e(TAG,"greenValue   16894    "+greenValue)
 
 
-                                img_image1!!.setImageURI(contentURI)
-                                image1 = getRealPathFromURI(selectedImageUri)
+//working
+//                            if(strImage.equals("1")) {
+//
+//
+////                                img_image1!!.setImageBitmap(bitmap2)
+////                                image1 = destination!!.absolutePath
+//
+//                                img_image1!!.setImageURI(contentURI)
+//                                image1 = getRealPathFromURI(selectedImageUri)
+//                                if (image1 != null) {
+//                                }
+//                            }
+//                            if(strImage.equals("2")) {
+//
+////                                img_image2!!.setImageBitmap(bitmap2)
+////                                image1 = destination!!.absolutePath
+//
+//                                img_image2!!.setImageURI(contentURI)
+//                                image2 = getRealPathFromURI(selectedImageUri)
+//                                if (image2 != null) {
+//                                }
+//                            }
+
+//
+//                            for (i in 0 until bitmap2.width) {
+//
+//                                for (j in 0 until bitmap2.height) {
+//
+//                                    val p: Int = bitmap2.getPixel(i, j)
+//                                    Log.e(TAG,"p     16895    "+p)
+//                                }
+//
+//                            }
+
+
+
+//                            val w: Int = bitmap2.getWidth()
+//                            val h: Int = bitmap2.getHeight()
+//
+//                            val pixel = bitmap2.getPixel(bitmap2.width, bitmap2.height)
+
+//                            val pixel = bitmap2.getPixel(bitmap2.width, bitmap2.height)
+//                            Log.e(TAG,"pixel   1689    "+pixel)
+                            //  val bytes2 = ByteArrayOutputStream()
+                              val nh = (bitmap2.getHeight() * (512.0 / bitmap2.getWidth()))
+                              val scaled = Bitmap.createScaledBitmap(bitmap2, 512, nh.toInt(), true)
+//                            bitmap2!!.compress(Bitmap.CompressFormat.JPEG, 50, bytes2)
+//
+//
+                            val pixel2 = scaled.getPixel(0, 1)
+                            Log.e(TAG,"pixel2        169332  "+pixel2)
+
+                            destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+                                    getString(R.string.app_name),
+                                "IMG_" + System.currentTimeMillis() + ".jpg"
+                            )
+                            val fo: FileOutputStream
+
+                            try {
+                                if (!destination!!.getParentFile().exists()) {
+                                    destination!!.getParentFile().mkdirs()
+                                }
+                                if (!destination!!.exists()) {
+                                    destination!!.createNewFile()
+                                }
+                                fo = FileOutputStream(destination)
+                                scaled.compress(Bitmap.CompressFormat.PNG, 90, fo);
+//                                fo.write(bytes2.toByteArray())
+                                fo.flush()
+                                fo.close()
+                            } catch (e: FileNotFoundException) {
+                                e.printStackTrace()
+                            } catch (e: IOException) {
+                                e.printStackTrace()
+                            }
+
+                            if (strImage.equals("1")) {
+                                image1 = destination!!.getAbsolutePath()
+                                destination = File(image1)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                                if (img_image1 != null) {
+                                    img_image1!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image1!!.setImageBitmap(myBitmap)
+                                }
+
                                 if (image1 != null) {
+
                                 }
                             }
-                            if(strImage.equals("2")) {
+
+                            if (strImage.equals("2")) {
+                                image2 = destination!!.getAbsolutePath()
+                                destination = File(image2)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination.toString())
 
 
-                                img_image2!!.setImageURI(contentURI)
-                                image2 = getRealPathFromURI(selectedImageUri)
+                                if (img_image2 != null) {
+                                    img_image2!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image2!!.setImageBitmap(myBitmap)
+                                }
+
                                 if (image2 != null) {
+
                                 }
                             }
-                        } catch (e: IOException) {
+
+
+
+//                            WORKING
+////                            data.getData()
+
+                        } catch (e: Exception) {
+                            Log.e(TAG,"Exception   1702    "+e.toString())
                             e.printStackTrace()
                             Toast.makeText(this@SitevisitRemarkActivity, "Failed!", Toast.LENGTH_SHORT).show()
                         }
-                    }
-                    else{
-                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
-                    }
+//                    }
+//                    else{
+//                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
+//                    }
 
                 } else {
                     Toast.makeText(applicationContext,"File does not exists!",Toast.LENGTH_SHORT).show()
 
                 }
+//                val fileSize = file.length().toInt()
+//                Log.e(TAG,"fileSize   16601    "+fileSize)
+//                val file_size = java.lang.String.valueOf(file.length() / 1024).toInt()
+//                Log.e(TAG,"file_size   16601    "+file_size)
+//                val fileSizeInBytes = file.length()
+//                Log.e(TAG,"fileSizeInBytes   16601    "+fileSizeInBytes)
+//                val fileSizeInKB = fileSizeInBytes / 1024
+//                Log.e(TAG,"fileSizeInKB   16601    "+fileSizeInKB)
+//                val fileSizeInMB = fileSizeInKB / 1024
+//                Log.e(TAG,"fileSizeInMB   16601    "+fileSizeInMB)
+
+
+//             //   Log.e(TAG,"fileSizeInKB   16601    "+lengthbmp)
+//                Log.e(TAG,"fileSizeInKB   16602    "+bitmapss.byteCount/1024)
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+//                    Log.e(TAG,"fileSizeInKB   16603    "+bitmapss.allocationByteCount/1024)
+//                }
+//                Log.e(TAG,"fileSizeInKB   16604    "+bitmapss.rowBytes)
+
+
 
             }
 
@@ -1742,8 +1889,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
              {*/
                     val bytes = ByteArrayOutputStream()
                     thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
-                    destination = File(
-                        (Environment.getExternalStorageDirectory()).toString() + "/" +
+                    destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
                                 getString(R.string.app_name),
                         "IMG_" + System.currentTimeMillis() + ".jpg"
                     )

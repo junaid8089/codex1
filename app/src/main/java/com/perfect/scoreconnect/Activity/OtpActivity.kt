@@ -186,8 +186,11 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
             override fun afterTextChanged(p0: Editable?) {
                 varOtp =et_otp1.text.toString()+et_otp2.text.toString()+et_otp3.text.toString()+et_otp4.text.toString()+et_otp5.text.toString()+et_otp6.text.toString()
                 var s =varOtp
-                Log.i("OTP",s)
-                OtpVerification(s)
+                if (s.length == 6){
+                    Log.i("OTP",s)
+                    OtpVerification(s)
+                }
+
             }
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}

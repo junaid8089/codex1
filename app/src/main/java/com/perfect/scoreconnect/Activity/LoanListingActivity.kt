@@ -290,6 +290,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             llcallDays.visibility= VISIBLE
             tvCallDays.text=last_call
         }
+
+
+
         setRegViews()
         getList()
         sharedPreferences = getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
@@ -1041,6 +1044,55 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
+
+
+//                        Log.e(TAG,"DATA SEARCH    294    "
+//                                +"\n"+"User_ID            : "+strUserId
+//                              //  +"\n"+"strUserName          : "+strUserName
+//                              //  +"\n"+"module               : "+module
+//                                +"\n"+"SubModule         : "+SubModule
+//                            //    +"\n"+"strAccounttype       : "+accountType
+//                                +"\n"+"TypeCode             : "+TypeCode
+//                             //   +"\n"+"area                 : "+area
+//                                +"\n"+"ID_Area             : "+areacode
+//                                +"\n"+"Mobile        : "+mobile_number
+//                                +"\n"+"PendingInst  : "+pending_installment
+//                                +"\n"+" CallStatusId          : "+callstatus
+//                                +"\n"+"CallDays            : "+last_call
+//                                +"\n"+"CallDays       : " +AccountStatus
+//                                +"\n"+"AccountRiskType      : "+AccountRiskType
+//                                +"\n"+"SiteVisitRequest            : "+sitevisit
+//                               // +"\n"+"strSiteVisitname     : "   +strSiteVisitname
+//                               // +"\n"+"strCallStatusname    : "+strCallStatusname
+//                               // +"\n"+"strRiskname          : "+strRiskname
+//                               // +"\n"+"strPendingInstname   : "+strPendingInstname
+//                                +"\n"+"PendingInstcriteria  : "+PendingInstcriteria
+//                                +"\n"+"MemberNumber          : "+strMemberNo
+//                                +"\n"+"CustomerName          : "+strCustname
+//                                +"\n"+"DueDate              : "+strduedate
+//                                +"\n"+"BranchCode    : "+strBranchTypecode)
+
+
+                        Log.e(TAG,"DATA SEARCH    7391    "
+                                +"\n"+"User_ID              : "+strUserId
+                                +"\n"+"SubModule            : "+SubModule
+                                +"\n"+"TypeCode             : "+TypeCode
+                                +"\n"+"ID_Area              : "+areacode
+                                +"\n"+"Mobile               : "+mobile_number
+                                +"\n"+"PendingInst          : "+pending_installment
+                                +"\n"+" CallStatusId        : "+callstatus
+                                +"\n"+"CallDays             : "+last_call
+                                +"\n"+"AccountStatus        : " +AccountStatus
+                                +"\n"+"AccountRiskType      : "+AccountRiskType
+                                +"\n"+"SiteVisitRequest     : "+sitevisit
+                                +"\n"+"PendingInstcriteria  : "+PendingInstcriteria
+                                +"\n"+"MemberNumber         : "+strMemberNo
+                                +"\n"+"CustomerName         : "+strCustname
+                                +"\n"+"DueDate              : "+strduedate
+                                +"\n"+"BranchCode           : "+strBranchTypecode)
+
+
+
                         //    val strUserId = applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
@@ -1086,7 +1138,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("criteria", strCriteria)
                         requestObject1.put("criteria", strCriteria)
 
-                        Log.e(TAG, "requestObject1  739 " + requestObject1)
+                        Log.e(TAG, "requestObject1  7392 " + requestObject1)
 
                     } catch (e: Exception) {
 
