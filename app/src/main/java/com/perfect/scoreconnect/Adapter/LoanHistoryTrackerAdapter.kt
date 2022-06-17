@@ -54,7 +54,7 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
                     holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
-                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
+            /*        if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
                         //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
                             holder.imgAction.setBackgroundResource(R.drawable.action_court)
@@ -63,7 +63,25 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
                         holder.imgAction.setBackgroundResource(R.drawable.action_closed)
                     } else {
                         holder.imgAction.setBackgroundResource(R.drawable.action_active)
+                    }*/
+
+                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
+                        //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
+                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
+                            //  holder.imgAction.setBackgroundResource(R.drawable.action_court)
+                            holder.imgAction.setBackgroundResource(R.drawable.action_court_closed)
+                        }
+                        else{
+//                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
+                            holder.imgAction.setBackgroundResource(R.drawable.action_court_active)
+                        }
+                    }else if(jsonObject!!.getString("ClosedDate").isNotEmpty()){
+//                    holder.imgAction.setBackgroundResource(R.drawable.action_closed)
+                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
+                    }else{
+                        holder.imgAction.setBackgroundResource(R.drawable.action_closed)
                     }
+
                     holder.lnLayout.setOnClickListener(View.OnClickListener {
                         Log.e("HHHHH", "ADAPETR_HISTORY  " + jsonArray.getJSONObject(position)!!.getString("LoanAmount"))
                         historypop(jsonArray.getJSONObject(position)!!.getString("LoanType"), jsonArray.getJSONObject(position)!!.getString("LoanNumber"),

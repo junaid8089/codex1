@@ -29,8 +29,8 @@ import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
 import kotlinx.android.synthetic.main.activity_loan_details.tv_address
 import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
 import kotlinx.android.synthetic.main.activity_loan_details.tv_name
-import kotlinx.android.synthetic.main.activity_loan_history_traking.tvTitle
 import kotlinx.android.synthetic.main.activity_loan_history_traking.*
+import kotlinx.android.synthetic.main.activity_loan_history_traking.tvTitle
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
@@ -61,6 +61,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
 
     var SubModule : String = ""
     var AccountNo : String = ""
+    var acc1 : String = ""
+
     lateinit var dbHelper : DBHandler
     var ID_Customer : String = ""
     var Custname : String = ""
@@ -80,6 +82,13 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
 
         SubModule   = intent.getStringExtra("SubModule")
         AccountNo = intent.getStringExtra("AccountNo")
+        Log.i("ACC",AccountNo)
+        val tokens = StringTokenizer(AccountNo, "(")
+        acc1 = tokens.nextToken() // this will contain "Fruit"
+        Log.i("ACC1",acc1)
+
+
+
         ID_Customer = intent.getStringExtra("ID_Customer")
         Custname = intent.getStringExtra("Custname")
         address = intent.getStringExtra("address")
@@ -338,7 +347,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("SubModule",SubModule)
-                        requestObject1.put("LoanNumber",AccountNo)
+                        requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
