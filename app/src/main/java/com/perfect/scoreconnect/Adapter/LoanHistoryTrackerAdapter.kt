@@ -48,7 +48,7 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
         try {
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
-
+                Log.e(TAG,"onBindViewHolder   5211")
                 if(jsonObject!!.getString("DirectLiability").equals("True")) {
                     holder.tvBrachName.text = jsonObject!!.getString("Branch")
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
@@ -65,22 +65,41 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
                         holder.imgAction.setBackgroundResource(R.drawable.action_active)
                     }*/
 
+//                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
+//                        //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
+//                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
+//                            //  holder.imgAction.setBackgroundResource(R.drawable.action_court)
+//                            holder.imgAction.setBackgroundResource(R.drawable.action_court_closed)
+//                        }
+//                        else{
+////                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
+//                            holder.imgAction.setBackgroundResource(R.drawable.action_court_active)
+//                        }
+//                    }else if(jsonObject!!.getString("ClosedDate").isNotEmpty()){
+////                    holder.imgAction.setBackgroundResource(R.drawable.action_closed)
+//                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
+//                    }else{
+//                        holder.imgAction.setBackgroundResource(R.drawable.action_closed)
+//                    }
+
+
                     if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
-                        //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
-                            //  holder.imgAction.setBackgroundResource(R.drawable.action_court)
-                            holder.imgAction.setBackgroundResource(R.drawable.action_court_closed)
+                            holder.imgAction.setBackgroundResource(R.drawable.action_red_closed)
                         }
                         else{
-//                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
-                            holder.imgAction.setBackgroundResource(R.drawable.action_court_active)
+                            holder.imgAction.setBackgroundResource(R.drawable.action_orange_active)
                         }
-                    }else if(jsonObject!!.getString("ClosedDate").isNotEmpty()){
-//                    holder.imgAction.setBackgroundResource(R.drawable.action_closed)
-                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
-                    }else{
-                        holder.imgAction.setBackgroundResource(R.drawable.action_closed)
                     }
+                    else{
+                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
+                            holder.imgAction.setBackgroundResource(R.drawable.action_red_closed)
+                        }
+                        else{
+                            holder.imgAction.setBackgroundResource(R.drawable.action_green_active)
+                        }
+                    }
+
 
                     holder.lnLayout.setOnClickListener(View.OnClickListener {
                         Log.e("HHHHH", "ADAPETR_HISTORY  " + jsonArray.getJSONObject(position)!!.getString("LoanAmount"))

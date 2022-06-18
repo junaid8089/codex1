@@ -2341,6 +2341,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
+
+                        val tokens = StringTokenizer(accno, "(")
+                        val acc1 = tokens.nextToken() // this will contain "Fruit"
+
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -2354,9 +2358,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         )
                         )
                         requestObject1.put("SubModule", SubModule)
-                        requestObject1.put("LoanNumber", accno)
+//                        requestObject1.put("LoanNumber", accno)
+                        requestObject1.put("LoanNumber", acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1   2361   "+requestObject1)
 
                     } catch (e: Exception) {
 

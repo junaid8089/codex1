@@ -49,6 +49,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
 
+                Log.e(TAG,"onBindViewHolder   521")
                 if(jsonObject!!.getString("DirectLiability").equals("false")) {
                     holder.tvBrachName.text = jsonObject!!.getString("Branch")
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
