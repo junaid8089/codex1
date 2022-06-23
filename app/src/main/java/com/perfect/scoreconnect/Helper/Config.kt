@@ -34,10 +34,7 @@ object Config {
 //    val STATEMENT_URL = "https://103.199.161.144:14090/ScoreConnect/"
 //    val IMAGE_URL = "https://103.199.161.144:14090/ScoreConnect/"
 
-//    val CERT_NAME = "meppayyurscore.pem"  //Meppayyur
-//    val BASE_URL = "https://117.196.15.6:14090/scoreconnect/api/"
-//    val STATEMENT_URL = "https://117.196.15.6:14090/scoreconnect/"
-//    val IMAGE_URL = "https://117.196.15.6:14090/scoreconnect/"
+
 
 
 //    val CERT_NAME = "kotturscore.pem"  //Kottur scb
@@ -65,6 +62,10 @@ object Config {
 //    val STATEMENT_URL = "https://202.164.150.136:14080/ScoreConnectAPI/"
 //    val IMAGE_URL = "https://202.164.150.136:14080/ScoreConnectAPI/"
 
+//    val CERT_NAME = "meppayyurscore.pem"  //Meppayyur
+//    val BASE_URL = "https://117.196.15.6:14090/scoreconnect/api/"
+//    val STATEMENT_URL = "https://117.196.15.6:14090/scoreconnect/"
+//    val IMAGE_URL = "https://117.196.15.6:14090/scoreconnect/"
 
 //    val CERT_NAME = "meppayyurtownscore.pem"  //MEPPAYYUR TOWN
 //    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/api/"

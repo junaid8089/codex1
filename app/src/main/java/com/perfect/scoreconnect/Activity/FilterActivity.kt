@@ -877,6 +877,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("SubModule", strSubModule)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
+                        Log.e(TAG,"requestObject1   8801   "+requestObject1)
+
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -895,7 +897,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-
+                                Log.e(TAG,"response   8802   "+response.body())
                                 val jobj = jObject.getJSONObject("AreaDetails")
 
                                 if (jObject.getInt("StatusCode").equals(0)) {
