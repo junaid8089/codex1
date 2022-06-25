@@ -106,8 +106,11 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 //                holder.tvCustnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByUser")
 //                holder.tvAgentnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByParty")
 
-                holder.tvCustnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByParty")
-                holder.tvAgentnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByUser")
+//                holder.tvCustnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByParty")
+//                holder.tvAgentnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByUser")
+
+                holder.tvCustnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByParty")
+                holder.tvAgentnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByUser")
 
                 val dateValue = jsonObject!!.getString("ReqDate")
              //  val dateValue ="29-12-2021 00:00:00"

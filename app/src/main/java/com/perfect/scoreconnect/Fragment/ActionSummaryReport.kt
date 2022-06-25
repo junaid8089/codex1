@@ -103,6 +103,10 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     }
 
     private fun hideAssigne() {
+
+        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+        strUserId = strUserIds.getString("strUserId", null)
+
         Log.e("TAG","Userpref   ")
         val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
         Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
@@ -284,8 +288,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
                         val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
-                        val strUserId = strUserIds.getString("strUserId", null)
+
+//                        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
+//                        val strUserId = strUserIds.getString("strUserId", null)
 
                         requestObject1.put("Reqmode","3")
                         requestObject1.put("Submode",strSubType)
@@ -807,9 +812,28 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
 
-                                            edt_txt_assignedto!!.setText("")
-                                            strUserName=""
-                                            strUserId=""
+                                            val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+                                            Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
+                                            if (Userpref.getString("UserType",null) != null &&
+                                                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                                                Userpref.getString("UserType", null) == "1" ) {
+                                                edt_txt_assignedto!!.setText("")
+                                                strUserName=""
+                                                strUserId=""
+
+                                            }
+                                            else if (Userpref.getString("UserType",null) != null &&
+                                                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                                                Userpref.getString("UserType", null) == "2" ) {
+                                                edt_txt_assignedto!!.setText("")
+                                                strUserName=""
+                                                strUserId=""
+
+                                            }
+
+//                                            edt_txt_assignedto!!.setText("")
+//                                            strUserName=""
+//                                            strUserId=""
 
                                             dialog.dismiss()
                                         })
