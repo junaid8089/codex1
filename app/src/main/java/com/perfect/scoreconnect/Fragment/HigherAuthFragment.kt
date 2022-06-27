@@ -54,6 +54,8 @@ private const val ARG_PARAM2 = "param2"
  * create an instance of this fragment.
  */
 class HigherAuthFragment : Fragment() {
+
+    val TAG : String = "HigherAuthFragment"
     private var progressDialog: ProgressDialog? = null
     lateinit var dbHelper : DBHandler
     var jsArray = JSONArray()
@@ -291,6 +293,8 @@ class HigherAuthFragment : Fragment() {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1  297   "+requestObject1)
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()
                     }
@@ -300,6 +304,7 @@ class HigherAuthFragment : Fragment() {
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {
                                 progressDialog!!.dismiss()
+                                Log.e(TAG,"response  297   "+response!!.body())
                                 val jObject = JSONObject(response!!.body())
                                 val jobj = jObject.getJSONObject("UserDetailsInfo")
                                 if (jObject.getString("StatusCode") == "0") {

@@ -77,8 +77,7 @@
             android:layout_marginRight="5dp"
             android:textSize="15sp"
             android:textColor="@color/colorPrimary"
-            android:text="PERFECT SCORE BANK HEAD OFICE"
-            />
+            android:text="" />
 
     </LinearLayout>
 

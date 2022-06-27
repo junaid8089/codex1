@@ -151,6 +151,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         getNotifListcount()
         val navMenus: Menu = nav_view.getMenu()
         val AccountSearchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF27, 0)
+        Log.e(TAG,"AccountSearch    154    "+AccountSearchSP.getString("AccountSearch", null))
         if(AccountSearchSP.getString("AccountSearch", null).equals("true")){
             navMenus.findItem(R.id.nav_accountsearch).isVisible = true
             imaccountsearch!!.setImageResource(R.drawable.acsearch)
