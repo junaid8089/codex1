@@ -7,14 +7,21 @@
         <entry key="..\:/GIT PROJECTS/SCORECONNECT-JUN 17/app/src/main/res/layout/activity_addremark.xml" value="0.3546875" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/custom_edt_txt_account_border.xml" value="0.25" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/actionsub_list.xml" value="0.20833333333333334" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.29322916666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_filter.xml" value="0.240625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_details.xml" value="0.2609375" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_listing.xml" value="0.265625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_main.xml" value="0.2642001042209484" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_notification.xml" value="0.22083333333333333" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/app_bar_main.xml" value="0.2640625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/content_main.xml" value="0.2640625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/custom_tab.xml" value="0.22083333333333333" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/defaulter_sort_popup.xml" value="0.265625" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/duedate_popup.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_action_report.xml" value="0.2526041666666667" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/loc_popup.xml" value="0.29322916666666665" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/notification_popup.xml" value="0.20104166666666667" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_list.xml" value="0.20104166666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_listnext.xml" value="0.27708333333333335" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/statement_popup.xml" value="0.2609375" />
       </map>

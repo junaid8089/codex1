@@ -135,7 +135,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                             }
                                         }else{
                                                 val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
-                                                dialogBuilder.setMessage("No Data Found.")
+                                                dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                             dialog, id -> dialog.dismiss()

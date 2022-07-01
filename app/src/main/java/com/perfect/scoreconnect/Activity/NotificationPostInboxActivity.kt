@@ -156,14 +156,10 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                     }
 
 
-
-
-
-
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage("Token Mismatch.")
+                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
@@ -178,7 +174,8 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                 else {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage("Data Synchronization Failed.")
+                                 //   dialogBuilder.setMessage("Data Synchronization Failed.")
+                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton(
                                             "OK",

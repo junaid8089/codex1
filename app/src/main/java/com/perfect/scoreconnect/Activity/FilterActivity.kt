@@ -874,8 +874,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
+                       // requestObject1.put("User_ID", strUserId)
                         requestObject1.put("SubModule", strSubModule)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+
 
                         Log.e(TAG,"requestObject1   8801   "+requestObject1)
 

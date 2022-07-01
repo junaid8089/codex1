@@ -651,6 +651,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1    655   "+requestObject1)
                     } catch (e: java.lang.Exception) {
                         e.printStackTrace()
                     }
