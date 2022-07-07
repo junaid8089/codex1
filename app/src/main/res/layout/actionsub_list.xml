@@ -10,7 +10,7 @@
     tools:ignore="MissingConstraints">
     <LinearLayout
         android:id="@+id/llcall"
-        android:visibility="visible"
+        android:visibility="gone"
         android:orientation="vertical"
         android:background="@drawable/chatbox_in"
         android:layout_width="match_parent"

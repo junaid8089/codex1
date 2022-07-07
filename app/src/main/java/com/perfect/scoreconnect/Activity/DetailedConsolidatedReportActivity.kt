@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -7,6 +8,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.CardView
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Log
@@ -45,14 +47,188 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
+    val TAG: String="DetailedConsolidatedReportActivity"
 
+    private var strSubmode:String?=""
+    private var strSubModule:String?=""
+    private var strBranchTypecode:String?=""
+    private var strToDate:String?=""
+    private var strFromDate:String?=""
+    private var strUserId:String?=""
+
+    private var vw_action: View?=null
+
+    @SuppressLint("LongLogTag")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_detailed_consolidated_report)
         setRegViews()
-        getConsolatedList(intent.getStringExtra("strsubmode"),intent.getStringExtra("strBranchcode"),intent.getStringExtra("strSubModule"),intent.getStringExtra("strfromdate"),intent.getStringExtra("strtodate"),intent.getStringExtra("struserid"))
-        Log.i("USERID",intent.getStringExtra("struserid")+"\n"+intent.getStringExtra("strfromdate")+"\n"+intent.getStringExtra("strtodate"))
+
+        strSubmode = intent.getStringExtra("strsubmode")
+        strSubModule = intent.getStringExtra("strSubModule")
+        strBranchTypecode = intent.getStringExtra("strBranchcode")
+        strFromDate = intent.getStringExtra("strfromdate")
+        strToDate = intent.getStringExtra("strtodate")
+        strUserId = intent.getStringExtra("struserid")
+
+//        Log.e(TAG,"strSubmode  39        :   "+strSubmode)
+//        Log.e(TAG,"strSubModule  39      :   "+strSubModule)
+//        Log.e(TAG,"strBranchTypecode  39 :   "+strBranchTypecode)
+//        Log.e(TAG,"strtodate  39         :   "+strToDate)
+//        Log.e(TAG,"strfromdate  39       :   "+strFromDate)
+//        Log.e(TAG,"strUserId   39        :   "+strUserId)
+
+        if (strSubmode.equals("1") || strSubmode.equals("2")){
+            tv_status0.visibility = View.GONE
+            vw_action!!.visibility = View.GONE
+        }
+
+        getConsolatedUserList()
+
+
+//        getConsolatedList(intent.getStringExtra("strsubmode"),intent.getStringExtra("strBranchcode"),intent.getStringExtra("strSubModule"),intent.getStringExtra("strfromdate"),intent.getStringExtra("strtodate"),intent.getStringExtra("struserid"))
+//        Log.i("USERID",intent.getStringExtra("struserid")+"\n"+intent.getStringExtra("strfromdate")+"\n"+intent.getStringExtra("strtodate"))
+    }
+
+
+    @SuppressLint("LongLogTag")
+    private fun getConsolatedUserList() {
+
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this@DetailedConsolidatedReportActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        requestObject1.put("Reqmode","4")
+                        requestObject1.put("Submode",strSubmode)
+                        requestObject1.put("SubModule",strSubModule)
+                        requestObject1.put("BranchCode",strBranchTypecode)
+                        requestObject1.put("FromDate",strFromDate)
+                        requestObject1.put("Todate",strToDate)
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1  170    "+requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.",
+                            Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getUserWiseConsolidatedDetailedRpt(body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>,
+                            response: Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+
+                                Log.e(TAG,"response  154    "+response.body())
+                                val jObject = JSONObject(response.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt = jObject.getJSONObject("UserWiseConsolidatedDetailedRpt")
+                                    val jarray = jobjt.getJSONArray("UserWiseConsolidatedDetailedRptList")
+                                    val lLayout = GridLayoutManager(this@DetailedConsolidatedReportActivity, 1)
+                                    rvreportlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
+                                    rvreportlist!!.setHasFixedSize(true)
+                                    val adapter = DetailedConsolidatedReportAdapter(this@DetailedConsolidatedReportActivity, jarray)
+                                    rvreportlist!!.adapter = adapter
+
+                                }
+
+                                else {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@DetailedConsolidatedReportActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(
+                                    findViewById(R.id.rl_main),
+                                    "Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
     }
 
     private fun getConsolatedList(strsubmode: String?,strBranchcode: String?, strSubModule: String?, strfromdate: String?, strtodate: String?,struserid: String?) {
@@ -355,6 +531,8 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+
+        vw_action = findViewById(R.id.vw_action)
     }
 
     override fun onClick(v: View?) {

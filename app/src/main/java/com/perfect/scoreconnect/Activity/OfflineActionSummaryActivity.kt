@@ -48,6 +48,8 @@ import javax.net.ssl.*
 import kotlin.collections.ArrayList
 
 class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  {
+
+    val TAG  :String? ="OfflineActionSummaryActivity"
     lateinit var dbHelper : DBHandler
     internal var sitevisitlist = ArrayList<SiteVisitModel>()
     private var result:Boolean? = null
@@ -66,6 +68,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
         val gson                        = Gson()
         val listString          = gson.toJson(sitevisitlist, object : TypeToken<ArrayList<SiteVisitModel>>() {}.type)
         jsnarray                        = JSONArray(listString)
+        Log.e(TAG,"jsnarray  69   "+jsnarray)
         val lLayout                     = GridLayoutManager(this@OfflineActionSummaryActivity, 1)
             sitevisit_data_list!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             sitevisit_data_list!!.setHasFixedSize(true)
@@ -159,6 +162,9 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                         strNextDate = sdf2.format(DtNextDate)
                                     }
 
+                                    Log.e(TAG,"1651     "+cursor.getString(cursor.getColumnIndex("cusloclandmark1")))
+                                    Log.e(TAG,"1652     "+cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
+
                                     jsonObject1.put("FK_OdMonUsers", cursor.getString(cursor.getColumnIndex("fkodmonusers")))
                                     jsonObject1.put("TransDate", strDate)
                                     jsonObject1.put("SubModule", cursor.getString(cursor.getColumnIndex("submodule")))
@@ -189,7 +195,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                     jsonObject1.put("SaveNoteParty", cursor.getString(cursor.getColumnIndex("savenoteuser")))
 
 
-                                    Log.e("TAG","jsonObject1   1921    "+jsonObject1)
+
 
                                 }
                                 catch (e: JSONException) {
@@ -209,6 +215,9 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                         cursor.close()
 
                         requestObject1.put("OffLineData", jsonArray)
+
+                        Log.e("TAG","requestObject1   1921    "+requestObject1)
+                        Log.e("TAG","requestObject1   1921    "+requestObject1)
 
                     }
                     catch (e: Exception) {

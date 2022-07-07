@@ -48,9 +48,10 @@ class DetailedConsolidatedReportAdapter(internal var context: Context, internal 
                 val pos = position+1
                 holder.tv_sl.text             = pos.toString()
                 //holder.tv_date.text          = jsonObject!!.getString("AccountNo")
-                holder.tv_time.text          = jsonObject!!.getString("TransDate")
-                holder.tv_name.text          = jsonObject!!.getString("CustomerName")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccountNo")+"]"
-                if(jsonObject!!.getString("ActionMode").equals("1"))
+               /* holder.tv_time.text          = jsonObject!!.getString("TransDate")
+                holder.tv_name.text          = jsonObject!!.getString("CustomerName")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccountNo")+"]"*/
+
+    /*            if(jsonObject!!.getString("ActionMode").equals("1"))
                 {
                     status = "Call"
                 }
@@ -69,7 +70,38 @@ class DetailedConsolidatedReportAdapter(internal var context: Context, internal 
                 else if(jsonObject!!.getString("ActionMode").equals("5"))
                 {
                     status = "WhatsApp"
+                }*/
+
+                holder.tv_time.text          = jsonObject!!.getString("Date")
+                holder.tv_name.text          = jsonObject!!.getString("Name")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccNo")+"]"
+
+                if(jsonObject!!.getString("ActionMode").equals("0"))
+                {
+                    holder.tv_status.visibility = View.GONE
                 }
+                
+                if(jsonObject!!.getString("ActionMode").equals("1"))
+                {
+                    status = "Call"
+                }
+                else if(jsonObject!!.getString("ActionMode").equals("2"))
+                {
+                    status = "Site Visit"
+                }
+                else if(jsonObject!!.getString("ActionMode").equals("3"))
+                {
+                    status = "SMS"
+                }
+                else if(jsonObject!!.getString("ActionMode").equals("4"))
+                {
+                    status = "Email"
+                }
+                else if(jsonObject!!.getString("ActionMode").equals("5"))
+                {
+                    status = "Social Media"
+                }
+
+
                 holder.tv_status.text        = status
             }
         } catch (e: JSONException) {

@@ -70,8 +70,8 @@
                 <LinearLayout
                     android:id="@+id/header1"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="5dp"
+                    android:layout_height="50dp"
+                    android:padding="1dp"
                     android:layout_weight="1">
                     <View
                         android:layout_width="1dp"
@@ -126,6 +126,7 @@
                         android:textSize="18sp" />
 
                     <View
+                        android:id="@+id/vw_action"
                         android:layout_width="1dp"
                         android:layout_height="match_parent"
                         android:background="@color/grey" />

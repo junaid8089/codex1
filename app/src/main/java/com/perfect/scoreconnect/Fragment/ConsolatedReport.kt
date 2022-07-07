@@ -14,6 +14,8 @@ import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputEditText
 import android.support.v4.app.Fragment
 import android.support.v7.widget.CardView
+import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -24,22 +26,20 @@ import android.widget.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
+import com.perfect.scoreconnect.Adapter.ConsolidateReportAdapter
 import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.ItemClickListener
 import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.fragment_consolated_report.*
-import kotlinx.android.synthetic.main.fragment_consolated_report.admin_info_detail
 import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_branch
 import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_module
-import kotlinx.android.synthetic.main.fragment_consolated_report.tv_fromdate
-import kotlinx.android.synthetic.main.fragment_consolated_report.tv_todate
-import kotlinx.android.synthetic.main.spinner_item.view.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -60,7 +60,10 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 
-class ConsolatedReport : Fragment(), View.OnClickListener {
+
+class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
+
+    val TAG :  String = "ConsolatedReport"
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     private var strModule:String?=""
@@ -100,6 +103,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
     private var strUserName:String?=""
     private var adminBranch:String?=""
     private var searchNamesArrayList = ArrayList<AreaModel>()
+
+    var rvConsolidate : RecyclerView? = null
+    var llUserReport : LinearLayout? = null
+    lateinit var userWiseConsolidatedArrayList : JSONArray
+    var strFromDate :  String = ""
+    var strToDate :  String = ""
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -197,6 +208,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
 
         val btnReset = rootView.findViewById(R.id.btnReset) as Button
         val btnSubmit = rootView.findViewById(R.id.btnSubmit) as Button
+
+        rvConsolidate = rootView.findViewById(R.id.rvConsolidate) as RecyclerView
+        llUserReport = rootView.findViewById(R.id.llUserReport) as LinearLayout
 
         edt_txt_cheked=rootView.findViewById<TextView>(R.id.edt_txt_cheked)
         admin_info_detail=rootView.findViewById<CardView>(R.id.admin_info_detail)
@@ -365,6 +379,183 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                                     llconsolatedlist.visibility=View.GONE
                                     val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.MAGENTA)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(
+                                    activity!!.findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                activity!!.findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        activity!!.findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
+        }
+    }
+
+    private fun getConsolatedUserList() {
+        llUserReport!!.visibility = View.GONE
+        when(activity?.let { ConnectivityUtils.isConnected(it) }) {
+            true -> {
+                progressDialog = ProgressDialog(activity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try{
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+
+
+//                        val inputPattern = "dd-MMM-yyyy"
+//                        val outputPattern = "yyyy-MM-dd"
+//                        val inputFormat = SimpleDateFormat(inputPattern)
+//                        val outputFormat = SimpleDateFormat(outputPattern)
+//                        var frmdate: Date? = null
+//                        var todate: Date? = null
+//
+////                         frmdate = inputFormat.parse(tv_fromdate.text.toString())
+////                         todate = inputFormat.parse(tv_todate.text.toString())
+////                        val strFrmDate = outputFormat.format(frmdate);
+////                        val strToDate = outputFormat.format(todate);
+////
+////                        Log.e("TAG","strFrmDate    464   "+strFrmDate+"   "+strToDate)
+
+                        val sdf = SimpleDateFormat("dd-MM-yyyy")
+                        val output = SimpleDateFormat("yyyy-MM-dd")
+
+                        val FromDate = sdf.parse(tv_fromdate.text.toString())
+                        val ToDate = sdf.parse(tv_todate.text.toString())
+                         strFromDate = output.format(FromDate)
+                         strToDate = output.format(ToDate)
+
+
+
+                        val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Reqmode","4")
+                        requestObject1.put("Submode","0")
+                        requestObject1.put("SubModule",strSubModule)
+                        requestObject1.put("BranchCode",strBranchTypecode)
+//                        requestObject1.put("FromDate",tv_fromdate.text.toString())
+//                        requestObject1.put("Todate",tv_todate.text.toString())
+                        requestObject1.put("FromDate",strFromDate)
+                        requestObject1.put("Todate",strToDate)
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                      //  requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("User_ID", "0")
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+
+                        Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(
+                            activity!!.findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getUserWiseConsolidatedRpt(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.e("Response 476  ",response.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt = jObject.getJSONObject("UserWiseConsolidatedRpt")
+                                    userWiseConsolidatedArrayList = jobjt.getJSONArray("UserWiseConsolidatedRptDtlsList")
+
+                                    if (userWiseConsolidatedArrayList.length()>0){
+                                        llUserReport!!.visibility = View.VISIBLE
+                                        val lLayout = GridLayoutManager(context, 1)
+                                        rvConsolidate!!.layoutManager = lLayout as RecyclerView.LayoutManager?
+                                        //            recyCustomer!!.setHasFixedSize(true)
+                                        //            val adapter = CountryDetailAdapter(this@LeadGenerationActivity, countryArrayList)
+                                        val adapter = ConsolidateReportAdapter(context!!, userWiseConsolidatedArrayList)
+                                        rvConsolidate!!.adapter = adapter
+                                        adapter.setClickListener(this@ConsolatedReport)
+                                    }
+
+
+
+                                }
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(activity, LoginActivity::class.java))
+
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }else {
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
@@ -679,6 +870,20 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
             val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
             pbutton.setTextColor(Color.RED)
         }
+        else if(strUserId!!.isEmpty()){
+            val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+            dialogBuilder.setMessage("Please Select Assignee.")
+                .setCancelable(false)
+                .setPositiveButton(
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
+        }
         else if(tv_fromdate.text.toString().isEmpty()){
             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please Select From Date.")
@@ -707,9 +912,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
             val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
             pbutton.setTextColor(Color.RED)
         }else{
-            getConsolatedList()
+            //getConsolatedList()
+            getConsolatedUserList()
         }
     }
+
+
 
     private fun resetAll(){
 
@@ -875,9 +1083,28 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
                                           //  getUser()
-                                            edt_txt_assignedto!!.setText("")
-                                            strUserName=""
-                                            strUserId=""
+//                                            edt_txt_assignedto!!.setText("")
+//                                            strUserName=""
+//                                            strUserId=""
+
+                                            val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+                                            Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
+                                            if (Userpref.getString("UserType",null) != null &&
+                                                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                                                Userpref.getString("UserType", null) == "1" ) {
+                                                edt_txt_assignedto!!.setText("")
+                                                strUserName=""
+                                                strUserId=""
+
+                                            }
+                                            else if (Userpref.getString("UserType",null) != null &&
+                                                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                                                Userpref.getString("UserType", null) == "2" ) {
+                                                edt_txt_assignedto!!.setText("")
+                                                strUserName=""
+                                                strUserId=""
+
+                                            }
 
                                             dialog.dismiss()
                                         })
@@ -1538,5 +1765,32 @@ class ConsolatedReport : Fragment(), View.OnClickListener {
             }
         }
 
+    }
+
+    override fun onClick(position: Int, data: String) {
+        if (data.equals("ConsolidateReport")){
+            val jsonObject = userWiseConsolidatedArrayList.getJSONObject(position)
+            Log.e(TAG,"  1738    "+jsonObject.getString("Name"))
+            val ID_OdMonUsers = jsonObject.getString("ID_OdMonUsers")
+            
+            val i = Intent(context, ConsolidateReportUserActivity::class.java)
+            i.putExtra("strSubModule",strSubModule )
+            i.putExtra("strBranchcode",strBranchTypecode )
+            i.putExtra("strfromdate",strFromDate)
+            i.putExtra("strtodate",strToDate)
+            i.putExtra("struserid",ID_OdMonUsers)
+            startActivity(i)
+
+//            val i = Intent(context, DetailedConsolidatedReportActivity::class.java)
+//            i.putExtra("strsubmode","1" )
+//            i.putExtra("strSubModule",strSubModule )
+//            i.putExtra("strBranchcode",strBranchTypecode )
+//            i.putExtra("strfromdate",tv_fromdate.text.toString())
+//            i.putExtra("strtodate",tv_todate.text.toString())
+//            i.putExtra("struserid",strUserId)
+//            startActivity(i)
+
+
+        }
     }
 }

@@ -73,6 +73,13 @@ interface ApiInterface {
     @POST("Report/FromTodateConsolidatedRpt")
     fun getFromTodateConsolidatedRpt(@Body body: RequestBody):Call<String>
 
+
+    @POST("Report/UserWiseConsolidatedRpt")
+    fun getUserWiseConsolidatedRpt(@Body body: RequestBody):Call<String>
+
+    @POST("Report/UserWiseConsolidatedDetailedRpt")
+    fun getUserWiseConsolidatedDetailedRpt(@Body body: RequestBody):Call<String>
+
     @POST("Report/FromTodateConsolidatedDetailsRpt")
     fun getFromTodateConsolidatedDetailsRpt(@Body body: RequestBody):Call<String>
 

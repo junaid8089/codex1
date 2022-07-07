@@ -986,6 +986,40 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
             odmonuseradmin = sharedPref.getString("FK_OdMonUsers", null)
         }
 
+        if(image1.equals(""))
+        {
+            encode1 = ""
+        }
+        else
+        {
+            val bitmap = BitmapFactory.decodeFile(image1)
+            val stream =  ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+            } else {
+                encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+            }
+        }
+        if(image2.equals(""))
+        {
+            encode2 = ""
+        }
+        else
+        {
+            val bitmap = BitmapFactory.decodeFile(image2)
+            val stream =  ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
+            } else {
+                encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+            }
+        }
+
+        Log.e(TAG,"encode1  10201    "+encode1)
+        Log.e(TAG,"encode2  10202    "+encode2)
+
         result = dbHelper.insertCusSiteVisit(SiteVisitModel(
             cusname             = cusname.toString(),
             loannumber          = loannumber.toString(),
