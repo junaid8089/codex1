@@ -491,8 +491,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Todate",strToDate)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                      //  requestObject1.put("User_ID", strUserId)
-                        requestObject1.put("User_ID", "0")
+                        requestObject1.put("User_ID", strUserId)
+//                        requestObject1.put("User_ID", "0")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
 
