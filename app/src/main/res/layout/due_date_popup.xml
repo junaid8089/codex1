@@ -60,6 +60,97 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="Select specific Day"
+                            android:textColor="@color/black"
+                            android:background="@color/grey"
+                            android:textSize="17dp"
+                            android:textStyle="bold" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:background="@drawable/rounded_shapes"
+                            android:layout_marginTop="15dp"
+                            android:layout_marginBottom="15dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginRight="10dp"
+                            android:orientation="horizontal">
+
+
+                            <Spinner
+                                android:id="@+id/daySpinner"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_toLeftOf="@+id/btn_day"
+                                android:paddingLeft="20dp" />
+
+                            <Button
+                                android:id="@+id/btn_day"
+                                android:layout_width="80dp"
+                                android:layout_height="match_parent"
+                                android:layout_alignParentRight="true"
+                                android:background="@drawable/rounded_shapes1"
+                                android:gravity="center"
+                                android:text="OK"
+                                android:textColor="@color/White"
+                                android:textSize="18dp"
+                                android:textStyle="bold" />
+
+
+
+
+                        </RelativeLayout>
+
+
+
+
+
+                    </LinearLayout>
+
+
+                </RelativeLayout>
+
+            </android.support.v7.widget.CardView>
+
+            <TextView
+                android:id="@+id/txtv_or"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="20dp"
+                android:gravity="center"
+                android:text="-----------  OR  -----------"
+                android:textColor="@color/black"
+                android:textSize="15dp"
+                android:textStyle="bold" />
+
+            <android.support.v7.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/greylight"
+                app:cardCornerRadius="5dp"
+                android:layout_margin="10dp"
+                app:cardElevation="1dp"
+                app:cardUseCompatPadding="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/greylight"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
                             android:id="@+id/txtv_slctperd"
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"

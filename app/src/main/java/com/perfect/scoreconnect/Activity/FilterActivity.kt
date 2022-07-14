@@ -135,6 +135,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     private var strMemberNo:String?=""
     private var AdminFilterType:String?="1"
+    private var DueDateMode:String?=""  // 0 = date , 1 = day
 
 
 
@@ -1441,6 +1442,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             intent.putExtra("MemberNumber", strMemberNo)
                             intent.putExtra("CustomerName", etxt_custname.text.toString())
                             intent.putExtra("DueDate", etxt_duedate!!.text.toString())
+                            intent.putExtra("DueDateMode", DueDateMode)
                             intent.putExtra("strBranchTypecode", strBranchTypecode)
                            // intent.putExtra("DueDate", "09-03-2022")
                             startActivity(intent)
@@ -1472,6 +1474,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                        // intent.putExtra("MemberNumber", strMemberNo)
                         intent.putExtra("CustomerName", etxt_custname.text.toString())
                         intent.putExtra("DueDate", etxt_duedate!!.text.toString())
+                        intent.putExtra("DueDateMode", DueDateMode)
                         intent.putExtra("strBranchTypecode", strBranchTypecode)
                       //  intent.putExtra("DueDate", "09-03-2022")
                         startActivity(intent)
@@ -1625,6 +1628,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             R.id.img_clear -> {
                 etxt_duedate.setText("")
                 img_clear.visibility = View.GONE
+                DueDateMode = ""
             }
 
 
@@ -1633,18 +1637,32 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     private fun dateSelectorPopup() {
         try {
+
+            var list_of_days = arrayOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "10",  "11", "12", "13", "14", "15",
+                "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31")
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.due_date_popup, null)
-           // builder.setCancelable(false)
-
+            builder.setCancelable(false)
+            val daySpinner = layout.findViewById<Spinner>(R.id.daySpinner)
             val txtv_txtv_date1 = layout.findViewById<TextView>(R.id.txtv_txtv_date1)
             val txtv_txtv_date2 = layout.findViewById<TextView>(R.id.txtv_txtv_date2)
             val txtv_txtv_date3 = layout.findViewById<TextView>(R.id.txtv_txtv_date3)
             val txtv_txtv_date4 = layout.findViewById<TextView>(R.id.txtv_txtv_date4)
-
             var datePicker = layout.findViewById<DatePicker>(R.id.datePicker)
             var btn_ok = layout.findViewById<Button>(R.id.btn_ok)
+            var btn_day = layout.findViewById<Button>(R.id.btn_day)
+
+
+            Log.e(TAG,"days   16491   "+list_of_days)
+
+
+            if (daySpinner != null) {
+                Log.e(TAG,"days   16492   ")
+                val array_adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, list_of_days)
+                array_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                daySpinner.adapter = array_adapter
+            }
 
 //            val mydate = "31-01-2014"
 //            val dateFormat: DateFormat = SimpleDateFormat("dd-MM-yyyy")
@@ -1687,21 +1705,25 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val alertDialog = builder.create()
 
             txtv_txtv_date1.setOnClickListener {
+                DueDateMode = "0"
                 etxt_duedate.setText(yesterday1)
                 alertDialog.dismiss()
             }
 
             txtv_txtv_date2.setOnClickListener {
+                DueDateMode = "0"
                 etxt_duedate.setText(yesterday2)
                 alertDialog.dismiss()
             }
 
             txtv_txtv_date3.setOnClickListener {
+                DueDateMode = "0"
                 etxt_duedate.setText(yesterday3)
                 alertDialog.dismiss()
             }
 
             txtv_txtv_date4.setOnClickListener {
+                DueDateMode = "0"
                 etxt_duedate.setText(yesterday4)
                 alertDialog.dismiss()
             }
@@ -1726,9 +1748,15 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                val dates = dateFormat.parse(sDates)
 
                 Log.e(TAG,"strdate  1683   "+strdate+"   "+strdate)
-
+                DueDateMode = "0"
                // etxt_duedate.setText(""+day+"-"+month+"-"+year)
                 etxt_duedate.setText(""+strdate)
+                alertDialog.dismiss()
+            }
+
+            btn_day.setOnClickListener {
+                DueDateMode = "1"
+                etxt_duedate.setText(""+daySpinner.selectedItem.toString())
                 alertDialog.dismiss()
             }
 
@@ -2349,6 +2377,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         strPendingInst=""
         PendingInstcriteria=">="
         spinner!!.setSelection(0)
+        DueDateMode = ""
 
         /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
             edt_txt_module.text=null

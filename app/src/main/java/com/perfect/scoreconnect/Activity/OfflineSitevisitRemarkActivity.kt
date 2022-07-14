@@ -51,21 +51,10 @@ import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_addremark.*
-import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
-import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
-import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
-import kotlinx.android.synthetic.main.activity_addremark.imback
-import kotlinx.android.synthetic.main.activity_addremark.imHome
-import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
-import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
-import kotlinx.android.synthetic.main.activity_addremark.tv_date
-import kotlinx.android.synthetic.main.activity_addremark.tv_time
-import kotlinx.android.synthetic.main.activity_addremark.tvaccno
-import kotlinx.android.synthetic.main.activity_addremark.tvcustname
-import kotlinx.android.synthetic.main.activity_loan_listing.*
 import java.io.*
 import java.text.SimpleDateFormat
 import java.util.*
+
 
 class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks,
     GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
@@ -156,6 +145,8 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         dbHelper = DBHandler(this)
 
         setRegViews()
+
+     //   decodes()
 
         val sdf = SimpleDateFormat("dd-MM-yyyy")
         val currentDate = sdf.format(Date())
@@ -338,6 +329,27 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
             }
         }
+
+    }
+
+    @SuppressLint("NewApi")
+    private fun decodes() {
+
+
+        val string = "Some text"
+        // encode a string using Base64 encoder
+        val encoder: Base64.Encoder = Base64.getEncoder()
+        val encoded: String = encoder.encodeToString(string.toByteArray())
+       // println("Encoded Data: $encoded")
+        Log.e(TAG,"Encoded Data  :   "+encoded)
+        Log.e(TAG,"Encoded Data  :   "+encoded.toByteArray())
+
+        // decode the encoded data
+        val decoder: Base64.Decoder = Base64.getDecoder()
+        val decoded = String(decoder.decode(encoded))
+      //  println("Decoded Data: $decoded")
+        Log.e(TAG,"Decoded Data  :   "+decoded)
+
 
     }
 
@@ -997,8 +1009,28 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+
+//                val decode: ByteArray = Base64.getDecoder().decode(encode1)
+//
+//                val charset = Charsets.UTF_8
+//                val byteArray = Base64.getEncoder().encodeToString(stream.toByteArray()).toByteArray(charset)
+                Log.e(TAG,"byteArray   100811     "+stream.toByteArray())
+                Log.e(TAG,"toByteArray   100811     "+encode1.toByteArray())
+
+                val by = encode1.toByteArray()
+                val s: String = String(by)
+                Log.e(TAG,"byteArray   1008112     "+by.toString())
+                Log.e(TAG,"byteArray   1008112     "+s)
+                Log.e(TAG,"byteArray   1008112     "+s)
+
             } else {
                 encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+
+//                val charset = Charsets.UTF_8
+//                val byteArray =(android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)).toByteArray(charset)
+
+                Log.e(TAG,"byteArray   100821     "+stream.toByteArray())
+                Log.e(TAG,"byteArray   100821     "+encode1.toByteArray())
             }
         }
         if(image2.equals(""))
@@ -1019,6 +1051,8 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
         Log.e(TAG,"encode1  10201    "+encode1)
         Log.e(TAG,"encode2  10202    "+encode2)
+        Log.e(TAG,"encode1  102011    "+encode1)
+        Log.e(TAG,"encode2  102022    "+encode2)
 
         result = dbHelper.insertCusSiteVisit(SiteVisitModel(
             cusname             = cusname.toString(),

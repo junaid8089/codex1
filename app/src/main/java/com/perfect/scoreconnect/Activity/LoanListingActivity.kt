@@ -96,6 +96,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var strUserName:String?=""
     private var strMemberNo:String?=""
     private var strduedate:String?=""
+    private var strdueday:String?=""
     private var etxt_custname:EditText?=null
     private var imSort: ImageView?=null
 
@@ -190,13 +191,25 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         if (getIntent().hasExtra("CustomerName")) {
             strCustname = intent.getStringExtra("CustomerName")
         }
-        if (getIntent().hasExtra("DueDate")) {
-            strduedate = intent.getStringExtra("DueDate")
-          //  strduedate = "09-03-2022"
 
+        if (getIntent().hasExtra("DueDateMode")){
+            if (getIntent().getStringExtra("DueDateMode").equals("0")){
+                if (getIntent().hasExtra("DueDate")) {
+                    strduedate = intent.getStringExtra("DueDate")
+                    //  strduedate = "09-03-2022"
+                    Log.i("strduedate  2002223   ", strduedate);
+                }
+            }
+            if (getIntent().getStringExtra("DueDateMode").equals("1")){
+                if (getIntent().hasExtra("DueDate")) {
+                    strdueday = intent.getStringExtra("DueDate")
+                    //  strdueday = "09"
+                    Log.i("strdueday  2002224   ", strdueday);
+                }
+            }
 
-            Log.i("DUE", strduedate);
         }
+
         if (getIntent().hasExtra("strBranchTypecode")) {
             strBranchTypecode = intent.getStringExtra("strBranchTypecode")
         }
@@ -1134,6 +1147,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         {
                         requestObject1.put("DueDate", tvduedte.text.toString())
                          }
+
+                        if(strdueday.equals("")){
+                            requestObject1.put("DueDay", "")
+                        }else{
+                            requestObject1.put("DueDay", strdueday)
+                        }
 
 
                         requestObject1.put("Mode", strMode)

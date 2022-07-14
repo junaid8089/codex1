@@ -25,7 +25,6 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
-import com.perfect.scoreconnect.Activity.LoanListingActivity
 import com.perfect.scoreconnect.Activity.OfflineModeActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Database.DBHandler
@@ -68,7 +67,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
     val TAG: String="LoanDuelistAdapter"
     lateinit var dbHelper : DBHandler
     var lstChk = ArrayList<String>()
-   var loanData : LoanListingActivity?=null
+//   var loanData : LoanListingActivity?=null
     var sharedPreferences: SharedPreferences? =null
 
 
