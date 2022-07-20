@@ -611,6 +611,20 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
              pbutton.setTextColor(Color.RED)
          }
+         else if(strUserId!!.isEmpty()){
+             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             dialogBuilder.setMessage("Please Select Assignee.")
+                 .setCancelable(false)
+                 .setPositiveButton(
+                     "OK",
+                     DialogInterface.OnClickListener { dialog, id ->
+                         dialog.dismiss()
+                     })
+             val alert = dialogBuilder.create()
+             alert.show()
+             val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+             pbutton.setTextColor(Color.RED)
+         }
          else if(strType!!.isEmpty()){
              val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select Report Type.")
@@ -698,9 +712,11 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         strtodate=""
         strfromdate=""
 
+        strUserId = ""
         strBranchTypecode=""
         strBranchtype=""
         edt_txt_branch.text=null
+        edt_txt_assignedto!!.text = null
         edt_txt_module.text=null
         edt_txt_reporttype.text=null
         tv_fromdate.text=null

@@ -401,11 +401,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     val callType = managedCursor.getString(type)
                     val callDate = managedCursor.getString(date)
                     val callDayTime = Date(java.lang.Long.valueOf(callDate)).toString()
-                    Log.i("CALLDATE", callDayTime);
+                    Log.e("CALLDATE  4041   ", callDayTime);
                     // long timestamp = convertDateToTimestamp(callDayTime);
                     // long timestamp = convertDateToTimestamp(callDayTime);
                     val callDuration = managedCursor.getString(duration)
-                    Log.i("CALLDURATION", callDuration);
+                    Log.e("CALLDURATION  4042   ", callDuration);
                     var dir: String? = null
                     val dircode = callType.toInt()
                     when (dircode) {
@@ -498,7 +498,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val callType2 = managedCursor.getString(type2)
                         val callDate2 = managedCursor.getString(date2)
                         val callDayTime2 = Date(java.lang.Long.valueOf(callDate2)).toString()
-                        Log.i("CALLDATE2", callDayTime2);
+                        Log.e("CALLDATE2  501   ", callDayTime2);
                         // long timestamp = convertDateToTimestamp(callDayTime);
                         // long timestamp = convertDateToTimestamp(callDayTime);
                         val callDuration2 = managedCursor.getString(duration2)
@@ -529,7 +529,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val formateDate = SimpleDateFormat("dd-MM-yyyy").format(date)
                         tv_date.setText(formateDate)
                         tv_time.setText(shortTimeStr)
-
+                        Log.e("callDuration2  501   ", callDuration2);
                         tv_CallDuration.setText(callDuration2)
                         if(callDuration2.equals("0"))
                         {
@@ -551,6 +551,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     }
                     managedCursor.close()
                     System.out.println(sb)
+                        Log.e("sb date  554    ", sb.toString())
                     }
                    catch (e:SecurityException)
                    {
@@ -568,7 +569,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val callType1 = managedCursor.getString(type1)
                         val callDate1 = managedCursor.getString(date1)
                         val callDayTime1 = Date(java.lang.Long.valueOf(callDate1)).toString()
-                        Log.i("CALLDATE", callDayTime1);
+                        Log.e("CALLDATE  572   ", callDayTime1);
                         // long timestamp = convertDateToTimestamp(callDayTime);
                         // long timestamp = convertDateToTimestamp(callDayTime);
                         val callDuration1 = managedCursor.getString(duration1)
@@ -609,7 +610,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                         val formateDate = SimpleDateFormat("dd-MM-yyyy").format(date)
                         tv_date.setText(formateDate)
                         tv_time.setText(shortTimeStr)
-
+                        Log.e("callDuration1  572   ", callDuration1);
                         tv_CallDuration.setText(callDuration1/*+"(in Second)"*/)
                         if(callDuration1.equals("0"))
                         {

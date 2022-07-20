@@ -331,6 +331,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         pbutton.setTextColor(Color.RED)
                                     }
                                 } catch (e: Exception) {
+                                    Log.e(TAG,"3341     "+e.toString())
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT
@@ -341,6 +342,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             }
                             override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                                 progressDialog!!.dismiss()
+                                Log.e(TAG,"3342     "+t.message)
                                 val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
@@ -350,6 +352,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
+                        Log.e(TAG,"3343    "+e.toString())
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                             " Some technical issues.", Snackbar.LENGTH_SHORT
