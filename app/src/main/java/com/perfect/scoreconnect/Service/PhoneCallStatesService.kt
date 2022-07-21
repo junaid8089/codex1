@@ -134,19 +134,38 @@ class PhoneCallStatesService : Service() {
                                     Log.e(TAG,"CALL_STATE_IDLE   1532   ")
                                   //  Log.e(TAG,"CALL_STATE_IDLE  99  "+TelephonyManager.CALL_STATE_IDLE);
                                     //No internet
-                                    val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
-                                    intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                    intOffline.putExtra("FK_Account", FK_Account)
+
+                                    //HIDE 20.07.2022
+
+//                                    val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
+//                                    intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//                                    intOffline.putExtra("FK_Account", FK_Account)
+//                                    intent.putExtra("personalJobjArrayList", personalJobDet)
+//                                    intOffline.putExtra("SubModule", SubModule)
+//                                    intOffline.putExtra("Custname", CusNam)
+//                                    intOffline.putExtra("AccountNo", acctNo)
+//                                    intOffline.putExtra("Request", false)
+//                                    // intOffline.putExtra("Request", isRecord)
+//                                    intOffline.putExtra("CallType", "1")
+//                                    intOffline.putExtra("ReqTypeMode", "1")
+//                                    applicationContext.startActivity(intOffline)
+
+                                    //ADD 20.07.2022
+
+                                    val intent = Intent(applicationContext, AddRemarkActivity::class.java)
+                                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                    intent.putExtra("FK_Account", FK_Account)
                                     intent.putExtra("personalJobjArrayList", personalJobDet)
-                                    intOffline.putExtra("SubModule", SubModule)
-                                    intOffline.putExtra("Custname", CusNam)
-                                    intOffline.putExtra("AccountNo", acctNo)
-                                    intOffline.putExtra("Request", false)
-                                    // intOffline.putExtra("Request", isRecord)
-                                    intOffline.putExtra("CallType", "1")
-                                    intOffline.putExtra("ReqTypeMode", "1")
-                                    applicationContext.startActivity(intOffline)
-                                    
+                                    intent.putExtra("SubModule", SubModule)
+                                    intent.putExtra("Custname", CusNam)
+                                    intent.putExtra("AccountNo", acctNo)
+                                    intent.putExtra("audiofile",fileName)
+                                    intent.putExtra("Request", false)
+                                    // intent.putExtra("Request", isRecord)
+                                    intent.putExtra("CallType", "1")
+                                    intent.putExtra("ReqTypeMode", "1")
+                                    applicationContext.startActivity(intent)
+
                                 }
                             }
 

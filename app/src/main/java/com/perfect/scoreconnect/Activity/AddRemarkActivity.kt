@@ -1,10 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
-import android.app.DatePickerDialog
-import android.app.ProgressDialog
-import android.app.TimePickerDialog
+import android.app.*
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -14,6 +11,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.CallLog
 import android.provider.CallLog.Calls.LIMIT_PARAM_KEY
@@ -26,6 +24,7 @@ import android.text.method.DigitsKeyListener
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.view.WindowManager
 import android.widget.*
 import com.google.gson.GsonBuilder
@@ -137,6 +136,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     var SaveNoteParty : String = "false"
     var SaveNoteUser : String = "false"
 
+    private var personalJobDet: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(
@@ -148,6 +149,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         try {
             Accno       = intent.getStringExtra("AccountNo")
             Custname    = intent.getStringExtra("Custname")
+            personalJobDet = intent.getStringExtra("personalJobjArrayList")
             val listString1 = intent.getStringExtra("personalJobjArrayList")
             val list2 = JSONArray(listString1)
             val jsonObject: JSONObject = list2.getJSONObject(0)
@@ -219,6 +221,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             getCallDetails()
         }
         setRegViews()
+        ChecknGoOffLine()
         tv_agentnote.addTextChangedListener(object : TextWatcher {
 
             override fun afterTextChanged(s: Editable) {
@@ -374,6 +377,100 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
 
 
+    }
+
+    private fun ChecknGoOffLine() {
+        when(ConnectivityUtils.isConnected(this!!)) {
+            true -> {
+
+            }
+            false -> {
+                try {
+
+                    val dialogBuilder = android.app.AlertDialog.Builder(
+                        this@AddRemarkActivity,
+                        R.style.MyDialogTheme
+                    )
+                    dialogBuilder.setMessage("No internet connection!!. Make sure that Wi-Fi or mobile data is turned on, then try again")
+                        .setCancelable(false)
+                        .setPositiveButton(
+                            "Go To Offline",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                                val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
+                                intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                                intOffline.putExtra("FK_Account", FK_Account)
+                                intent.putExtra("personalJobjArrayList", personalJobDet)
+                                intOffline.putExtra("SubModule", SubModule)
+                                intOffline.putExtra("Custname", Custname)
+                                intOffline.putExtra("AccountNo", Accno)
+                                intOffline.putExtra("Request", false)
+                                // intOffline.putExtra("Request", isRecord)
+                                intOffline.putExtra("CallType", "1")
+                                intOffline.putExtra("ReqTypeMode", "1")
+                                applicationContext.startActivity(intOffline)
+                                finish()
+
+                            })
+                        .setNegativeButton(
+                            "Retry",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                                ChecknGoOffLine()
+                            })
+                        .setNeutralButton("Cancel",DialogInterface.OnClickListener { dialog, which ->
+                            dialog.dismiss()
+                            finish()
+                        })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.BLUE)
+                    val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+                    nbutton.setTextColor(Color.BLUE)
+                    val pnubutton = alert.getButton(DialogInterface.BUTTON_NEUTRAL)
+                    pnubutton.setTextColor(Color.BLUE)
+
+
+//                    val builder = AlertDialog.Builder(this)
+//                    builder.setCancelable(false)
+//                    val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+//                    val layout = inflater1.inflate(R.layout.go_offline_popup, null)
+//
+//                    val tv_retry  = layout.findViewById<TextView>(R.id.tv_retry)
+//                    val tv_offline  = layout.findViewById<TextView>(R.id.tv_offline)
+//                    builder.setView(layout)
+//                    val alertDialog = builder.create()
+//                    tv_retry.setOnClickListener {
+//                        alertDialog.dismiss()
+//                        ChecknGoOffLine()
+//                    }
+//                    tv_offline.setOnClickListener {
+//                        alertDialog.dismiss()
+//                        val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
+//                        intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//                        intOffline.putExtra("FK_Account", FK_Account)
+//                        intent.putExtra("personalJobjArrayList", personalJobDet)
+//                        intOffline.putExtra("SubModule", SubModule)
+//                        intOffline.putExtra("Custname", Custname)
+//                        intOffline.putExtra("AccountNo", Accno)
+//                        intOffline.putExtra("Request", false)
+//                        // intOffline.putExtra("Request", isRecord)
+//                        intOffline.putExtra("CallType", "1")
+//                        intOffline.putExtra("ReqTypeMode", "1")
+//                        applicationContext.startActivity(intOffline)
+//                        finish()
+//                    }
+//
+//
+//                    alertDialog.show()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
+
+            }
+        }
     }
 
     private fun getCallDetails() {

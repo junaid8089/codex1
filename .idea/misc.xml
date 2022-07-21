@@ -35,10 +35,12 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/duedate_popup.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_action_report.xml" value="0.2526041666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_consolated_report.xml" value="0.36018518518518516" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/go_offline_popup.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/loc_popup.xml" value="0.29322916666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/notification_popup.xml" value="0.20104166666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_list.xml" value="0.20104166666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/overdue_listnext.xml" value="0.27708333333333335" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/quit_popup.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/spinner_item.xml" value="0.3148148148148148" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/statement_popup.xml" value="0.2609375" />
       </map>
