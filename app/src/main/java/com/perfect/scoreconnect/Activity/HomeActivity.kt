@@ -845,7 +845,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 val shareIntent = Intent()
                 shareIntent.action = Intent.ACTION_SEND
                 shareIntent.type = "text/plain"
-                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name) + "\t" + "Invite You  \n\n For Android Users \n\n http://play.google.com/store/apps/details?id=" + getPackageName() + "\n")
+//                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name) + "\t" + "Invite You  \n\n For Android Users \n\n http://play.google.com/store/apps/details?id=" + getPackageName() + "\n")
+                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.about_us))
                 startActivity(Intent.createChooser(shareIntent, "Invite this App to your friends"))
             }
             R.id.nav_logout -> {
