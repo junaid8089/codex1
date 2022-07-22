@@ -573,6 +573,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             }
             R.id.edt_txt_branch->{
                 Config.Utils.hideSoftKeyBoard(context!!,v)
+                Log.e("TAG","edt_txt_branch   596     ")
+              //  Config.disableClick(v)
                 strBranchTypecode=""
                 strBranchtype=""
                 getBranchType()
@@ -593,6 +595,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 resetAll()
             }
             R.id.btnSubmit->{
+//                Log.e("TAG","btnSubmit   596     ")
+//                v.disableClickTemporarily()
                 validation()
             }
             R.id.edt_txt_assignedto->{
@@ -600,6 +604,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 if (strBranchTypecode!!.isEmpty()){
                     Toast.makeText(activity,"Select Branch ",Toast.LENGTH_LONG).show()
                 }else{
+                    Log.e("TAG","edt_txt_assignedto   596     ")
+                  //  Config.disableClick(v)
                     getUser()
                 }
 
@@ -992,6 +998,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
                 progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setCanceledOnTouchOutside(false)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try{
@@ -1095,32 +1102,35 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
                                         })
 
-                                    }
-                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
-                                        override fun afterTextChanged(p0: Editable?) {
-                                        }
+                                        etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                                            override fun afterTextChanged(p0: Editable?) {
+                                            }
 
-                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                                        }
+                                            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                            }
 
-                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                                            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
 
-                                            list_view4!!.setVisibility(View.VISIBLE)
-                                            textlength = etxtsearch!!.text.length
-                                            array_sort4.clear()
-                                            for (i in searchNamesArrayList.indices) {
-                                                if (textlength <= searchNamesArrayList4[i].UserName!!.length) {
-                                                    if (searchNamesArrayList4[i].UserName!!.toLowerCase().trim().contains(
-                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
-                                                    ) {
-                                                        array_sort4.add(searchNamesArrayList4[i])
+                                                list_view4!!.setVisibility(View.VISIBLE)
+                                                textlength = etxtsearch!!.text.length
+                                                array_sort4.clear()
+                                                for (i in searchNamesArrayList.indices) {
+                                                    if (textlength <= searchNamesArrayList4[i].UserName!!.length) {
+                                                        if (searchNamesArrayList4[i].UserName!!.toLowerCase().trim().contains(
+                                                                etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                        ) {
+                                                            array_sort4.add(searchNamesArrayList4[i])
+                                                        }
                                                     }
                                                 }
+                                                sadapter4 = UserListAdapter(context!!, array_sort4)
+                                                list_view4!!.adapter = sadapter4
                                             }
-                                            sadapter4 = UserListAdapter(context!!, array_sort4)
-                                            list_view4!!.adapter = sadapter4
-                                        }
-                                    })
+                                        })
+
+
+                                    }
+
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
 
@@ -1191,4 +1201,6 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         }
 
     }
+
+
 }

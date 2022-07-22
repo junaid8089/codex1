@@ -1548,6 +1548,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
             R.id.edt_txt_module -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
+                Config.disableClick(v)
 
                 /*  if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
                       getModule()
@@ -1572,6 +1573,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
             R.id.edt_txt_accType -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
+                Config.disableClick(v)
                 /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0).getString("TypeName", null).equals("null")) {
                     if(!strModule!!.isEmpty()) {
                         getAccountType()
