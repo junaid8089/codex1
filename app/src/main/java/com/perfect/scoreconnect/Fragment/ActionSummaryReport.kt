@@ -35,6 +35,7 @@ import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_addremark.*
+import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import kotlinx.android.synthetic.main.fragment_action_report.*
 import kotlinx.android.synthetic.main.fragment_action_report.edt_txt_branch
@@ -74,6 +75,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     private var mYear:Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
+    private var edt_txt_branch:EditText? =null
     private var edt_txt_assignedto:EditText? =null
     private var strBranchTypecode:String?=""
     private var strBranchtype:String?=""
@@ -115,15 +117,38 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             Userpref.getString("UserType", null) == "1" ) {
             edt_txt_assignedto!!.visibility=View.VISIBLE
 
+            val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
+            edt_txt_branch!!.setText(CustBranchSP.getString("Branch", null))
+            strBranchtype=CustBranchSP.getString("Branch", null)
+            val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+            strBranchTypecode = CustBranchCode.getString("BranchCode", null)
+            strUserId = ""
+
+
         }
         else if (Userpref.getString("UserType",null) != null &&
             !Userpref.getString( "UserType",null )!!.isEmpty() &&
             Userpref.getString("UserType", null) == "2" ) {
             edt_txt_assignedto!!.visibility=View.VISIBLE
 
+            edt_txt_branch!!.isEnabled = false
+            val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
+            edt_txt_branch!!.setText(CustBranchSP.getString("Branch", null))
+            strBranchtype=CustBranchSP.getString("Branch", null)
+            val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+            strBranchTypecode = CustBranchCode.getString("BranchCode", null)
+            strUserId = ""
+
+
         }
         else {
             edt_txt_assignedto!!.visibility=View.GONE
+            edt_txt_branch!!.isEnabled = false
+            val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
+            edt_txt_branch!!.setText(CustBranchSP.getString("Branch", null))
+            strBranchtype=CustBranchSP.getString("Branch", null)
+            val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+            strBranchTypecode = CustBranchCode.getString("BranchCode", null)
         }
     }
 
@@ -213,7 +238,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
     private fun setRegViews(rootView: View) {
         val edt_txt_module = rootView.findViewById(R.id.edt_txt_module) as EditText
-        val edt_txt_branch = rootView.findViewById(R.id.edt_txt_branch) as EditText
+        edt_txt_branch = rootView.findViewById(R.id.edt_txt_branch) as EditText
         val edt_txt_reporttype = rootView.findViewById(R.id.edt_txt_reporttype) as EditText
         val tv_todate = rootView.findViewById(R.id.tv_todate) as EditText
         val tv_fromdate = rootView.findViewById(R.id.tv_fromdate) as EditText
@@ -222,8 +247,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         edt_txt_assignedto=rootView.findViewById<EditText>(R.id.edt_txt_assignedto)as EditText
         edt_txt_module.setOnClickListener(this)
         edt_txt_module.keyListener=null
-        edt_txt_branch.setOnClickListener(this)
-        edt_txt_branch.keyListener=null
+        edt_txt_branch!!.setOnClickListener(this)
+        edt_txt_branch!!.keyListener=null
         tv_todate.setOnClickListener(this)
         tv_todate.keyListener=null
         tv_fromdate.setOnClickListener(this)
@@ -715,12 +740,14 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         strUserId = ""
         strBranchTypecode=""
         strBranchtype=""
-        edt_txt_branch.text=null
+        edt_txt_branch!!.text=null
         edt_txt_assignedto!!.text = null
         edt_txt_module.text=null
         edt_txt_reporttype.text=null
         tv_fromdate.text=null
         tv_todate.text=null
+
+        hideAssigne()
 
     }
 
@@ -824,7 +851,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
                                             Config.Utils.hideSoftKeyBoard(context!!,view)
                                             array_sort1.get(position).BranchName
-                                            edt_txt_branch.setText(array_sort1[position].BranchName)
+                                            edt_txt_branch!!.setText(array_sort1[position].BranchName)
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
 

@@ -62,6 +62,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
         setContentView(R.layout.activity_offlineactionsummary)
 
         dbHelper = DBHandler(this)
+      //  dbHelper.deleteSiteVisitData()
         sitevisitlist =ArrayList(dbHelper.readAllData())
 
         sitevisit_data_list.visibility  = View.VISIBLE
