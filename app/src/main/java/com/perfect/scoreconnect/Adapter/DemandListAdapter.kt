@@ -43,7 +43,7 @@ class DemandListAdapter(
         holder.tvLoanid.text = "Loan Account : " + listModel.accountNo
         holder.tvName.text = listModel.custmrname
         holder.tvMemberno.text = "[ "+listModel.memberNo+" ]"
-        holder.tvPending.text = "Pending Instalments: "+(listModel.pending.toFloat()).toInt()
+        holder.tvPending.text = "Pending Installment: "+(listModel.pending.toFloat()).toInt()
         holder.tvdemanddate.text="Demand Date:"+listModel.demandDate
         //  holder.tvAmount.setText("Due Amount:"+listModel.getDueamt());
       //  holder.tvAmount.text= listModel.dueamt
