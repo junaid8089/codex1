@@ -514,7 +514,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         // mobileno="8075479827" // Anusree
                         // mobileno="9895305794" // Sreedev
                         // mobileno="7012215831" // AKHI anand
-                           mobileno="8075283549" // Ranjith
+//                           mobileno="8075283549" // Ranjith
 //                        mobileno="8593005805" // Aswathy
 //                        mobileno="9744799045" // Ranjith
 

@@ -1121,7 +1121,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 this@OfflineCallRemarkActivity,
                 R.style.MyDialogTheme
             )
-            dialogBuilder.setMessage("Site visit details added successfully.")
+            dialogBuilder.setMessage("Call Summary added successfully.")
                 .setCancelable(false)
                 .setPositiveButton(
                     "OK",

@@ -149,4 +149,11 @@ object Config {
         return amt
     }
 
+    fun disableClick(v : View) {
+        v.isEnabled = false
+        v.postDelayed({
+            v.isEnabled = true
+        },3000)
+    }
+
 }

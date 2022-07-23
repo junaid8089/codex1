@@ -84,6 +84,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     private var strBranchtype:String?=""
     private var textlength = 0
     private var etxtsearch:EditText? =null
+    private var edt_txt_branch:EditText? =null
     private var edt_txt_cheked:TextView? =null
     private var admin_info_detail:CardView? =null
     private var edt_txt_branch0:EditText? =null
@@ -156,7 +157,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             strUserId = strUserIds.getString("strUserId", null)
 
             Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
-            getModuleList()
+
+            headerData()
+          //  getModuleList()
         }
 
     }
@@ -202,7 +205,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
     private fun setRegViews(rootView: View) {
         val edt_txt_module = rootView.findViewById(R.id.edt_txt_module) as EditText
-        val edt_txt_branch = rootView.findViewById(R.id.edt_txt_branch) as EditText
+        edt_txt_branch = rootView.findViewById(R.id.edt_txt_branch) as EditText
         val tv_todate = rootView.findViewById(R.id.tv_todate) as EditText
         val tv_fromdate = rootView.findViewById(R.id.tv_fromdate) as EditText
 
@@ -232,8 +235,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         val llTotal = rootView.findViewById(R.id.llTotal) as LinearLayout
         edt_txt_module.setOnClickListener(this)
         edt_txt_module.keyListener=null
-        edt_txt_branch.setOnClickListener(this)
-        edt_txt_branch.keyListener=null
+        edt_txt_branch!!.setOnClickListener(this)
+        edt_txt_branch!!.keyListener=null
         tv_todate.setOnClickListener(this)
         tv_todate.keyListener=null
         tv_fromdate.setOnClickListener(this)
@@ -929,7 +932,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         strBranchtype=""
 
         edt_txt_module.text=null
-        edt_txt_branch.text=null
+        edt_txt_branch!!.text=null
         tv_fromdate.text=null
         tv_todate.text=null
 
@@ -939,6 +942,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         tv_todate.setText(""+currentDate)
         llconsolatedlist.visibility = View.GONE
         hideAdminMode()
+
+        rvConsolidate!!.adapter = null
+        llUserReport!!.visibility = View.GONE
 
 
     }
@@ -1075,7 +1081,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
                                             Config.Utils.hideSoftKeyBoard(context!!,view)
                                             array_sort1.get(position).BranchName
-                                            edt_txt_branch.setText(array_sort1[position].BranchName)
+                                            edt_txt_branch!!.setText(array_sort1[position].BranchName)
                                             edt_txt_branch0!!.setText(array_sort1[position].BranchName)
 //                                            if (adminBranch.equals("0")){
 //                                                edt_txt_branch0!!.setText(array_sort1[position].BranchName)
@@ -1199,15 +1205,44 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10,0)
         edt_txt_branch0!!.setText(""+CustBranchSP.getString("Branch",null))
+        edt_txt_branch!!.setText(""+CustBranchSP.getString("Branch",null))
+        strBranchtype=CustBranchSP.getString("Branch", null)
 
         val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17,0)
         strBranchTypecode = CustBranchCode.getString("BranchCode",null)
+
 
         val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
       //  edt_txt_assignedto!!.setText(""+strdata)
 
         Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
+
+        val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+        Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
+        if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "1" ) {
+
+            strUserId = ""
+            edt_txt_assignedto!!.setText("")
+
+
+        }
+        else if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "2" ) {
+
+            edt_txt_branch0!!.isEnabled = false
+            edt_txt_branch!!.isEnabled = false
+            strUserId = ""
+            edt_txt_assignedto!!.setText("")
+
+
+        }else{
+            edt_txt_branch0!!.isEnabled = false
+            edt_txt_branch!!.isEnabled = false
+        }
         getModuleList()
 
     }

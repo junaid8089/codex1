@@ -95,6 +95,7 @@
                     android:background="@drawable/custom_edt_txt_account_border"
                     android:drawableRight="@drawable/ic_arrowdown"
                     android:hint="Select Branch"
+                    android:textColor="@color/black"
                     android:inputType="textPersonName"
                     android:padding="10dp"
                     android:textColorHint="@color/colorPrimaryDark" />
@@ -174,6 +175,7 @@
                     android:background="@drawable/custom_edt_txt_account_border"
                     android:drawableRight="@drawable/ic_arrowdown"
                     android:hint="Branch *"
+                    android:textColor="@color/black"
                     android:inputType="textPersonName"
                     android:padding="10dp"
                     android:textColorHint="@color/colorPrimaryDark" />
