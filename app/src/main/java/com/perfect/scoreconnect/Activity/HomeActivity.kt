@@ -934,7 +934,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             confirm = etxt_ConfirmPin.text.toString()
             if(newpin!!.trim().length>0 && confirm!!.trim().length>0 && oldpin!!.trim().length>0 ) {
                 if(newpin.equals(confirm)) {
-                    changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
+
+                    if(newpin.length<6 && confirm.length<6)
+                    {
+                        Toast.makeText(applicationContext,"Please enter 6 digit number.",Toast.LENGTH_LONG).show()
+                    }
+                    else {
+                        changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
+                    }
                 }else{
                     Toast.makeText(applicationContext,"Pin mismatch",Toast.LENGTH_LONG).show()}
             }
