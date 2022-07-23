@@ -122,6 +122,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     var Custname : String = ""
     var CusNumber : String = ""
+    var membernumb: String = ""
     var address : String = ""
     var cusAddress1 : String = ""
     var Place : String = ""
@@ -309,6 +310,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 i.putExtra("ID_Customer", ID_Customer)
                 i.putExtra("AccountNo", accno)
                 i.putExtra("Custname", Custname)
+                i.putExtra("ShaNumber",ShaNumber)
                 i.putExtra("address", address)
                 i.putExtra("cusAddress1", cusAddress1)
                 i.putExtra("Place", Place)

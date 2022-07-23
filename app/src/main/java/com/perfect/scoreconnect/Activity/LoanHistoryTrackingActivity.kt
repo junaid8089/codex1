@@ -66,6 +66,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var dbHelper : DBHandler
     var ID_Customer : String = ""
     var Custname : String = ""
+    var ShaNumber : String = ""
     var CusNumber : String = ""
     var address : String = ""
     var cusAddress1 : String = ""
@@ -99,10 +100,12 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         CusMobile = intent.getStringExtra("CusMobile")
         Email = intent.getStringExtra("Email")
         CusNumber = intent.getStringExtra("CusNumber")
+        ShaNumber = intent.getStringExtra("ShaNumber")
 
         setRegViews()
 
         tv_name.text        = Custname +"\n( Customer No : "+ CusNumber +")"
+        tv_membernumb.text  = "Member No : "+ ShaNumber +""
         tv_address.text     = address
         tv_CusAddress1.text = cusAddress1+", "+Place
         tv_Post.text        = Post+", "+District
