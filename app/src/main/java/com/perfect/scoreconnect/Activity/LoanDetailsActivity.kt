@@ -137,6 +137,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private var llbottom: LinearLayout? = null
 
     private var llgdsdetls: LinearLayout? = null
+    var rad_current_month: RadioButton? = null
     var rad_last_month: RadioButton? = null
     var rad_last_3_month: RadioButton? = null
     var rad_last_6_month: RadioButton? = null
@@ -828,6 +829,34 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             }
 
+            R.id.rad_current_month -> {
+
+                FromDate = ""
+                ToDate = ""
+                edt_fromDate!!.setText("")
+                edt_toDate!!.setText("")
+
+                val calendar: Calendar = Calendar.getInstance()
+                calendar.add(Calendar.MONTH, 0)
+                calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
+                val FirstDay: Date = calendar.getTime()
+
+                calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
+                val LastDay: Date = calendar.getTime()
+
+                rad_current_month!!.isChecked = true
+                rad_last_month!!.isChecked = false
+                rad_last_3_month!!.isChecked = false
+                rad_last_6_month!!.isChecked = false
+                rad_last_12_month!!.isChecked = false
+
+                FromDate = sdf.format(FirstDay)
+                ToDate = sdf.format(LastDay)
+
+                Log.e(TAG, "rad_current_month    1061   " + FirstDay + "  " + FromDate)
+                Log.e(TAG, "rad_current_month    1061   " + LastDay + "   " + ToDate)
+            }
+
             R.id.rad_last_month -> {
 
                 FromDate = ""
@@ -843,6 +872,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar.getTime()
 
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = true
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
@@ -851,8 +881,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
 
-                Log.e(TAG, "nextMonthFirstDay    1061   " + FirstDay + "  " + FromDate)
-                Log.e(TAG, "nextMonthLastDay    1061   " + LastDay + "   " + ToDate)
+                Log.e(TAG, "rad_last_month    1061   " + FirstDay + "  " + FromDate)
+                Log.e(TAG, "rad_last_month    1061   " + LastDay + "   " + ToDate)
             }
             R.id.rad_last_3_month -> {
 
@@ -871,6 +901,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar1.getTime()
 
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = true
                 rad_last_6_month!!.isChecked = false
@@ -880,8 +911,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
 
-                Log.e(TAG, "nextMonthFirstDay    1063   " + FirstDay + "  " + FromDate)
-                Log.e(TAG, "nextMonthLastDay    1063   " + LastDay + "   " + ToDate)
+                Log.e(TAG, "rad_last_3_month    1063   " + FirstDay + "  " + FromDate)
+                Log.e(TAG, "rad_last_3_month    1063   " + LastDay + "   " + ToDate)
             }
             R.id.rad_last_6_month -> {
 
@@ -901,6 +932,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar1.getTime()
 
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = true
@@ -909,8 +941,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
 
-                Log.e(TAG, "nextMonthFirstDay    1066   " + FirstDay + "  " + FromDate)
-                Log.e(TAG, "nextMonthLastDay    1066   " + LastDay + "   " + ToDate)
+                Log.e(TAG, "rad_last_6_month    1066   " + FirstDay + "  " + FromDate)
+                Log.e(TAG, "rad_last_6_month    1066   " + LastDay + "   " + ToDate)
             }
             R.id.rad_last_12_month -> {
 
@@ -929,6 +961,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 calendar1.set(Calendar.DATE, calendar1.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar1.getTime()
 
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
@@ -937,11 +970,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
 
-                Log.e(TAG, "nextMonthFirstDay    10612   " + FirstDay + "  " + FromDate)
-                Log.e(TAG, "nextMonthLastDay    10612   " + LastDay + "   " + ToDate)
+                Log.e(TAG, "rad_last_12_month    10612   " + FirstDay + "  " + FromDate)
+                Log.e(TAG, "rad_last_12_month    10612   " + LastDay + "   " + ToDate)
             }
 
             R.id.edt_fromDate -> {
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
@@ -950,7 +984,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 fromDatePicker()
             }
             R.id.edt_toDate -> {
-
+                rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
@@ -970,6 +1004,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.statement_popup, null)
             builder.setCancelable(false)
+            rad_current_month = layout.findViewById<RadioButton>(R.id.rad_current_month)
             rad_last_month = layout.findViewById<RadioButton>(R.id.rad_last_month)
             rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
             rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
@@ -982,6 +1017,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
             ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
 
+            rad_current_month!!.setOnClickListener(this)
             rad_last_month!!.setOnClickListener(this)
             rad_last_3_month!!.setOnClickListener(this)
             rad_last_6_month!!.setOnClickListener(this)
@@ -1201,7 +1237,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun validation1() {
-        if (rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked){
+        if (rad_current_month!!.isChecked || rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked){
             validation()
         }
         else if (edt_fromDate!!.text.toString().equals("")){
@@ -1212,7 +1248,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
         else if (edt_toDate!!.text.toString().equals("")){
 
-            Toast.makeText(applicationContext, "Select End Date", Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext, "Select To Date", Toast.LENGTH_SHORT).show()
 
         }
         else {
@@ -1239,10 +1275,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             Toast.makeText(applicationContext, "Check Date", Toast.LENGTH_SHORT).show()
 
         }
-        else if(sdf.parse(FromDate).equals(sdf.parse(ToDate)))
-        {
-            Toast.makeText(applicationContext, "Check Date", Toast.LENGTH_SHORT).show()
-        }
+//        else if(sdf.parse(FromDate).equals(sdf.parse(ToDate)))
+//        {
+//            Toast.makeText(applicationContext, "Check Dates", Toast.LENGTH_SHORT).show()
+//        }
         else{
             Log.e(
                     TAG, "VALIDATION   405"
