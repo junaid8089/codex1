@@ -191,9 +191,10 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         CallType     = intent.getStringExtra("CallType")
 
 
+        Log.e(TAG,"request   194   "+request)
         setcallInfoPref()
         if(request==true){
-
+            Log.e(TAG,"request   1941   "+request)
             tv_date.text!!.clear()
             tv_time.text!!.clear()
             //  tv_CallDuration.text!!.clear()
@@ -216,6 +217,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
         }
         else if(request==false){
+            Log.e(TAG,"request   1942   "+request)
             tv_CallDuration.keyListener=null
            // getCallHystory()
             getCallDetails()
@@ -2968,12 +2970,72 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     }
     override fun onResume() {  // After a pause OR at startup
         super.onResume()
-       getCallDetails()
+        Log.e(TAG,"request   1943   "+request)
+        if(request==true){
+            Log.e(TAG,"request   1941   "+request)
+            tv_date.text!!.clear()
+            tv_time.text!!.clear()
+            //  tv_CallDuration.text!!.clear()
+            tv_callStatus.text!!.clear()
+            tv_CallDuration.setText("0")
+            tv_date.setOnClickListener(this)
+            tv_time.setOnClickListener(this)
+
+
+
+
+
+            val sdf = SimpleDateFormat("dd-MM-yyyy")
+            val currentDate = sdf.format(Date())
+            tv_date.setText(currentDate)
+            val sdf1 = SimpleDateFormat("hh:mm a")
+            val currentTime = sdf1.format(Date())
+            tv_time.setText(currentTime)
+
+
+        }
+        else if(request==false){
+            Log.e(TAG,"request   1942   "+request)
+            tv_CallDuration.keyListener=null
+            // getCallHystory()
+            getCallDetails()
+        }
+     //  getCallDetails()
     }
 
     override fun onRestart() {
         super.onRestart()
-        getCallDetails()
+        Log.e(TAG,"request   1944   "+request)
+        if(request==true){
+            Log.e(TAG,"request   1941   "+request)
+            tv_date.text!!.clear()
+            tv_time.text!!.clear()
+            //  tv_CallDuration.text!!.clear()
+            tv_callStatus.text!!.clear()
+            tv_CallDuration.setText("0")
+            tv_date.setOnClickListener(this)
+            tv_time.setOnClickListener(this)
+
+
+
+
+
+            val sdf = SimpleDateFormat("dd-MM-yyyy")
+            val currentDate = sdf.format(Date())
+            tv_date.setText(currentDate)
+            val sdf1 = SimpleDateFormat("hh:mm a")
+            val currentTime = sdf1.format(Date())
+            tv_time.setText(currentTime)
+
+
+        }
+        else if(request==false){
+            Log.e(TAG,"request   1942   "+request)
+            tv_CallDuration.keyListener=null
+            // getCallHystory()
+            getCallDetails()
+        }
+       // getCallDetails()
     }
 }
 
