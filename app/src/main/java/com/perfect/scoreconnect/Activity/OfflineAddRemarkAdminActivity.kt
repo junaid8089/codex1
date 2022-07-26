@@ -954,7 +954,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
                 this@OfflineAddRemarkAdminActivity,
                 R.style.MyDialogTheme
             )
-            dialogBuilder.setMessage(" Add remark successfully.")
+            dialogBuilder.setMessage(" Remark added successfully.")
                 .setCancelable(false)
                 .setPositiveButton(
                     "OK",
