@@ -116,7 +116,7 @@
             android:layout_width="match_parent"
             android:layout_weight="3"
             android:layout_height="match_parent"
-            android:visibility="invisible"/>
+            android:visibility="visible"/>
         <ImageView
             android:id="@+id/imSort"
             android:src="@drawable/sort"

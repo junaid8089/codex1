@@ -16,6 +16,7 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_add_remark.xml" value="0.30833333333333335" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_addremark.xml" value="0.29322916666666665" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_consolidate_report_user.xml" value="0.36666666666666664" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_demandlist.xml" value="0.19322916666666667" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_detailed_consolidated_report.xml" value="0.2421875" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_filter.xml" value="0.240625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/activity_loan_details.xml" value="0.2609375" />
@@ -34,6 +35,7 @@
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/content_main.xml" value="0.2640625" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/custom_tab.xml" value="0.22083333333333333" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/defaulter_sort_popup.xml" value="0.265625" />
+        <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/demand_filter_popup.xml" value="0.17708333333333334" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/due_date_popup.xml" value="0.33" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/duedate_popup.xml" value="0.36666666666666664" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/layout/fragment_action_report.xml" value="0.2526041666666667" />
