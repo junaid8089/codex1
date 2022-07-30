@@ -73,7 +73,7 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
                     Log.e("HHHHH","ADAPETR_HISTORY  "+jsonArray.getJSONObject(position)!!.getString("LoanAmount"))
 //                    Log.e("HHHHH","ADAPETR_HISTORY  "+"\n"+jsonObject!!.getString("Branch")+
 //                            "\n"+jsonObject!!.getString("LoanType")+"\n"+jsonObject!!.getString("LoanAmount"));
-                //    Toast.makeText(context,"Clicks"+position+"  "+jsonArray.getJSONObject(position)!!.getString("LoanAmount"),Toast.LENGTH_LONG).show()
+                    //    Toast.makeText(context,"Clicks"+position+"  "+jsonArray.getJSONObject(position)!!.getString("LoanAmount"),Toast.LENGTH_LONG).show()
                     historypop(jsonArray.getJSONObject(position)!!.getString("LoanType"),jsonArray.getJSONObject(position)!!.getString("LoanNumber"),
                         jsonArray.getJSONObject(position)!!.getString("Branch"),jsonArray.getJSONObject(position)!!.getString("Date"),
                         jsonArray.getJSONObject(position)!!.getString("period"),jsonArray.getJSONObject(position)!!.getString("DueDate"),
