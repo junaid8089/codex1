@@ -16,6 +16,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
+import com.perfect.scoreconnect.Activity.LoginActivity
 import com.perfect.scoreconnect.Activity.OfflineModeActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Helper.Config
@@ -55,6 +56,8 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
                     holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
+                    holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
+
                     if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
                         //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
@@ -76,6 +79,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     })
                 }else{
                     holder.lnLayout.visibility=View.GONE
+
                 }
 
             }
@@ -204,6 +208,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
         internal var tvLoanAmount: TextView
         internal var lnLayout: LinearLayout
         internal var imgAction:  ImageView
+        internal var tvLoanName:  TextView
 
 //        internal var tvLoanid: TextView
 //        internal var tvName: TextView
@@ -229,6 +234,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
 
             imgAction = v.findViewById<View>(R.id.imgAction) as ImageView
+            tvLoanName = v.findViewById<View>(R.id.tvLoanName) as TextView
 
 //
 //            tvClosedDate = v.findViewById<View>(R.id.tvClosedDate) as TextView

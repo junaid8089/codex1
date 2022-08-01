@@ -230,7 +230,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e("ResponseLiab 2002 ",response.body())
+                                Log.e("ResponseLiab 2004 ",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
 

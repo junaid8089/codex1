@@ -5,6 +5,8 @@
       <map>
         <entry key="..\:/GIT PROJECTS/SCORECONNECT-JUN 17/app/src/main/res/layout/activity_add_remark.xml" value="0.3546875" />
         <entry key="..\:/GIT PROJECTS/SCORECONNECT-JUN 17/app/src/main/res/layout/activity_addremark.xml" value="0.3546875" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/activity_loan_history_traking.xml" value="0.17249240121580547" />
+        <entry key="..\:/GIT PROJECTS/SCORECONNECT/app/src/main/res/layout/history_list1.xml" value="0.1" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/custom_edt_txt_account_border.xml" value="0.25" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/headertoolbar.xml" value="0.2175" />
         <entry key="..\:/Project/SCORECONNECT/app/src/main/res/drawable/progress.xml" value="0.179" />
@@ -199,7 +201,7 @@
       </map>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_8" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="1.8" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">

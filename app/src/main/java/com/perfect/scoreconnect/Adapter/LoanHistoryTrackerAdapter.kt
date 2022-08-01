@@ -53,7 +53,9 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
                     holder.tvBrachName.text = jsonObject!!.getString("Branch")
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
-                    holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
+
+
+                    holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
             /*        if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
                         //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
@@ -240,6 +242,8 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
         internal var tvLoanAmount: TextView
         internal var lnLayout: LinearLayout
         internal var imgAction:  ImageView
+        internal var tvLoanName:  TextView
+
 
 //        internal var tvLoanid: TextView
 //        internal var tvName: TextView
@@ -261,6 +265,7 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
             tvBrachName = v.findViewById<View>(R.id.tvBrachName) as TextView
             tvLoanType = v.findViewById<View>(R.id.tvLoanType) as TextView
             tvLoanNo = v.findViewById<View>(R.id.tvLoanNo) as TextView
+            tvLoanName = v.findViewById<View>(R.id.tvLoanName) as TextView
             tvLoanAmount = v.findViewById<View>(R.id.tvLoanAmount) as TextView
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
 
