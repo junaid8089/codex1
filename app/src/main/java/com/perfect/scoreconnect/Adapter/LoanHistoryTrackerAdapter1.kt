@@ -56,16 +56,24 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
                     holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
                     holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
-                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
-                        //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
-                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
-                            holder.imgAction.setBackgroundResource(R.drawable.action_court)
+
+                    if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
+                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
+                            holder.imgAction.setBackgroundResource(R.drawable.action_red_closed)
                         }
-                    } else if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
-                        holder.imgAction.setBackgroundResource(R.drawable.action_closed)
-                    } else {
-                        holder.imgAction.setBackgroundResource(R.drawable.action_active)
+                        else{
+                            holder.imgAction.setBackgroundResource(R.drawable.action_orange_active)
+                        }
                     }
+                    else{
+                        if (jsonObject!!.getString("ClosedDate").isNotEmpty()){
+                            holder.imgAction.setBackgroundResource(R.drawable.action_red_closed)
+                        }
+                        else{
+                            holder.imgAction.setBackgroundResource(R.drawable.action_green_active)
+                        }
+                    }
+
                     holder.lnLayout.setOnClickListener(View.OnClickListener {
                         Log.e("HHHHH", "ADAPETR_HISTORY  " + jsonArray.getJSONObject(position)!!.getString("LoanAmount"))
                         historypop(jsonArray.getJSONObject(position)!!.getString("LoanType"), jsonArray.getJSONObject(position)!!.getString("LoanNumber"),
