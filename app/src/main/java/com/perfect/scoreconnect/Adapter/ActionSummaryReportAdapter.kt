@@ -18,6 +18,7 @@ import java.util.*
 import android.app.Activity
 import android.content.Intent
 import android.support.v7.widget.GridLayoutManager
+import com.perfect.scoreconnect.Helper.Config
 import kotlinx.android.synthetic.main.activity_loan_action_summary.*
 
 
@@ -93,7 +94,9 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                     holder.siteAgentnote.text = jsonObject!!.getString("OdmdtlRemarksByUser")
                     holder.siteCustnote.text = jsonObject!!.getString("OdmdtlRemarksByParty")
                     holder.siteNextActionDate.text = jsonObject!!.getString("OdmdtlNextActDate")
-                    holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
+                    var amt = Config.getDecimelFormate(jsonObject!!.getDouble("OdmdtlCollectionAmount"))
+                    holder.siteAmountcollected!!.setText("₹"+ amt)
+//                    holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
                     holder.tvsitevisitdate.text =jsonObject!!.getString("VisiteDate")+" "+jsonObject!!.getString("OdmdtlActTime")
 
                 }

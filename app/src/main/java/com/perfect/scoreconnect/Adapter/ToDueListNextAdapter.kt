@@ -146,7 +146,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 
 
 
-                holder.txtv_Amt.text = "Amount: "+jsonObject!!.getString("DemandPrn")
+                holder.txtv_Amt.text = "Amount: ₹ "+jsonObject!!.getString("DemandPrn")
 
                 if(jsonObject!!.getString("Status").equals("2")){
                     holder.tvStatus.text = "SiteVisited"

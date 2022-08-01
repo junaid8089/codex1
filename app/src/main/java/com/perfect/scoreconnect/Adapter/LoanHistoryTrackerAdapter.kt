@@ -230,7 +230,7 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
     }
 
     override fun getItemViewType(position: Int): Int {
-        return position % 2
+        return position
     }
 
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {

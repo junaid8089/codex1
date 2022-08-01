@@ -48,7 +48,7 @@ class StatementListAdapter(internal val mContext: Context, internal val jsInfo: 
                 if (TransType.equals("Dr")){
                     holder.tv_amount!!.setTextColor(ContextCompat.getColor(mContext!!, R.color.redDark))
                 }
-                holder.tv_amount!!.setText(amt +" "+TransType)
+                holder.tv_amount!!.setText("₹"+amt +" "+TransType)
 
 //                val amt1 =amt.toDouble()
 //                holder.tv_Amt1!!.setText("\u20B9 " +Config.getDecimelFormate(amt1))
