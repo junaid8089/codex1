@@ -183,7 +183,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+Accno
-        tvmemberno!!.text = "[ "+MemberNo+" ]"
+        tvmemberno!!.text = "[MemberNo : "+MemberNo+" ]"
         SubModule   = intent.getStringExtra("SubModule")
         FK_Account  = intent.getStringExtra("FK_Account")
         request     = intent.getBooleanExtra("Request", false)

@@ -1464,7 +1464,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     tv_name.text = personalJobjArrayList.getJSONObject(0).getString(
                                             "CusName"
                                     )
-                                    tv_number.text =
+                                    tv_number.text = "Member No : "+
                                             personalJobjArrayList.getJSONObject(0).getString(
                                                     "ShaNumber"
                                             )
