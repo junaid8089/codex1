@@ -80,7 +80,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         tvmemberno     = findViewById(R.id.tvmemberno)
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+AccountNo
-        tvmemberno!!.text = "[ "+MemberNo+" ]"
+        tvmemberno!!.text = "[ Member No : "+MemberNo+" ]"
 
         val suretyJobjArrayList = JSONArray(listString)
         val personalJobjArrayList = JSONArray(listString1)
