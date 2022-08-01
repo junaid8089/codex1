@@ -118,7 +118,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 }
                 holder.tvLoanid.text = "A/C No : "+jsonObject!!.getString("AccountNo")
                 holder.tvName.text = jsonObject!!.getString("Custname")
-                holder.tvMemberNo.text = "[ "+jsonObject!!.getString("MemberNumber")+" ]"
+                holder.tvMemberNo.text = "Mem No : "+jsonObject!!.getString("MemberNumber")+""
                 if (jsonObject!!.getInt("PendingInstalments") == 0 ){
                     holder.tvPending!!.setTextColor(ContextCompat.getColor(context!!, R.color.light_green))
 //                    holder.tvPending!!.setBackgroundColor(ContextCompat.getColor(context!!, R.color.green))
@@ -191,9 +191,9 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     val left = s.substring(0, p)
                     val right = s.substring(p + 1)
                     if (right.equals("0")) {
-                        holder.tvAmount.text = "Due Amount : ₹ " + commSeperator(left)
+                        holder.tvAmount.text = "Due Amt : ₹ " + commSeperator(left)
                     } else{
-                        holder.tvAmount.text = "Due Amount : ₹ " + commSeperator(left) + "." + right
+                        holder.tvAmount.text = "Due Amt : ₹ " + commSeperator(left) + "." + right
                         }
                 } else {
                     // s does not contain '-'

@@ -115,9 +115,9 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.siteLoc.text = "Location : "+jsonObject!!.getString("CuslocLocName")+"\n[ Latitude : "+jsonObject!!.getString("CuslocLatitude")+", Longitude : "+jsonObject!!.getString("CuslocLongitude")+" ]"
                     holder.tvsitevisitdate.text =jsonObject!!.getString("SiteVisitedCusName")+"/"+jsonObject!!.getString("SendTime")
 
-                    holder.ll_actiondate.visibility = View.GONE
-                    holder.ll_collamount.visibility = View.GONE
-                    holder.ll_custnote.visibility = View.GONE
+//                    holder.ll_actiondate.visibility = View.GONE
+//                    holder.ll_collamount.visibility = View.GONE
+//                    holder.ll_custnote.visibility = View.GONE
 
                 }
                 if(jsonObject!!.getString("Status").equals("3")){

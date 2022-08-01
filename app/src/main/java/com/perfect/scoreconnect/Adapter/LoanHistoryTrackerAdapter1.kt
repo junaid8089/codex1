@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
-import com.perfect.scoreconnect.Activity.LoginActivity
 import com.perfect.scoreconnect.Activity.OfflineModeActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Helper.Config
@@ -57,7 +56,6 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
                     holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
                     holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
-
                     if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
                         //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {
@@ -79,7 +77,6 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     })
                 }else{
                     holder.lnLayout.visibility=View.GONE
-
                 }
 
             }
@@ -231,10 +228,10 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
             tvLoanType = v.findViewById<View>(R.id.tvLoanType) as TextView
             tvLoanNo = v.findViewById<View>(R.id.tvLoanNo) as TextView
             tvLoanAmount = v.findViewById<View>(R.id.tvLoanAmount) as TextView
+            tvLoanName = v.findViewById<View>(R.id.tvLoanName) as TextView
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
 
             imgAction = v.findViewById<View>(R.id.imgAction) as ImageView
-            tvLoanName = v.findViewById<View>(R.id.tvLoanName) as TextView
 
 //
 //            tvClosedDate = v.findViewById<View>(R.id.tvClosedDate) as TextView
@@ -275,124 +272,3 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
 
 }
 
-/*
-package com.perfect.scoreconnect.Adapter
-
-
-import android.app.Activity
-import android.content.Context
-import android.content.DialogInterface
-import android.content.Intent
-import android.graphics.Color
-import android.support.v7.widget.RecyclerView
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
-import com.perfect.scoreconnect.Activity.LoanDetailsActivity
-import com.perfect.scoreconnect.Activity.OfflineModeActivity
-import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
-import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.R
-import org.json.JSONArray
-import org.json.JSONException
-import org.json.JSONObject
-import java.text.DecimalFormat
-import java.text.NumberFormat
-import java.util.*
-
-
-class LoanHistoryTrackerAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
-    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    internal var jsonObject: JSONObject? = null
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        val vh: RecyclerView.ViewHolder
-        val v = LayoutInflater.from(parent.context).inflate(
-            R.layout.history_list, parent, false
-        )
-        vh = MainViewHolder(v)
-        return vh
-    }
-
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        try {
-            jsonObject = jsonArray.getJSONObject(position)
-            if (holder is MainViewHolder) {
-                holder.tvLoanid.text = jsonObject!!.getString("LoanType")
-                holder.tvName.text = jsonObject!!.getString("LoanNumber")
-                holder.tvAmount.text = jsonObject!!.getString("Branch")
-                holder.tvPending.text = jsonObject!!.getString("Date")
-                holder.tvLastcall.text = jsonObject!!.getString("period")
-                holder.tvLastvisit.text = jsonObject!!.getString("DueDate")
-                holder.tvClosedDate.text = jsonObject!!.getString("ClosedDate")
-                holder.tvCourtExpense.text = jsonObject!!.getString("CourtExpense")
-                holder.tvOneTimeSettlement.text = jsonObject!!.getString("OneTimeSettlement")
-
-            }
-        } catch (e: JSONException) {
-            e.printStackTrace()
-        }
-
-    }
-
-    override fun getItemCount(): Int {
-        return jsonArray.length()
-    }
-
-    override fun getItemId(position: Int): Long {
-        return super.getItemId(position)
-    }
-
-    override fun getItemViewType(position: Int): Int {
-        return position % 2
-    }
-
-    private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
-        internal var tvLoanid: TextView
-        internal var tvName: TextView
-        internal var tvAmount: TextView
-        internal var tvOneTimeSettlement: TextView
-        internal var tvCourtExpense: TextView
-        internal var tvClosedDate: TextView
-        internal var tvLastcall: TextView
-        internal var tvLastvisit: TextView
-        internal var tvPending: TextView
-
-        init {
-            tvClosedDate = v.findViewById<View>(R.id.tvClosedDate) as TextView
-            tvCourtExpense = v.findViewById<View>(R.id.tvCourtExpense) as TextView
-            tvOneTimeSettlement = v.findViewById<View>(R.id.tvOneTimeSettlement) as TextView
-            tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
-            tvName = v.findViewById<View>(R.id.tvName) as TextView
-            tvAmount = v.findViewById<View>(R.id.tvAmount) as TextView
-            tvLastcall = v.findViewById<View>(R.id.tvLastcall) as TextView
-            tvLastvisit = v.findViewById<View>(R.id.tvLastvisit) as TextView
-         //   tvStatus = v.findViewById<View>(R.id.tvStatus) as TextView
-            tvPending = v.findViewById<View>(R.id.tvPending) as TextView
-        }
-    }
-
-    */
-/*Add comma to a amount string ex: 10024 converted to 10,024*//*
-
-    fun commSeperator(originalString: String?): String {
-        var originalString = originalString
-        if (originalString == null || originalString.isEmpty())
-            return ""
-        val longval: Long?
-        if (originalString.contains(",")) {
-            originalString = originalString.replace(",".toRegex(), "")
-        }
-        longval = java.lang.Long.parseLong(originalString)
-
-        val formatter = NumberFormat.getInstance(Locale.US) as DecimalFormat
-        formatter.applyPattern("#,##,##,##,###")
-        return formatter.format(longval)
-    }
-
-
-}
-*/

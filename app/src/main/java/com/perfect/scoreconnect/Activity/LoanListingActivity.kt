@@ -26,10 +26,12 @@ import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanDuelistAdapter
+import com.perfect.scoreconnect.Adapter.ModuleListAdapter
 import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Model.ModuleModel
 import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.R
@@ -99,6 +101,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var strdueday:String?=""
     private var etxt_custname:EditText?=null
     private var imSort: ImageView?=null
+    private var imFilter: ImageView?=null
 
     private var strDemandDate:String?=""
     private var strMinAmnt:String?=""
@@ -318,8 +321,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         tvTitle = findViewById<TextView>(R.id.tvTitle)
         etxt_custname = findViewById<EditText>(R.id.etxt_custname)
         imSort= findViewById<ImageView>(R.id.imSort)
+        imFilter= findViewById<ImageView>(R.id.imFilter)
 
         imSort!!.setOnClickListener(this)
+        imFilter!!.setOnClickListener(this)
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
         FilterData.setOnClickListener(this)
@@ -343,6 +348,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             }
             R.id.imSort -> {
                 SortData()
+            }
+
+            R.id.imFilter ->{
+                FilterData()
             }
 
 
@@ -585,6 +594,66 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
             }
 
+    }
+
+    private fun FilterData() {
+       // strSubModule = ""
+        strCustname = ""
+        mobile_number=""
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.demand_filter_popup, null)
+            val tv_demandCustName  = layout.findViewById<EditText>(R.id.tv_demandCustName)
+            val tv_demandphone  = layout.findViewById<EditText>(R.id.tv_demandphone)
+            val tv_demandmodule  = layout.findViewById<EditText>(R.id.tv_demandmodule)
+            val btn_Ok  = layout.findViewById<Button>(R.id.btnOk)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            tv_demandmodule.keyListener=null
+
+            btn_Ok.setOnClickListener(View.OnClickListener {
+
+                strCustname = tv_demandCustName.text.toString();
+                mobile_number = tv_demandphone.text.toString();
+                // Log.e(TAG,"btn_Ok   "+tv_demandphone.text.toString())
+//                if (tv_demandphone.text.toString().isNotEmpty()){
+//                   // Log.e(TAG,"tv_demandphone  if 578   "+tv_demandphone.text.toString())
+//                    if (tv_demandphone.text.toString().length !=10){
+//                       // Log.e(TAG,"tv_demandphone  if  if  580  "+tv_demandphone.text.toString())
+//                        Toast.makeText(applicationContext,"Enter Valid Mobile Number",Toast.LENGTH_LONG).show()
+//                    }else{
+//                       // Log.e(TAG,"tv_demandphone  if  else 582  "+tv_demandphone.text.toString())
+//                        if (strSubModule!!.isNotEmpty()){
+//                            demandFilter(tv_demandphone.text.toString(),strSubModule!!)
+//                           // Log.e(TAG,"tv_demandphone  if  else if  584  "+tv_demandphone.text.toString()+"  "+strSubModule)
+//                        }else{
+//                            demandFilter(tv_demandphone.text.toString(),strSubModule!!)
+//                           // Log.e(TAG,"tv_demandphone  if  else else 586   "+tv_demandphone.text.toString()+"   "+strSubModule)
+//                        }
+//                        alertDialog.dismiss()
+//                    }
+//                }else{
+//                   // Log.e(TAG,"tv_demandphone  else 591   "+tv_demandphone.text.toString())
+//                    if (strSubModule!!.isNotEmpty()){
+//                        demandFilter(tv_demandphone.text.toString(),strSubModule!!)
+//                        alertDialog.dismiss()
+//                       // Log.e(TAG,"tv_demandphone  if  else if  584  "+tv_demandphone.text.toString()+"  "+strSubModule)
+//                    }else{
+//                        Toast.makeText(applicationContext,"Mobile Number & Module Empty ",Toast.LENGTH_LONG).show()
+//                        //Log.e(TAG,"tv_demandphone  if  else else 586   "+tv_demandphone.text.toString()+"   "+strSubModule)
+//                    }
+//                }
+
+                getList()
+                alertDialog.dismiss()
+
+            })
+
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     private fun LoanNotificaationPopup(AccountNo: String) {
