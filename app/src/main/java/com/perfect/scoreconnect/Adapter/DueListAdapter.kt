@@ -59,7 +59,7 @@ class DueListAdapter(internal var context: Context, internal var jsonArray: JSON
                         e.printStackTrace()
                     }
 
-                    holder.tvvalue!!.setText(jsonObject!!.getString("Value"))
+                    holder.tvvalue!!.setText("₹"+jsonObject!!.getString("Value"))
                     holder.v_sep!!.setVisibility(View.VISIBLE)
                     holder.tvkey!!.setTextColor(Color.parseColor("#B22222"))
                     holder.tv_sep!!.setTextColor(Color.parseColor("#B22222"))
@@ -68,7 +68,7 @@ class DueListAdapter(internal var context: Context, internal var jsonArray: JSON
                 else
                 {
                     holder.tvkey!!.setText(jsonObject!!.getString("Key"))
-                    holder.tvvalue!!.setText(jsonObject!!.getString("Value"))
+                    holder.tvvalue!!.setText("₹"+jsonObject!!.getString("Value"))
                     holder.v_sep!!.setVisibility(View.GONE)
                 }
 

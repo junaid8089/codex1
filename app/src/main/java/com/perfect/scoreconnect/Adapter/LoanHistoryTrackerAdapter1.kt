@@ -54,7 +54,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
                     holder.tvBrachName.text = jsonObject!!.getString("Branch")
                     holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
                     holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
-                    holder.tvLoanAmount.text = "Loan Amount : " + jsonObject!!.getString("LoanAmount")
+                    holder.tvLoanAmount.text = "Loan Amount : ₹" + jsonObject!!.getString("LoanAmount")
                     holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
 
                     if (jsonObject!!.getString("CourtExpense").isNotEmpty()){
@@ -130,7 +130,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
             tvPopLoanType.setText(""+LoanType)
 
             tvPopLoanNo.setText(""+LoanNumber)
-            tvPopLoanAmnt.setText(""+LoanAmount)
+            tvPopLoanAmnt.setText("₹ "+LoanAmount)
             tvPopLoanPurpose.setText(""+LoanPurpose)
             tvPopDate.setText(""+Date)
             tvPopPeriod.setText(""+period)
