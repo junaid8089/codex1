@@ -2129,7 +2129,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 
                                     tv_name.text        = personalJobjArrayList.getJSONObject(0).getString("CusName")
-                                    tv_number.text      = personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
+                                    tv_number.text      = "Member No : "+personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
                                     tv_address.text     = personalJobjArrayList.getJSONObject(0).getString("ParentName")
                                     tv_CusAddress1.text = personalJobjArrayList.getJSONObject(0).getString("CusAddress1") +", "+ personalJobjArrayList.getJSONObject(0).getString("Place")
                                     tv_Post.text        = personalJobjArrayList.getJSONObject(0).getString("Post") +", "+ personalJobjArrayList.getJSONObject(0).getString("District")
