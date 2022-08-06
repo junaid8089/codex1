@@ -50,11 +50,11 @@ class LoanHistoryTrackerAdapter(internal var context: Context, internal var json
             if (holder is MainViewHolder) {
                 Log.e(TAG,"onBindViewHolder   5211")
                 if(jsonObject!!.getString("DirectLiability").equals("True")) {
-                    holder.tvBrachName.text = jsonObject!!.getString("Branch")
-                    holder.tvLoanType.text = "Loan Type : " + jsonObject!!.getString("LoanType")
-                    holder.tvLoanNo.text = "Loan Account : " + jsonObject!!.getString("LoanNumber")
+                    holder.tvBrachName.text  = jsonObject!!.getString("Branch")
+                    holder.tvLoanType.text   = "Loan Type : " + jsonObject!!.getString("LoanType")
+                    holder.tvLoanNo.text     = "Loan Account : " + jsonObject!!.getString("LoanNumber")
                     holder.tvLoanAmount.text = "Loan Amount : ₹" + jsonObject!!.getString("LoanAmount")
-                    holder.tvLoanName.text= "Name : " + jsonObject!!.getString("Loanee")
+                    holder.tvLoanName.text   = "Name : " + jsonObject!!.getString("Loanee")
             /*        if (jsonObject!!.getString("CourtExpense").isNotEmpty()) {
                         //holder.lnLayout.setBackgroundColor(Color.parseColor("#FFDCDC"))
                         if (jsonObject!!.getString("ClosedDate").isNotEmpty()) {

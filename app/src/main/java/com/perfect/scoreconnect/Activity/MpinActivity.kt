@@ -737,6 +737,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                         }
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
+                            Log.e("TAG",""+t)
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )

@@ -14,6 +14,8 @@ import android.util.Log
 import android.view.View
 import android.view.View.GONE
 import android.view.WindowManager
+import android.widget.CheckBox
+import android.widget.CompoundButton
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
@@ -54,7 +56,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 
-class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
+class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
     private var progressDialog: ProgressDialog? = null
     var TAG : String="LoanHistoryTrackingActivity";
@@ -62,6 +64,9 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
     var SubModule : String = ""
     var AccountNo : String = ""
     var acc1 : String = ""
+    var DirectLiability : String? = "1" //1
+    var active : String? = "0" //
+//    var active_list : String = "0" //1
 
     lateinit var dbHelper : DBHandler
     var ID_Customer : String = ""
@@ -123,6 +128,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         else{
             tv_Email.visibility = GONE
         }
+
         rvOverduelist.visibility=View.VISIBLE
         getdirectList()
 
@@ -131,6 +137,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+        included.setOnClickListener(this)
         btn_drctliablty.setOnClickListener(this)
         btn_indrctliablty.setOnClickListener(this)
     }
@@ -145,11 +152,26 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
             R.id.imback->{
                 onBackPressed()
             }
-
+//
+//            R.id.included->{
+//
+//                Log.e(TAG,"included  401  ")
+//                if (included!!.isChecked){
+//                    active = "0"
+//                }else{
+//                    Log.e(TAG,"included  201  ")
+//                    active = "1"
+//                }
+//                getdirectList()
+//            }
             R.id.btn_drctliablty->{
                 rvOverduelist.visibility=View.VISIBLE
                 rvOverduelist1.visibility=View.GONE
 
+
+                included.setChecked(false)
+                active = "0"
+                DirectLiability = "1"
                 btn_drctliablty.setBackgroundResource(R.color.colorWhite)
                 btn_drctliablty.setTextColor(resources.getColor(R.color.black))
 
@@ -162,6 +184,11 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                 rvOverduelist.visibility=View.GONE
                 rvOverduelist1.visibility=View.VISIBLE
 
+
+                included.setChecked(false)
+                DirectLiability = "0"
+                active = "0"
+
                 btn_indrctliablty.setBackgroundResource(R.color.colorWhite)
                 btn_indrctliablty.setTextColor(resources.getColor(R.color.black))
 
@@ -169,13 +196,32 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                 btn_drctliablty.setTextColor(resources.getColor(R.color.colorWhite))
 
                 getIndirectList()
+
             }
+
+            R.id.included->{
+                if (included.isChecked){
+                    active = "1"
+                }
+                else{
+                    active = "0"
+                }
+                Log.e(TAG,"included Clicked  671 ")
+                if (DirectLiability.equals("0")){
+                    getIndirectList()
+                }
+                else{
+                    getdirectList()
+                }
+            }
+
         }
     }
 
     private fun getIndirectList() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                rvOverduelist1.adapter = null
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -204,6 +250,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("DirectLiability",DirectLiability)
+                        requestObject1.put("Active",active)
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",AccountNo)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -230,29 +278,33 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e("ResponseLiab 2004 ",response.body())
+                                Log.e("INDIRECT 2004 ",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
-                                if (jObject.getString("StatusCode") == "0") {
 
+                                    if (jObject.getString("StatusCode") == "0") {
 
+                                        txtvheading.visibility = View.VISIBLE
+                                        val dateFormat = SimpleDateFormat("dd MMM yyyy")
+                                        txtvheading.text =
+                                            "* Data showing as on " + dateFormat.format(Date())
 
+                                        val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                        tvTitle!!.text = "" + jarray.length().toString() + ""
 
-                                    txtvheading.visibility= View.VISIBLE
-                                    val dateFormat = SimpleDateFormat("dd MMM yyyy")
-                                    txtvheading.text = "* Data showing as on "+ dateFormat.format(Date())
+                                        val lLayout =
+                                            GridLayoutManager(this@LoanHistoryTrackingActivity, 1)
+                                        rvOverduelist1!!.layoutManager =
+                                            lLayout as RecyclerView.LayoutManager?
+                                        rvOverduelist1!!.setHasFixedSize(true)
+                                        val adapter = LoanHistoryTrackerAdapter1(
+                                            this@LoanHistoryTrackingActivity,
+                                            jarray
+                                        )
+                                        rvOverduelist1!!.adapter = adapter
+                                    }
 
-                                    val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
-                                    tvTitle!!.text= ""+jarray.length().toString()+""
-
-                                    val lLayout = GridLayoutManager(this@LoanHistoryTrackingActivity, 1)
-                                    rvOverduelist1!!.layoutManager = lLayout as RecyclerView.LayoutManager?
-                                    rvOverduelist1!!.setHasFixedSize(true)
-                                    val adapter = LoanHistoryTrackerAdapter1(this@LoanHistoryTrackingActivity, jarray)
-                                    rvOverduelist1!!.adapter = adapter
-                                }
 
                                 else if(jObject.getString("StatusCode") == "1") {
-                                    progressDialog!!.dismiss()
 
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
@@ -276,7 +328,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                                finish()
+
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -321,6 +373,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
     private fun getdirectList() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                rvOverduelist.adapter = null
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -349,6 +402,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("DirectLiability",DirectLiability)
+                        requestObject1.put("Active",active)
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -378,8 +433,6 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                 Log.e("ResponseLiab 2002  ",response.body())
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
-
-
 
 
                                     txtvheading.visibility= View.VISIBLE
@@ -421,7 +474,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            finish()
+
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -618,7 +671,56 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
         sslContext.init(null, wrappedTrustManagers, null)
         return sslContext.socketFactory
     }
-}
+
+/*    override fun onCheckedChanged(p0: CompoundButton?, p1: Boolean) {
+        if (included is CheckBox) {
+            var checked: Boolean = included.isChecked
+
+            if (checked){
+                active = "1"
+
+            }
+            else{
+                active = "0"
+
+            }
+
+            Log.e(TAG,"onCheckedChanged  671 ")
+            if (DirectLiability.equals("0")){
+                getIndirectList()
+            }
+            else{
+                getdirectList()
+            }
+
+
+//
+//            DirectLiability  --- 1 for direct Liability
+//                    0 for indirect Liability
+//
+//                    Active ---- 0 for active loans
+//            1 all loans
+//
+//            when (included.id) {
+//                R.id.included -> {
+//                    Log.e(TAG, "included  401  ")
+//                    if (checked) {
+//                        getdirectList()
+//                        active = "1"
+//                    }else if (checked) {
+//                            Log.e(TAG, "included  301  ")
+//                            getIndirectList()
+//                            active = "1"
+//                    } else {
+//                        Log.e(TAG, "included  201  ")
+//                        active = "0"
+//                    }
+//                }
+//            }
+        }
+    }*/
+
+    }
 
 /*
 package com.perfect.scoreconnect.Activity
