@@ -14,8 +14,6 @@ import android.util.Log
 import android.view.View
 import android.view.View.GONE
 import android.view.WindowManager
-import android.widget.CheckBox
-import android.widget.CompoundButton
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
@@ -24,7 +22,6 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_loan_details.*
 import kotlinx.android.synthetic.main.activity_loan_details.tv_CusAddress1
 import kotlinx.android.synthetic.main.activity_loan_details.tv_Email
 import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
@@ -33,7 +30,6 @@ import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
 import kotlinx.android.synthetic.main.activity_loan_details.tv_name
 import kotlinx.android.synthetic.main.activity_loan_history_traking.*
 import kotlinx.android.synthetic.main.activity_loan_history_traking.tvTitle
-import kotlinx.android.synthetic.main.activity_loan_listing.*
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
@@ -130,7 +126,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
         }
 
         rvOverduelist.visibility=View.VISIBLE
-        getdirectList()
+        getdirectList(active!!)
 
     }
 
@@ -178,7 +174,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                 btn_indrctliablty.setBackgroundResource(0)
                 btn_indrctliablty.setTextColor(resources.getColor(R.color.colorWhite))
 
-                getdirectList()
+                getdirectList(active!!)
             }
             R.id.btn_indrctliablty->{
                 rvOverduelist.visibility=View.GONE
@@ -195,30 +191,33 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                 btn_drctliablty.setBackgroundResource(0)
                 btn_drctliablty.setTextColor(resources.getColor(R.color.colorWhite))
 
-                getIndirectList()
+                getIndirectList(active!!)
 
             }
 
             R.id.included->{
                 if (included.isChecked){
                     active = "1"
+
+                    if (DirectLiability.equals("0")){
+                        getIndirectList(active!!)
+
+                    }
+                    else{
+                        getdirectList(active!!)
+                    }
                 }
                 else{
                     active = "0"
                 }
                 Log.e(TAG,"included Clicked  671 ")
-                if (DirectLiability.equals("0")){
-                    getIndirectList()
-                }
-                else{
-                    getdirectList()
-                }
+
             }
 
         }
     }
 
-    private fun getIndirectList() {
+    private fun getIndirectList(active: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 rvOverduelist1.adapter = null
@@ -251,7 +250,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)
-                        requestObject1.put("Active",active)
+                        requestObject1.put("Active", active)
+                        Log.i("values indirect",DirectLiability+"\n"+ active);
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",AccountNo)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -370,7 +370,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
     }
 
 
-    private fun getdirectList() {
+    private fun getdirectList(active: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 rvOverduelist.adapter = null
@@ -403,7 +403,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)
-                        requestObject1.put("Active",active)
+                        Log.i("values",DirectLiability+"\n"+ active);
+                        requestObject1.put("Active", active)
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)

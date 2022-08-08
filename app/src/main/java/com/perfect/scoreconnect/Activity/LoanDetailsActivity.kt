@@ -2399,6 +2399,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                        requestObject1.put("LoanNumber", accno)
                         requestObject1.put("LoanNumber", acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("DirectLiability", "1")
+                        requestObject1.put("Active", "0")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
                         Log.e(TAG,"requestObject1   2361   "+requestObject1)
@@ -2426,6 +2428,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             try {
                                 //    progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
+                                Log.i("Response",response.body());
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")

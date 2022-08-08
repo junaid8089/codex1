@@ -1266,9 +1266,12 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("DirectLiability","1")
+                        requestObject1.put("Active","0")
                         requestObject1.put("LoanNumber",accno)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        Log.i("HistResp",requestObject1.toString());
 
                     } catch (e: Exception) {
 
