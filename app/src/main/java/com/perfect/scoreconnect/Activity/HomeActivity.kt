@@ -1053,10 +1053,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             newpin = etxt_NewPin.text.toString()
             confirm = etxt_ConfirmPin.text.toString()
             if(newpin!!.trim().length>0 && confirm!!.trim().length>0 && oldpin!!.trim().length>0 ) {
-                if(newpin.equals(confirm)) {
+                if (newpin.length>5 && confirm.length>5){
+                if (newpin.equals(confirm)) {
                     changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
-                }else{
-                    Toast.makeText(applicationContext, "Pin mismatch", Toast.LENGTH_LONG).show()}
+                }} else {
+                    Toast.makeText(applicationContext, "Pin mismatch", Toast.LENGTH_LONG).show()
+                }
             }
             else{
                 Toast.makeText(applicationContext, "Please enter all fields", Toast.LENGTH_LONG).show()
