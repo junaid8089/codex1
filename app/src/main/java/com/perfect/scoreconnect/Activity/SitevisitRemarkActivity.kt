@@ -2082,10 +2082,10 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("FK_Account", fkaccount)
                         requestObject1.put("Todate", formatter.format(todayDate))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        requestObject1.put("ReqTypeMode",  "1")
+                        requestObject1.put("ReqTypeMode",  "2")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG,"requestObject1   "+requestObject1)
+                        Log.e(TAG,"requestObject1 2088  "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -2181,6 +2181,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
+                                Log.e(TAG,"Exception   2148    "+e.toString())
                                 val mySnackbar = Snackbar.make(
                                     findViewById(R.id.rl_main),
                                     "Some technical issues.", Snackbar.LENGTH_SHORT

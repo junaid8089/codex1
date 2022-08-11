@@ -85,6 +85,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     var LoanType : String = ""
     var BranchName : String = ""
     var CusNumber : String = ""
+    var ShaNumber : String = ""
 
 
     var Custname : String = ""
@@ -221,6 +222,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 i.putExtra("CusMobile",CusMobile)
                 i.putExtra("Email",Email)
                 i.putExtra("CusNumber",CusNumber)
+                i.putExtra("ShaNumber",ShaNumber)
                 startActivity(i)
             }
             R.id.tvSurety -> {

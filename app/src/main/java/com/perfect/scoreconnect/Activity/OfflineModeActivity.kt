@@ -289,6 +289,8 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1   293   "+requestObject1)
                     }
                     catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -306,6 +308,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                         override fun onResponse(call: retrofit2.Call<String>, response: Response<String>)
                         {
                             try {
+                                Log.e(TAG,"response   293   "+response.body())
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
 
@@ -384,7 +387,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 
                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-
+                                    Log.e(TAG,"response   2931   ")
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch")
                                         .setCancelable(false)
@@ -402,6 +405,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else {
                                     progressDialog!!.dismiss()
+                                    Log.e(TAG,"response   2931   ")
                                     /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT)
                                     mySnackbar.show()*/
