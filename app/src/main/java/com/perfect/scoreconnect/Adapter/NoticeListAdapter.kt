@@ -50,7 +50,7 @@ class NoticeListAdapter(internal var context: Context, internal var jsonArray: J
                 holder.tv_sl.text        = ((position+1).toString())+"."
                 holder.tvTypename.text        = jsonObject!!.getString("Typename")
                 holder.tvDate.text     = jsonObject!!.getString("TransDate")
-                holder.tvAmount.text      = jsonObject!!.getString("Amount")
+                holder.tvAmount.text      = "₹"+jsonObject!!.getString("Amount")
                 holder.tvStatus.text             =  jsonObject!!.getString("Status")
 
             }

@@ -67,7 +67,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+AccountNo
-        tvmemberno!!.text = "[ "+MemberNo+" ]"
+        tvmemberno!!.text = "[ Member No : "+MemberNo+" ]"
 
         val callsummaryJobjArrayList = JSONArray(message)
 

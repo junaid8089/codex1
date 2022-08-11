@@ -199,7 +199,7 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                                     jsonObject = jresult1!!.getJSONObject(0)
                                     account_number!!.setText(""+jsonObject!!.getString("AccountNumber"))
                                     account_type!!.setText(""+jsonObject!!.getString("AccountType"))
-                                    available_balance!!.setText(""+Config.getDecimelFormate(jsonObject!!.getDouble("BalanceAmount")))
+                                    available_balance!!.setText("₹ "+Config.getDecimelFormate(jsonObject!!.getDouble("BalanceAmount")))
                                     unclear_balance!!.setText(""+Config.getDecimelFormate(jsonObject!!.getDouble("UnclrBal")))
 
                                     Log.e(TAG,"jresult  172     "+jresult)

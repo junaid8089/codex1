@@ -14,6 +14,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
@@ -111,7 +112,9 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     holder.siteAgentnote.text = jsonObject!!.getString("RemarksByUser")
                     holder.siteCustnote.text = jsonObject!!.getString("RemarksByParty")
                     holder.siteNextActionDate.text = jsonObject!!.getString("NextActDate")
-                    holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
+                    var amt = Config.getDecimelFormate(jsonObject!!.getDouble("OdmdtlCollectionAmount"))
+                    holder.siteAmountcollected!!.setText("₹"+ amt)
+//                    holder.siteAmountcollected.text = "₹ " +jsonObject!!.getString("OdmdtlCollectionAmount")
                     holder.siteLoc.text = "Location : "+jsonObject!!.getString("CuslocLocName")+"\n[ Latitude : "+jsonObject!!.getString("CuslocLatitude")+", Longitude : "+jsonObject!!.getString("CuslocLongitude")+" ]"
                     holder.tvsitevisitdate.text =jsonObject!!.getString("SiteVisitedCusName")+"/"+jsonObject!!.getString("SendTime")
 

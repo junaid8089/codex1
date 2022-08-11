@@ -53,7 +53,7 @@ class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
 
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+AccountNo
-        tvmemberno!!.text = "[ "+MemberNo+" ]"
+        tvmemberno!!.text = "[ Member No : "+MemberNo+" ]"
 
         val listString = intent.getStringExtra("CourtActionJobjArrayList")
         val CourtActionJobjArrayList = JSONArray(listString)
