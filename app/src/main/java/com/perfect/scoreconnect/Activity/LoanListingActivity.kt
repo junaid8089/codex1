@@ -112,6 +112,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var mYear:Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
+    private var modeBack:Int = 0
 
     private var tvTitle: TextView?=null
 
@@ -578,6 +579,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                 Toast.LENGTH_SHORT
                         ).show()
                     } else {
+                        modeBack = 1
                         getList()
                         alertDialogSort.dismiss()
                     }
@@ -644,7 +646,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 //                        //Log.e(TAG,"tv_demandphone  if  else else 586   "+tv_demandphone.text.toString()+"   "+strSubModule)
 //                    }
 //                }
-
+                modeBack = 1
                 getList()
                 alertDialog.dismiss()
 
@@ -1305,11 +1307,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                                         dialog.dismiss()
                                                         dologoutchanges()
                                                         startActivity(
-                                                                Intent(
-                                                                        this@LoanListingActivity,
-                                                                        LoginActivity::class.java
-                                                                )
+                                                            Intent(
+                                                                this@LoanListingActivity,
+                                                                LoginActivity::class.java
+                                                            )
                                                         )
+
+
 
                                                     })
                                     val alert = dialogBuilder.create()
@@ -1330,12 +1334,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                                         finish()
                                                     })
                                         .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                              finish()
-                                            })
+
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)

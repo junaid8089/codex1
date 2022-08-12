@@ -85,8 +85,8 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         val suretyJobjArrayList = JSONArray(listString)
         val personalJobjArrayList = JSONArray(listString1)
 
-//        Log.e(TAG,"suretyJobjArrayList    871   "+suretyJobjArrayList)
-//        Log.e(TAG,"personalJobjArrayList  872   "+personalJobjArrayList)
+        Log.e(TAG,"suretyJobjArrayList    871   "+suretyJobjArrayList)
+        Log.e(TAG,"personalJobjArrayList  872   "+personalJobjArrayList)
 
         tvTitle!!.text= ""+suretyJobjArrayList.length().toString()+""
 
