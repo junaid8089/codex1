@@ -343,8 +343,8 @@
 
 
 
-<!-- <string name="BankKey">-500</string>-->
-<!--    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
+ <string name="BankKey">-500</string>
+    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
 
 
 <!--    QA NEW IP-->
@@ -447,7 +447,7 @@
 <!--    <string name="BankKey">F.1246</string>-->
 
     kuruvattoor
-    <string name="BankKey">""</string>
-    <string name="BankName">""</string>
+<!--    <string name="BankKey">""</string>-->
+<!--    <string name="BankName">""</string>-->
 
 </resources>

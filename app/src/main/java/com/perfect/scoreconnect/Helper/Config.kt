@@ -7,10 +7,10 @@ import java.text.DecimalFormat
 
 object Config {
 //
-//    val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
-//    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
-//    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
-//    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
+    val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
+    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
+    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
 
 //    val CERT_NAME = "perfectios.pem"  //DEVELOPMENT
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
@@ -97,10 +97,10 @@ object Config {
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 
     /*KURUVATTOOR*/
-    val CERT_NAME     = "scoreconnectserver.pem"
-    val BASE_URL      = "https://103.78.221.136:14090/ScoreConnectAPI/api/"
-    val STATEMENT_URL = "https://103.78.221.136:14090/ScoreConnectAPI/"
-    val IMAGE_URL     = "https://103.78.221.136:14090/ScoreConnectAPI/"
+//    val CERT_NAME     = "scoreconnectserver.pem"
+//    val BASE_URL      = "https://103.78.221.136:14090/ScoreConnectAPI/api/"
+//    val STATEMENT_URL = "https://103.78.221.136:14090/ScoreConnectAPI/"
+//    val IMAGE_URL     = "https://103.78.221.136:14090/ScoreConnectAPI/"
 
 
     const val SHARED_PREF25 = "personalDet"
