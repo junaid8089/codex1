@@ -226,9 +226,19 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 startActivity(i)
             }
             R.id.tvSurety -> {
+
+                var JobjArrayList : JSONArray
+                JobjArrayList = personalJobjArrayList;
+                //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+
+                val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
+                val CusImage = jsonObject.get("CusImage")
+                jsonObject.put("CusImage","")
+
                 val i = Intent(this, LoanDetailsSuretyActivity::class.java)
                 i.putExtra("suretyJobjArrayList", suretyJobjArrayList.toString())
-                i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+               // i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                i.putExtra("personalJobjArrayList", JobjArrayList.toString())
                 i.putExtra("SubModule",SubModule)
                 i.putExtra("FK_Account",FK_Account)
                 i.putExtra("AccountNo",accno)

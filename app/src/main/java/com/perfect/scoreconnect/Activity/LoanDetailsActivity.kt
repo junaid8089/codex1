@@ -332,9 +332,27 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
                 repersonalJob.commit()
 
+             //   val ss="[{\"CusName\": \"Mr. ADITHYA SUBRAMANIAN N\",\"CusNumber\": \"001001050850\",\"ParentName\": \"Mr. SUBRAMANIAN N\",\"ShaNumber\": \"A-001001012098\",\"CusAddress1\": \"NADUKANDIYIL HOUSE\",\"CusMobile\": \"9947474747\",\"Place\": \"POYIL THAZHAM.\",\"Post\": \"PAYAMBRA\",\"District\": \"KOZHIKODE\",\"Email\": \"\",\"CusImage\": \"\",\"LocationLandMark1\": null,\"LocationLandMark2\": null,\"LocationLatitude\": \"\",\"LocationLongitude\": \"\"}]"
+                var JobjArrayList : JSONArray
+                JobjArrayList = personalJobjArrayList;
+              //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+
+                val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
+                val CusImage = jsonObject.get("CusImage")
+                jsonObject.put("CusImage","")
+                val CusImage1 = jsonObject.get("CusImage")
+
+//                val jImage: JSONObject = JobjArrayList.getJSONObject(0).get("District")
+                Log.e(TAG,"jImage   34221 "+CusImage)
+                Log.e(TAG,"JobjArrayList   34222 "+JobjArrayList)
+//                jImage.re("CusImage","")
+//
+//                Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+
                 val i = Intent(this, LoanDetailsSuretyActivity::class.java)
                 i.putExtra("suretyJobjArrayList", suretyJobjArrayList.toString())
-                i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+              //  i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                i.putExtra("personalJobjArrayList", JobjArrayList.toString())
                 i.putExtra("SubModule", SubModule)
                 i.putExtra("FK_Account", FK_Account)
                 i.putExtra("AccountNo", accno)
@@ -1504,6 +1522,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     val CusImage = personalJobjArrayList.getJSONObject(0).getString(
                                             "CusImage"
                                     )
+
+                                    Log.e(TAG,"     1511      "+ personalJobjArrayList.getJSONObject(0).getString(
+                                        "CusImage"
+                                    ).length)
+
                                     Log.i("Image",CusImage)
                                     if (!CusImage!!.isEmpty()) {
                                         try {
