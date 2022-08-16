@@ -41,6 +41,7 @@ import java.security.cert.X509Certificate
 import java.text.DecimalFormat
 import javax.net.ssl.*
 
+
 class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener {
 
 
@@ -181,6 +182,10 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
                                 barChart!!.setScaleEnabled(false); // zooming
                                 val y: YAxis = barChart!!.getAxisLeft()
                                 y.setDrawGridLines(false)
+
+                                val xAxis = barChart!!.xAxis
+                                xAxis.labelRotationAngle = -45f
+
                                 barChart!!.xAxis.setDrawGridLines(false)
                                 val entries: ArrayList<BarEntry> = ArrayList()
                                 val labels = ArrayList<String>()
@@ -192,8 +197,8 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
                                     labels.add(""+jsonobject.getString("Key"))
                                 }
 
-                                val bardataset = BarDataSet(entries, " ")
-
+                                val bardataset = BarDataSet(entries, "")
+                                Log.e(TAG,"19666   "+labels)
 
 
                                 barChart!!.setDescription("") // set the description
