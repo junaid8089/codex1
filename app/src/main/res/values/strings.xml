@@ -343,13 +343,13 @@
 
 
 
- <string name="BankKey">-500</string>
-    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>
+<!-- <string name="BankKey">-500</string>-->
+<!--    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
 
 
 <!--    QA NEW IP-->
-<!--    <string name="BankKey">-F.1621</string>-->
-<!--    <string name="BankName">Perfect Score Bank</string>-->
+    <string name="BankKey">-F.1621</string>
+    <string name="BankName">Perfect Score Bank</string>
 
 
 <!--    MANNUR-->

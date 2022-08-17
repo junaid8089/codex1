@@ -1052,21 +1052,26 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             oldpin = etxt_OldPin.text.toString()
             newpin = etxt_NewPin.text.toString()
             confirm = etxt_ConfirmPin.text.toString()
-            if(newpin!!.trim().length>0 && confirm!!.trim().length>0 && oldpin!!.trim().length>0 ) {
-                if (newpin.length>5 && confirm.length>5) {
-                    if (newpin.equals(confirm)) {
-                        changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
-                    } else {
-                        Toast.makeText(applicationContext, "Pin mismatch", Toast.LENGTH_LONG).show()
-                    }
-                }else{
-                    Toast.makeText(applicationContext, "Please enter minimum 6 digit", Toast.LENGTH_LONG).show()
 
-                }
+            if (oldpin!!.trim().length != 6){
+
+                Toast.makeText(applicationContext, "Please enter 6 digit Old PIN", Toast.LENGTH_LONG).show()
+            }
+            else if(newpin.trim().length != 6){
+                Toast.makeText(applicationContext, "Please enter minimum 6 digit New PIN", Toast.LENGTH_LONG).show()
+            }
+            else if(confirm.trim().length < 1){
+                Toast.makeText(applicationContext, "Please enter Confirm New PIN", Toast.LENGTH_LONG).show()
+            }
+            else if(!newpin.equals(confirm)){
+
+                Toast.makeText(applicationContext, "Pin mismatch", Toast.LENGTH_LONG).show()
             }
             else{
-                Toast.makeText(applicationContext, "Please enter all fields", Toast.LENGTH_LONG).show()
+                changeMPIN(newpin!!, confirm!!, oldpin!!, dialog)
             }
+
+
         }
         dialog .show()
     }
@@ -1117,6 +1122,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("MPIN", confirm)
                         requestObject1.put("FK_customer", customer)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+
+                        Log.e(TAG,"requestObject1   1154    "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
