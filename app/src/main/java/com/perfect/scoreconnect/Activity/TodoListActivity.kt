@@ -12,9 +12,11 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.content.ContextCompat
 import android.support.v4.view.ViewPager
 import android.support.v7.app.AppCompatActivity
+import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import com.perfect.scoreconnect.Fragment.TodoListNext
+import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_todo_list.imHome
 import kotlinx.android.synthetic.main.activity_todo_list.imback
@@ -31,6 +33,7 @@ class TodoListActivity : AppCompatActivity()  , View.OnClickListener {
 
 
 
+        Log.e(TAG,"Strt    36   ")
         viewPager = findViewById(R.id.viewpager) as ViewPager
         setupViewPager(viewPager!!)
 
@@ -102,5 +105,18 @@ class TodoListActivity : AppCompatActivity()  , View.OnClickListener {
 
         }
     }
+
+    override fun onRestart() {
+        super.onRestart()
+        Log.e(TAG, "onRestart   1302")
+        viewPager = findViewById(R.id.viewpager) as ViewPager
+        setupViewPager(viewPager!!)
+
+        tabLayout = findViewById(R.id.tabs) as TabLayout
+        tabLayout!!.setupWithViewPager(viewPager)
+        setRegViews()
+        viewPager!!.currentItem = 1
+    }
+
 
 }

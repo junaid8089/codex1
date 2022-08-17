@@ -428,7 +428,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                              }
                          }
                          else {
-                             et_3.setText("");
+                             et_3.setText("7");
                          }
                      }
                      else {
