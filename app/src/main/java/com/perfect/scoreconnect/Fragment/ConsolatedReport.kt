@@ -1224,8 +1224,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             !Userpref.getString( "UserType",null )!!.isEmpty() &&
             Userpref.getString("UserType", null) == "1" ) {
 
-            strUserId = ""
-            edt_txt_assignedto!!.setText("")
+           // strUserId = ""
+            edt_txt_assignedto!!.setText(""+CustomerName.getString("CustomerName",""))
 
 
         }
@@ -1235,8 +1235,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
             edt_txt_branch0!!.isEnabled = false
             edt_txt_branch!!.isEnabled = false
-            strUserId = ""
-            edt_txt_assignedto!!.setText("")
+            //strUserId = ""
+            edt_txt_assignedto!!.setText(""+CustomerName.getString("CustomerName",""))
 
 
         }else{

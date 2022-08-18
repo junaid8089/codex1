@@ -11,11 +11,10 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.drawable.AnimationDrawable
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.Build
-import android.os.Bundle
-import android.os.Environment
-import android.os.StrictMode
+import android.os.*
 import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
@@ -36,30 +35,13 @@ import com.coolerfall.download.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
-import com.perfect.scoreconnect.Adapter.ShareListInfoAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
-import com.perfect.scoreconnect.Model.Share
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
-import kotlinx.android.synthetic.main.activity_add_remark_admin.*
 import kotlinx.android.synthetic.main.activity_loan_details.*
-import kotlinx.android.synthetic.main.activity_loan_details.imHome
-import kotlinx.android.synthetic.main.activity_loan_details.imback
-import kotlinx.android.synthetic.main.activity_loan_details.personal_img
-import kotlinx.android.synthetic.main.activity_loan_details.swtrecCall
-import kotlinx.android.synthetic.main.activity_loan_details.tv_CusAddress1
-import kotlinx.android.synthetic.main.activity_loan_details.tv_Email
-import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
-import kotlinx.android.synthetic.main.activity_loan_details.tv_address
-import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
-import kotlinx.android.synthetic.main.activity_loan_details.tv_name
-import kotlinx.android.synthetic.main.activity_loan_details.tv_number
-import kotlinx.android.synthetic.main.activity_loan_details.tvheading
-import kotlinx.android.synthetic.main.activity_loan_listing.*
-import kotlinx.android.synthetic.main.duedate_popup.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -168,6 +150,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var chk_whats: String = "fasle"
     var chk_email: String = "fasle"
     var chk_text: String = "fasle"
+
+    val drawable = AnimationDrawable()
+    val handler: Handler = Handler()
 
     private var mYear:Int = 0
     private var mMonth: Int = 0
@@ -1353,6 +1338,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun getPersonalDetail() {
+        llLastTransDetail!!.visibility  = View.GONE
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
@@ -1671,6 +1657,17 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             "₹ " + loanDueJobjArrayList.getJSONObject(
                                                     0
                                             ).getString("LastTransactionAmount")
+
+                                    if (!loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate").equals("")){
+
+                                        val datte = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
+                                        llLastTransDetail!!.visibility  =View.VISIBLE
+                                        tvLastTransDate!!.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
+                                        tvLastTransAmount!!.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
+
+                                        blinkLayOut(datte)
+                                    }
+
                                     txtv_noofinst!!.text =
                                             loanDueJobjArrayList.getJSONObject(0).getString(
                                                     "Noofinst"
@@ -1811,6 +1808,107 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     }
 
+    private fun blinkLayOut(date : String) {
+
+
+//        val dateFormat = SimpleDateFormat("dd-MM-yyyy")
+//
+        getCalculatedDate(date, "dd-MM-yyyy", -10)
+
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy")
+        val today = Date()
+        val cDates: String = dateFormat.format(today)
+        val curDates: Date = dateFormat.parse(cDates)
+
+
+        val bDate: Date = dateFormat.parse(cDates)
+        val calendar = Calendar.getInstance()
+        calendar.time = bDate
+        calendar.add(Calendar.DATE, -2)
+        val beforeStr = dateFormat!!.format(calendar.time)
+        val beforeDates: Date = dateFormat.parse(beforeStr)
+
+        val transDates: Date = dateFormat.parse(date)
+
+        Log.e(TAG,"18331   "+cDates+"       :  "+curDates)
+        Log.e(TAG,"18332   "+beforeStr+"    :  "+beforeDates)
+        Log.e(TAG,"18333   "+date+"         :  "+transDates)
+
+        if (curDates.equals(transDates) && beforeDates.before(transDates)){
+            Log.e(TAG,"183211    "+beforeDates+"  :   "+transDates+"  :   "+curDates)
+            drawable.addFrame(ColorDrawable(Color.LTGRAY), 400)
+            drawable.addFrame(ColorDrawable(Color.WHITE), 400)
+            drawable.setOneShot(false)
+
+            llLastTransDetail!!.setBackgroundDrawable(drawable)
+            handler.postDelayed(Runnable { drawable.start() }, 500)
+        }
+        else{
+            Log.e(TAG,"183212    "+beforeDates+"  :   "+transDates+"  :   "+curDates)
+        }
+
+
+
+    }
+
+    fun getCalculatedDate(date: String?, dateFormat: String?, days: Int): Boolean? {
+
+        try {
+
+            val dateFormat = SimpleDateFormat("dd-MM-yyyy")
+            val da1: Date = dateFormat.parse("18-08-2022")
+            val da2: Date = dateFormat.parse("16-08-2022")
+            val da: Date = dateFormat.parse("17-08-2022")
+
+            if (da1.equals(da) && da2.before(da)){
+                Log.e(TAG,"183751    "+da+"  :   "+da1+"  :   "+da2)
+            }
+            else{
+                Log.e(TAG,"183752    "+da+"  :   "+da1+"  :   "+da2)
+            }
+
+//            if (da1.equals(da)){
+//                Log.e(TAG,"18371    "+da+"  :   "+da1)
+//            }else{
+//                Log.e(TAG,"18372    "+da+"  :   "+da1)
+//            }
+//
+//            if (da2.before(da)){
+//                Log.e(TAG,"18373    "+da+"  :   "+da2)
+//            }else{
+//                Log.e(TAG,"18374    "+da+"  :   "+da2)
+//            }
+
+            val today = Date()
+            val sDate: String = dateFormat.format(today)
+
+            val curDates: Date = dateFormat.parse(sDate)
+            val calendar = Calendar.getInstance()
+            calendar.time = curDates
+            calendar.add(Calendar.DATE, -2)
+
+            val beforeDates = dateFormat!!.format(calendar.time)
+
+            Log.e(TAG,"183753    "+sDate+"  :   "+beforeDates)
+
+
+        }catch (e : Exception){
+            Log.e(TAG,"1844    "+e.toString())
+        }
+
+//        var result = false
+//        val cal = Calendar.getInstance()
+//        val s = SimpleDateFormat(dateFormat)
+//        cal.add(Calendar.DAY_OF_YEAR, days)
+//        try {
+//            s.format(Date(s.parse(date).time))
+//            Log.e(TAG,"1847    "+s.format(Date(s.parse(date).time)))
+//        } catch (e: ParseException) {
+//            // TODO Auto-generated catch block
+//            Log.e("TAG", "Error in Parsing Date : " + e.toString())
+//        }
+        return null
+    }
 
 
     private fun dologoutchanges() {

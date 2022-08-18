@@ -109,6 +109,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
 
+        val CustomerNameSP = context!!.getSharedPreferences(Config.SHARED_PREF4,0)
+
         Log.e("TAG","Userpref   ")
         val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
         Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
@@ -122,7 +124,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             strBranchtype=CustBranchSP.getString("Branch", null)
             val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
             strBranchTypecode = CustBranchCode.getString("BranchCode", null)
-            strUserId = ""
+            edt_txt_assignedto!!.setText(""+CustomerNameSP.getString("CustomerName",""))
+           // strUserId = ""
 
 
         }
@@ -137,7 +140,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             strBranchtype=CustBranchSP.getString("Branch", null)
             val CustBranchCode = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
             strBranchTypecode = CustBranchCode.getString("BranchCode", null)
-            strUserId = ""
+            edt_txt_assignedto!!.setText(""+CustomerNameSP.getString("CustomerName",""))
+           // strUserId = ""
 
 
         }

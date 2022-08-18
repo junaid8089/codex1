@@ -1104,6 +1104,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
 
     private fun getList() {
+        rvOverduelist.adapter = null
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanListingActivity, R.style.Progress)
@@ -1305,13 +1306,17 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                                     "OK",
                                                     DialogInterface.OnClickListener { dialog, id ->
                                                         dialog.dismiss()
-                                                        dologoutchanges()
-                                                        startActivity(
-                                                            Intent(
-                                                                this@LoanListingActivity,
-                                                                LoginActivity::class.java
+
+                                                        if (modeBack == 0){
+                                                            dologoutchanges()
+                                                            startActivity(
+                                                                Intent(
+                                                                    this@LoanListingActivity,
+                                                                    LoginActivity::class.java
+                                                                )
                                                             )
-                                                        )
+                                                        }
+
 
 
 
@@ -1331,7 +1336,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                                     "OK",
                                                     DialogInterface.OnClickListener { dialog, id ->
                                                         dialog.dismiss()
-                                                        finish()
+                                                        if (modeBack == 0){
+                                                            finish()
+                                                        }
+
                                                     })
                                         .setCancelable(false)
 
