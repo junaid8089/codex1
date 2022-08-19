@@ -205,6 +205,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             builder.setView(layout)
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.report)
+            Log.e("TAG","listItem   2081   "+listItem)
             val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
@@ -228,9 +229,15 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     strSubType = "4"
                 }
                 if (position == 4) {
-                    strType = "Social Media Send Report"
-                    strSubType = "5"
+                    strType = "Site Verification Report"
+                    strSubType = "6"
                 }
+//                if (position == 5) {
+//                    strType = "Social Media Send Report"
+//                    strSubType = "5"
+//                }
+
+                Log.e("TAG","listItem   2082   "+strType+"  :   "+strSubType)
                 alertDialog.dismiss()
             })
             alertDialog.show()

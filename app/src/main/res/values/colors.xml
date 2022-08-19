@@ -64,5 +64,7 @@
   <color name="color_shape">#45A3CA</color>
   <color name="datepicker">#3F51B5</color>
 
+  <color name="blink_color">#F19DBA</color>
+
 </resources>
 

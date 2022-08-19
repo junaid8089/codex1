@@ -337,106 +337,125 @@
                     android:gravity="left"
                     android:textColor="@color/colorRed"/>
 
-                <LinearLayout
-                    android:id="@+id/llLastTransDetail"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <android.support.v7.widget.CardView
+                    android:id="@+id/cardLastTransDetail"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="30dp"
                     android:layout_marginLeft="10dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginBottom="5dp"
                     android:layout_marginRight="10dp"
-                    android:orientation="vertical"
-                    android:visibility="gone"
-                    android:background="@color/White">
+                    android:layout_width="match_parent"
+                    app:cardBackgroundColor="@color/color_activity_transparent"
+                    android:layout_height="wrap_content">
 
                     <LinearLayout
+                        android:id="@+id/llLastTransDetail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:orientation="vertical"
+                        android:paddingLeft="5dp"
+                        android:visibility="gone"
+                        android:background="@color/White">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:padding="5dp"
-                            android:text="Last Transation Date"
-                            android:layout_gravity="center"
-                            android:gravity="left"
-                            android:textColor="@color/green"/>
+                            android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="10dp"
-                            android:layout_height="wrap_content"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:text=":"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:textColor="@color/green"/>
+                            <TextView
+                                android:id="@+id/tvLastTransDateLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:padding="5dp"
+                                android:text="Last Transation Date"
+                                android:layout_gravity="center"
+                                android:gravity="left"
+                                android:textColor="@color/green"/>
+
+                            <TextView
+                                android:id="@+id/tvLastTransDateDot"
+                                android:layout_width="10dp"
+                                android:layout_height="wrap_content"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:text=":"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textColor="@color/green"/>
 
 
 
-                        <TextView
-                            android:id="@+id/tvLastTransDate"
+                            <TextView
+                                android:id="@+id/tvLastTransDate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:padding="5dp"
+                                android:layout_gravity="center"
+                                android:gravity="left"
+                                android:textColor="@color/green"/>
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:padding="5dp"
-                            android:layout_gravity="center"
-                            android:gravity="left"
-                            android:textColor="@color/green"/>
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvLastTransAmountLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:padding="5dp"
+                                android:text="Last Transation Amount"
+                                android:layout_gravity="center"
+                                android:gravity="left"
+                                android:textColor="@color/green"/>
+
+                            <TextView
+                                android:id="@+id/tvLastTransAmountDot"
+                                android:layout_width="10dp"
+                                android:layout_height="wrap_content"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:text=":"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:textColor="@color/green"/>
+
+
+
+                            <TextView
+                                android:id="@+id/tvLastTransAmount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textSize="13dp"
+                                android:textStyle="bold"
+                                android:padding="5dp"
+                                android:layout_gravity="center"
+                                android:gravity="left"
+                                android:textColor="@color/green"/>
+
+
+                        </LinearLayout>
 
 
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:padding="5dp"
-                            android:text="Last Transation Amount"
-                            android:layout_gravity="center"
-                            android:gravity="left"
-                            android:textColor="@color/green"/>
-
-                        <TextView
-                            android:layout_width="10dp"
-                            android:layout_height="wrap_content"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:text=":"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:textColor="@color/green"/>
+                </android.support.v7.widget.CardView>
 
 
-
-                        <TextView
-                            android:id="@+id/tvLastTransAmount"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:textSize="13dp"
-                            android:textStyle="bold"
-                            android:padding="5dp"
-                            android:layout_gravity="center"
-                            android:gravity="left"
-                            android:textColor="@color/green"/>
-
-
-                    </LinearLayout>
-
-
-                </LinearLayout>
 
 
                 <android.support.v7.widget.CardView

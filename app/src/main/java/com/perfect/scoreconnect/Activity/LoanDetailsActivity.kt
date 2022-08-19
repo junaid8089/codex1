@@ -1339,6 +1339,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getPersonalDetail() {
         llLastTransDetail!!.visibility  = View.GONE
+        cardLastTransDetail!!.visibility  = View.GONE
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
@@ -1662,6 +1663,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                                         val datte = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
                                         llLastTransDetail!!.visibility  =View.VISIBLE
+                                        cardLastTransDetail!!.visibility  =View.VISIBLE
                                         tvLastTransDate!!.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionDate")
                                         tvLastTransAmount!!.text = loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
 
@@ -1836,8 +1838,17 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         if (curDates.equals(transDates) && beforeDates.before(transDates)){
             Log.e(TAG,"183211    "+beforeDates+"  :   "+transDates+"  :   "+curDates)
-            drawable.addFrame(ColorDrawable(Color.LTGRAY), 400)
-            drawable.addFrame(ColorDrawable(Color.WHITE), 400)
+
+            tvLastTransDateLabel!!.setTextColor(resources.getColor(R.color.red))
+            tvLastTransDateDot!!.setTextColor(resources.getColor(R.color.red))
+            tvLastTransDate!!.setTextColor(resources.getColor(R.color.red))
+
+            tvLastTransAmountLabel!!.setTextColor(resources.getColor(R.color.red))
+            tvLastTransAmountDot!!.setTextColor(resources.getColor(R.color.red))
+            tvLastTransAmount!!.setTextColor(resources.getColor(R.color.red))
+
+            drawable.addFrame(ColorDrawable(resources.getColor(R.color.blink_color)), 400)
+            drawable.addFrame(ColorDrawable(resources.getColor(R.color.colorWhite)), 400)
             drawable.setOneShot(false)
 
             llLastTransDetail!!.setBackgroundDrawable(drawable)
