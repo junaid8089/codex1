@@ -124,7 +124,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
         else{
             tv_Email.visibility = GONE
         }
-
+        Log.e(TAG,"AccountNo   1944    "+AccountNo)
         rvOverduelist.visibility=View.VISIBLE
         getdirectList(active!!)
 
@@ -173,7 +173,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
                 btn_indrctliablty.setBackgroundResource(0)
                 btn_indrctliablty.setTextColor(resources.getColor(R.color.colorWhite))
-
+                Log.e(TAG,"AccountNo   1943    "+AccountNo)
                 getdirectList(active!!)
             }
             R.id.btn_indrctliablty->{
@@ -191,6 +191,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                 btn_drctliablty.setBackgroundResource(0)
                 btn_drctliablty.setTextColor(resources.getColor(R.color.colorWhite))
 
+                Log.e(TAG,"AccountNo   1941    "+AccountNo)
+
                 getIndirectList(active!!)
 
             }
@@ -198,7 +200,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
             R.id.included->{
                 if (included.isChecked){
                     active = "1"
-
+                    Log.e(TAG,"AccountNo   1942    "+AccountNo)
                     if (DirectLiability.equals("0")){
                         getIndirectList(active!!)
 
@@ -209,6 +211,13 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                 }
                 else{
                     active = "0"
+                    if (DirectLiability.equals("0")){
+                        getIndirectList(active!!)
+
+                    }
+                    else{
+                        getdirectList(active!!)
+                    }
                 }
                 Log.e(TAG,"included Clicked  671 ")
 
@@ -253,7 +262,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("Active", active)
                         Log.i("values indirect",DirectLiability+"\n"+ active);
                         requestObject1.put("SubModule",SubModule)
-                        requestObject1.put("LoanNumber",AccountNo)
+                        requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
