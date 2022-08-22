@@ -79,6 +79,8 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 //        Log.e(TAG,"strfromdate  39       :   "+strFromDate)
 //        Log.e(TAG,"strUserId   39        :   "+strUserId)
 
+        Log.e(TAG,"strSubmode  821    "+strSubmode)
+
         if (strSubmode.equals("1") || strSubmode.equals("2")){
             tv_status0.visibility = View.GONE
             vw_action!!.visibility = View.GONE

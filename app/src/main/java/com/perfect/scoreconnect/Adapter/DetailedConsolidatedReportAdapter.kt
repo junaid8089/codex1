@@ -82,7 +82,7 @@ class DetailedConsolidatedReportAdapter(internal var context: Context, internal 
                 
                 if(jsonObject!!.getString("ActionMode").equals("1"))
                 {
-                    status = "Call"
+                    status = "Call"+"\n"+jsonObject!!.getString("callstatus")
                 }
                 else if(jsonObject!!.getString("ActionMode").equals("2"))
                 {
