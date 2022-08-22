@@ -535,15 +535,26 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             CallRec.putString("Record", "Yes")
                             CallRec.commit()
 
+                            var JobjArrayList : JSONArray
+                            JobjArrayList = personalJobjArrayList;
+                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+
+                            val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
+                            val CusImage = jsonObject.get("CusImage")
+                            jsonObject.put("CusImage","")
+                            val CusImage1 = jsonObject.get("CusImage")
+
+                            Log.e(TAG,"jImage   34221 "+CusImage)
+                            Log.e(TAG,"JobjArrayList   34222 "+JobjArrayList)
+
                             val personalJob = applicationContext.getSharedPreferences(
                                     Config.SHARED_PREF25,
                                     0
                             )
+
                             val repersonalJob = personalJob.edit()
-                            repersonalJob.putString(
-                                    "personalJobjArrayList",
-                                    personalJobjArrayList.toString()
-                            )
+                          //  repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
+                            repersonalJob.putString("personalJobjArrayList", JobjArrayList.toString())
                             repersonalJob.commit()
 
                             Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
@@ -563,15 +574,25 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             CallRec.putString("Record", "")
                             CallRec.commit()
 
+                            var JobjArrayList : JSONArray
+                            JobjArrayList = personalJobjArrayList;
+                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+
+                            val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
+                            val CusImage = jsonObject.get("CusImage")
+                            jsonObject.put("CusImage","")
+                            val CusImage1 = jsonObject.get("CusImage")
+
+                            Log.e(TAG,"jImage   34221 "+CusImage)
+                            Log.e(TAG,"JobjArrayList   34222 "+JobjArrayList)
+
                             val personalJob = applicationContext.getSharedPreferences(
                                     Config.SHARED_PREF25,
                                     0
                             )
                             val repersonalJob = personalJob.edit()
-                            repersonalJob.putString(
-                                    "personalJobjArrayList",
-                                    personalJobjArrayList.toString()
-                            )
+//                            repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
+                            repersonalJob.putString("personalJobjArrayList", JobjArrayList.toString())
                             repersonalJob.commit()
 
                             Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
