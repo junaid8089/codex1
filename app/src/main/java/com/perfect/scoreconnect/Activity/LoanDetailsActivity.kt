@@ -1836,7 +1836,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 //        val dateFormat = SimpleDateFormat("dd-MM-yyyy")
 //
-        getCalculatedDate(date, "dd-MM-yyyy", -10)
+     //   getCalculatedDate(date, "dd-MM-yyyy", -10)
 
         val dateFormat = SimpleDateFormat("dd-MM-yyyy")
         val today = Date()
@@ -1846,6 +1846,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         val bDate: Date = dateFormat.parse(cDates)
         val calendar = Calendar.getInstance()
+
+        calendar.time = bDate
+        calendar.add(Calendar.DATE, +1)
+        val afterStr = dateFormat!!.format(calendar.time)
+        val afterDates: Date = dateFormat.parse(afterStr)
+
         calendar.time = bDate
         calendar.add(Calendar.DATE, -2)
         val beforeStr = dateFormat!!.format(calendar.time)
@@ -1856,8 +1862,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         Log.e(TAG,"18331   "+cDates+"       :  "+curDates)
         Log.e(TAG,"18332   "+beforeStr+"    :  "+beforeDates)
         Log.e(TAG,"18333   "+date+"         :  "+transDates)
+        Log.e(TAG,"18334   "+afterStr+"         :  "+afterDates)
 
-        if (curDates.equals(transDates) && beforeDates.before(transDates)){
+
+//        if (da1.equals(da) || da2.before(da)){
+//        if (curDates.equals(transDates) || beforeDates.before(transDates)){
+        if (afterDates.after(transDates) && beforeDates.before(transDates)){
             Log.e(TAG,"183211    "+beforeDates+"  :   "+transDates+"  :   "+curDates)
 
             tvLastTransDateLabel!!.setTextColor(resources.getColor(R.color.red))
@@ -1888,11 +1898,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         try {
 
             val dateFormat = SimpleDateFormat("dd-MM-yyyy")
-            val da1: Date = dateFormat.parse("18-08-2022")
-            val da2: Date = dateFormat.parse("16-08-2022")
-            val da: Date = dateFormat.parse("17-08-2022")
-
-            if (da1.equals(da) && da2.before(da)){
+            val da1: Date = dateFormat.parse("23-08-2022")
+            val da2: Date = dateFormat.parse("21-08-2022")
+            val da: Date = dateFormat.parse("22-08-2022")
+//            if (curDates.equals(transDates) && beforeDates.before(transDates)){
+            if (da1.equals(da) || da2.before(da)){
                 Log.e(TAG,"183751    "+da+"  :   "+da1+"  :   "+da2)
             }
             else{
@@ -3024,8 +3034,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
             val destPath = File(dir, filename1)
 
-            Log.e(TAG, "destPath  675      " + destPath)
-            Log.e(TAG, "Download  675      " + appName)
+            Log.e(TAG, "destPath  6752      " + destPath)
+            Log.e(TAG, "Download  6753      " + appName)
             val request: DownloadRequest = DownloadRequest.Builder()
 //            .url("https://202.164.150.65:14262/NbfcAndroidAPI/Statement/ASD7.pdf")
                 .url(filename2)
@@ -3037,25 +3047,25 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 .destinationFilePath(destPath.toString())
                 .downloadCallback(object : DownloadCallback {
                     override fun onStart(downloadId: Int, totalBytes: Long) {
-                        Log.e(TAG, "onStart  675      " + totalBytes)
+                        Log.e(TAG, "onStart  6754      " + totalBytes)
 //                    pDialog.setMessage("Downloading...!");
 //                    pDialog.setCancelable(false);
 //                    pDialog.show();
                     }
 
                     override fun onRetry(downloadId: Int) {
-                        Log.e(TAG, "destPath  675      " + destPath)
+                        Log.e(TAG, "destPath  6755      " + destPath)
 //                    pDialog.setMessage("Downloading...!");
 //                    pDialog.setCancelable(false);
 //                    pDialog.show();
                     }
 
                     override fun onProgress(downloadId: Int, bytesWritten: Long, totalBytes: Long) {
-                        Log.e(TAG, "onProgress  675      " + bytesWritten + "    " + totalBytes)
+                        Log.e(TAG, "onProgress  6756      " + bytesWritten + "    " + totalBytes)
                     }
 
                     override fun onSuccess(downloadId: Int, filePath: String) {
-                        Log.e(TAG, "onSuccess  675      " + filePath)
+                        Log.e(TAG, "onSuccess  6757      " + filePath)
                         //pDialog.dismiss()
                         //  StatementPopup(filePath,"1")
                         progressDown!!.dismiss()
@@ -3065,7 +3075,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     override fun onFailure(downloadId: Int, statusCode: Int, errMsg: String) {
-                        Log.e(TAG, "onFailure  675      " + statusCode + "    " + errMsg)
+                        Log.e(TAG, "onFailure  6758      " + statusCode + "    " + errMsg)
                         //   pDialog.dismiss()
                         //  StatementPopup(errMsg,"0")
                         val dialogBuilder = android.app.AlertDialog.Builder(
