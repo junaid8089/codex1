@@ -19,9 +19,14 @@ class SplashActivity : AppCompatActivity() {
 				try {
 					Thread.sleep((2 * 1000).toLong())
 
-					val i = Intent(this@SplashActivity, LoginActivity::class.java)
+//					val i = Intent(this@SplashActivity, LoginActivity::class.java)
+//					startActivity(i)
+//					finish()
+
+					val i = Intent(this@SplashActivity, SplashRedirectionActivity::class.java)
 					startActivity(i)
 					finish()
+
 					val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 					if (Loginpref.getString("loginsession", null) == null) {
 						val i = Intent(this@SplashActivity, LoginActivity::class.java)

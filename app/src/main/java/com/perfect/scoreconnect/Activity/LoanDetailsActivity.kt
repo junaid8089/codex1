@@ -518,7 +518,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         // mobileno="8075479827" // Anusree
                         // mobileno="9895305794" // Sreedev
                         // mobileno="7012215831" // AKHI anand
-//                           mobileno="8075283549" // Ranjith
+                           mobileno="8075283549" // Ranjith
 //                        mobileno="8593005805" // Aswathy
 //                        mobileno="9744799045" // Ranjith
 
@@ -744,10 +744,21 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     }
                     true -> {
+
+                        var JobjArrayList : JSONArray
+                        JobjArrayList = personalJobjArrayList;
+                        val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
+                        val CusImage = jsonObject.get("CusImage")
+                        jsonObject.put("CusImage","")
+                        val CusImage1 = jsonObject.get("CusImage")
+                        Log.e(TAG,"jImage   34221 "+CusImage)
+                        Log.e(TAG,"JobjArrayList   34222 "+JobjArrayList)
+
                         val intent = Intent(this, AddRemarkActivity::class.java)
                         intent.putExtra("SubModule", SubModule)
                         intent.putExtra("FK_Account", FK_Account)
-                        intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                      //  intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                        intent.putExtra("personalJobjArrayList", JobjArrayList.toString())
                         intent.putExtra("Request", true)
                         intent.putExtra("AccountNo", accno)
                         intent.putExtra("Custname", customername)

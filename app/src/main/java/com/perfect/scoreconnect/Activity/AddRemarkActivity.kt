@@ -697,6 +697,16 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Log.e("formated date ", date.toString() + "")
                             } catch (e: ParseException) {
                                 e.printStackTrace()
+                                val formatter = SimpleDateFormat("EEE MMM dd HH:mm:ss zzzz yyyy",Locale.ENGLISH)
+                                try {
+                                    date = formatter.parse(temp)
+                                    Log.e("formated date 7052   ", date.toString() + "")
+                                    val sdf = SimpleDateFormat("hh:mm aa")
+                                    shortTimeStr = sdf.format(date)
+                                    Log.e("formated date 7053   ", date.toString() + "")
+                                }catch (e:Exception){
+                                    e.printStackTrace()
+                                }
                             }
 
 
@@ -881,7 +891,16 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             shortTimeStr = sdf.format(date)
                             Log.e("formated date ", date.toString() + "")
                         } catch (e: ParseException) {
-                            e.printStackTrace()
+                            val formatter = SimpleDateFormat("EEE MMM dd HH:mm:ss zzzz yyyy",Locale.ENGLISH)
+                            try {
+                                date = formatter.parse(temp)
+                                Log.e("formated date 7052   ", date.toString() + "")
+                                val sdf = SimpleDateFormat("hh:mm aa")
+                                shortTimeStr = sdf.format(date)
+                                Log.e("formated date 7053   ", date.toString() + "")
+                            }catch (e:Exception){
+                                e.printStackTrace()
+                            }
                         }
 
 
