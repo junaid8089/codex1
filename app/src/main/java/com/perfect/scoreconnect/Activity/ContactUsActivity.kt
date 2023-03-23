@@ -159,7 +159,7 @@ class ContactUsActivity : AppCompatActivity(),View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@ContactUsActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@ContactUsActivity, SplashActivity::class.java))
 
 
                                         })

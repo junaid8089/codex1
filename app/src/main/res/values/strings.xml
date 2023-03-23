@@ -83,7 +83,7 @@
         "imagery, large scale typography, and intentional white space create a bold and graphic "
         "interface that immerse the user in the experience.\n"
         "An emphasis on user actions makes core functionality immediately apparent and provides "
-        "waypoints for the user.\n\n"
+        "waypoints for the user.\n\n"bv
 
         "Motion provides meaning.\n\n"
 
@@ -337,22 +337,20 @@
 
     <string name="digitsEnglish">abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789 &amp;amp</string>
 
-    // DEMO
+    <!--//DEVELOPMENT-->
 
-
-    DEVELOPEMET
-
-
-
-<!-- <string name="BankKey">-500</string>-->
-<!--    <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
+<!--
+<string name="BankKey">-500</string>
+  <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
 
 
 
-<!--    QA NEW IP-->
-<!--    <string name="BankKey">-F.1621</string>-->
-<!--    <string name="BankKey">-500</string>-->
-<!--    <string name="BankName">Perfect Score Bank</string>-->
+
+<!--QA-->
+
+ <string name="BankKey">-500</string>
+  <string name="BankName">Perfect Score Bank</string>
+
 
 
 <!--    MANNUR-->
@@ -450,7 +448,7 @@
 <!--    <string name="BankKey">F.1246</string>-->
 
 <!--    kuruvattoor-->
-    <string name="BankKey">""</string>
-    <string name="BankName">""</string>
+  <!--  <string name="BankKey">""</string>
+    <string name="BankName">""</string>-->
 
 </resources>

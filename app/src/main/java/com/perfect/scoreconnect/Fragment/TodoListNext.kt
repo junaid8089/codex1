@@ -30,6 +30,7 @@ import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.LoginActivity
+import com.perfect.scoreconnect.Activity.SplashActivity
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
 import com.perfect.scoreconnect.Adapter.ToDueListNextAdapter
 import com.perfect.scoreconnect.Adapter.UserAdapter
@@ -264,7 +265,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(activity, LoginActivity::class.java))
+                                            startActivity(Intent(activity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()
@@ -938,7 +939,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
                                             dialog, id -> dialog.dismiss()
                                         dologoutchanges()
-                                        startActivity(Intent(context!!, LoginActivity::class.java))
+                                        startActivity(Intent(context!!, SplashActivity::class.java))
                                     })
                                 val alert = dialogBuilder.create()
                                 alert.show()
@@ -1167,7 +1168,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(context!!, LoginActivity::class.java))
+                                            startActivity(Intent(context!!, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

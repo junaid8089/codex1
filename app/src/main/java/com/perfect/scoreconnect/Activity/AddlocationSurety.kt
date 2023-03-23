@@ -482,7 +482,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                     dialog, id -> dialog.dismiss()
                                                 //dologoutchanges()
-                                                startActivity(Intent(this@AddlocationSurety, LoginActivity::class.java))
+                                                startActivity(Intent(this@AddlocationSurety, SplashActivity::class.java))
 
                                             })
                                         val alert = dialogBuilder.create()

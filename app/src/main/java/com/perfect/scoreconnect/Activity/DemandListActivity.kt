@@ -422,7 +422,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
 //                                            dologoutchanges()
-                                            startActivity(Intent(this@DemandListActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@DemandListActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

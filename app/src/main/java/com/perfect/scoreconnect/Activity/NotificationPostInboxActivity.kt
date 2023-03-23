@@ -164,7 +164,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@NotificationPostInboxActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@NotificationPostInboxActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

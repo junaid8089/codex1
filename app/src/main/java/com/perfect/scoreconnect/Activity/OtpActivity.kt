@@ -209,7 +209,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                 startActivity(intent)*/
             }
             R.id.tv_back->{
-                val intent= Intent(this, LoginActivity::class.java)
+                val intent= Intent(this, SplashActivity::class.java)
                 startActivity(intent)
             }
         }
@@ -402,7 +402,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@OtpActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@OtpActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()

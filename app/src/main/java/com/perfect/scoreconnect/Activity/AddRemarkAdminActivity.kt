@@ -1093,7 +1093,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@AddRemarkAdminActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@AddRemarkAdminActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()
@@ -1368,7 +1368,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@AddRemarkAdminActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@AddRemarkAdminActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -1761,7 +1761,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkAdminActivity,
-                                                        LoginActivity::class.java
+                                                        SplashActivity::class.java
                                                     )
                                                 )
                                             })
@@ -1992,7 +1992,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkAdminActivity,
-                                                        LoginActivity::class.java
+                                                        SplashActivity::class.java
                                                     )
                                                 )
                                             })

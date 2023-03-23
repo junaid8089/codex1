@@ -295,7 +295,7 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@OfflineActionSummaryActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@OfflineActionSummaryActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

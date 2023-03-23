@@ -533,7 +533,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                                                         startActivity(
                                                                 Intent(
                                                                         activity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
 

@@ -264,7 +264,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(activity, LoginActivity::class.java))
+                                            startActivity(Intent(activity, SplashActivity::class.java))
 
 
                                         })
@@ -950,7 +950,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
                                             dialog, id -> dialog.dismiss()
                                         dologoutchanges()
-                                        startActivity(Intent(context!!, LoginActivity::class.java))
+                                        startActivity(Intent(context!!, SplashActivity::class.java))
                                     })
                                 val alert = dialogBuilder.create()
                                 alert.show()
@@ -1179,7 +1179,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(context!!, LoginActivity::class.java))
+                                            startActivity(Intent(context!!, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

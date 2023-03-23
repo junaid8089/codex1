@@ -39,6 +39,8 @@
     <color name="color_transparent">#00FFFFFF</color>
   <color name="White">#FFFFFF</color>
   <color name="red1">#FF0000</color>
+  <color name="red_error_snack_bar">#ca0606</color>
+  <color name="but_color2">#014C60</color>
 <!--  <color name="color_dash1">#c12552</color>-->
  <!-- <color name="color_dash1">#BFBFBF</color>
   <color name="color_dash2">#ff6600</color>

@@ -321,7 +321,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@LoanHistoryTrackingActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@LoanHistoryTrackingActivity, SplashActivity::class.java))
 
                                             })
                                     val alert = dialogBuilder.create()
@@ -468,7 +468,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@LoanHistoryTrackingActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@LoanHistoryTrackingActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()

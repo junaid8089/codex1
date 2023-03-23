@@ -2430,7 +2430,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                             startActivity(
                                                                     Intent(
                                                                             this@LoanDetailsActivity,
-                                                                            LoginActivity::class.java
+                                                                        SplashActivity::class.java
                                                                     )
                                                             )
 
@@ -2937,7 +2937,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                         startActivity(
                                                                 Intent(
                                                                         this@LoanDetailsActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
 
@@ -3539,7 +3539,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@LoanDetailsActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@LoanDetailsActivity, SplashActivity::class.java))
 
                                             })
                                     val alert = dialogBuilder.create()
@@ -3719,7 +3719,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                         startActivity(
                                                                 Intent(
                                                                         this@LoanDetailsActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
 

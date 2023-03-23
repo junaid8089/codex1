@@ -169,7 +169,7 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@StarPerformerListingActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@StarPerformerListingActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()

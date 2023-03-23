@@ -72,7 +72,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     private var lat = ""
     private var longi = ""
     private var location = ""
-
+    var CommonApp: String =""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -300,6 +300,11 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         val CrtfcteSPEditer = CrtfcteSP.edit()
                                         CrtfcteSPEditer.putString("sslcertificate",sslcrtfcte)
                                         CrtfcteSPEditer.commit()
+
+                                        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+                                        val loginEditer = loginSP.edit()
+                                        loginEditer.putString("loginsession", "Yes")
+                                        loginEditer.commit()
 
                                         intent = Intent(applicationContext, OtpActivity::class.java)
                                         intent.putExtra("FK_OdMonUsers", jobjt.getString("FK_OdMonUsers"))

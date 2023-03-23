@@ -1312,7 +1312,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                                             startActivity(
                                                                 Intent(
                                                                     this@LoanListingActivity,
-                                                                    LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                             )
                                                         }

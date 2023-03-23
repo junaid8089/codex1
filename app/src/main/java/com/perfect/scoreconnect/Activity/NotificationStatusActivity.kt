@@ -158,7 +158,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(  this@NotificationStatusActivity, LoginActivity::class.java))
+                                            startActivity(Intent(  this@NotificationStatusActivity, SplashActivity::class.java))
 
 
                                         })
@@ -314,7 +314,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(  this@NotificationStatusActivity, LoginActivity::class.java))
+                                            startActivity(Intent(  this@NotificationStatusActivity, SplashActivity::class.java))
 
 
                                         })

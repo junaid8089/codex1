@@ -898,7 +898,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             btn_Yes.setOnClickListener {
                 dialog1.dismiss()
                  dologoutchanges()
-                startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+                startActivity(Intent(this@HomeActivity, SplashActivity::class.java))
                }
             dialog1.show()
         } catch (e: Exception) {
@@ -1166,7 +1166,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@HomeActivity, SplashActivity::class.java))
 
                                             })
                                     val alert = dialogBuilder.create()
@@ -1783,7 +1783,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@HomeActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@HomeActivity, SplashActivity::class.java))
 
 
                                             })

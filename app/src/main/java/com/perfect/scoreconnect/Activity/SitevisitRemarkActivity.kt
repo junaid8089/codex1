@@ -1050,7 +1050,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@SitevisitRemarkActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@SitevisitRemarkActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -1413,7 +1413,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@SitevisitRemarkActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@SitevisitRemarkActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()
@@ -2533,7 +2533,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                                 startActivity(
                                                     Intent(
                                                         this@SitevisitRemarkActivity,
-                                                        LoginActivity::class.java
+                                                        SplashActivity::class.java
                                                     )
                                                 )
                                             })
@@ -2764,7 +2764,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                                 startActivity(
                                                     Intent(
                                                         this@SitevisitRemarkActivity,
-                                                        LoginActivity::class.java
+                                                        SplashActivity::class.java
                                                     )
                                                 )
                                             })

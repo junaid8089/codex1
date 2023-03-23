@@ -184,7 +184,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                     dialog, id -> dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@LandmarkImageActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@LandmarkImageActivity, SplashActivity::class.java))
 
                                             })
                                         val alert = dialogBuilder.create()

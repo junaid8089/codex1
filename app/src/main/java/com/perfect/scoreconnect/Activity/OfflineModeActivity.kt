@@ -394,7 +394,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@OfflineModeActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()
@@ -591,7 +591,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@OfflineModeActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()

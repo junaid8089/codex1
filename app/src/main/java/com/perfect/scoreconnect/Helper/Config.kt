@@ -7,20 +7,24 @@ import java.text.DecimalFormat
 
 object Config {
 //
-//    val CERT_NAME = "perfectdemo.pem"  //DEVELOPMENT
-//    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
-//    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
-//    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/"
-
-//    val CERT_NAME = "perfectios.pem"  //DEVELOPMENT
+//DEVELOPMENT
+   /* val CERT_NAME = "static-vm.pem"
+    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
+    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+*/
+//    val CERT_NAME = "perfectios.pem"
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
 //    val STATEMENT_URL = "https://202.164.150.65:14262/SCIOSAPI/"
 //    val IMAGE_URL = "https://202.164.150.65:14262/SCIOSAPI/"
 
-//    val CERT_NAME     = "scoreqa.pem"  //QA
-//     val BASE_URL      = "https://112.133.227.123:14013/scoreconnect/api/"
-//    val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
-//    val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"
+    //QA
+
+   val CERT_NAME     = "scoreqa.pem"  //QA
+     val BASE_URL      = "https://112.133.227.123:14013/scoreconnect/api/"
+    val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
+    val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"
+
 
    /* val CERT_NAME = "perfectdemo.pem"  //qa IOS
     val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
@@ -41,10 +45,10 @@ object Config {
 //    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 
-    val CERT_NAME = "calicutcitybank.pem"  //calicutcitybank
+  /*  val CERT_NAME = "calicutcitybank.pem"  //calicutcitybank
     val BASE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
-    val IMAGE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
+    val IMAGE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"*/
 
 //    val CERT_NAME = "kakkurscore.pem"  //KakkurScb
 //    val BASE_URL = "https://112.133.192.173:14090/ScoreConnect/api/"
@@ -131,6 +135,10 @@ object Config {
     const val SHARED_PREF24 = "callInfo"
     const val SHARED_PREF26 = "sslcertificate"
     const val SHARED_PREF27 = "AccountSearch"
+    const val SHARED_PREF28 ="appcheck"
+    const val SHARED_PREF29 ="appcheckstatus"
+    const val SHARED_PREF30 ="commonappcode"
+
 
     object Utils {
         fun hideSoftKeyBoard(context: Context, view: View) {

@@ -566,7 +566,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -715,7 +715,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -972,7 +972,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -1170,7 +1170,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 dologoutchanges()
-                                                startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                                startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
                                     alert.show()
@@ -2033,7 +2033,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                             dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                         })
                                 val alert = dialogBuilder.create()
                                 alert.show()

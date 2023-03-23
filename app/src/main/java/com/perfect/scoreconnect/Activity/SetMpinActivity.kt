@@ -96,9 +96,11 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                 dialog1 .dismiss()
             }
             btn_Yes.setOnClickListener {
-                dialog1.dismiss()
+                dialog1 .dismiss()
                 dologoutchanges()
-                startActivity(Intent(this@SetMpinActivity, LoginActivity::class.java))
+
+                //finish()
+                startActivity(Intent(this@SetMpinActivity, SplashActivity::class.java))
             }
 
             dialog1.show()
@@ -731,7 +733,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(this@SetMpinActivity, LoginActivity::class.java))
+                                            startActivity(Intent(this@SetMpinActivity, SplashActivity::class.java))
 
                                         })
                                     val alert = dialogBuilder.create()

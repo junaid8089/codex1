@@ -1638,7 +1638,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                         startActivity(
                                                                 Intent(
                                                                         this@AddRemarkActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
                                                     })
@@ -2171,7 +2171,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                         startActivity(
                                                                 Intent(
                                                                         this@AddRemarkActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
 
@@ -2694,7 +2694,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                         startActivity(
                                                                 Intent(
                                                                         this@AddRemarkActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
                                                     })
@@ -2925,7 +2925,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                                         startActivity(
                                                                 Intent(
                                                                         this@AddRemarkActivity,
-                                                                        LoginActivity::class.java
+                                                                    SplashActivity::class.java
                                                                 )
                                                         )
                                                     })

@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.LoginActivity
+import com.perfect.scoreconnect.Activity.SplashActivity
 import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
@@ -365,7 +366,7 @@ class HigherAuthFragment : Fragment() {
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             dologoutchanges()
-                                            startActivity(Intent(context!!, LoginActivity::class.java))
+                                            startActivity(Intent(context!!, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
                                     alert.show()

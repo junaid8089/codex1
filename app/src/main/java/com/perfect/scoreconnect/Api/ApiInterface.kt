@@ -167,5 +167,11 @@ interface ApiInterface {
     @POST("User/AgentNoteHistoryDetailedList")
     fun getAgentNoteHistoryDetailedList(@Body body: RequestBody):Call<String>
 
+    @POST("User/CommonAppChecking")
+    fun getCommomappchecking(@Body body: RequestBody):Call<String>
+
+    @POST("User/CommoncodeChecking")
+    fun getCommoncode(@Body body: RequestBody):Call<String>
+
 }
 
