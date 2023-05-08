@@ -8,11 +8,20 @@ import java.text.DecimalFormat
 object Config {
 //
 //DEVELOPMENT
-   /* val CERT_NAME = "static-vm.pem"
+  /* val CERT_NAME = "static-vm.pem"
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
 */
+
+    //thalassery
+
+    val CERT_NAME = "thalassery.pem"
+    val BASE_URL = "https://117.241.72.188:14090/SCORECONNECT/api/"
+    val STATEMENT_URL = "https://117.241.72.188:14090/SCORECONNECT"
+    val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"
+
+
 //    val CERT_NAME = "perfectios.pem"
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
 //    val STATEMENT_URL = "https://202.164.150.65:14262/SCIOSAPI/"
@@ -20,10 +29,12 @@ object Config {
 
     //QA
 
+/*
    val CERT_NAME     = "scoreqa.pem"  //QA
      val BASE_URL      = "https://112.133.227.123:14013/scoreconnect/api/"
     val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
     val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"
+*/
 
 
    /* val CERT_NAME = "perfectdemo.pem"  //qa IOS
@@ -37,6 +48,10 @@ object Config {
 //    val STATEMENT_URL = "https://103.199.161.144:14090/ScoreConnect/"
 //    val IMAGE_URL = "https://103.199.161.144:14090/ScoreConnect/"
 
+/*    val CERT_NAME = "demo.pem"
+    val BASE_URL = "https://40.81.77.56:14024/PERFECTSCORECONNECT/api/"
+    val STATEMENT_URL = "https://40.81.77.56:14024/PERFECTSCORECONNECT"
+    val IMAGE_URL = "https://40.81.77.56:14024/PERFECTSCORECONNECT"*/
 
 
 

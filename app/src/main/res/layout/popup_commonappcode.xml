@@ -35,7 +35,7 @@
             android:layout_below="@+id/idImgV1"
             android:layout_marginTop="16dp"
             android:gravity="center_horizontal"
-            android:text="Please Enter App Code"
+            android:text="Please Enter Bank Code"
             android:textColor="#566573"
             android:textSize="14sp" />
 

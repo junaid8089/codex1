@@ -348,10 +348,14 @@
 
 <!--QA-->
 
- <string name="BankKey">-500</string>
-  <string name="BankName">Perfect Score Bank</string>
+<!-- <string name="BankKey">-500</string>
+  <string name="BankName">Perfect Score Bank</string>-->
 
+ <!--   <string name="BankKey">P1065</string>
+    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
+    <string name="BankKey">F.1263</string>
+    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>
 
 <!--    MANNUR-->
 <!--        <string name="BankKey"></string>-->
