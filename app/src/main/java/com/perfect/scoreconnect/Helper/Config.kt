@@ -8,19 +8,19 @@ import java.text.DecimalFormat
 object Config {
 //
 //DEVELOPMENT
-  /* val CERT_NAME = "static-vm.pem"
+   val CERT_NAME = "static-vm.pem"
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-*/
+
 
     //thalassery
 
-    val CERT_NAME = "thalassery.pem"
+  /*  val CERT_NAME = "thalassery.pem"
     val BASE_URL = "https://117.241.72.188:14090/SCORECONNECT/api/"
     val STATEMENT_URL = "https://117.241.72.188:14090/SCORECONNECT"
     val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"
-
+*/
 
 //    val CERT_NAME = "perfectios.pem"
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
@@ -29,8 +29,8 @@ object Config {
 
     //QA
 
-/*
-   val CERT_NAME     = "scoreqa.pem"  //QA
+
+  /* val CERT_NAME     = "scoreqa.pem"  //QA
      val BASE_URL      = "https://112.133.227.123:14013/scoreconnect/api/"
     val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
     val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"

@@ -104,7 +104,7 @@ class SplashActivity : AppCompatActivity() {
 						val requestObject1 = JSONObject()
 						try {
 
-							requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+							requestObject1.put("BankKey",  "")
 							Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
 							Log.e(TAG,"requestObject1   252 "+requestObject1)
 
@@ -140,7 +140,7 @@ class SplashActivity : AppCompatActivity() {
 										val commonappstatus = applicationContext.getSharedPreferences(Config.SHARED_PREF29, 0)
 
 										var status2=commonappstatus.getString("appcheckstatus", null)
-									//	var status2="false"
+										//var status2="false"
 										if(status2.equals("true")) {
 											Log.i("APPSTATUS", status2)
 											appcodepopup()
@@ -272,7 +272,7 @@ class SplashActivity : AppCompatActivity() {
 						val requestObject1 = JSONObject()
 						try {
 
-							requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+							requestObject1.put("BankKey",  "")
 							requestObject1.put("CommonCode",  appcode)
 							Log.e(TAG,"requestObject1  commonappcode "+requestObject1)
 

@@ -221,8 +221,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     val strduedate = etxt_duedate.text.toString()
                     if (strduedate.equals("")){
                         img_clear.visibility = View.GONE
+                        img_exclamation.visibility = View.VISIBLE
                     }else{
                         img_clear.visibility = View.VISIBLE
+                        img_exclamation.visibility = View.GONE
                     }
                 }
             })
@@ -1322,6 +1324,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         edt_txt_cheked.setOnClickListener(this)
 
         img_clear.setOnClickListener(this)
+        img_exclamation.setOnClickListener(this)
 
 
       /*  etxt_duedate!!.setOnTouchListener(OnTouchListener { v, event ->
@@ -1631,6 +1634,32 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 etxt_duedate.setText("")
                 img_clear.visibility = View.GONE
                 DueDateMode = ""
+            }
+            R.id.img_exclamation -> {
+
+                try {
+                    val builder = AlertDialog.Builder(this@FilterActivity)
+                    val inflater1 =
+                        this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    val layout = inflater1.inflate(R.layout.due_popup, null)
+
+                    val btn_Ok  = layout.findViewById<Button>(R.id.btnOk)
+
+                    builder.setView(layout)
+                    val alertDialog = builder.create()
+                    btn_Ok.setOnClickListener(View.OnClickListener {
+
+                       alertDialog.dismiss();
+
+                    })
+                    alertDialog.show()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
+
+
+
             }
 
 

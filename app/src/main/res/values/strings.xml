@@ -57,6 +57,9 @@
     <string name="personal_Details_E">Personal Details</string>
     <string name="title_activity_loan_details_data">LoanDetailsDataActivity</string>
     <string name="are_you_sure">Are You Sure?</string>
+    <string name="dueday">Select a specific day for either a full OD or an installment OD.</string>
+    <string name="duedate">The specified Date will validate against the Criteria assigned for the \"OD Status\" option in the Loan Assignment Scheme in Scoreconnect.</string>
+
 
     <string name="backslash">\</string>
 
@@ -339,8 +342,8 @@
 
     <!--//DEVELOPMENT-->
 
-<!--
-<string name="BankKey">-500</string>
+
+<!--<string name="BankKey">-500</string>
   <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
 
 
@@ -348,14 +351,14 @@
 
 <!--QA-->
 
-<!-- <string name="BankKey">-500</string>
-  <string name="BankName">Perfect Score Bank</string>-->
+ <string name="BankKey">-500</string>
+  <string name="BankName">Perfect Score Bank</string>
 
  <!--   <string name="BankKey">P1065</string>
     <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
-    <string name="BankKey">F.1263</string>
-    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>
+<!--    <string name="BankKey">F.1263</string>
+    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>-->
 
 <!--    MANNUR-->
 <!--        <string name="BankKey"></string>-->
