@@ -118,6 +118,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var strImage: String? = null
     private var cusname: String? = null
     private var accountno: String? = null
+    private var from: String? = null
     private val PERMISSION_REQUEST_CODE = 200
     private var transDate: String? = null
     private var nxtDate: String? = null
@@ -219,6 +220,39 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         val sdf1 = SimpleDateFormat("hh:mm a")
         val currentTime = sdf1.format(Date())
         tv_time.setText(currentTime)
+        if (getIntent().hasExtra("froms")) {
+            from = intent.getStringExtra("froms")
+
+           if(from.equals("maps"))
+            {
+                tvaccno.visibility=View.GONE
+                l1.visibility=View.GONE
+                t1.visibility=View.GONE
+                l2.visibility=View.GONE
+                rltv_1!!.visibility=View.GONE
+                tv_custdate.visibility=View.GONE
+                tv_custamt.visibility=View.GONE
+
+
+
+
+
+            }
+            if(from.equals("land"))
+            {
+
+                l1.visibility=View.GONE
+                t1.visibility=View.GONE
+                l2.visibility=View.GONE
+                tvaccno.visibility=View.GONE
+                rltv_1!!.visibility=View.GONE
+                tv_custdate.visibility=View.GONE
+                tv_custamt.visibility=View.GONE
+
+            }
+        }
+
+
         if (getIntent().hasExtra("SubModule")) {
             submodule = intent.getStringExtra("SubModule")
         }
@@ -237,6 +271,8 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             accountno = intent.getStringExtra("AccountNo")
             tvaccno.text = "Loan Account: "+accountno
         }
+
+        Log.i("passingdetails",submodule+"\n"+fkaccount+"\n"+ReqTypeMode+"\n"+cusname+"\n"+accountno)
         mGoogleApiClient = GoogleApiClient.Builder(this)
             .addConnectionCallbacks(this)
             .addOnConnectionFailedListener(this)
@@ -793,32 +829,70 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 
     private fun validation() {
-        if(tv_agentnote.text.toString().trim().isEmpty()) {
-            tv_agentnote.error = "Please Enter Agent Note"
-        }
-        else {
-          //  offlineActions()
-            dbHelper = DBHandler(this)
-            Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
-            if (ArrayList(dbHelper.readAllData()).size == 0) {
-                getAddRemark()
-            }
-            else {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
-                dialogBuilder.setMessage("Please synchronize your offline data & continue.")
-                    .setCancelable(false)
-                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                            dialog, id ->
-                        syncData()
-                        dialog.dismiss()
-                    })
-                val alert = dialogBuilder.create()
-                alert.show()
-                val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                nbutton.setTextColor(Color.MAGENTA)
+        try
+        {
+            if(tv_agentnote.text.toString().trim().isEmpty()) {
+
+                 if (l2.visibility == View.VISIBLE) {
+                    tv_agentnote.error = "Please Enter Agent Note"
+                }
+                if (l2.visibility == View.GONE) {
+                    dbHelper = DBHandler(this)
+                    Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
+                    if (ArrayList(dbHelper.readAllData()).size == 0) {
+                        Log.e(TAG,"readAllData  442    "+dbHelper.readAllData().size)
+
+                        getAddRemark()
+                    }
+                    else {
+                        val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Please synchronize your offline data & continue.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                    dialog, id ->
+                                syncData()
+                                dialog.dismiss()
+                            })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        nbutton.setTextColor(Color.MAGENTA)
+                    }
+
+                }
             }
 
+
+            else {
+                //  offlineActions()
+                dbHelper = DBHandler(this)
+                Log.e(TAG,"readAllData  441    "+dbHelper.readAllData().size)
+                if (ArrayList(dbHelper.readAllData()).size == 0) {
+                    getAddRemark()
+                }
+                else {
+                    val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please synchronize your offline data & continue.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                dialog, id ->
+                            syncData()
+                            dialog.dismiss()
+                        })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    nbutton.setTextColor(Color.MAGENTA)
+                }
+
+            }
         }
+        catch(e:Exception)
+        {
+            e.printStackTrace()
+            println("SubnitException "+e.message)
+        }
+
     }
 
 
@@ -1252,14 +1326,22 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                     if(tv_date.text.toString().isEmpty()){
                         transDate=""
-                    }else {
+                    }
+                    else if(tv_date.visibility == View.GONE){
+                        transDate=""
+                    }
+                    else {
                         val parser = SimpleDateFormat("dd-MM-yyyy")
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         transDate=formatter.format(parser.parse(tv_date.text.toString()))
                     }
                     if(tv_custdate.text.toString().isEmpty()){
                         nxtDate=""
-                    }else {
+                    }
+                    else if(tv_custdate.visibility == View.GONE){
+                        nxtDate=""
+                    }
+                    else {
                         val parser = SimpleDateFormat("dd-MM-yyyy")
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         nxtDate= formatter.format(parser.parse(tv_custdate.text.toString()))
@@ -1296,6 +1378,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", submodule)
                         requestObject1.put("FK_Account", fkaccount)
+
                         requestObject1.put("RemarksByParty", tv_custnote.text.toString())
                         requestObject1.put("RemarksByUser", tv_agentnote.text.toString())
                         requestObject1.put("NextActDate", nxtDate )
@@ -1308,7 +1391,14 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("LandMarkimage", null)
                         requestObject1.put("VoiceNote", "0")
                         requestObject1.put("AccountRiskType",strRisktype )
-                        requestObject1.put("OdmdtlCollectionAmount", tv_custamt.text.toString())
+                         if(tv_custamt.visibility == View.GONE){
+                             requestObject1.put("OdmdtlCollectionAmount", "")
+                        }
+                        else{
+                             requestObject1.put("OdmdtlCollectionAmount", tv_custamt.text.toString())
+                         }
+
+
                         requestObject1.put("CuslocLongitude", etxt_long.text.toString())
                         requestObject1.put("CuslocLatitude", etxt_lat.text.toString())
                         requestObject1.put("CuslocLocName", location)

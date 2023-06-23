@@ -88,6 +88,7 @@ class SuretyListAdapter(
 
 //                Log.e(TAG,"CusNumber   86   "+jsonObject1!!.getString("CusNumber"))
                 holder.txtv_cusid.text        = "Customer No : "+jsonObject!!.getString("Sec_CusNumber")
+                holder.txtv_memberno1.text        = "Member No : "+jsonObject!!.getString("Sec_MemberNo")
                 holder.tvsuretyname.text        = jsonObject!!.getString("Sec_CusName")
                 holder.tvsuretyaddress.text     = jsonObject!!.getString("Sec_ParentName")
                 holder.tv_CusAddress1.text      = jsonObject!!.getString("Sec_Cusaddress") + ", "+
@@ -96,6 +97,18 @@ class SuretyListAdapter(
                                                     jsonObject!!.getString("Sec_District")
                 holder.tvsuretyphonenumber.text = jsonObject!!.getString("Sec_Mobile")
                 holder.tvsuretyemail.text       = jsonObject!!.getString("Sec_Email")
+                var loanee_suretystatus=jsonObject!!.getString("Sec_Surety")
+                if(loanee_suretystatus.equals("false"))
+                {
+                    holder.tv_loaneesurety.text       = "Loanee"
+                    holder.tv_loaneesurety.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loanee, 0, 0, 0);
+                }
+                else if(loanee_suretystatus.equals("true"))
+                {
+                    holder.tv_loaneesurety.text       = "Surety"
+                    holder.tv_loaneesurety.setCompoundDrawablesWithIntrinsicBounds(R.drawable.surety, 0, 0, 0);
+                }
+
 
                 holder.tvCall.setTag(position)
                 holder.tvCall.setOnClickListener(View.OnClickListener {
@@ -593,8 +606,13 @@ class SuretyListAdapter(
         internal var tvlocation       : TextView
         internal var tvlocation1       : TextView
         internal var txtv_cusid       : TextView
+        internal var txtv_memberno1       : TextView
+        internal var tv_loaneesurety       : TextView
+
 
         init {
+            tv_loaneesurety        = v.findViewById<View>(R.id.tv_loaneesurety) as TextView
+            txtv_memberno1        = v.findViewById<View>(R.id.txtv_memberno1) as TextView
             txtv_cusid        = v.findViewById<View>(R.id.txtv_cusid) as TextView
             tvsuretyname        = v.findViewById<View>(R.id.tvsuretyname) as TextView
             tvsuretyaddress     = v.findViewById<View>(R.id.tvsuretyaddress) as TextView

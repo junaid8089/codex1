@@ -13,6 +13,14 @@ object Config {
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
 
+//QA
+
+  /*  val CERT_NAME = "qa.pem"
+    val BASE_URL = "https://112.133.227.123:14013/ScoreConnect/api/"
+    val STATEMENT_URL = "https://112.133.227.123:14013/ScoreConnect"
+    val IMAGE_URL = "https://112.133.227.123:14013/ScoreConnect"
+*/
+
 
     //thalassery
 

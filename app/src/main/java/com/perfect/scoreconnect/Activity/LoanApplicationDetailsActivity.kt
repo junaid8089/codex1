@@ -510,16 +510,35 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     private fun locIntent() {
 
         val intent = Intent(this, MapsActivity::class.java)
+        intent.putExtra("froms", "1")
         intent.putExtra("lat",lat)
         intent.putExtra("long",long)
+        intent.putExtra("from", "2")
+
+        intent.putExtra("SubModule",SubModule )
+        intent.putExtra("FK_Account",FK_Account )
+        intent.putExtra("AccountNo",accno )
+        intent.putExtra("Custname",customername )
+        intent.putExtra("ReqTypeMode", "1")
+
         startActivity(intent)
     }
     private fun imageIntent(reqmode: String) {
 
         val intent = Intent(this, LandmarkImageActivity::class.java)
+        intent.putExtra("from", "2")
+        intent.putExtra("froms", "1")
         intent.putExtra("ReqMode",reqmode)
         intent.putExtra("ID_Customer",ID_Customer)
         intent.putExtra("personalJobjArrayList",personalJobjArrayList.toString())
+
+
+        intent.putExtra("SubModule",SubModule )
+        intent.putExtra("FK_Account",FK_Account )
+        intent.putExtra("AccountNo",accno )
+        intent.putExtra("Custname",customername )
+        intent.putExtra("ReqTypeMode", "1")
+
         startActivity(intent)
     }
 

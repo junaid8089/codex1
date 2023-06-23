@@ -161,7 +161,9 @@
     <string name="locationmsg">Unable to Fetch Location,Please Try After Sometime</string>
     <string name="no">No</string>
     <string name="quitAccntMsg">Are you sure, you want to quit ?</string>
+    <string name="landmarknotfoundMsg">Landmark not found,Do you want to add a new one?</string>
     <string name="quitacc">Quit Account</string>
+    <string name="loc">Location</string>
     <string name="about_us">\t\t\t\t\t\t\t\t <b>S</b>core Connect is a loan tracking/monitoring application which helps the Bank
         personals to track assigned loan account. It completely automates and the loan recovery processes. Score connect
         will notify you the due dates and helps you communicate with them with just a click. Also, update the cause of
@@ -349,10 +351,15 @@
 
 
 
-<!--QA-->
+<!--DEV-->
 
- <string name="BankKey">-500</string>
-  <string name="BankName">Perfect Score Bank</string>
+<!-- <string name="BankKey">-500</string>
+  <string name="BankName">Perfect Score Bank</string>-->
+<!--QA-->
+   <string name="BankKey">-500</string>
+    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+
+
 
  <!--   <string name="BankKey">P1065</string>
     <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->

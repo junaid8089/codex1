@@ -227,6 +227,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="5dp"
+                            android:id="@+id/l1"
                                 android:orientation="horizontal">
                             <android.support.design.widget.TextInputLayout
                                     style="@style/TextInputLayoutStyle"
@@ -271,6 +272,7 @@
                             </android.support.design.widget.TextInputLayout>
                         </LinearLayout>
                         <android.support.design.widget.TextInputLayout
+                                android:id="@+id/t1"
                                 style="@style/TextInputLayoutStyle"
                                 android:layout_marginLeft="20dp"
                                 android:layout_marginRight="20dp"
@@ -293,6 +295,7 @@
                             android:layout_marginTop="10dp"
                             android:layout_marginLeft="20dp"
                             android:layout_marginRight="20dp"
+                            android:id="@+id/l2"
                             android:orientation="horizontal">
                             <RelativeLayout
                                 android:layout_width="match_parent"
@@ -366,6 +369,7 @@
                             android:layout_marginRight="20dp"
                             android:orientation="horizontal">
                             <RelativeLayout
+                                android:id="@+id/rltv_1"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1">

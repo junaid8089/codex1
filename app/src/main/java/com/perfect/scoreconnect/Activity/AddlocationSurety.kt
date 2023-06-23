@@ -119,6 +119,9 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             requestPermission()
         }*/
 
+
+
+
         submodule = intent.getStringExtra("submodule")
         fkacnt = intent.getStringExtra("fkaccount")
 //        fkodmonuser = intent.getStringExtra("fkodmonuser")
@@ -438,6 +441,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
                             e.printStackTrace()
+                            Log.i("tag1",e.toString())
                             val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
@@ -456,11 +460,16 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                     Log.i("Location response",response.body())
                                //     val jobjt = jObject.getJSONObject("UserLoginInfodet")
 
-
                                     if (jObject.getString("StatusCode") == "0") {
+
+
                                         val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
                                         var personalJobDet = personalJob.getString("personalJobjArrayList","")
                                       //  val i = Intent(this, LoanDetailsSuretyActivity::class.java)
+                                       /* val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                            "Location fetched successfully", Snackbar.LENGTH_SHORT
+                                        )
+                                        mySnackbar.show()*/
                                         val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
 
                                         i.putExtra("SubModule", submodule)

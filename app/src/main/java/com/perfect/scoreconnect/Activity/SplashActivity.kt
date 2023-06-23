@@ -19,6 +19,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import com.bumptech.glide.Glide
+import com.google.android.gms.common.internal.service.Common
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
@@ -59,7 +60,8 @@ class SplashActivity : AppCompatActivity() {
 
 			if (chkstatus.equals("")) {
 				getcommonappheck()
-
+			/*	val i = Intent(this, Imagelistload::class.java)
+				this.startActivity(i)*/
 			}
 
 		}
@@ -143,7 +145,10 @@ class SplashActivity : AppCompatActivity() {
 										//var status2="false"
 										if(status2.equals("true")) {
 											Log.i("APPSTATUS", status2)
-											appcodepopup()
+											//appcodepopup()
+											val i = Intent(this@SplashActivity, CommonCodeActivity::class.java)
+											startActivity(i)
+											finish()
 										}
 										if(status2.equals("false")) {
 

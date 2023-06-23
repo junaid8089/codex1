@@ -277,6 +277,12 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                         i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                         i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
                         i.putExtra("Custname",jsonObject!!.getString("Custname") )
+                        println("cusz"+jsonObject!!.getString("Custname"))
+
+
+
+
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         context.startActivity(i)
 
 //                        val i = Intent(context, HomeActivity::class.java)
@@ -342,8 +348,12 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                 i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
                                 i.putExtra("Custname",jsonObject!!.getString("Custname") )
                                 i.putExtra("ReqTypeMode", "1")
+
                                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                 context.startActivity(i)
+
+
+
 //                                (context as Activity).finish()
 //
                             } catch (e: JSONException) {

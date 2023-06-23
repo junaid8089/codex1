@@ -81,6 +81,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var FK_Account : String = ""
     var ID_Customer : String = ""
     var mobileno : String =""
+    var ReqTypeMode : String = ""
     var emailid : String =""
     var lat =""
     var long = ""
@@ -101,6 +102,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var txtv_slctperd: TextView? = null
     var rv_split_details: RecyclerView? = null
     var card_acountshare: CardView? = null
+
+
 
     var Custname : String = ""
     var CusNumber : String = ""
@@ -175,11 +178,28 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         )
         setContentView(R.layout.activity_loan_details)
 
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
-        ID_Customer = intent.getStringExtra("ID_Customer")
-        accno = intent.getStringExtra("AccountNo")
-        customername = intent.getStringExtra("Custname")
+        if (getIntent().hasExtra("SubModule")) {
+            SubModule   = intent.getStringExtra("SubModule")
+        }
+        if (getIntent().hasExtra("FK_Account")) {
+            FK_Account  = intent.getStringExtra("FK_Account")
+        }
+        if (getIntent().hasExtra("ReqTypeMode")) {
+            ReqTypeMode = intent.getStringExtra("ReqTypeMode")
+        }
+        if (getIntent().hasExtra("ID_Customer")) {
+            ID_Customer = intent.getStringExtra("ID_Customer")
+        }
+        if (getIntent().hasExtra("AccountNo")) {
+            accno = intent.getStringExtra("AccountNo")
+        }
+        if (getIntent().hasExtra("Custname")) {
+            customername = intent.getStringExtra("Custname")
+        }
+
+
+
+
 
         Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + customername)
 
@@ -329,7 +349,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 //                val jImage: JSONObject = JobjArrayList.getJSONObject(0).get("District")
                 Log.e(TAG,"jImage   34221 "+CusImage)
-                Log.e(TAG,"JobjArrayList   34222 "+JobjArrayList)
+                Log.e(TAG,"" +
+                        "JobjArrayList   34222 "+JobjArrayList)
 //                jImage.re("CusImage","")
 //
 //                Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
@@ -1356,16 +1377,34 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private fun locIntent() {
 
         val intent = Intent(this, MapsActivity::class.java)
+        intent.putExtra("froms", "1")
         intent.putExtra("lat", lat)
         intent.putExtra("long", long)
+
+        intent.putExtra("SubModule",SubModule )
+        intent.putExtra("FK_Account",FK_Account )
+        intent.putExtra("AccountNo",accno )
+        intent.putExtra("Custname",customername )
+        intent.putExtra("ReqTypeMode", "1")
+        Log.i("Details",SubModule+"\n"+FK_Account+"\n"+accno+"\n"+customername+"\n")
+
         startActivity(intent)
     }
     private fun imageIntent(reqmode: String) {
-
+        Log.i("ImageDetails",SubModule+"\n"+FK_Account+"\n"+accno+"\n"+customername)
         val intent = Intent(this, LandmarkImageActivity::class.java)
+        intent.putExtra("froms", "1")
         intent.putExtra("ReqMode", reqmode)
         intent.putExtra("ID_Customer", ID_Customer)
         intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+
+        intent.putExtra("SubModule",SubModule )
+        intent.putExtra("FK_Account",FK_Account )
+        intent.putExtra("AccountNo",accno )
+        intent.putExtra("Custname",customername )
+        intent.putExtra("ReqTypeMode", "1")
+
+
         startActivity(intent)
     }
 

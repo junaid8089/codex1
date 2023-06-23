@@ -1594,7 +1594,7 @@
             android:gravity="center"
             android:paddingLeft="2dp"
             android:paddingRight="2dp"
-            android:text="Surety Info"
+            android:text="Surety/Loanee Info"
             android:textColor="@color/colorWhite"
             android:textStyle="bold" />
         <TextView

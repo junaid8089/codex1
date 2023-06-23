@@ -1,6 +1,9 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.app.ProgressDialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
@@ -12,8 +15,12 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.util.Base64
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -21,10 +28,20 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_addremark.*
 import kotlinx.android.synthetic.main.activity_landmark_image.*
+import kotlinx.android.synthetic.main.activity_landmark_image.imHome
+import kotlinx.android.synthetic.main.activity_landmark_image.imback
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_CusAddress1
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Email
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Post
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_address
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_mob_no
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_name
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -47,13 +64,62 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     lateinit var personalJobjArrayList : JSONArray
-    
+
+     var submodule: String? = null
+     var fkaccount: String? = null
+     var strImage: String? = null
+     var cusname: String? = null
+     var accountno: String? = null
+     var ReqTypeMode: String? = null
+    var from: String? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 /*        setContentView(R.layout.activity_landmark_image)
         setImage(intent.getStringExtra("ReqMode"),intent.getStringExtra("ID_Customer"))*/
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_landmark_image)
+
+        if (getIntent().hasExtra("froms")) {
+            from = intent.getStringExtra("froms")
+        }
+
+        if (getIntent().hasExtra("SubModule")) {
+            submodule = intent.getStringExtra("SubModule")
+        }
+        if (getIntent().hasExtra("FK_Account")) {
+            fkaccount = intent.getStringExtra("FK_Account")
+        }
+        if (getIntent().hasExtra("ReqTypeMode")) {
+            ReqTypeMode = intent.getStringExtra("ReqTypeMode")
+        }
+        if (getIntent().hasExtra("Custname")) {
+            cusname = intent.getStringExtra("Custname")
+        /*    if(cusname.isNullOrBlank()){
+                tvcustname.text = ""
+            }
+            else{
+                tvcustname.text = cusname
+            }*/
+        }
+      /*  if (getIntent().hasExtra("Custname")) {
+            cusname = intent.getStringExtra("Custname")
+            tvcustname.text = cusname
+        }*/
+        if (getIntent().hasExtra("AccountNo")) {
+            accountno = intent.getStringExtra("AccountNo")
+           /* if(cusname.isNullOrBlank()){
+                tvaccno.text = "Loan Account: "+""
+            }
+            else{
+                tvaccno.text = "Loan Account: "+accountno
+            }*/
+
+        }
+
+        Log.i("TAG", "LADET  " + submodule + "\n" + fkaccount + "  " + cusname+"\n"+accountno)
+
+
 
         if (intent.getStringExtra("ReqMode").equals("1")){
             landmark_header.text = "LANDMARK ONE"
@@ -134,6 +200,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                         val call = apiService.getCustomerLocationImages(body)
                         call.enqueue(object: retrofit2.Callback<String> {
+                            @SuppressLint("SuspiciousIndentation", "MissingInflatedId")
                             override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                                 try {
                                     progressDialog!!.dismiss()
@@ -159,7 +226,72 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                                 e.printStackTrace()
                                             }
                                         }else{
-                                            val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+
+                                            val builder = AlertDialog.Builder(this@LandmarkImageActivity)
+                                            val inflater1 = this@LandmarkImageActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                                            val layout = inflater1.inflate(R.layout.location_notfound, null)
+                                            val btn_Yes  = layout.findViewById<Button>(R.id.btn_Yes)
+                                            val txtv_landmrkerr  = layout.findViewById<TextView>(R.id.txtv_landmrkerr)
+                                            txtv_landmrkerr.text = "Location Is Not Mapped Against This Customer Do You Want To Map It?"
+                                            val btn_No  = layout.findViewById<Button>(R.id.btn_No)
+                                            builder.setView(layout)
+                                            val alertDialog = builder.create()
+                                            btn_Yes.setOnClickListener(object : View.OnClickListener{
+                                                override fun onClick(v: View?) {
+                                                    alertDialog.dismiss()
+                                                    var from ="1"
+                                                    try {
+
+                                                        intent = Intent(applicationContext, SitevisitRemarkActivity::class.java)
+                                                        intent.putExtra("froms","land")
+                                                        intent.putExtra("SubModule",submodule)
+                                                        intent.putExtra("FK_Account",fkaccount )
+                                                        intent.putExtra("AccountNo",accountno )
+                                                        intent.putExtra("Custname",cusname)
+                                                        intent.putExtra("ReqTypeMode", ReqTypeMode)
+
+
+
+                                                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                        startActivity(intent)
+                                                        finish()
+
+
+
+//                                (context as Activity).finish()
+//
+                                                    } catch (e: JSONException) {
+                                                        e.printStackTrace()
+                                                        Log.e("TAG","JSONException   "+e.toString())
+                                                    }
+                                                   /* jsonObject = jsonArray.getJSONObject(position)
+                                                    val i = Intent(this, SitevisitRemarkActivity::class.java)
+                                                    i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
+                                                    i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountCode") )
+                                                    // i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
+                                                    i.putExtra("AccountNo",jsonObject!!.getString("AccountNumber"))
+                                                    i.putExtra("Custname",jsonObject!!.getString("CustomerName"))
+                                                    i.putExtra("ReqTypeMode", "1")
+                                                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                    this.startActivity(i)*/
+                                                    /*  val i = Intent(this, LocationDetailsSurety::class.java)
+                                                       this@LandmarkImageActivity.startActivity(i)*/
+                                                }})
+                                            btn_No.setOnClickListener(object : View.OnClickListener{
+                                                override fun onClick(v: View?) {
+                                                    alertDialog.dismiss()
+
+
+                                                    /*  var from ="2"
+                                                        val i = Intent(context, LocationDetailsSurety::class.java)
+                                                        i.putExtra("cusid", jsonObject!!.getString("Sec_CustomerId"))
+                                                        context.startActivity(i)*/
+
+                                                }})
+
+                                            alertDialog.show()
+/*
+                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                             dialogBuilder.setMessage("No Data Found.")
                                                 .setCancelable(false)
                                                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -169,7 +301,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                             val alert = dialogBuilder.create()
                                             alert.show()
                                             val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                            pbutton.setTextColor(Color.RED)
+                                            pbutton.setTextColor(Color.RED)*/
                                         }
 
 
@@ -177,8 +309,56 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                    else if(jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()
+                                        val builder = AlertDialog.Builder(this@LandmarkImageActivity)
+                                        val inflater1 = this@LandmarkImageActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                                        val layout = inflater1.inflate(R.layout.location_notfound, null)
+                                        val btn_Yes  = layout.findViewById<Button>(R.id.btn_Yes)
+                                        val txtv_landmrkerr  = layout.findViewById<TextView>(R.id.txtv_landmrkerr)
+                                        txtv_landmrkerr.text = "Location Is Not Mapped Against This Customer Do You Want To Map It?"
+                                        val btn_No  = layout.findViewById<Button>(R.id.btn_No)
+                                        builder.setView(layout)
+                                        val alertDialog = builder.create()
+                                        btn_Yes.setOnClickListener(object : View.OnClickListener{
+                                            override fun onClick(v: View?) {
+                                                alertDialog.dismiss()
+                                                var from ="1"
+                                                try {
+                                                    intent = Intent(applicationContext, SitevisitRemarkActivity::class.java)
+                                                    intent.putExtra("froms","land")
+                                                    intent.putExtra("SubModule",submodule)
+                                                    intent.putExtra("FK_Account",fkaccount )
+                                                    intent.putExtra("AccountNo",accountno )
+                                                    intent.putExtra("Custname",cusname)
+                                                    intent.putExtra("ReqTypeMode", ReqTypeMode)
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+
+                                                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                    startActivity(intent)
+                                                    finish()
+
+
+
+
+
+//                                (context as Activity).finish()
+//
+                                                } catch (e: JSONException) {
+                                                    e.printStackTrace()
+                                                    Log.e("TAG","JSONException   "+e.toString())
+                                                }
+                                            }})
+                                        btn_No.setOnClickListener(object : View.OnClickListener{
+                                            override fun onClick(v: View?) {
+                                                alertDialog.dismiss()
+                                                /*  var from ="2"
+                                                    val i = Intent(context, LocationDetailsSurety::class.java)
+                                                    i.putExtra("cusid", jsonObject!!.getString("Sec_CustomerId"))
+                                                    context.startActivity(i)*/
+
+                                            }})
+
+                                        alertDialog.show()
+                                       /* val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -190,10 +370,54 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         val alert = dialogBuilder.create()
                                         alert.show()
                                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)
+                                        pbutton.setTextColor(Color.RED)*/
                                     }
                                     else {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                        val builder = AlertDialog.Builder(this@LandmarkImageActivity)
+                                        val inflater1 = this@LandmarkImageActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                                        val layout = inflater1.inflate(R.layout.location_notfound, null)
+                                        val btn_Yes  = layout.findViewById<Button>(R.id.btn_Yes)
+                                        val txtv_landmrkerr  = layout.findViewById<TextView>(R.id.txtv_landmrkerr)
+                                        txtv_landmrkerr.text = "Location Is Not Mapped Against This Customer Do You Want To Map It?"
+                                        val btn_No  = layout.findViewById<Button>(R.id.btn_No)
+                                        builder.setView(layout)
+                                        val alertDialog = builder.create()
+                                        btn_Yes.setOnClickListener(object : View.OnClickListener{
+                                            override fun onClick(v: View?) {
+                                                alertDialog.dismiss()
+                                                var from ="1"
+                                                try {
+
+                                                    intent = Intent(applicationContext, SitevisitRemarkActivity::class.java)
+                                                    intent.putExtra("froms","land")
+                                                    intent.putExtra("SubModule",submodule)
+                                                    intent.putExtra("FK_Account",fkaccount )
+                                                    intent.putExtra("AccountNo",accountno )
+                                                    intent.putExtra("Custname",cusname)
+                                                    intent.putExtra("ReqTypeMode", ReqTypeMode)
+
+                                                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                                    startActivity(intent)
+                                                    finish()
+//                                (context as Activity).finish()
+//
+                                                } catch (e: JSONException) {
+                                                    e.printStackTrace()
+                                                    Log.e("TAG","JSONException   "+e.toString())
+                                                }
+                                            }})
+                                        btn_No.setOnClickListener(object : View.OnClickListener{
+                                            override fun onClick(v: View?) {
+                                                alertDialog.dismiss()
+                                                /*  var from ="2"
+                                                    val i = Intent(context, LocationDetailsSurety::class.java)
+                                                    i.putExtra("cusid", jsonObject!!.getString("Sec_CustomerId"))
+                                                    context.startActivity(i)*/
+
+                                            }})
+
+                                        alertDialog.show()
+                                     /*   val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -202,7 +426,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         val alert = dialogBuilder.create()
                                         alert.show()
                                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)
+                                        pbutton.setTextColor(Color.RED)*/
                                     }
                                 } catch (e: Exception) {
                                     progressDialog!!.dismiss()
