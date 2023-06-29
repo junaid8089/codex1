@@ -60,7 +60,7 @@ class SplashActivity : AppCompatActivity() {
 
 			if (chkstatus.equals("")) {
 				getcommonappheck()
-			/*	val i = Intent(this, Imagelistload::class.java)
+				/*val i = Intent(this, Imagelistload::class.java)
 				this.startActivity(i)*/
 			}
 

@@ -28,6 +28,7 @@ class ReportActivity : AppCompatActivity()  , View.OnClickListener {
 
         tabLayout = findViewById(R.id.tabs) as TabLayout
         tabLayout!!.setupWithViewPager(viewPager)
+
         setRegViews()
         viewPager!!.currentItem = 1
     }

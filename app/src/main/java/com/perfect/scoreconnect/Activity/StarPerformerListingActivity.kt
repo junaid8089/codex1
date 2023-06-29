@@ -125,6 +125,9 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("TransDate",  getCurrentDate())
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
+
+                        Log.e("TAG", "requestObject starperformer   " + requestObject1)
+
                     } catch (e: Exception) {
 
                         progressDialog!!.dismiss()

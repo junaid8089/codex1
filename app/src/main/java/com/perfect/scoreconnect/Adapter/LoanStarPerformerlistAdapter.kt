@@ -16,9 +16,11 @@ import com.bumptech.glide.Glide
 import com.perfect.scoreconnect.Helper.HexagonMaskView
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
+import kotlinx.android.synthetic.main.activity_landmark_image.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.text.DecimalFormat
 import java.text.NumberFormat
@@ -46,23 +48,25 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
                 holder.tvLoanid.text = "Point : "+jsonObject!!.getString("Point")
                 holder.tvName.text = jsonObject!!.getString("PerformanceName")
-
-                val secondString = Base64.decode(
-                    jsonObject!!.getString("Image"),
-                    Base64.DEFAULT
-                )
-                val decodedsecondByte =
-                    BitmapFactory.decodeByteArray(secondString, 0, secondString.size)
-                val secondStream =
-                    ByteArrayOutputStream()
-                decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
-                Glide.with(context)
-                    .load(secondStream.toByteArray())
-                    .placeholder(R.drawable.person)
-                    .error(R.drawable.person)
-                    .into(holder.profile_image)
+                print("Image check"+jsonObject!!.getString("Image"))
 
 
+
+
+                try {
+                    val CusImage = jsonObject!!.getString("Image")
+                    val secondString = Base64.decode(CusImage, Base64.DEFAULT)
+                    ByteArrayToBitmap(secondString)
+                    val decodedsecondByte = BitmapFactory.decodeByteArray(secondString,0, secondString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                    Glide.with(context).load(secondStream.toByteArray())
+                        .placeholder(R.drawable.person).error(R.drawable.person)
+                        .into(holder.profile_image)
+                }
+                catch (e: Exception) {
+                    e.printStackTrace()
+                }
                 val point = jsonObject!!.getInt("Point")
                 if(point==1){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
@@ -102,7 +106,8 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
 
                    // Toast.makeText(context,"Selecy  "+position,Toast.LENGTH_LONG).show()
-                    DetailsPerfomer(jsonArray.getJSONObject(position)!!.getString("PerformanceName"),
+                    DetailsPerfomer(
+                        jsonArray.getJSONObject(position)!!.getString("PerformanceName"),
                         jsonArray.getJSONObject(position)!!.getString("Image"),
                         jsonArray.getJSONObject(position)!!.getString("Point").toInt(),
                         jsonArray.getJSONObject(position)!!.getString("Address"),
@@ -115,6 +120,15 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
         } catch (e: JSONException) {
             e.printStackTrace()
         }
+
+    }
+
+    private fun ByteArrayToBitmap(secondString: ByteArray):Bitmap {
+
+        val arrayInputStream = ByteArrayInputStream(secondString)
+        return BitmapFactory.decodeStream(arrayInputStream)
+
+
 
     }
 

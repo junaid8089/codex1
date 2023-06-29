@@ -55,7 +55,6 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_setmpin)
 
-
         setRegViews()
 
     }
@@ -73,6 +72,8 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
         zero.setOnClickListener(this)
         clear.setOnClickListener(this)
         showPin.setOnClickListener(this)
+
+
         et_1.isEnabled = false
         et_2.isEnabled = false
         et_3.isEnabled = false
