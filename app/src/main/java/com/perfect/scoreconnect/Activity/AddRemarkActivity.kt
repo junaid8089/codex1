@@ -11,7 +11,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.media.MediaPlayer
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.CallLog
 import android.provider.CallLog.Calls.LIMIT_PARAM_KEY
@@ -129,8 +128,6 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
     private var switchlang: Switch?=null
     private var agentswitchlang: Switch?=null
     private var customerswitchlang: Switch?=null
-
-
     var RemarksTypeParty : String = "2"
     var RemarksTypeUser : String = "2"
     var SaveNoteParty : String = "false"
@@ -301,7 +298,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
         agentswitchlang!!.setText("E")
         agentswitchlang!!.setOnCheckedChangeListener { v, isChecked ->
-            if (isChecked) {
+            if (isChecked)
+            {
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
                 RemarksType = "1"
                 RemarksTypeParty = "1"

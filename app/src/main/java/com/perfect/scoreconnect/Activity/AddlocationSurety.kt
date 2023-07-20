@@ -711,6 +711,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                 } else {
 
                     val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
+
                     val bytes = ByteArrayOutputStream()
                     thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
                     destination = File(

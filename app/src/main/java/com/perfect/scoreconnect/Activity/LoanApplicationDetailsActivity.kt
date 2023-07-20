@@ -103,6 +103,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
         setContentView(R.layout.activity_loan_application_details)
         checkLocationPermission()
+
         SubModule   = intent.getStringExtra("SubModule")
         FK_Account  = intent.getStringExtra("FK_Account")
         ID_Customer = intent.getStringExtra("ID_Customer")

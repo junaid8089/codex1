@@ -36,8 +36,6 @@ import com.perfect.scoreconnect.Helper.*
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
-import kotlinx.android.synthetic.main.activity_contact_us.*
-import kotlinx.android.synthetic.main.activity_filter.*
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.content_main.*
 import okhttp3.OkHttpClient
@@ -63,6 +61,7 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
+
 
 class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, View.OnClickListener  {
 
@@ -98,8 +97,6 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private var mDay:Int = 0
     private var mHour:Int = 0
     private var mMinute:Int = 0
-
-
     internal var tvdefaulterslistcount: TextView? = null
     internal var tvtodolistcount: TextView? = null
     internal var tvdemandncount: TextView? = null
@@ -107,10 +104,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvreportcount: TextView? = null
     internal var tvaccountsearch: TextView? = null
     internal var imaccountsearch: ImageView? = null
-
+    internal var profile_counts=""
+    val helper: DatabaseHelper = DatabaseHelper(this)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+
+
         this.window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_main)
         nav_view.setNavigationItemSelectedListener(this)
@@ -142,10 +143,19 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         checkLocationPermission()
 
 
+
         getVersionDetails()
         headerData()
         offlineActions()
         getPerformerList()
+        profile_counts = helper.profilesCount.toString()
+        Log.i("PROFILECOUNT", profile_counts.toString())
+
+        if(profile_counts =="0")
+        {
+            getList()
+        }
+
         getBankdetails()
         // todo akn notification badge
         getNotifListcount()
@@ -163,6 +173,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         validateAdminMode()
+
     }
 
 
@@ -822,8 +833,11 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 setReminder()
             }
             R.id.nav_starperformer -> {
-                val intent = Intent(this, StarPerformerListingActivity::class.java)
+
+                val intent = Intent(applicationContext, StarPerformerListingActivity::class.java)
                 startActivity(intent)
+                /*val intent = Intent(this, StarPerformerListingActivity::class.java)
+                startActivity(intent)*/
             }
             R.id.nav_admin -> {
                 val intent = Intent(this, AdminHomeActivity::class.java)
@@ -994,6 +1008,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         dbHelper.deleteOfflineData()
         dbHelper.deleteSiteVisitData()
         dbHelper.deleteArchSiteVisitData()
+        helper.delete()
+
     }
 
     private fun showDialog() {
@@ -1878,5 +1894,185 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             PERMISSION_REQUEST_CODE)
 
     }
+    private fun getList() {
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+              /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()*/
+                try{
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        requestObject1.put("Reqmode", "15")
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("TransDate",  getCurrentDate())
+                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+
+                        Log.e("TAG", "requestObject starperformer   " + requestObject1)
+
+                    } catch (e: Exception) {
+
+                       // progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getPerformanceList(body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                               // progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.e("PROFILECOUNT2  ","StarPerfomers   "+response.body())
+                                val jobjt = jObject.getJSONObject("PerformanceList")
+
+
+                                if (jObject.getString("StatusCode") == "0") {
+
+                                    val jarray = jobjt.getJSONArray("PerformanceListdetails")
+                                   // imagelist = java.util.ArrayList<StarperformerModel>()
+
+                                    for (k in 0 until jarray.length()) {
+                                        val jsonObject = jarray.getJSONObject(k)
+                                        /*   imagelist.add(
+                                               StarperformerModel(
+                                                   jsonObject.getString("ID_OdMonPerformance"),
+                                                   jsonObject.getString("FK_OdMonUsers"),
+                                                   jsonObject.getString("Point"),
+                                                   jsonObject.getString("PerformanceName"),
+                                                   jsonObject.getString("Image"),
+                                                   jsonObject.getString("Address"),
+                                                   jsonObject.getString("Branch"),
+                                                   jsonObject.getString("Designation"),
+                                                   jsonObject.getString("PreviousMonthPoint")
+
+
+                                               )
+                                           )*/
+
+                                        val secondString = Base64.decode( jsonObject.getString("Image"), Base64.DEFAULT)
+                                        ByteArrayToBitmap(secondString)
+                                        val decodedsecondByte = BitmapFactory.decodeByteArray(secondString,0, secondString.size)
+                                        val secondStream = ByteArrayOutputStream()
+                                        decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                                        val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                                        Log.i("PROFILECOUNT2", profile_counts.toString())
+
+                                        helper.insert(
+                                            jsonObject.getString("ID_OdMonPerformance"),
+                                            jsonObject.getString("FK_OdMonUsers"),
+                                            jsonObject.getString("Point"),
+                                            jsonObject.getString("PerformanceName"),
+                                            imgBytes,
+                                            jsonObject.getString("Address"),
+                                            jsonObject.getString("Branch"),
+                                            jsonObject.getString("Designation"),
+                                            jsonObject.getString("PreviousMonthPoint")
+
+                                        )
+                                    }
+
+
+                                    Log.e("Array  ","Star   "+jarray.toString())
+
+
+
+
+                                }
+
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    //progressDialog!!.dismiss()
+
+/*
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@HomeActivity, SplashActivity::class.java))
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)*/
+                                }
+                                else {
+                                  /*  val dialogBuilder = android.app.AlertDialog.Builder(this@HomeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            finish()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)*/
+                                }
+                            } catch (e: Exception) {
+                               // progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                       //     progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                  //  progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
+        }
+
+    }
 }

@@ -17,6 +17,7 @@ import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Helper.RcyPerformClick
 import de.hdodenhof.circleimageview.CircleImageView
 import org.json.JSONArray
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 class BannerAdapter(var mContext: Context, private val array: JSONArray,var onClicker: RcyPerformClick) :
@@ -92,6 +93,13 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                         jsonObject.getString("Image"),
                         Base64.DEFAULT
                     )
+
+                  /*  val decodedString = Base64.decode(thirdString, Base64.DEFAULT)
+                    ByteArrayToBitmap(decodedString)
+                    val decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
+                    val stream = ByteArrayOutputStream()
+                    decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)*/
+
                     val decodeThirddByte =
                         BitmapFactory.decodeByteArray(thirdString, 0, thirdString.size)
                     val thirdStream = ByteArrayOutputStream()
@@ -101,6 +109,13 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)
+
+/*
+                    Glide.with(mContext)
+                        .load(stream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)*/
                 }
                 4 -> {
                     holder.txtName.text = jsonObject.getString("PerformanceName")
@@ -427,6 +442,10 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
             rltMainLayout = itemView.findViewById(R.id.rltyMain)
             circle_image = itemView.findViewById(R.id.circle_image)
         }
+    }
+    fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
+        val arrayInputStream = ByteArrayInputStream(byteArray)
+        return BitmapFactory.decodeStream(arrayInputStream)
     }
 
 }

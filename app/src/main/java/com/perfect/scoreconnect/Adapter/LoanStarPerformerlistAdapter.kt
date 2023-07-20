@@ -1,36 +1,44 @@
 package com.perfect.scoreconnect.Adapter
 
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.support.v7.widget.RecyclerView
-import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import com.bumptech.glide.Glide
+import com.perfect.scoreconnect.Activity.StarPerformerListingActivity
+import com.perfect.scoreconnect.Helper.DatabaseHelper
 import com.perfect.scoreconnect.Helper.HexagonMaskView
+import com.perfect.scoreconnect.Helper.RcyPerformClick
+import com.perfect.scoreconnect.Model.StarperformerModel
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
-import kotlinx.android.synthetic.main.activity_landmark_image.*
-import org.json.JSONArray
 import org.json.JSONException
-import org.json.JSONObject
 import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.*
 
 
-class LoanStarPerformerlistAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+class LoanStarPerformerlistAdapter( var context: Context,  private val jsonArray : List<StarperformerModel>) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     val TAG: String="LoanStarPerformerlistAdapter"
-    internal var jsonObject: JSONObject? = null
+   // internal var jsonObject: JSONObject? = null
+    private var imagelist: List<StarperformerModel>
+    private val mDatabase: DatabaseHelper
+    init {
+        this.imagelist = jsonArray
+        mDatabase = DatabaseHelper(context)
+    }
+
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val vh: RecyclerView.ViewHolder
@@ -38,57 +46,87 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
             R.layout.starperformer_list, parent, false
         )
         vh = MainViewHolder(v)
+        context=parent.context
         return vh
     }
 
+    @SuppressLint("SuspiciousIndentation")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
-            jsonObject = jsonArray.getJSONObject(position)
+
+          //  jsonObject = jsonArray.getJSONObject(position)
+          //  Log.i("JSONS", jsonObject.toString())
+            val images = imagelist[position]
             if (holder is MainViewHolder) {
+                holder.tvLoanid!!.text = images.Point
+                //holder.tvLoanid.text = "Point : "+jsonObject!!.getString("Point")
+                holder.tvName!!.text = images.PerformanceName
+                holder.tvBranch.text = images!!.Branch
+                holder.tvDesg.text = images!!.Designation
+                //holder.tvDesg.text = "Engineer"
+               // print("Image check"+jsonObject.toString())
 
-                holder.tvLoanid.text = "Point : "+jsonObject!!.getString("Point")
-                holder.tvName.text = jsonObject!!.getString("PerformanceName")
-                print("Image check"+jsonObject!!.getString("Image"))
-
-
+                Log.e("StarPerformer  ","ADAPTER Des and Branch "  + images.Designation+"\n"+images.Branch)
 
 
                 try {
-                    val CusImage = jsonObject!!.getString("Image")
-                    val secondString = Base64.decode(CusImage, Base64.DEFAULT)
+                    //val CusImage = jsonObject!!.getString("Image")
+                    val CusImage: ByteArray = images.Image!!
+                    Log.e("CUSIMG  ","Cus "+position  + CusImage)
+
+                    val bmp = BitmapFactory.decodeByteArray(CusImage, 0, CusImage.size)
+
+
+                    Glide.with(context).load(bmp)
+                        .placeholder(R.drawable.person) .error(R.drawable.person)
+                        .into(holder.profile_image)
+
+
+                  /*  val secondString = Base64.decode(CusImage, Base64.DEFAULT)
                     ByteArrayToBitmap(secondString)
                     val decodedsecondByte = BitmapFactory.decodeByteArray(secondString,0, secondString.size)
                     val secondStream = ByteArrayOutputStream()
                     decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
-                    Glide.with(context).load(secondStream.toByteArray())
-                        .placeholder(R.drawable.person).error(R.drawable.person)
-                        .into(holder.profile_image)
+*/
+
+                  /*  Glide.with(context).load(secondStream.toByteArray())
+                        .placeholder(R.drawable.person) .error(R.drawable.person)
+                        .into(holder.profile_image)*/
+
+
                 }
                 catch (e: Exception) {
                     e.printStackTrace()
                 }
-                val point = jsonObject!!.getInt("Point")
-                if(point==1){
+                //val point = jsonObject!!.getInt("Point")
+                val point =images.Point
+                //val point =jsonArray[position].Point
+               // if(point==1){
+                    if(point.equals("1")){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                 }
-                else if(point==2){
+              //  else if(point==2){
+                        else if(point.equals("2")){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar2.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                 }
-                else if(point==3){
+              //  else if(point==3){
+                        else if(point.equals("3")){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar2.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar3.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
 
                 }
-                else if(point==4){
+              //  else if(point==4){
+                        else if(point.equals("4")){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar2.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar3.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar4.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
 
                 }
-                else if(point==5){
+              //  else if(point==5){
+                        else if(point.equals("5")){
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar2.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                     holder.imgStar3.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
@@ -96,6 +134,7 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
                     holder.imgStar5.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_24))
                 }
                 else{
+
                     holder.imgStar1.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_golden_boder))
                     holder.imgStar2.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_golden_boder))
                     holder.imgStar3.setImageDrawable(context.resources.getDrawable(R.drawable.ic_baseline_star_golden_boder))
@@ -105,15 +144,33 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
 
+                 /*   Toast.makeText(context, jsonArray[position].Address!!
+                        , Toast.LENGTH_SHORT).show()*/
+
                    // Toast.makeText(context,"Selecy  "+position,Toast.LENGTH_LONG).show()
                     DetailsPerfomer(
-                        jsonArray.getJSONObject(position)!!.getString("PerformanceName"),
+
+
+                     /*   jsonArray.getJSONObject(position)!!.getString("PerformanceName"),
                         jsonArray.getJSONObject(position)!!.getString("Image"),
                         jsonArray.getJSONObject(position)!!.getString("Point").toInt(),
                         jsonArray.getJSONObject(position)!!.getString("Address"),
                         jsonArray.getJSONObject(position)!!.getString("Branch"),
                         jsonArray.getJSONObject(position)!!.getString("Designation"),
-                        jsonArray.getJSONObject(position)!!.getString("PreviousMonthPoint").toInt())
+                        jsonArray.getJSONObject(position)!!.getString("PreviousMonthPoint").toInt())*/
+
+                        images.ID_OdMonPerformance!!,
+                        images.FK_OdMonUsers!!,
+                        images.PerformanceName!!,
+                        images.Image!!,
+                        images.Point!!.toInt()!!,
+                        images.Address!!,
+                        images.Branch!!,
+                        images.Designation!!,
+                        images.PreviousMonthPoint!!.toInt()!!)
+
+
+
                 })
 
             }
@@ -133,8 +190,10 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
     }
 
     private fun DetailsPerfomer(
+        id: String,
+        fk: String,
         name: String,
-        Image: String,
+        Images: ByteArray,
         Point: Int,
         Address: String,
         Branch: String,
@@ -146,10 +205,11 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 //        PerformanceName: String, Image: String
        // Log.e(TAG  ,"ADAPTER   "+name +"  "+ Point)
         try {
-
             val builder = AlertDialog.Builder(context)
+         //   val builder = AlertDialog.Builder(StarPerformerListingActivity)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.performer_detail_pop, null)
+
 
             val tv_performer_name = layout .findViewById(R.id.tv_performer_name) as TextView
             val tv_performer_img = layout .findViewById(R.id.tv_performer_img) as ImageView
@@ -180,7 +240,7 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
             tv_performer_desig.setText(""+Designation)
             tv_performer_address.setText(""+Address)
 
-            val fourthString = Base64.decode(Image, Base64.DEFAULT)
+         /*   val fourthString = Base64.decode(Image, Base64.DEFAULT)
             val decodeFourthdByte =
                 BitmapFactory.decodeByteArray(fourthString, 0, fourthString.size)
             val fourthStream =
@@ -190,7 +250,19 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
                 .load(fourthStream.toByteArray())
                 .placeholder(R.drawable.person)
                 .error(R.drawable.person)
+                .into(profile_image)*/
+
+      /*      val Singleimage: ByteArray = Image
+            Log.e("Image single  ","Cus "  + Singleimage)
+
+            val bmp = BitmapFactory.decodeByteArray(Singleimage, 0, Singleimage.size)
+*/              Glide.with(context)
+                .load(Images)
+                .placeholder(R.drawable.person)
+                .error(R.drawable.person)
                 .into(profile_image)
+
+
 
             if (Point==1){
                 Log.e("HomeActivity  ","ADAPTER  Point1 "  + Point)
@@ -267,12 +339,22 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
             })
 
             if (PreviousMonthPoint==1){
+                imgStarPrev1.visibility=View.VISIBLE
+                imgStarPrev2.visibility=View.VISIBLE
+                imgStarPrev3.visibility=View.VISIBLE
+                imgStarPrev4.visibility=View.VISIBLE
+                imgStarPrev5.visibility=View.VISIBLE
                 Log.e("HomeActivity  ","ADAPTER  Point1 "  + Point)
                 imgStarPrev1.setImageDrawable(
                     context.resources.getDrawable(R.drawable.ic_baseline_star_24)
                 )
 
             }else if (PreviousMonthPoint==2){
+                imgStarPrev1.visibility=View.VISIBLE
+                imgStarPrev2.visibility=View.VISIBLE
+                imgStarPrev3.visibility=View.VISIBLE
+                imgStarPrev4.visibility=View.VISIBLE
+                imgStarPrev5.visibility=View.VISIBLE
                 Log.e("HomeActivity  ","ADAPTER  Point2 "  + Point)
                 imgStarPrev1.setImageDrawable(
                     context.resources.getDrawable(R.drawable.ic_baseline_star_24)
@@ -283,6 +365,11 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
             }
             else if (PreviousMonthPoint==3){
+                imgStarPrev1.visibility=View.VISIBLE
+                imgStarPrev2.visibility=View.VISIBLE
+                imgStarPrev3.visibility=View.VISIBLE
+                imgStarPrev4.visibility=View.VISIBLE
+                imgStarPrev5.visibility=View.VISIBLE
                 Log.e("HomeActivity  ","ADAPTER  Point3 "  + Point)
                 imgStarPrev1.setImageDrawable(
                     context.resources.getDrawable(R.drawable.ic_baseline_star_24)
@@ -296,6 +383,11 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
             }
             else if (PreviousMonthPoint==4){
+                imgStarPrev1.visibility=View.VISIBLE
+                imgStarPrev2.visibility=View.VISIBLE
+                imgStarPrev3.visibility=View.VISIBLE
+                imgStarPrev4.visibility=View.VISIBLE
+                imgStarPrev5.visibility=View.VISIBLE
                 Log.e("HomeActivity  ","ADAPTER  Point4 "  + Point)
                 imgStarPrev1.setImageDrawable(
                     context.resources.getDrawable(R.drawable.ic_baseline_star_24)
@@ -311,6 +403,11 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
                 )
             }
             else if (PreviousMonthPoint==5){
+                imgStarPrev1.visibility=View.VISIBLE
+                imgStarPrev2.visibility=View.VISIBLE
+                imgStarPrev3.visibility=View.VISIBLE
+                imgStarPrev4.visibility=View.VISIBLE
+                imgStarPrev5.visibility=View.VISIBLE
                 Log.e("HomeActivity  ","ADAPTER  Point5 "  + Point)
                 Log.e("HomeActivity  ","ADAPTER  Point4 "  + Point)
                 imgStarPrev1.setImageDrawable(
@@ -334,12 +431,13 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
         }catch (e: Exception) {
             e.printStackTrace()
+
         }
 
     }
 
     override fun getItemCount(): Int {
-        return jsonArray.length()
+        return jsonArray.size
     }
 
     override fun getItemId(position: Int): Long {
@@ -353,6 +451,8 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
     inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         internal var tvLoanid: TextView
         internal var tvName: TextView
+        internal var tvBranch: TextView
+        internal var tvDesg: TextView
         internal var imgStar1: ImageView
         internal var imgStar2: ImageView
         internal var imgStar3: ImageView
@@ -367,6 +467,9 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
         init {
             tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
             tvName = v.findViewById<View>(R.id.tvName) as TextView
+            tvBranch = v.findViewById<View>(R.id.tvBranch) as TextView
+            tvDesg = v.findViewById<View>(R.id.tvDesg) as TextView
+
             imgStar1 = v.findViewById<View>(R.id.imgStar1) as ImageView
             imgStar2 = v.findViewById<View>(R.id.imgStar2) as ImageView
             imgStar3 = v.findViewById<View>(R.id.imgStar3) as ImageView

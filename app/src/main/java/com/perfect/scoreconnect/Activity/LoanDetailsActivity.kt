@@ -1391,21 +1391,28 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         startActivity(intent)
     }
     private fun imageIntent(reqmode: String) {
-        Log.i("ImageDetails",SubModule+"\n"+FK_Account+"\n"+accno+"\n"+customername)
-        val intent = Intent(this, LandmarkImageActivity::class.java)
-        intent.putExtra("froms", "1")
-        intent.putExtra("ReqMode", reqmode)
-        intent.putExtra("ID_Customer", ID_Customer)
-        intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+        try
+        {
+            Log.i("ImageDetails",SubModule+"\n"+FK_Account+"\n"+accno+"\n"+customername)
+            val intent = Intent(this, LandmarkImageActivity::class.java)
+            intent.putExtra("froms", "1")
+            intent.putExtra("ReqMode", reqmode)
+            intent.putExtra("ID_Customer", ID_Customer)
+            intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
 
-        intent.putExtra("SubModule",SubModule )
-        intent.putExtra("FK_Account",FK_Account )
-        intent.putExtra("AccountNo",accno )
-        intent.putExtra("Custname",customername )
-        intent.putExtra("ReqTypeMode", "1")
+            intent.putExtra("SubModule",SubModule )
+            intent.putExtra("FK_Account",FK_Account )
+            intent.putExtra("AccountNo",accno )
+            intent.putExtra("Custname",customername )
+            intent.putExtra("ReqTypeMode", "1")
 
 
-        startActivity(intent)
+            startActivity(intent)
+        }
+        catch (e:Exception){
+
+        }
+
     }
 
     private fun getPersonalDetail() {

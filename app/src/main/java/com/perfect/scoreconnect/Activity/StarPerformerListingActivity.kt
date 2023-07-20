@@ -18,6 +18,8 @@ import com.perfect.scoreconnect.Adapter.LoanStarPerformerlistAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.DatabaseHelper
+import com.perfect.scoreconnect.Model.StarperformerModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_loan_listing.*
 import okhttp3.OkHttpClient
@@ -62,7 +64,10 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
     var strPendingInstname : String = ""
     var PendingInstcriteria : String = ""
     lateinit var dbHelper : DBHandler
-
+    private var imagelist =ArrayList<StarperformerModel>()
+    var labels:List<StarperformerModel>? = null
+    val helper: DatabaseHelper = DatabaseHelper(this)
+    private var adapter: LoanStarPerformerlistAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -91,7 +96,7 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun getList() {
-        when(ConnectivityUtils.isConnected(this)) {
+       /* when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@StarPerformerListingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -149,15 +154,48 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                                 val jObject = JSONObject(response.body())
                                 Log.e("StarPerfomers  ","StarPerfomers   "+response.body())
                                 val jobjt = jObject.getJSONObject("PerformanceList")
+
+
                                 if (jObject.getString("StatusCode") == "0") {
 
                                     val jarray = jobjt.getJSONArray("PerformanceListdetails")
+                                    imagelist = java.util.ArrayList<StarperformerModel>()
 
-                                    val lLayout = GridLayoutManager(this@StarPerformerListingActivity, 1)
-                                    rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
-                                    rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = LoanStarPerformerlistAdapter(this@StarPerformerListingActivity, jarray)
-                                    rvOverduelist!!.adapter = adapter
+                                    for (k in 0 until jarray.length()) {
+                                        val jsonObject = jarray.getJSONObject(k)
+                                     *//*   imagelist.add(
+                                            StarperformerModel(
+                                                jsonObject.getString("ID_OdMonPerformance"),
+                                                jsonObject.getString("FK_OdMonUsers"),
+                                                jsonObject.getString("Point"),
+                                                jsonObject.getString("PerformanceName"),
+                                                jsonObject.getString("Image"),
+                                                jsonObject.getString("Address"),
+                                                jsonObject.getString("Branch"),
+                                                jsonObject.getString("Designation"),
+                                                jsonObject.getString("PreviousMonthPoint")
+
+
+                                            )
+                                        )*//*
+                                        helper.insert(
+                                            jsonObject.getString("ID_OdMonPerformance"),
+                                            jsonObject.getString("FK_OdMonUsers"),
+                                            jsonObject.getString("Point"),
+                                            jsonObject.getString("PerformanceName"),
+                                            jsonObject.getString("Image"),
+                                            jsonObject.getString("Address"),
+                                            jsonObject.getString("Branch"),
+                                            jsonObject.getString("Designation"),
+                                            jsonObject.getString("PreviousMonthPoint")
+
+                                        )
+                                    }
+
+
+                                    Log.e("Array  ","Star   "+jarray.toString())
+
+
 
 
                                 }
@@ -166,7 +204,7 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                                     progressDialog!!.dismiss()
 
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@StarPerformerListingActivity, R.style.MyDialogTheme)
+                                  *//*  val dialogBuilder = android.app.AlertDialog.Builder(this@StarPerformerListingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -178,10 +216,10 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                    pbutton.setTextColor(Color.RED)*//*
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@StarPerformerListingActivity, R.style.MyDialogTheme)
+                                  *//*  val dialogBuilder = android.app.AlertDialog.Builder(this@StarPerformerListingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -191,7 +229,7 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                    pbutton.setTextColor(Color.RED)*//*
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
@@ -224,8 +262,18 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                 val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
-        }
+        }*/
+        labels = helper.getAllLabels()
+        val lLayout = GridLayoutManager(this@StarPerformerListingActivity, 1)
+        rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
+        rvOverduelist!!.setHasFixedSize(true)
 
+
+
+
+        // val adapter = LoanStarPerformerlistAdapter2(applicationContext, jarray)
+        adapter = LoanStarPerformerlistAdapter(applicationContext, labels!!)
+        rvOverduelist!!.adapter = adapter
     }
     private fun dologoutchanges() {
 

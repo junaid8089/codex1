@@ -1949,13 +1949,86 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
         } else if (requestCode == CAMERA) {
             try {
-              /*  if (checkCamera()){*/
-            /*    if (ContextCompat.checkSelfPermission(
+                if(resultCode != RESULT_CANCELED) {
+                    if (data != null) {
+                        val dat = data!!.getExtras()!!.get("data")
+                        val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
+                        val bytes = ByteArrayOutputStream()
+                        thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
+                        destination = File(
+                            (Environment.getExternalStorageDirectory()).toString() + "/" +
+                                    getString(R.string.app_name),
+                            "IMG_" + System.currentTimeMillis() + ".jpg"
+                        )
+                        val fo: FileOutputStream
+
+                        try {
+                            if (!destination!!.getParentFile().exists()) {
+                                destination!!.getParentFile().mkdirs()
+                            }
+                            if (!destination!!.exists()) {
+                                destination!!.createNewFile()
+                            }
+                            fo = FileOutputStream(destination)
+                            fo.write(bytes.toByteArray())
+                            fo.close()
+                        } catch (e: FileNotFoundException) {
+                            e.printStackTrace()
+                        } catch (e: IOException) {
+                            e.printStackTrace()
+                        }
+                        if (strImage.equals("1")) {
+                            image1 = destination!!.getAbsolutePath()
+                            destination = File(image1)
+
+                            val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                            if (img_image1 != null) {
+                                img_image1!!.setImageBitmap(myBitmap)
+                            } else {
+                                img_image1!!.setImageBitmap(myBitmap)
+                            }
+
+                            if (image1 != null) {
+
+                            }
+                        }
+                        // }
+
+
+                        if (strImage.equals("2")) {
+                            image2 = destination!!.getAbsolutePath()
+                            destination = File(image2)
+
+                            val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                            if (img_image2 != null) {
+                                img_image2!!.setImageBitmap(myBitmap)
+                            } else {
+                                img_image2!!.setImageBitmap(myBitmap)
+                            }
+
+                            if (image2 != null) {
+
+                            }
+                        }
+                    } else {
+                        Toast.makeText(
+                            applicationContext,
+                            "File does not exists!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+                /*  if (checkCamera()){*/
+                /*    if (ContextCompat.checkSelfPermission(
                         this,
                         Manifest.permission.WRITE_EXTERNAL_STORAGE
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {*/
-                   /* if (ActivityCompat.shouldShowRequestPermissionRationale(
+                /* if (ActivityCompat.shouldShowRequestPermissionRationale(
                             this,
                             Manifest.permission.WRITE_EXTERNAL_STORAGE
                         )
@@ -1972,75 +2045,21 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE
                         )
                     }*/
-             /*   } else {*/
-                 //   requestPermission()
-                    val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
-                    /* if(thumbnail!=null)
-             {*/
-                    val bytes = ByteArrayOutputStream()
-                    thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
-                    destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
-                                getString(R.string.app_name),
-                        "IMG_" + System.currentTimeMillis() + ".jpg"
-                    )
-                    val fo: FileOutputStream
-
-                    try {
-                        if (!destination!!.getParentFile().exists()) {
-                            destination!!.getParentFile().mkdirs()
-                        }
-                        if (!destination!!.exists()) {
-                            destination!!.createNewFile()
-                        }
-                        fo = FileOutputStream(destination)
-                        fo.write(bytes.toByteArray())
-                        fo.close()
-                    } catch (e: FileNotFoundException) {
-                        e.printStackTrace()
-                    } catch (e: IOException) {
-                        e.printStackTrace()
-                    }
-                if (strImage.equals("1")) {
-                    image1 = destination!!.getAbsolutePath()
-                    destination = File(image1)
-
-                    val myBitmap = BitmapFactory.decodeFile(destination.toString())
+                /*   } else {*/
+                //   requestPermission()
 
 
-                    if (img_image1 != null) {
-                        img_image1!!.setImageBitmap(myBitmap)
-                    }
-                    else {
-                        img_image1!!.setImageBitmap(myBitmap)
-                    }
 
-                    if (image1 != null) {
 
-                    }
-                }
-           /*     else {
+             /*   if(dat == null || dat=="") {
                     finish()
                     startActivity(getIntent())
                 }*/
 
-                    if (strImage.equals("2")) {
-                        image2 = destination!!.getAbsolutePath()
-                        destination = File(image2)
-
-                        val myBitmap = BitmapFactory.decodeFile(destination.toString())
 
 
-                        if (img_image2 != null) {
-                            img_image2!!.setImageBitmap(myBitmap)
-                        }
-                        else {
-                            img_image2!!.setImageBitmap(myBitmap)
-                        }
+              /* else {*/
 
-                        if (image2 != null) {
-
-                        }
-                    }
                     // }
                   /*  else {
                         finish()

@@ -379,6 +379,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
         LastSyncEditer.commit()
 
         dbHelper = DBHandler(this)
+
         dbHelper.deleteOfflineData()
         dbHelper.deleteSiteVisitData()
         dbHelper.deleteArchSiteVisitData()
