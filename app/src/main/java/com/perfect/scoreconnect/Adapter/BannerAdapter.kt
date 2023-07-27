@@ -13,8 +13,8 @@ import android.view.ViewGroup
 import android.widget.*
 import com.bumptech.glide.Glide
 import com.perfect.scoreconnect.Helper.HexagonMaskView
-import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Helper.RcyPerformClick
+import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
 import org.json.JSONArray
 import java.io.ByteArrayInputStream
@@ -31,7 +31,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
         try {
             val jsonObject = array.getJSONObject(position)
             val value = jsonObject.getString("id").toInt()
-            Log.e("HomeActivity  ","ADAPTER  VALUE "+value +"  "+ array.getJSONObject(position).getString("PerformanceName"))
+         //   Log.e("HomeActivity  ","ADAPTER  VALUE "+jsonObject+"\n"+value +"  "+ array.getJSONObject(position).getString("Image"))
             when (value) {
                 1 -> {
                     holder.txtName.text = jsonObject.getString("PerformanceName")
@@ -39,19 +39,38 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     holder.imgStar1.setImageDrawable(
                         mContext.resources.getDrawable(R.drawable.ic_baseline_star_24)
                     )
-                    val decodedString = Base64.decode(
+                  /*  val decodedString = Base64.decode(
                         jsonObject.getString("Image"),
                         Base64.DEFAULT
                     )
                     val decodedByte =
                         BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
                     val stream = ByteArrayOutputStream()
-                    decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                    decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)*/
+
+
+                    val secondString = Base64.decode(  array.getJSONObject(position).getString("Image"), Base64.DEFAULT)
+                    //ByteArrayToBitmap(secondString)
+                    val decodedByte = BitmapFactory.decodeByteArray(secondString,0, secondString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodedByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                   // val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                  //  val bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.size)
+                  //  Log.e("TAG","aa  "+bmp)
+
                     Glide.with(mContext)
-                        .load(stream.toByteArray())
+                        .load(secondStream.toByteArray())
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)
+
+                   /* Glide.with(mContext)
+                        .load(stream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)*/
                 }
                 2 -> {
                     holder.txtName.text = jsonObject.getString("PerformanceName")
@@ -62,7 +81,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     holder.imgStar2.setImageDrawable(
                         mContext.resources.getDrawable(R.drawable.ic_baseline_star_24)
                     )
-                    val secondString = Base64.decode(
+                 /*   val secondString = Base64.decode(
                         jsonObject.getString("Image"),
                         Base64.DEFAULT
                     )
@@ -76,8 +95,31 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)
+*/
+
+                    val secondString = Base64.decode( array.getJSONObject(position).getString("Image"), Base64.DEFAULT)
+                   // ByteArrayToBitmap(secondString)
+                    val decodedsecondByte = BitmapFactory.decodeByteArray(secondString,0, secondString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                 //   val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                        //   val bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.size)
+
+
+                    Glide.with(mContext)
+                        .load(secondStream)
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)
+
+
                 }
                 3 -> {
+
+                    Log.e("ADAPTER  ","3 Image"+ array.getJSONObject(position).getString("Image"))
+
                     holder.txtName.text = jsonObject.getString("PerformanceName")
                     holder.imgBanner.setImageResource(R.drawable.banner_third)
                     holder.imgStar1.setImageDrawable(
@@ -89,10 +131,10 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     holder.imgStar3.setImageDrawable(
                         mContext.resources.getDrawable(R.drawable.ic_baseline_star_24)
                     )
-                    val thirdString = Base64.decode(
+                  /*  val thirdString = Base64.decode(
                         jsonObject.getString("Image"),
                         Base64.DEFAULT
-                    )
+                    )*/
 
                   /*  val decodedString = Base64.decode(thirdString, Base64.DEFAULT)
                     ByteArrayToBitmap(decodedString)
@@ -100,7 +142,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     val stream = ByteArrayOutputStream()
                     decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)*/
 
-                    val decodeThirddByte =
+                  /*  val decodeThirddByte =
                         BitmapFactory.decodeByteArray(thirdString, 0, thirdString.size)
                     val thirdStream = ByteArrayOutputStream()
                     decodeThirddByte.compress(Bitmap.CompressFormat.PNG, 100, thirdStream)
@@ -108,7 +150,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                         .load(thirdStream.toByteArray())
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
-                        .into(holder.circle_image)
+                        .into(holder.circle_image)*/
 
 /*
                     Glide.with(mContext)
@@ -116,6 +158,24 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)*/
+
+
+                    val decodedString = Base64.decode( array.getJSONObject(position).getString("Image"), Base64.DEFAULT)
+                  //  ByteArrayToBitmap(decodedString)
+                    val decodeThirddByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodeThirddByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+               /*     val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                    val bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.size)
+*/
+
+                    Glide.with(mContext)
+                        .load(secondStream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)
                 }
                 4 -> {
                     holder.txtName.text = jsonObject.getString("PerformanceName")
@@ -132,17 +192,35 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     holder.imgStar4.setImageDrawable(
                         mContext.resources.getDrawable(R.drawable.ic_baseline_star_24)
                     )
-                    val fourthString = Base64.decode(
-                        jsonObject.getString("Image"),
+                 /*   val fourthString = Base64.decode(
+                        array.getJSONObject(position).getString("PerformanceName"),
                         Base64.DEFAULT
-                    )
-                    val decodeFourthdByte =
+                    )*/
+                  /*  val decodeFourthdByte =
                         BitmapFactory.decodeByteArray(fourthString, 0, fourthString.size)
                     val fourthStream =
                         ByteArrayOutputStream()
                     decodeFourthdByte.compress(Bitmap.CompressFormat.PNG, 100, fourthStream)
                     Glide.with(mContext)
                         .load(fourthStream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)*/
+
+
+                    val fourthString = Base64.decode( array.getJSONObject(position).getString("Image"), Base64.DEFAULT)
+                    //ByteArrayToBitmap(fourthString)
+                    val decodeFourthdByte = BitmapFactory.decodeByteArray(fourthString,0, fourthString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodeFourthdByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                    val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                    val bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.size)
+
+
+                    Glide.with(mContext)
+                        .load(bmp)
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)
@@ -165,7 +243,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     holder.imgStar5.setImageDrawable(
                         mContext.resources.getDrawable(R.drawable.ic_baseline_star_24)
                     )
-                    val fourthString = Base64.decode(
+                 /*   val fourthString = Base64.decode(
                         jsonObject.getString("Image"),
                         Base64.DEFAULT
                     )
@@ -176,6 +254,23 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
                     decodeFourthdByte.compress(Bitmap.CompressFormat.PNG, 100, fourthStream)
                     Glide.with(mContext)
                         .load(fourthStream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.circle_image)*/
+
+                    val fifthString = Base64.decode( array.getJSONObject(position).getString("Image"), Base64.DEFAULT)
+                    //ByteArrayToBitmap(fifthString)
+                    val decodefifthdByte = BitmapFactory.decodeByteArray(fifthString,0, fifthString.size)
+                    val secondStream = ByteArrayOutputStream()
+                    decodefifthdByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                   // val imgBytes: ByteArray = secondStream.toByteArray()
+
+
+                  //  val bmp = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.size)
+
+
+                    Glide.with(mContext)
+                        .load(secondStream.toByteArray())
                         .placeholder(R.drawable.person)
                         .error(R.drawable.person)
                         .into(holder.circle_image)
@@ -443,9 +538,9 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
             circle_image = itemView.findViewById(R.id.circle_image)
         }
     }
-    fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
+   /* fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
         val arrayInputStream = ByteArrayInputStream(byteArray)
         return BitmapFactory.decodeStream(arrayInputStream)
-    }
+    }*/
 
 }

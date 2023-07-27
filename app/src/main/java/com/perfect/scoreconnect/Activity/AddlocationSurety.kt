@@ -270,6 +270,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         lat = location.latitude.toString()
         longi = location.longitude.toString()
         getAddress()
+
+        Log.i("MSG",msg)
     }
 
     private fun getAddress() {
@@ -301,6 +303,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                     ll_loc.visibility = View.VISIBLE
                     etxt_lat.text = Editable.Factory.getInstance().newEditable(lat)
                     etxt_long.text = Editable.Factory.getInstance().newEditable(longi)
+                    Log.i("tag1",etxt_lat.text.toString()+"\n"+etxt_long.text.toString())
+
                 }
             }
             R.id.imgv_fileupload -> {
@@ -457,30 +461,43 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                 try {
                                     progressDialog!!.dismiss()
                                     val jObject = JSONObject(response.body())
-                                    Log.i("Location response",response.body())
+                                    Log.e(TAG,"response  customer    "+response.body())
                                //     val jobjt = jObject.getJSONObject("UserLoginInfodet")
-
+                                    val jobjt1 = jObject.getJSONObject("CustomerLoactionDets")
                                     if (jObject.getString("StatusCode") == "0") {
 
 
                                         val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
                                         var personalJobDet = personalJob.getString("personalJobjArrayList","")
-                                      //  val i = Intent(this, LoanDetailsSuretyActivity::class.java)
-                                       /* val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                            "Location fetched successfully", Snackbar.LENGTH_SHORT
-                                        )
-                                        mySnackbar.show()*/
-                                        val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
 
-                                        i.putExtra("SubModule", submodule)
-                                        i.putExtra("FK_Account",fkacnt)
-                                        //   i.putExtra("fkodmonuser",fkodmonuser)
-                                        i.putExtra("personalJobjArrayList", personalJobDet)
-                                        i.putExtra("Custname", custname)
-                                        i.putExtra("ShaNumber", memberno)
-                                        i.putExtra("AccountNo",accno)
-                                        i.putExtra("suretyJobjArrayList",list)
-                                        startActivity(i)
+                                        val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                        dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                    dialog, id ->
+                                                dialog.dismiss()
+                                                //dologoutchanges()
+                                                val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
+
+                                                i.putExtra("SubModule", submodule)
+                                                i.putExtra("FK_Account",fkacnt)
+                                                //   i.putExtra("fkodmonuser",fkodmonuser)
+                                                i.putExtra("personalJobjArrayList", personalJobDet)
+                                                i.putExtra("Custname", custname)
+                                                i.putExtra("ShaNumber", memberno)
+                                                i.putExtra("AccountNo",accno)
+                                                i.putExtra("suretyJobjArrayList",list)
+                                                startActivity(i)
+
+                                            })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+
+
+
+
                                     }
                                     else if(jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()

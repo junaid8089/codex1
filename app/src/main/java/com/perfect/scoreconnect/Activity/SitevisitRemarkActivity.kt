@@ -584,8 +584,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         geocoder = Geocoder(this, Locale.getDefault())
         val latitude: Double = lat.toDouble()//here lat is string
         val longitude: Double = longi.toDouble()//here long is string
-
-            Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
+            // Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
         addresses = geocoder.getFromLocation(latitude, longitude, 1)
         val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
         val city = addresses.get(0).getLocality()
@@ -2238,6 +2237,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 
                                     tv_name.text        = personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    //tv_name.text        = "hii"
                                     tv_number.text      = "Member No : "+personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
                                     tv_address.text     = personalJobjArrayList.getJSONObject(0).getString("ParentName")
                                     tv_CusAddress1.text = personalJobjArrayList.getJSONObject(0).getString("CusAddress1") +", "+ personalJobjArrayList.getJSONObject(0).getString("Place")
@@ -2252,6 +2252,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     }
 
                                     val CusImage=personalJobjArrayList.getJSONObject(0).getString("CusImage")
+                                    Log.i("CUSIM",CusImage)
 
                                     if (!CusImage!!.isEmpty()) {
                                         try {

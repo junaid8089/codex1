@@ -292,7 +292,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 else */
                                 Log.e(TAG, "BANNERSS   111   " + jObject.getString("StatusCode"))
                                 if (jObject.getString("StatusCode") == "0") {
-                                    Log.e(TAG, "BANNERSS")
+                                    Log.e(TAG, "BANNERSS"+jObject)
 //                                    val jobjt = jObject.getJSONObject("PerformanceList")
 //                                    val jArray= jobjt.getJSONArray("PerformanceListdetails")
                                     val jobjt = jObject.getJSONObject("BannerPerformanceList")
@@ -313,6 +313,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             objData1.put("Designation", jsObject.getString("Designation"))
                                             objData1.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
                                         } else if (jsObject.getString("Point").equals("2")) {
+
+
                                             objData2.put("id", "2")
                                             objData2.put("PerformanceName", jsObject.getString("PerformanceName"))
                                             objData2.put("Image", jsObject.getString("Image"))
@@ -348,11 +350,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             objData5.put("Designation", jsObject.getString("Designation"))
                                             objData5.put("PreviousMonthPoint", jsObject.getString("PreviousMonthPoint"))
                                         } else {
+                                          //  imgBanner.visibility = View.VISIBLE
                                             // file_maps[jsObject.getString("PerformanceName")]= R.drawable.banner_fourth
                                         }
 
                                     }
                                     val JsDataItems = JSONArray()
+
 
                                     if (objData5.length() != 0) {
                                         JsDataItems.put(objData5)
@@ -391,6 +395,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                                    JsDataItems.put(objData2)
 //                                    JsDataItems.put(objData3)
 //                                    JsDataItems.put(objData4)
+                                    Log.e(TAG,"JSONDATA  "+JsDataItems)
                                     val adapter = BannerAdapter(this@HomeActivity, JsDataItems, object : RcyPerformClick {
                                         override fun onClick() {
                                             //   getStarperformerList(jArray)
