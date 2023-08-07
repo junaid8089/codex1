@@ -16,11 +16,17 @@ object Config {
 
     //thalassery
 
-    val CERT_NAME = "thalassery.pem"
+/*    val CERT_NAME = "thalassery.pem"
     val BASE_URL = "https://117.241.72.188:14090/SCORECONNECT/api/"
     val STATEMENT_URL = "https://117.241.72.188:14090/SCORECONNECT"
-    val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"
+    val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"*/
 
+
+   //demo
+  /*  val CERT_NAME = "demo.pem"
+    val BASE_URL = "https://40.81.77.56:14024/ScoreConnect/api/"
+    val STATEMENT_URL = "https://40.81.77.56:14024/ScoreConnect"
+    val IMAGE_URL = "https://40.81.77.56:14024/ScoreConnect"*/
 
 //    val CERT_NAME = "perfectios.pem"
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
@@ -60,10 +66,10 @@ object Config {
 //    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 
-  /*  val CERT_NAME = "calicutcitybank.pem"  //calicutcitybank
+   val CERT_NAME = "calicutcitybank.pem"  //calicutcitybank
     val BASE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
-    val IMAGE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"*/
+    val IMAGE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
 
 //    val CERT_NAME = "kakkurscore.pem"  //KakkurScb
 //    val BASE_URL = "https://112.133.192.173:14090/ScoreConnect/api/"

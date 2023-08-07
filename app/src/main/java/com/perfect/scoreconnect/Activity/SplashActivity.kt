@@ -52,7 +52,7 @@ class SplashActivity : AppCompatActivity() {
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 		var sessi = Loginpref.getString("loginsession", "")
 		System.out.println("Loginsession"+sessi)
-		if (Loginpref.getString("loginsession", "").equals("")||Loginpref.getString("loginsession", "").equals("No")) {
+	/*	if (Loginpref.getString("loginsession", "").equals("")||Loginpref.getString("loginsession", "").equals("No")) {
 			val ID_CommonApp =
 				applicationContext.getSharedPreferences(Config.SHARED_PREF28, 0)
 			var chkstatus = ID_CommonApp.getString("appcheck", "")
@@ -63,9 +63,9 @@ class SplashActivity : AppCompatActivity() {
 			}
 
 		}
-        else {
+        else {*/
                   getThread()
-		}
+		//}
 
 	}
 
@@ -421,10 +421,10 @@ class SplashActivity : AppCompatActivity() {
 							null
 						)!!.isEmpty() && Loginpref.getString("loginsession", null) == "No"
 					) {
-						getcommonappheck()
-						/*val i = Intent(this@SplashActivity, LoginActivity::class.java)
+						//getcommonappheck()
+						val i = Intent(this@SplashActivity, LoginActivity::class.java)
 						startActivity(i)
-						finish()*/
+						finish()
 
 					}
 					else if (Loginpref.getString(

@@ -113,6 +113,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 }
 
                 if(!jsonObject!!.getString("LastSiteVisitDate").isEmpty()) {
+                    holder.tvLastvisit.visibility=View.VISIBLE
                     holder.tvLastvisit.text =
                         "Last Site visited On: " + jsonObject!!.getString("LastSiteVisitDate")
                 }
@@ -178,12 +179,14 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                 if(jsonObject!!.getString("SiteVisitRequest").equals("2")){
                     holder.llNeedsitevisit.visibility=View.VISIBLE
+                    holder.tvLastvisit.visibility=View.GONE
 
                 }
                else if(jsonObject!!.getString("SiteVisitRequest").equals("0"))
 
                 {
                     holder.llNeedsitevisit.visibility=View.GONE
+                    holder.tvLastvisit.visibility=View.GONE
                 }
                 val s = jsonObject!!.getString("TotalDueAmount")
                 val p = s.indexOf('.')
