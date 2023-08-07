@@ -16,17 +16,11 @@ object Config {
 
     //thalassery
 
-/*    val CERT_NAME = "thalassery.pem"
+  /*  val CERT_NAME = "thalassery.pem"
     val BASE_URL = "https://117.241.72.188:14090/SCORECONNECT/api/"
     val STATEMENT_URL = "https://117.241.72.188:14090/SCORECONNECT"
-    val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"*/
-
-
-   //demo
-  /*  val CERT_NAME = "demo.pem"
-    val BASE_URL = "https://40.81.77.56:14024/ScoreConnect/api/"
-    val STATEMENT_URL = "https://40.81.77.56:14024/ScoreConnect"
-    val IMAGE_URL = "https://40.81.77.56:14024/ScoreConnect"*/
+    val IMAGE_URL = "https://117.241.72.188:14090/SCORECONNECT"
+*/
 
 //    val CERT_NAME = "perfectios.pem"
 //    val BASE_URL = "https://202.164.150.65:14262/SCIOSAPI/api/"
