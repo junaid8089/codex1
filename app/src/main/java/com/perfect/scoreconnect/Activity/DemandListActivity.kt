@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -59,7 +60,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
     private var progressDialogm: ProgressDialog? = null
     private var transDate: String? = null
-    var DemandArrayList: ArrayList<DemandListModel> = ArrayList()
+    private var DemandArrayList: ArrayList<DemandListModel> = ArrayList()
     var adapter: DemandListAdapter? = null
 
     private var modulejarray: JSONArray? = null
@@ -177,6 +178,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                     val call = apiService.getDemandList(body)
                     Log.e(TAG,""+body)
                     call.enqueue(object: retrofit2.Callback<String> {
+                        @SuppressLint("SuspiciousIndentation")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
@@ -222,6 +224,10 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                                         rvOverduelist!!.setLayoutManager(LinearLayoutManager(this@DemandListActivity))
                                         rvOverduelist!!.setAdapter(adapter);
+
+
+
+
 
                                     } else {
                                         val builder = AlertDialog.Builder(this@DemandListActivity)

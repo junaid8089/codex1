@@ -8,11 +8,11 @@ import java.text.DecimalFormat
 object Config {
 //
 //DEVELOPMENT
-  /* val CERT_NAME = "static-vm.pem"
+  /*  val CER0T_NAME = "static-vm.pem"
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-*/
+    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"*/
+
 
     //thalassery
 
@@ -29,12 +29,12 @@ object Config {
 
     //QA
 
-/*
-   val CERT_NAME     = "scoreqa.pem"  //QA
+
+   /*  val CERT_NAME     = "scoreqa.pem"
      val BASE_URL      = "https://112.133.227.123:14013/scoreconnect/api/"
-    val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
-    val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"
-*/
+     val STATEMENT_URL = "https://112.133.227.123:14013/scoreconnect/"
+     val IMAGE_URL     = "https://112.133.227.123:14013/scoreconnect/"*/
+
 
 
    /* val CERT_NAME = "perfectdemo.pem"  //qa IOS
@@ -60,10 +60,20 @@ object Config {
 //    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 //    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectAPI/"
 
+/*
    val CERT_NAME = "calicutcitybank.pem"  //calicutcitybank
     val BASE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
     val IMAGE_URL = "https://mscore.calicutcitybank.com:14001/ScoreConnectAPI/"
+*/
+
+//aranattukara
+
+  val CERT_NAME = "scoreconnectserver.pem"
+    val BASE_URL = "https://202.88.254.150:14090/SCORECONNECT/api/"
+    val STATEMENT_URL = "https://202.88.254.150:14090/SCORECONNECT/"
+    val IMAGE_URL = "https://202.88.254.150:14090/SCORECONNECT"
+
 
 //    val CERT_NAME = "kakkurscore.pem"  //KakkurScb
 //    val BASE_URL = "https://112.133.192.173:14090/ScoreConnect/api/"

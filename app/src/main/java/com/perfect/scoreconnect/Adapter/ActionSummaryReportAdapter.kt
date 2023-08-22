@@ -71,9 +71,13 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                         holder.callStatus.visibility =View.VISIBLE
                         holder.callStatus.text ="Not Connected"
                     }
-                    else {
+                    else if(jsonObject!!.getString("OdmdtlCallStatus").equals("0")){
                         holder.callStatus.visibility =View.GONE
                     }
+
+                   /* else {
+                        holder.callStatus.visibility =View.GONE
+                    }*/
                 }
                 if(jsonObject!!.getString("ActionMode").equals("2")){
                     holder.llsite.visibility=View.VISIBLE

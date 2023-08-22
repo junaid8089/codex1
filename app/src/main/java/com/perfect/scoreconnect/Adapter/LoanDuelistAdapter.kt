@@ -145,6 +145,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     //holder.tvStatus.setBackgroundResource(R.drawable.bg2)
                     holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_site_visited, 0, 0, 0)
                 }else if(jsonObject!!.getString("Status").equals("1")){
+                       //please don't comment this condition its mandatory
                       if(jsonObject!!.getString("CallStatus").equals("0")){
                          holder.tvStatus.visibility=View.GONE
                          holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.colorWhite))
@@ -182,6 +183,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     holder.tvLastvisit.visibility=View.GONE
 
                 }
+                //please don't comment this condition its mandatory
                else if(jsonObject!!.getString("SiteVisitRequest").equals("0"))
 
                 {

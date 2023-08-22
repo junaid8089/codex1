@@ -93,20 +93,29 @@ class DemandListAdapter(
             holder.tvStatus.text = "SiteVisited"
             holder.tvStatus.setBackgroundResource(R.drawable.bg2)
         }else if(listModel.status.equals("1")){
-            if(listModel.callstatus.equals("2")){
+
+            Log.e("TAG","call value   "+listModel.callstatus)
+             if(listModel.callstatus.equals("0"))
+            {
+
+                holder.tvStatus.visibility=View.GONE
+            }
+            else if(listModel.callstatus.equals("2")){
                 holder.tvStatus.text = "Not Connected"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg1)
+                 holder.tvStatus.visibility=View.VISIBLE
             }else if(listModel.callstatus.equals("1")){
                 holder.tvStatus.text = "Attended"
+                 holder.tvStatus.visibility=View.VISIBLE
                 holder.tvStatus.setBackgroundResource(R.drawable.bg3)
             }else if(listModel.callstatus.equals("3")){
                 holder.tvStatus.text = "Not Attended"
                 holder.tvStatus.setBackgroundResource(R.drawable.bg4)
+                 holder.tvStatus.visibility=View.VISIBLE
             }
-           /* else if(listModel.callstatus.equals("0")){
-                holder.tvStatus.text = ""
 
-            }*/
+            //please don't comment this condition its mandatory
+
         }
 
         if (listModel.sitevisitreqst == "2") {

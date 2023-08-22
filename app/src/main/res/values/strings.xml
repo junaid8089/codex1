@@ -342,8 +342,8 @@
 
     <!--//DEVELOPMENT-->
 
-<!--
-<string name="BankKey">-500</string>
+
+<!--<string name="BankKey">-500</string>
   <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
 
 
@@ -351,14 +351,17 @@
 
 <!--QA-->
 
-<!-- <string name="BankKey">-500</string>
-  <string name="BankName">Perfect Score Bank</string>-->
+   <!-- <string name="BankKey">-500</string>
+    <string name="BankName">Perfect Score Bank</string>-->
 
  <!--   <string name="BankKey">P1065</string>
     <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
-    <string name="BankKey">F.1263</string>
-    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>
+ <string name="BankKey">171</string>
+    <string name="BankName">Aranattukara Oriental Service Co-operative Bank Ltd., No.171  HEAD OFFICE</string>
+
+<!--    <string name="BankKey">F.1263</string>
+    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>-->
 
 <!--    MANNUR-->
 <!--        <string name="BankKey"></string>-->

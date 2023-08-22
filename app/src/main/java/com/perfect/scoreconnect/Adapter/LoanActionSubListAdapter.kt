@@ -101,9 +101,13 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                         holder.sitevisitStatus.visibility =View.VISIBLE
                         holder.sitevisitStatus.text = "Site Visited"
                     }
-                    else  {
+                    else if(jsonObject!!.getString("ActionReqSitevisit").equals("0")) {
                         holder.sitevisitStatus.visibility =View.GONE
+
                     }
+                   /* else  {
+                        holder.sitevisitStatus.visibility =View.GONE
+                    }*/
                     holder.sitevisitedby.text = jsonObject!!.getString("SiteVisitedCusName")
                     holder.siteAgentnote.typeface = face
                     holder.callAgentnote.typeface = face

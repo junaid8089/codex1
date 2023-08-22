@@ -51,17 +51,26 @@ class ToDueListAdapter(internal var context: Context, internal var jsonArray: JS
                 if(jsonObject!!.getString("Status").equals("2")){
                     holder.tvStatus.text = "SiteVisited"
                     holder.tvStatus.setBackgroundResource(R.drawable.bg2)
+                    holder.tvStatus.visibility=View.VISIBLE
                 }else if(jsonObject!!.getString("Status").equals("1")){
                      if(jsonObject!!.getString("CallStatus").equals("3")){
                         holder.tvStatus.text = "Not Connected"
                         holder.tvStatus.setBackgroundResource(R.drawable.bg1)
+                         holder.tvStatus.visibility=View.VISIBLE
                     }else if(jsonObject!!.getString("CallStatus").equals("1")){
                         holder.tvStatus.text = "Attended"
                         holder.tvStatus.setBackgroundResource(R.drawable.bg3)
+                         holder.tvStatus.visibility=View.VISIBLE
                     }else if(jsonObject!!.getString("CallStatus").equals("2")){
                         holder.tvStatus.text = "Not Attended"
                         holder.tvStatus.setBackgroundResource(R.drawable.bg4)
+                         holder.tvStatus.visibility=View.VISIBLE
                     }
+                     else if(jsonObject!!.getString("CallStatus").equals("0")){
+                         holder.tvStatus.visibility=View.GONE
+
+                     }
+
                 }
                 holder.tvAmount.visibility = View.INVISIBLE
     /*            val s = jsonObject!!.getString("TotalDueAmount")
