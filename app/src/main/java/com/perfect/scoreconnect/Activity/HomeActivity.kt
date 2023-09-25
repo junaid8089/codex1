@@ -146,8 +146,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         profile_counts = helper.profilesCount.toString()
 
 
-        val lastupdateddate: SharedPreferences = getSharedPreferences(Config.SHARED_PREF34, 0)
-        var lastdate=lastupdateddate.getString("lastupdatedatempin", null)
+        val lastupdateddate: SharedPreferences = getSharedPreferences(Config.SHARED_PREF31, 0)
+        var lastdate=lastupdateddate.getString("lastupdatedate", null)
 
 
         Log.i("PROFILECOUNT", profile_counts.toString())
@@ -160,18 +160,27 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
         else if(!profile_counts .equals("0"))
         {
-            var datefromdatabase: String = helper.getDataBydate(lastdate)
+
+
+            val lastupdateddate1: SharedPreferences = getSharedPreferences(Config.SHARED_PREF34, 0)
+            var lastdate1=lastupdateddate1.getString("lastupdatedatempin", null)
+
+
+            var datefromdatabase: String = helper.getDataBydate(lastdate1)
            // var datefromdatabase="22-08-2023 09:26:01"
             Log.e("DATABASE DATE   ",datefromdatabase)
-            if(lastdate.equals(datefromdatabase))
+            if(lastdate1.equals(datefromdatabase))
             {
                // Toast.makeText(this@HomeActivity?.applicationContext, datefromdatabase, Toast.LENGTH_LONG).show()
 
             }
-            else if(!lastdate.equals(datefromdatabase))
+            else if(!lastdate1.equals(datefromdatabase))
             {
-                getList(lastdate)
-
+                getList(lastdate1)
+                val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
+                val lastupateEditer = lastupateSP.edit()
+                lastupateEditer.putString("lastupdatedate",  lastdate1)
+                lastupateEditer.commit()
             }
 
         }
@@ -2031,6 +2040,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                 if (jObject.getString("StatusCode") == "0") {
 
+
+
+
+
                                     val jarray = jobjt.getJSONArray("PerformanceListdetails")
                                    // imagelist = java.util.ArrayList<StarperformerModel>()
 
@@ -2058,6 +2071,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                         val secondStream = ByteArrayOutputStream()
                                         decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
                                         val imgBytes: ByteArray = secondStream.toByteArray()
+
+
 
 
                                         Log.i("PROFILECOUNT2", profile_counts.toString())
