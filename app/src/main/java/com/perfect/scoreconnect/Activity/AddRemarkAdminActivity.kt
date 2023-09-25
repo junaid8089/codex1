@@ -686,6 +686,14 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private fun getPersonalDetail() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -720,6 +728,9 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Todate", formatter.format(todayDate))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode",  "1")
+
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
@@ -928,6 +939,13 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private fun saveDataItems() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1032,7 +1050,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
 
                         Log.e(TAG,"requestObject1  10351    "+requestObject1)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1167,6 +1186,14 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                     progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -1212,7 +1239,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
 
@@ -1598,6 +1626,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
+
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1642,6 +1679,9 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+
 
                         Log.e(TAG, "requestObject1  1699   " + requestObject1)
 
@@ -1828,6 +1868,14 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1872,6 +1920,9 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeParty", RemarksTypeUser)
+
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1  1927   " + requestObject1)
 

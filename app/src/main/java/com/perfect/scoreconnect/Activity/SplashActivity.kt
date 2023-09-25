@@ -52,7 +52,11 @@ class SplashActivity : AppCompatActivity() {
 */
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 		var sessi = Loginpref.getString("loginsession", "")
+
 		System.out.println("Loginsession"+sessi)
+
+
+
 		if (Loginpref.getString("loginsession", "").equals("")||Loginpref.getString("loginsession", "").equals("No")) {
 			val ID_CommonApp =
 				applicationContext.getSharedPreferences(Config.SHARED_PREF28, 0)

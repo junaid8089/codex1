@@ -9,8 +9,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 
+import com.perfect.scoreconnect.Model.DateModel;
 import com.perfect.scoreconnect.Model.StarperformerModel;
 
 import java.io.ByteArrayOutputStream;
@@ -22,9 +22,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "images.db";
     private static final int DB_VERSION = 1;
     public static final String TABLE_NAME = "Images";
+    public static final String TABLE_NAME1 = "Date";
     private byte[] imageData = null;
     public static final String ID = "id";
+    public static final String ID1 = "id";
     public static final String ID_ODMON = "ID_OdMonPerformance";
+    public static final String ID_DATE = "ID";
 
     public static final String FKUSER = "FK_OdMonUsers";
     public static final String POINT = "Point";
@@ -34,6 +37,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String BRANCH = "Branch";
     public static final String DESIGNATION = "Designation";
     public static final String PREVIOUSMONTH = "PreviousMonthPoint";
+    public static final String LASTUPDATEDDATE = "LastPerformanceupdatedate";
 
     public DatabaseHelper(Context context) {
 
@@ -52,10 +56,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + ADDRESS + " TEXT, "
                 + BRANCH + " TEXT, "
                 + DESIGNATION + " TEXT, "
-                + PREVIOUSMONTH + " TEXT)";
+                + PREVIOUSMONTH + " TEXT, "
+                + LASTUPDATEDDATE + " TEXT)";
 
+        String query1 = "CREATE TABLE " + TABLE_NAME1 + " ("
+                + ID1 + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + LASTUPDATEDDATE + " TEXT)";
 
         db.execSQL(query);
+        db.execSQL(query1);
     }
 
     @Override
@@ -65,7 +74,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
    // public void insert(String id_odmon,String fkuser,String point,String name,String image,String address,String branch,String designation,String previousmonth) {
-        public void insert(String id_odmon,String fkuser,String point,String name,byte[] image,String address,String branch,String designation,String previousmonth) throws SQLiteException {
+        public void insert(String id_odmon,String fkuser,String point,String name,byte[] image,String address,String branch,String designation,String previousmonth,String lastdate) throws SQLiteException {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(ID_ODMON, id_odmon);
@@ -78,7 +87,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         contentValues.put(IMAGE, image);
         contentValues.put(DESIGNATION, designation);
         contentValues.put(PREVIOUSMONTH, previousmonth);
+        contentValues.put(LASTUPDATEDDATE, lastdate);
         db.insert(TABLE_NAME, null, contentValues);
+        db.close();
+    }
+    public void insert1(String lastupdate) throws SQLiteException {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues = new ContentValues();
+        //contentValues.put(ID_DATE, id_date);
+        contentValues.put(LASTUPDATEDDATE, lastupdate);
+        db.insert(TABLE_NAME1, null, contentValues);
         db.close();
     }
     public long getProfilesCount() {
@@ -122,9 +140,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 String branch = cursor.getString(7);
                 String designation = cursor.getString(8);
                 String previous = cursor.getString(9);
+                String lastdate = cursor.getString(10);
 
-
-                labels.add(new StarperformerModel(id_odmon,fk_odmon,point,name,image,address,branch,designation,previous));
+                labels.add(new StarperformerModel(id_odmon,fk_odmon,point,name,image,address,branch,designation,previous,lastdate));
             } while (cursor.moveToNext());
         }
 
@@ -138,6 +156,36 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
 
     }
+    public List<DateModel> getAllLabels1(){
+
+        ArrayList<DateModel> labels1 = new ArrayList<DateModel>();
+        // Select All Query
+        String selectQuery = "SELECT  * FROM " + TABLE_NAME1;
+
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery, null);
+
+        // looping through all rows and adding to list
+        if (cursor.moveToFirst()) {
+            do {
+                String id_date =cursor.getString(0);
+
+
+                labels1.add(new DateModel(id_date));
+            } while (cursor.moveToNext());
+        }
+
+        // closing connection
+        cursor.close();
+        db.close();
+
+        // returning lables
+        return labels1;
+
+
+
+    }
+
     public void setImageDataFromBitmap(Bitmap image) {
         if (image != null) {
             //bitmap to byte[]
@@ -160,6 +208,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             e.printStackTrace();
         }
         return null;
+    }
+    public String getDataBydate(String date){
+
+        String rv = "";
+        SQLiteDatabase db=this.getWritableDatabase();
+        String whereclause = "LastPerformanceupdatedate=?";
+        String[] whereargs = new String[]{String.valueOf(date)};
+        Cursor csr = db.query(TABLE_NAME1,null,whereclause,whereargs,null,null,null);
+        if (csr.moveToFirst()) {
+            rv = csr.getString(1);
+        }
+        return rv;
+
     }
 
 

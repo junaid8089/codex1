@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Fragment
 
 import android.app.ProgressDialog
 import android.content.DialogInterface
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -103,6 +104,13 @@ class CallAttendedFragment : Fragment() {
                 progressDialog!!.show()
                 try {
 
+                    val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -131,6 +139,8 @@ class CallAttendedFragment : Fragment() {
                         requestObject1.put("Submode", "1")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 

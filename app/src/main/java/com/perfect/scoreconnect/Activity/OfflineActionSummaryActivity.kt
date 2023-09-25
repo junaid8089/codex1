@@ -104,6 +104,14 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                     progressDialog = ProgressDialog(this@OfflineActionSummaryActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -134,6 +142,8 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)

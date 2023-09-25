@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -169,6 +170,12 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 
                 progressDialogTotal = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogTotal!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -205,6 +212,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "1")
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   20911     "+requestObject1)
 
@@ -460,6 +469,14 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialogFollow = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogFollow!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogFollow!!.setCancelable(false)
@@ -495,7 +512,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "5")
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   20915     "+requestObject1)
                     } catch (e: Exception) {
                         progressDialogFollow!!.dismiss()
@@ -678,6 +696,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialogVerification = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogVerification!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogVerification!!.setCancelable(false)
@@ -713,7 +738,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "4")
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   20914     "+requestObject1)
 
                     } catch (e: Exception) {
@@ -899,6 +925,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialogSite = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogSite!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogSite!!.setCancelable(false)
@@ -934,6 +967,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "3")
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   20913     "+requestObject1)
                     } catch (e: Exception) {
                         progressDialogSite!!.dismiss()
@@ -1115,6 +1150,12 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 
                 progressDialogCall = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogCall!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -1151,6 +1192,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("Submode", "2")
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   20912     "+requestObject1)
                     } catch (e: Exception) {
@@ -1372,6 +1415,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1406,7 +1456,8 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   "+requestObject1)
 
                     } catch (e: Exception) {
@@ -1546,6 +1597,14 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1581,6 +1640,9 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("ToDate",strtodate)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 

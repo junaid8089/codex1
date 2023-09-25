@@ -696,6 +696,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(this, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -735,6 +742,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1    655   "+requestObject1)
                     } catch (e: java.lang.Exception) {
@@ -926,6 +935,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(this, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -975,7 +991,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("List", jsArray)
                         requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG, "requestObject1  569  " + requestObject1)
 
                     } catch (e: java.lang.Exception) {
@@ -1187,6 +1204,13 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF1,
                                 0
                         )
+                        val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                        val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
+                        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
@@ -1230,7 +1254,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mode", strMode)
                         requestObject1.put("criteria", strCriteria)
                         requestObject1.put("criteria", strCriteria)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG, "requestObject1  7392 " + requestObject1)
 
                     } catch (e: Exception) {

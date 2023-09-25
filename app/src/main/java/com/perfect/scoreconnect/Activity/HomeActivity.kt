@@ -109,11 +109,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
-
-
-
         this.window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_main)
+
         nav_view.setNavigationItemSelectedListener(this)
 
         tvdefaulterslistcount = findViewById<TextView>(R.id.tvdefaulterslistcount)
@@ -141,19 +139,41 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             requestPermission()
         }
         checkLocationPermission()
-
-
-
         getVersionDetails()
         headerData()
         offlineActions()
         getPerformerList()
         profile_counts = helper.profilesCount.toString()
-        Log.i("PROFILECOUNT", profile_counts.toString())
 
-        if(profile_counts =="0")
+
+        val lastupdateddate: SharedPreferences = getSharedPreferences(Config.SHARED_PREF34, 0)
+        var lastdate=lastupdateddate.getString("lastupdatedatempin", null)
+
+
+        Log.i("PROFILECOUNT", profile_counts.toString())
+        Log.i("LASTUPDATE", lastdate.toString())
+
+
+        if(profile_counts .equals("0"))
         {
-            getList()
+            getList(lastdate)
+        }
+        else if(!profile_counts .equals("0"))
+        {
+            var datefromdatabase: String = helper.getDataBydate(lastdate)
+           // var datefromdatabase="22-08-2023 09:26:01"
+            Log.e("DATABASE DATE   ",datefromdatabase)
+            if(lastdate.equals(datefromdatabase))
+            {
+               // Toast.makeText(this@HomeActivity?.applicationContext, datefromdatabase, Toast.LENGTH_LONG).show()
+
+            }
+            else if(!lastdate.equals(datefromdatabase))
+            {
+                getList(lastdate)
+
+            }
+
         }
 
         getBankdetails()
@@ -250,6 +270,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
                     var customer = sharedPref2.getString("FK_Customer", null)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
                     val requestObject1 = JSONObject()
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
@@ -258,6 +284,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("TransDate", getCurrentDate())
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG, "Star_perfomer  182  " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -488,6 +516,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -512,7 +548,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
 
@@ -1106,6 +1143,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     ) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1143,7 +1188,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("MPIN", confirm)
                         requestObject1.put("FK_customer", customer)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   1154    "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1498,6 +1544,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun getNotifListcount() {
         when(  this@HomeActivity.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
+
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 //                progressDialog = ProgressDialog(  this@HomeActivity, R.style.Progress)
 //                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
 //                progressDialog!!.setCancelable(false)
@@ -1529,7 +1582,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG, "requestObject1   1366 " + requestObject1)
 
                     } catch (e: Exception) {
@@ -1679,6 +1733,13 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     private fun getBankdetails() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1710,7 +1771,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1  Bankdetail  " + requestObject1)
 
@@ -1899,9 +1961,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             PERMISSION_REQUEST_CODE)
 
     }
-    private fun getList() {
+    private fun getList(lastdate: String?) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
               /*  progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1934,7 +2002,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         requestObject1.put("TransDate",  getCurrentDate())
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("TAG", "requestObject starperformer   " + requestObject1)
 
                     } catch (e: Exception) {
@@ -2002,8 +2071,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             jsonObject.getString("Address"),
                                             jsonObject.getString("Branch"),
                                             jsonObject.getString("Designation"),
-                                            jsonObject.getString("PreviousMonthPoint")
-
+                                            jsonObject.getString("PreviousMonthPoint"),
+                                            lastdate
                                         )
                                     }
 

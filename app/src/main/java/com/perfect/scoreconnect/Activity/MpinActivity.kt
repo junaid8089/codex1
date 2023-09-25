@@ -4,6 +4,7 @@ import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -59,7 +60,6 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     var show : Boolean = false
     private var progressDialog: ProgressDialog? = null
-
     lateinit var dbHelper: DBHandler
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -613,6 +613,14 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
     private fun MpinVerification(Mpin:String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(this@MpinActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -646,8 +654,10 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", FK_Customer.getString("FK_Customer", null))
                         requestObject1.put("MPIN", Mpin)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
-                        Log.e("TAG","requestObject1  650   "+requestObject1)
+                        Log.e("TAG","requestObject1  mpin   "+requestObject1)
                     }
                     catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -668,6 +678,15 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 Log.e("RESPONSE  ",""+response.toString())
                                 val jobjt = jObject.getJSONObject("MPINInfodet")
                                 if (jObject.getString("StatusCode") == "0") {
+
+                                    Log.e("LASTUPDATE MPIN  ",""+jobjt.getString("LastPerformanceupdatedate"))
+                                    val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF34,0)
+                                    val lastupateEditer = lastupateSP.edit()
+                                    lastupateEditer.putString("lastupdatedatempin",  jobjt.getString("LastPerformanceupdatedate"))
+                                    lastupateEditer.commit()
+
+
+
                                     intent = Intent(applicationContext, HomeActivity::class.java)
                                     startActivity(intent)
                                     finish()

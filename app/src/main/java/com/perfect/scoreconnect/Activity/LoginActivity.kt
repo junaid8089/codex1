@@ -2,12 +2,13 @@ package com.perfect.scoreconnect.Activity
 
 import android.Manifest
 import android.app.AlertDialog
+import android.app.PendingIntent.getActivity
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
@@ -240,6 +241,15 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                     progressDialog!!.setIndeterminate(true)
                     progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                     progressDialog!!.show()
+
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                     try{
                         val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -262,6 +272,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             requestObject1.put("User_MobileNumber", etMobileno!!.text.toString())
                             requestObject1.put("IMEI", strIMEI)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
 
                             Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
                             Log.e(TAG,"requestObject1   251  "+requestObject1)
@@ -305,6 +317,12 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         val loginEditer = loginSP.edit()
                                         loginEditer.putString("loginsession", "Yes")
                                         loginEditer.commit()
+
+                                        val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
+                                        val lastupateEditer = lastupateSP.edit()
+                                        lastupateEditer.putString("lastupdatedate",  jobjt.getString("LastPerformanceupdatedate"))
+                                        lastupateEditer.commit()
+
 
                                         intent = Intent(applicationContext, OtpActivity::class.java)
                                         intent.putExtra("FK_OdMonUsers", jobjt.getString("FK_OdMonUsers"))

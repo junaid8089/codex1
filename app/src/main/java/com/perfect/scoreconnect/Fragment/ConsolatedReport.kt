@@ -290,6 +290,13 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         llconsolatedlist.visibility = View.GONE
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
+                val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -326,7 +333,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
 
@@ -432,6 +440,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         llUserReport!!.visibility = View.GONE
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
+                val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -497,7 +513,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("User_ID", strUserId)
 //                        requestObject1.put("User_ID", "0")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
 
@@ -1004,6 +1021,13 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1034,6 +1058,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1251,6 +1277,13 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1287,7 +1320,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG","requestObject1  594     "+requestObject1.toString())
 
@@ -1407,7 +1441,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try{
-
+                    val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1436,6 +1475,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()

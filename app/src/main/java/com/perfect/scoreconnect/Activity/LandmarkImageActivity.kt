@@ -154,6 +154,15 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
             when(ConnectivityUtils.isConnected(this)) {
                 true -> {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
+
                     progressDialog = ProgressDialog(this@LandmarkImageActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -186,6 +195,8 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             requestObject1.put("Reqmode", ReqMode)
                             requestObject1.put("FK_customer", fkId)
                             requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
 
                             Log.e("tag","12441  "+ requestObject1.toString())
 

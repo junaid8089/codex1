@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -82,6 +83,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     private fun getcustomerlocationfetch() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
+
                 progressDialog = ProgressDialog(this@LocationDetailsSurety, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -115,7 +125,8 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("FK_Customer", Custid)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("requestObject1","requestObject12 11  328  "+requestObject1)
 
                     } catch (e: Exception) {

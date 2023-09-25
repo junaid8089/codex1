@@ -205,6 +205,14 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@AdminHomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -243,7 +251,8 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"BRANCh  user "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -425,6 +434,14 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -459,7 +476,8 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"BRANCh   "+requestObject1)
 
                     } catch (e: Exception) {

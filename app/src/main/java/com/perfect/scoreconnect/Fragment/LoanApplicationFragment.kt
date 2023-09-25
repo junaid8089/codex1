@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Fragment
 
 import android.app.ProgressDialog
 import android.content.DialogInterface
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -70,6 +71,12 @@ class LoanApplicationFragment : Fragment() {
         lstKey.clear()
         when (ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -106,6 +113,8 @@ class LoanApplicationFragment : Fragment() {
                         requestObject1.put("Submode", "3")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1_Loan  "+requestObject1)
 

@@ -4,6 +4,7 @@ import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.v4.app.Fragment
@@ -151,6 +152,13 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
         when(ConnectivityUtils.isConnected(this@NotificationActivity)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(this@NotificationActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -192,7 +200,8 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                         requestObject1.put("List",jsArray)
                         requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"jsArray   193   "+jsArray);
 
                     }catch (e:java.lang.Exception){

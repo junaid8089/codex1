@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -229,6 +230,16 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
     private fun getIndirectList(active: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
+
+
                 rvOverduelist1.adapter = null
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -265,7 +276,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("requestindirect  2001 ",requestObject1.toString())
 
                     } catch (e: Exception) {
@@ -382,6 +394,15 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
     private fun getdirectList(active: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
+
                 rvOverduelist.adapter = null
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -418,7 +439,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("requestdirect  2001   ",requestObject1.toString())
 
                     } catch (e: Exception) {

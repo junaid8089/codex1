@@ -8,6 +8,7 @@ import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
@@ -326,6 +327,14 @@ class SuretyListAdapter(
     private fun getcustomerlocationfetch(custid: String, submodule: String, fkaccount: String, custname: String, memberNo: String, accno: String, list: String) {
         when (ConnectivityUtils.isConnected(context)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -360,7 +369,8 @@ class SuretyListAdapter(
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey", context.resources.getString(R.string.BankKey))
                         requestObject1.put("FK_Customer", custid)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("requestObject1","requestObject1adp   328  "+requestObject1)
 
 

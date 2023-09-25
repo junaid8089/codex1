@@ -546,6 +546,14 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     private fun getPersonalDetail() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -580,6 +588,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("Todate", formatter.format(todayDate))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode",  "2")
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
                         Log.e("TAG","requestObject1  57331 "+requestObject1)
@@ -1139,6 +1149,14 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     private fun sendData(Reqmode:Int,Mailid: String,messagesubdata: String, messagedata: String,Mobile: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                 progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1176,7 +1194,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1276,6 +1295,14 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try{
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -1303,6 +1330,11 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("LoanNumber",accno)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+
+
                         Log.i("HistResp",requestObject1.toString());
 
                     } catch (e: Exception) {
@@ -1311,6 +1343,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         e.printStackTrace()
                         /*  val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                   " Some technical issues.", Snackbar.LENGTH_SHORT
+
                           )
                           mySnackbar.show()*/
                     }

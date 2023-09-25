@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Score Connect</string>
+    <string name="app_name">Score Connect_QA</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Score Connect</string>
@@ -353,14 +353,15 @@
 
 <!--DEV-->
 
-<!-- <string name="BankKey">-500</string>
-  <string name="BankName">Perfect Score Bank</string>-->
+<!-- <string name="BankKey">-500</string>-->
+<!--  <string name="BankName">Perfect Score Bank</string>-->
 <!--QA-->
-   <string name="BankKey">-500</string>
+ <string name="BankKey">-500</string>
     <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
-
-
-
+<!--PUDUPADI-->
+    <!--<string name="BankKey">""</string>
+    <string name="BankName">The Puduppadi Service Co-operative Bank Ltd., No.F.1830 West Kaithapoyil Branch</string>
+-->
  <!--   <string name="BankKey">P1065</string>
     <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
@@ -381,8 +382,9 @@
 
 
 <!--    CALICUTCITY-->
-<!--        <string name="BankKey"></string>-->
-<!--        <string name="BankName"></string>-->
+
+      <!--  <string name="BankKey"></string>
+        <string name="BankName"></string>-->
 
 
     <!--    CALICUTTOWN-->

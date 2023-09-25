@@ -4,6 +4,7 @@ import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -38,6 +39,8 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.SimpleDateFormat
+import java.util.*
 import javax.net.ssl.*
 
 
@@ -634,6 +637,14 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
     private fun setMpin(Mpin:String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+
+
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
                 progressDialog = ProgressDialog(this@SetMpinActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -667,6 +678,9 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("FK_Customer", FK_Customer.getString("FK_Customer", null))
                         requestObject1.put("MPIN", Mpin)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        Log.e("TAG","requestObject1  650   "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -687,7 +701,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("MPINInfodet")
 
-
+                                Log.e("RESPONSE setmpin ",""+response.toString())
                                 if (jObject.getString("StatusCode") == "0") {
 
                                     val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
@@ -698,6 +712,8 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                                     val mpinEditer = mpinSP.edit()
                                     mpinEditer.putString("Mpin", jobjt.getString("MPIN"))
                                     mpinEditer.commit()
+
+
 
                                   /*  val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
                                     if (Userpref.getString("UserType",null) != null &&

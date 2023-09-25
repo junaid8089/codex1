@@ -263,6 +263,13 @@ class HigherAuthFragment : Fragment() {
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(context!!, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -294,7 +301,8 @@ class HigherAuthFragment : Fragment() {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1  297   "+requestObject1)
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()

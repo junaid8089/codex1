@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Fragment
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.v4.app.Fragment
@@ -231,6 +232,13 @@ class UserListFragment : Fragment() {
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(context!!, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -261,7 +269,8 @@ class UserListFragment : Fragment() {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserType", "1")
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()
                     }

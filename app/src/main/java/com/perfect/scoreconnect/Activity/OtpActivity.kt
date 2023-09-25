@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -18,6 +19,7 @@ import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.DatabaseHelper
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_otp.*
 import okhttp3.OkHttpClient
@@ -35,6 +37,8 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.SimpleDateFormat
+import java.util.*
 import javax.net.ssl.*
 
 class OtpActivity : AppCompatActivity(), View.OnClickListener {
@@ -44,6 +48,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
     var FK_OdMonUsers: String=""
     var FK_Customer: String=""
     private var varOtp:String=""
+    val helper: DatabaseHelper = DatabaseHelper(this)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -227,6 +232,16 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try{
+
+
+
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -251,6 +266,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", FK_Customer)
                         requestObject1.put("OTP", varOtp)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("reqstOTP  2701  ",requestObject1.toString())
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -273,6 +290,14 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                 Log.e("OTP Response  2702   ",response.body())
                                 val jobjt = jObject.getJSONObject("UserLoginInfodet")
 
+                                Log.e("VALUE   ",jobjt.toString())
+
+                               /* val sdf = SimpleDateFormat("dd-M-yyyy hh:mm:ss")
+                                val currentDate = sdf.format(Date())
+                                System.out.println(" C DATE is  "+currentDate)*/
+
+
+
                                 et_otp1.text.clear()
                                 et_otp2.text.clear()
                                 et_otp3.text.clear()
@@ -282,6 +307,20 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
 
                                 et_otp1.requestFocus()
                                 if (jObject.getString("StatusCode") == "0") {
+
+
+
+
+                                    val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
+                                    val lastupateEditer = lastupateSP.edit()
+                                    lastupateEditer.putString("lastupdatedate",  jobjt.getString("LastPerformanceupdatedate"))
+                                    lastupateEditer.commit()
+
+                                    var currentDate=jobjt.getString("LastPerformanceupdatedate")
+                                    helper.insert1(
+                                        currentDate
+
+                                    )
 
                                     if(jobjt.getString("UserType") == "1"||jobjt.getString("UserType") == "2"){
 
@@ -389,7 +428,12 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                     AccountSearchEditer.putString("AccountSearch", jobjt.getString("AccountSearch"))
                                     AccountSearchEditer.commit()
 
-                                   intent = Intent(applicationContext, SetMpinActivity::class.java)
+
+
+
+
+
+                                    intent = Intent(applicationContext, SetMpinActivity::class.java)
                                     startActivity(intent)
                                     finish()
                                 }

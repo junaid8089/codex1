@@ -111,6 +111,13 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         DemandArrayList.clear()
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(this@DemandListActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -157,7 +164,8 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mode",  strMode)
                         requestObject1.put("criteria",  strCriteria)
                         requestObject1.put("CustomerName",  strCustName)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject123   156    "+requestObject1)
 
@@ -331,6 +339,13 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
     private fun getModuleList(){
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialogm = ProgressDialog(this@DemandListActivity, R.style.Progress)
                 progressDialogm!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogm!!.setCancelable(false)
@@ -365,6 +380,8 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
                         requestObject1.put("User_ID", strUserId.getString("strUserId", null))
 

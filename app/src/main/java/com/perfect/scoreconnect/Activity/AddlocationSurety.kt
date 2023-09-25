@@ -5,6 +5,7 @@ import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -372,6 +373,13 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
             when(ConnectivityUtils.isConnected(this)) {
                 true -> {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                     progressDialog = ProgressDialog(this@AddlocationSurety, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -439,7 +447,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                             requestObject1.put("CuslocLocName", "")
                             requestObject1.put("CuslocLandMark1", encode1)
                             requestObject1.put("CuslocLandMark2", encode2)
-
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
                             Log.i("tag1",requestObject1.toString())
 
                         } catch (e: Exception) {

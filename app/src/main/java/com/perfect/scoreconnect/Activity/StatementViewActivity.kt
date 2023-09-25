@@ -117,6 +117,13 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
     private fun StatementOfAccount() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
                 progressDialog = ProgressDialog(this@StatementViewActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -161,7 +168,8 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FromDate", FromDate)
                         requestObject1.put("Todate", ToDate)
                         requestObject1.put("AccNumber", FK_Account)
-
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                         Log.e(TAG,"requestObject1   "+requestObject1)

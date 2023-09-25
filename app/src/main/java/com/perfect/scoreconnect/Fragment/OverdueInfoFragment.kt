@@ -161,6 +161,13 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
     private fun getPersonalDetail(s1: String?, s2: String?, s3: String?) {
         when (ConnectivityUtils.isConnected(context!!)) {
             true -> {
+
+                val CommonAPIpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -206,6 +213,8 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("Todate", formatter.format(todayDate))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode", "1")
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
                         Log.e(TAG, "requestObject1  230  " + requestObject1)
