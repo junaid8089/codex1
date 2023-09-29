@@ -353,11 +353,11 @@
 
 <!--DEV-->
 
-<!-- <string name="BankKey">-500</string>-->
-<!--  <string name="BankName">Perfect Score Bank</string>-->
+<string name="BankKey">-500</string>
+ <string name="BankName">Perfect Score Bank</string>
 <!--QA-->
- <string name="BankKey">-500</string>
-    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+ <!--<string name="BankKey">-500</string>
+    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 <!--PUDUPADI-->
     <!--<string name="BankKey">""</string>
     <string name="BankName">The Puduppadi Service Co-operative Bank Ltd., No.F.1830 West Kaithapoyil Branch</string>
@@ -369,8 +369,8 @@
     <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>-->
 
 <!--    MANNUR-->
-<!--        <string name="BankKey"></string>-->
-<!--        <string name="BankName">THE MANNUR SERVICE CO-OPERATIVE RURAL BANK LTD.,NO.F.1621 HEAD OFFICE CUM MAIN BRANCH</string>-->
+ <!--   <string name="BankKey"></string>
+      <string name="BankName">THE MANNUR SERVICE CO-OPERATIVE RURAL BANK LTD.,NO.F.1621 HEAD OFFICE CUM MAIN BRANCH</string>-->
 
 <!--    &lt;!&ndash;    MEPPAYYUR SCB&ndash;&gt;-->
 <!--            <string name="BankKey">D 2019</string>-->

@@ -274,6 +274,12 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
         // val adapter = LoanStarPerformerlistAdapter2(applicationContext, jarray)
         adapter = LoanStarPerformerlistAdapter(applicationContext, labels!!)
         rvOverduelist!!.adapter = adapter
+
+
+        val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF34,0)
+        val lastupateEditer = lastupateSP.edit()
+        lastupateEditer.putString("lastupdatedatempin",  "0")
+        lastupateEditer.commit()
     }
     private fun dologoutchanges() {
 

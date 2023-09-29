@@ -74,7 +74,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
    // public void insert(String id_odmon,String fkuser,String point,String name,String image,String address,String branch,String designation,String previousmonth) {
-        public void insert(String id_odmon,String fkuser,String point,String name,byte[] image,String address,String branch,String designation,String previousmonth,String lastdate) throws SQLiteException {
+        public void insert(String id_odmon,String fkuser,String point,String name,byte[] image,String address,String branch,String designation,String previousmonth) throws SQLiteException {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(ID_ODMON, id_odmon);
@@ -87,7 +87,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         contentValues.put(IMAGE, image);
         contentValues.put(DESIGNATION, designation);
         contentValues.put(PREVIOUSMONTH, previousmonth);
-        contentValues.put(LASTUPDATEDDATE, lastdate);
+        //contentValues.put(LASTUPDATEDDATE, lastdate);
         db.insert(TABLE_NAME, null, contentValues);
         db.close();
     }
@@ -118,6 +118,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("delete from "+ TABLE_NAME);
         db.close();
     }
+
+    public void delete1() {
+
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        db.execSQL("delete from "+ TABLE_NAME1);
+        db.close();
+    }
+
     public List<StarperformerModel> getAllLabels(){
 
         ArrayList<StarperformerModel> labels = new ArrayList<StarperformerModel>();

@@ -164,24 +164,44 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             val lastupdateddate1: SharedPreferences = getSharedPreferences(Config.SHARED_PREF34, 0)
             var lastdate1=lastupdateddate1.getString("lastupdatedatempin", null)
+            Log.i("LASTUPDATE2", lastdate1.toString())
 
 
-            var datefromdatabase: String = helper.getDataBydate(lastdate1)
-           // var datefromdatabase="22-08-2023 09:26:01"
-            Log.e("DATABASE DATE   ",datefromdatabase)
-            if(lastdate1.equals(datefromdatabase))
+            if(lastdate1.equals(""))
             {
-               // Toast.makeText(this@HomeActivity?.applicationContext, datefromdatabase, Toast.LENGTH_LONG).show()
+
 
             }
-            else if(!lastdate1.equals(datefromdatabase))
+            else
             {
-                getList(lastdate1)
-                val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
-                val lastupateEditer = lastupateSP.edit()
-                lastupateEditer.putString("lastupdatedate",  lastdate1)
-                lastupateEditer.commit()
+                var datefromdatabase: String = helper.getDataBydate(lastdate1)
+               //  var datefromdatabase1="22-08-2023 09:26:01"
+                Log.e("DATABASE DATE   ",datefromdatabase)
+                if(lastdate1.equals(datefromdatabase))
+                {
+                    // Toast.makeText(this@HomeActivity?.applicationContext, datefromdatabase, Toast.LENGTH_LONG).show()
+
+                }
+                else if(!lastdate1.equals(datefromdatabase))
+                {
+                    if(!datefromdatabase.equals(""))
+                    {
+                        getList(lastdate1)
+                        val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
+                        val lastupateEditer = lastupateSP.edit()
+                        lastupateEditer.putString("lastupdatedate",  lastdate1)
+                        lastupateEditer.commit()
+                    }
+
+
+                   /* if(!lastdate1.equals("")||!lastdate1.equals("null"))
+                    {
+
+                    }*/
+
+                }
             }
+
 
         }
 
@@ -1060,6 +1080,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         dbHelper.deleteSiteVisitData()
         dbHelper.deleteArchSiteVisitData()
         helper.delete()
+        helper.delete1()
 
     }
 
@@ -2034,7 +2055,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             try {
                                // progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                Log.e("PROFILECOUNT2  ","StarPerfomers   "+response.body())
+                                Log.e("PR  ","StarPerfomers   "+response.body())
                                 val jobjt = jObject.getJSONObject("PerformanceList")
 
 
@@ -2086,8 +2107,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             jsonObject.getString("Address"),
                                             jsonObject.getString("Branch"),
                                             jsonObject.getString("Designation"),
-                                            jsonObject.getString("PreviousMonthPoint"),
-                                            lastdate
+                                            jsonObject.getString("PreviousMonthPoint")
+
                                         )
                                     }
 

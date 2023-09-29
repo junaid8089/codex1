@@ -85,6 +85,8 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         zero.setOnClickListener(this)
         clear.setOnClickListener(this)
         showPin.setOnClickListener(this)
+
+
         et_1.isEnabled = false
         et_2.isEnabled = false
         et_3.isEnabled = false

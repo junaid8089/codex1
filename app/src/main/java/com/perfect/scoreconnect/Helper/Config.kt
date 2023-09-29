@@ -26,8 +26,11 @@ object Config {
     val STATEMENT_URL = "https://202.65.137.115:14090/scoreconnect"
     val IMAGE_URL = "https://202.65.137.115:14090/scoreconnect"*/
 
-
-
+//live test mannur scb
+/*    val CERT_NAME = "scoreconnectserver.pem"
+    val BASE_URL = "https://103.199.161.144:14090/ScoreConnect/api/"
+    val STATEMENT_URL = "https://103.199.161.144:14090/ScoreConnect"
+    val IMAGE_URL = "https://103.199.161.144:14090/ScoreConnect"*/
 
     //thalassery
 
