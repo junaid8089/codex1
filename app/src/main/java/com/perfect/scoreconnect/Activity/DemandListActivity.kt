@@ -141,9 +141,11 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
 
                         val sdf = SimpleDateFormat("yyyy-MM-dd")
@@ -182,7 +184,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                     Log.e(TAG,"requestObject callstatus   "+requestObject1)
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDemandList(body)
+                    val call = apiService.getDemandList("perfect_url",token1,body)
                     Log.e(TAG,""+body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -373,9 +375,11 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -395,7 +399,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleDetails(body)
+                    val call = apiService.getModuleDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

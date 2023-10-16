@@ -261,8 +261,10 @@ class UserListFragment : Fragment() {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP     = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref  =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("Reqmode", "10")
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
@@ -275,7 +277,7 @@ class UserListFragment : Fragment() {
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUserList(body)
+                    val call  = apiService.getUserList("perfect_url",token1,body)
                     call.enqueue(object :retrofit2.Callback<String>{
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {

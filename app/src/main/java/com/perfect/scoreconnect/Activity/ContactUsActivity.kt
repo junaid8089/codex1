@@ -122,10 +122,12 @@ class ContactUsActivity : AppCompatActivity(),View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Reqmode","7")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -143,7 +145,7 @@ class ContactUsActivity : AppCompatActivity(),View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBankDetails(body)
+                    val call = apiService.getBankDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

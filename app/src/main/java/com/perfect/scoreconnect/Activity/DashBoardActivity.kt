@@ -201,11 +201,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -227,7 +229,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -501,11 +503,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -525,7 +529,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -727,11 +731,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -752,7 +758,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -957,10 +963,12 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -980,7 +988,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1181,11 +1189,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -1206,7 +1216,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1446,12 +1456,14 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
 
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1470,7 +1482,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1629,11 +1641,13 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Reqmode","17")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FromDate",strfromdate)
@@ -1656,7 +1670,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard1(body)
+                    val call = apiService.getDashboard1("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {

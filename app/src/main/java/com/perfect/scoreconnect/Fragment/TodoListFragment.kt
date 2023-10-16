@@ -208,6 +208,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         requestObject1.put("Reqmode","1")
                         val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
@@ -216,6 +217,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                         val currentDate = sdf.format(Date())
                         requestObject1.put("TransDate",currentDate)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                       //  val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
@@ -237,7 +239,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getTodueList(body)
+                    val call = apiService.getTodueList("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -869,9 +871,11 @@ class TodoListFragment : Fragment(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val usertypesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
                         val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
@@ -896,7 +900,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1054,7 +1058,12 @@ class TodoListFragment : Fragment(), View.OnClickListener {
     }
 
     private fun getUserList(dialog: AlertDialog) {
-
+        val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF32, 0)
+        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+        val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF33, 0)
+        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 progressDialog = ProgressDialog(context, R.style.Progress)
@@ -1085,9 +1094,11 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                     val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
@@ -1095,6 +1106,8 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode)
                         requestObject1.put("AdminFilterType", AdminFilterType) // Add
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
                         Log.e(TAG,"BRANCH_CODE  "+BranchCodesp.getString("BranchCode", null))
@@ -1108,7 +1121,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserDetailst(body)
+                    val call = apiService.getUserDetailst("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

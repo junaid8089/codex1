@@ -506,9 +506,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -524,7 +527,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleTypeAreaAndPendingInst(body)
+                    val call = apiService.getModuleTypeAreaAndPendingInst("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -672,9 +675,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -696,7 +701,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleDetails(body)
+                    val call = apiService.getModuleDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -901,9 +906,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                        // requestObject1.put("User_ID", strUserId)
@@ -925,7 +932,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getAreaDetails(body)
+                    val call = apiService.getAreaDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1112,9 +1119,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1137,7 +1146,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getAccountType(body)
+                    val call = apiService.getAccountType("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1997,8 +2006,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val usertypesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF16, 0)
                         val BranchCodesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF17, 0)
@@ -2022,7 +2033,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -2179,7 +2190,12 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     }
 
     private fun getUserList(dialog: AlertDialog) {
-
+        val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF32, 0)
+        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+        val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF33, 0)
+        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@FilterActivity, R.style.Progress)
@@ -2211,9 +2227,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                     val BranchCodesp: SharedPreferences = getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
@@ -2221,6 +2239,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode)
                         requestObject1.put("AdminFilterType", AdminFilterType)
+
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
                         Log.e(TAG, "BRANCH_CODE  " + BranchCodesp.getString("BranchCode", null))
@@ -2234,7 +2255,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserDetailst(body)
+                    val call = apiService.getUserDetailst("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

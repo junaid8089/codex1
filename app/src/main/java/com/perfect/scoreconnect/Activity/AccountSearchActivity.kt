@@ -456,6 +456,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         if(edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
                             memberno =""
@@ -469,6 +470,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         memberno =edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text
                         }
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -492,7 +494,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getAccountSearchDetails(body)
+                    val call = apiService.getAccountSearchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -726,8 +728,10 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -745,7 +749,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

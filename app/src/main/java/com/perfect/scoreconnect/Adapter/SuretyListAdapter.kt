@@ -359,9 +359,11 @@ class SuretyListAdapter(
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = context.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val Fkodmonuser = context.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Fkcustomer = context.getSharedPreferences(Config.SHARED_PREF2, 0)
                         requestObject1.put("Reqmode", "20")
@@ -385,7 +387,7 @@ class SuretyListAdapter(
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashBoardcustlocationdets(body)
+                    val call = apiService.getDashBoardcustlocationdets("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -885,6 +887,12 @@ class SuretyListAdapter(
     private fun sendData(Reqmode:Int,ID_Customer:String,Mailid: String,messagesubdata: String, messagedata: String,Mobile: String) {
         when(ConnectivityUtils.isConnected(context)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -908,8 +916,10 @@ class SuretyListAdapter(
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -921,6 +931,8 @@ class SuretyListAdapter(
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers)
                         requestObject1.put("BankKey",  context.resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                     } catch (e: Exception) {
@@ -932,7 +944,7 @@ class SuretyListAdapter(
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getCustomerSendMessage(body)
+                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

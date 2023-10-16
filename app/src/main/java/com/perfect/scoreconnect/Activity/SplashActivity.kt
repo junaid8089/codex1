@@ -125,7 +125,7 @@ class SplashActivity : AppCompatActivity() {
 
 						val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
 						Log.e(TAG,"BODY_COMMONAPP 264    "+body.toString())
-						val call = apiService.getCommomappchecking(body)
+						val call = apiService.getCommomappchecking("perfect_url","",body)
 						call.enqueue(object: retrofit2.Callback<String> {
 							override fun onResponse(call: retrofit2.Call<String>, response:
 							Response<String>
@@ -296,7 +296,7 @@ class SplashActivity : AppCompatActivity() {
 
 						val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
 						Log.e(TAG,"BODY_COMMONAPPCODE    "+body.toString())
-						val call = apiService.getCommoncode(body)
+						val call = apiService.getCommoncode("perfect_url","",body)
 						call.enqueue(object: retrofit2.Callback<String> {
 							override fun onResponse(call: retrofit2.Call<String>, response:
 							Response<String>

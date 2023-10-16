@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Fragment
 
 import android.app.ProgressDialog
 import android.content.DialogInterface
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
@@ -68,6 +69,12 @@ class SiteVisitingFragment : Fragment() {
     }
 
     private fun getDetails(rootView: View) {
+        val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF32, 0)
+        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+        val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF33, 0)
+        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
         lstKey.clear()
         when (ConnectivityUtils.isConnected(context!!)) {
             true -> {
@@ -96,10 +103,12 @@ class SiteVisitingFragment : Fragment() {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
 
                     try {
                         val FK_OdMonUsers = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FromDate",strfromdate)
@@ -107,6 +116,8 @@ class SiteVisitingFragment : Fragment() {
                         requestObject1.put("Submode", "2")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1_site   "+requestObject1)
 
@@ -120,7 +131,7 @@ class SiteVisitingFragment : Fragment() {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDetailsView(body)
+                    val call = apiService.getDetailsView("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {

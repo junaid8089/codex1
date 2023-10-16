@@ -129,9 +129,11 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("Reqmode","4")
                         requestObject1.put("Submode",strSubmode)
@@ -161,7 +163,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getUserWiseConsolidatedDetailedRpt(body)
+                    val call = apiService.getUserWiseConsolidatedDetailedRpt("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -276,10 +278,12 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Reqmode","2")
                         requestObject1.put("Submode",strsubmode)
                         requestObject1.put("SubModule",strSubModule)
@@ -307,7 +311,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getFromTodateConsolidatedDetailsRpt(body)
+                    val call = apiService.getFromTodateConsolidatedDetailsRpt("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

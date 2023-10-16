@@ -289,7 +289,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                         Log.e(TAG,"BODY_LOGIN 263    "+body.toString())
-                        val call = apiService.getLogin(body)
+                        val call = apiService.getLogin("perfect_url","",body)
                         call.enqueue(object: retrofit2.Callback<String> {
                             override fun onResponse(call: retrofit2.Call<String>, response:
                             Response<String>

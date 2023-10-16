@@ -255,6 +255,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
+                var token1:String=""
                 try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -278,6 +279,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences = context!!.getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -312,7 +314,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>,

@@ -1304,6 +1304,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val sharedPrefadmin: SharedPreferences = getSharedPreferences(
@@ -1346,6 +1347,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1=TokenSP.getString("Token", null)
                         /* val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
                          requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))*/
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1558,7 +1560,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getUpdateOffLineDataInfo(body)
+                    val call = apiService.getUpdateOffLineDataInfo("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>, response:
@@ -2015,6 +2017,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                     val apiService = retrofit.create(ApiInterface::class.java)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         transTime = tv_time.text.toString()
@@ -2063,6 +2066,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         // requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("TransDate", transDate)
@@ -2129,7 +2133,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getOdMonActionDetails(body)
+                    val call = apiService.getOdMonActionDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             Log.e(TAG, "onResponse 804   " + response!!.body())
@@ -2579,11 +2583,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -2614,7 +2620,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(
@@ -2820,11 +2826,13 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -2855,7 +2863,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(

@@ -725,8 +725,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val BranchCodesp: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF17,
@@ -753,7 +755,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getHigerAutList(body)
+                    val call = apiService.getHigerAutList("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {
@@ -964,10 +966,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         jsArray = JSONArray()
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")
@@ -1003,7 +1007,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getNotificationData(body)
+                    val call = apiService.getNotificationData("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
 
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
@@ -1147,6 +1151,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+
+                    var token1:String=""
                     try {
 
 
@@ -1212,6 +1218,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
 
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=Token.getString("Token", null)
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                                 "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -1273,7 +1280,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getList(body)
+                    val call = apiService.getList("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>, response:
