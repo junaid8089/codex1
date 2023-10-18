@@ -346,9 +346,21 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 startActivity(i)
             }
             R.id.tvNotices -> {
+
+                var memberno=""
+                try {
+                    val list2 = personalJobjArrayList as JSONArray
+                    val jsonObject: JSONObject = list2.getJSONObject(0)
+                    memberno= jsonObject.get("ShaNumber").toString()
+
+                } catch (e: Exception) {
+                    Log.v("dsfdsfdsfd","exp "+e);
+                }
+
                 val i = Intent(this, LoanNoticeActivity::class.java)
                 i.putExtra("CourtActionJobjArrayList", CourtActionJobjArrayList.toString())
-                i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+//                i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                i.putExtra("ShaNumber", memberno)
                 i.putExtra("SubModule", SubModule)
                 i.putExtra("FK_Account", FK_Account)
                 i.putExtra("AccountNo", accno)
@@ -692,9 +704,20 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         + "Custname    " + Custname+ "\n"
                         + "personal    " + personalJobjArrayList.toString()
                 )
+                var memberno=""
+                try {
+                    val list2 = personalJobjArrayList as JSONArray
+                    val jsonObject: JSONObject = list2.getJSONObject(0)
+                    memberno= jsonObject.get("ShaNumber").toString()
+
+                } catch (e: Exception) {
+                    Log.v("dsfdsfdsfd","exp "+e);
+                }
+                Log.v("dsfdsfdsfd","actionSummaryJobjArrayList "+actionSummaryJobjArrayList.length());
                 val intent = Intent(this, LoanActionSummaryActivity::class.java)
                 intent.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
-                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+//                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                intent.putExtra("ShaNumber", memberno)
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
