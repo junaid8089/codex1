@@ -395,9 +395,19 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 CustomAlertDialog.showOpenDialog(this)
             }
             R.id.more_info -> {
+                var memberno=""
+                try {
+                    val list2 = personalJobjArrayList as JSONArray
+                    val jsonObject: JSONObject = list2.getJSONObject(0)
+                    memberno= jsonObject.get("ShaNumber").toString()
+
+                } catch (e: Exception) {
+                    Log.v("dsfdsfdsfd","exp "+e);
+                }
                 val intent = Intent(this, LoanActionSummaryActivity::class.java)
                 intent.putExtra("Callsummarydetails",actionSummaryJobjArrayList.toString())
-                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+//                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                intent.putExtra("ShaNumber", memberno)
                 intent.putExtra("AccountNo",accno)
                 intent.putExtra("Custname",customername)
                 startActivity(intent)

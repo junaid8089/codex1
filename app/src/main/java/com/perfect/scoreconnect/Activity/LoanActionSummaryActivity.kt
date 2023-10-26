@@ -31,6 +31,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
     var AccountNo : String = ""
     var Custname : String = ""
     var MemberNo : String =""
+    var ShaNumber : String =""
     var count : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,17 +44,17 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
         var bundle :Bundle ?= intent.extras
         var message = bundle!!.getString("Callsummarydetails")
 
-        val listString1 = intent.getStringExtra("personalJobjArrayList")
-
-        val list2 = JSONArray(listString1)
-
-        val jsonObject: JSONObject = list2.getJSONObject(0)
-        val memberno= jsonObject.get("ShaNumber")
+//        val listString1 = intent.getStringExtra("personalJobjArrayList")
+//
+//        val list2 = JSONArray(listString1)
+//
+//        val jsonObject: JSONObject = list2.getJSONObject(0)
+//        val memberno= jsonObject.get("ShaNumber")
 
         AccountNo  = intent.getStringExtra("AccountNo")
         Custname  = intent.getStringExtra("Custname")
-       // MemberNo = intent.getStringExtra("ShaNumber")
-        MemberNo = memberno.toString()
+        ShaNumber = intent.getStringExtra("ShaNumber")
+        MemberNo = ShaNumber.toString()
 
         tvTitle  = findViewById(R.id.tvTitle)
         tvcustname  = findViewById(R.id.tvcustname)

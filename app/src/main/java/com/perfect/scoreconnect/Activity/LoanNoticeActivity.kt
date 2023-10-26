@@ -26,6 +26,7 @@ class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
 
     var AccountNo : String = ""
     var Custname : String = ""
+    var ShaNumber : String = ""
     var MemberNo : String =""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,18 +34,18 @@ class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_loan_notice)
         setRegViews()
-        val listString1 = intent.getStringExtra("personalJobjArrayList")
-
-        val list2 = JSONArray(listString1)
-
-        val jsonObject: JSONObject = list2.getJSONObject(0)
-        val memberno= jsonObject.get("ShaNumber")
+//        val listString1 = intent.getStringExtra("personalJobjArrayList")
+//
+//        val list2 = JSONArray(listString1)
+//
+//        val jsonObject: JSONObject = list2.getJSONObject(0)
+//        val memberno= jsonObject.get("ShaNumber")
 
 
         AccountNo  = intent.getStringExtra("AccountNo")
         Custname  = intent.getStringExtra("Custname")
-       // MemberNo = intent.getStringExtra("ShaNumber")
-        MemberNo = memberno.toString()
+        ShaNumber = intent.getStringExtra("ShaNumber")
+        MemberNo = ShaNumber.toString()
 
         tvcustname  = findViewById(R.id.tvcustname)
         tvaccno     = findViewById(R.id.tvaccno)
