@@ -287,7 +287,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
 
                 progressDialog = ProgressDialog(activity, R.style.Progress)
@@ -348,7 +350,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("requestObject1","requestObject1  252   "+requestObject1)
@@ -809,7 +811,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -842,7 +846,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                     } catch (e: Exception) {
@@ -1035,7 +1039,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(context!!, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -1075,7 +1081,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode) // Add
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide

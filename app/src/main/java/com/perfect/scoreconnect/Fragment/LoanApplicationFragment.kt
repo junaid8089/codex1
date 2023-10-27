@@ -77,7 +77,9 @@ class LoanApplicationFragment : Fragment() {
                 val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -114,7 +116,7 @@ class LoanApplicationFragment : Fragment() {
                         requestObject1.put("ToDate",strtodate)
                         requestObject1.put("Submode", "3")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 

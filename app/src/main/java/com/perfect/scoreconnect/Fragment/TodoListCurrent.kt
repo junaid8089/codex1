@@ -176,7 +176,9 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                 val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -213,7 +215,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         token1=TokenSP.getString("Token", null)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserIds)
@@ -828,7 +830,9 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                 val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -865,7 +869,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
@@ -1047,6 +1051,9 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
         val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
             .getSharedPreferences(Config.SHARED_PREF33, 0)
         val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+        val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF30, 0)
+        val commonCode = CommonCodepref.getString("commonappcode", null)
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 progressDialog = ProgressDialog(context, R.style.Progress)
@@ -1085,7 +1092,7 @@ class TodoListCurrent : Fragment() , View.OnClickListener{
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode)
                         requestObject1.put("AdminFilterType", AdminFilterType) // Add

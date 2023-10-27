@@ -123,7 +123,9 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@StatementViewActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -165,7 +167,7 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
 
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", SubModule)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("Reqmode", "21")
                         requestObject1.put("FromDate", FromDate)
                         requestObject1.put("Todate", ToDate)

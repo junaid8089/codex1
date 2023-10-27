@@ -110,7 +110,9 @@ class CallAttendedFragment : Fragment() {
                     val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                    val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -140,7 +142,7 @@ class CallAttendedFragment : Fragment() {
                         requestObject1.put("ToDate",strtodate)
                         requestObject1.put("Submode", "1")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 

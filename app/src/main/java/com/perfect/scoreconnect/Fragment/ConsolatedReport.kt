@@ -296,7 +296,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -334,7 +336,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
@@ -448,7 +450,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -516,7 +520,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
 //                        requestObject1.put("User_ID", "0")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
@@ -1031,7 +1035,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1063,7 +1069,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
@@ -1289,7 +1295,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1324,7 +1332,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
@@ -1455,6 +1463,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
 
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1484,7 +1495,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                     } catch (e: Exception) {
@@ -1635,6 +1646,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
             .getSharedPreferences(Config.SHARED_PREF33, 0)
         val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+        val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+            .getSharedPreferences(Config.SHARED_PREF30, 0)
+        val commonCode = CommonCodepref.getString("commonappcode", null)
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
                 progressDialog = ProgressDialog(context!!, R.style.Progress)
@@ -1674,7 +1688,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode) // Add
                         requestObject1.put("CommonAPIURL",CommonAPIURL)

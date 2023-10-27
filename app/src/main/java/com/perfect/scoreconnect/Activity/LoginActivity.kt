@@ -248,8 +248,11 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                     val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
-
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
+                    Log.v("dfsdasdasdss","commonapiurl2  "+CommonAPI)
+                    Log.v("dfsdasdasdss","commonapi2  "+CommonAPIURL)
                     try{
                         val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -271,12 +274,13 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             requestObject1.put("Reqmode", "1")
                             requestObject1.put("User_MobileNumber", etMobileno!!.text.toString())
                             requestObject1.put("IMEI", strIMEI)
-                            requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("BankKey",  commonCode)
                             requestObject1.put("CommonAPIURL",CommonAPIURL)
                             requestObject1.put("CommonAPI", CommonAPI)
 
                             Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
                             Log.e(TAG,"requestObject1   251  "+requestObject1)
+                            Log.v("dfsdasdasdss","req2  "+requestObject1)
 
                         } catch (e: Exception) {
                             progressDialog!!.dismiss()
@@ -296,6 +300,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             ) {
 
                                 Log.e(TAG,"RESPONSE  270     "+response.body())
+                                Log.v("dfsdasdasdss","res2  "+response.body())
                                 try {
                                     progressDialog!!.dismiss()
                                     val jObject = JSONObject(response.body())

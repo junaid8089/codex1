@@ -247,7 +247,9 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = activity!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = activity!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -294,7 +296,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("SubModule", s1)
                         requestObject1.put("FK_Account", s2)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)

@@ -432,7 +432,9 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@AccountSearchActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -480,7 +482,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
                         requestObject1.put("MemberNumber", memberno)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1  356  "+requestObject1)
@@ -702,7 +704,9 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                 val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
 
                 progressDialog = ProgressDialog(this, R.style.Progress)
@@ -736,7 +740,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 

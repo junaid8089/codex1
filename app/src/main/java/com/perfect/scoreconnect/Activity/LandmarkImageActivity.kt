@@ -160,7 +160,9 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                     val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
 
 
                     progressDialog = ProgressDialog(this@LandmarkImageActivity, R.style.Progress)
@@ -196,7 +198,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             requestObject1.put("Token", TokenSP.getString("Token", null))
                             requestObject1.put("Reqmode", ReqMode)
                             requestObject1.put("FK_customer", fkId)
-                            requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("BankKey",  commonCode)
                             requestObject1.put("CommonAPIURL",CommonAPIURL)
                             requestObject1.put("CommonAPI", CommonAPI)
 

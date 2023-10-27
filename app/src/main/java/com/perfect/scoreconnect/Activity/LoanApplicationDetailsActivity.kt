@@ -562,7 +562,9 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 val CommonAPIURLpref: SharedPreferences = applicationContext!!.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -598,7 +600,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("ReqTypeMode",  "2")
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
@@ -1167,7 +1169,9 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
 
                 progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -1207,7 +1211,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("CustomerMessage", messagedata)
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
@@ -1315,7 +1319,9 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
 
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1345,7 +1351,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("Active","0")
                         requestObject1.put("LoanNumber",accno)
                         requestObject1.put("FK_Customer", ID_Customer)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
 
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)

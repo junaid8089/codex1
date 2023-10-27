@@ -471,7 +471,9 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                    val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     progressDialog = ProgressDialog(context, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -515,7 +517,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                         requestObject1.put("TransDate", formattedDate )
                         requestObject1.put("List",jsArray)
                         requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
-                        requestObject1.put("BankKey",  context.resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
@@ -635,7 +637,9 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
                         .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-
+                    val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     progressDialog = ProgressDialog(context!!, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -668,7 +672,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
-                        requestObject1.put("BankKey",  context.resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                     }catch (e:java.lang.Exception){
