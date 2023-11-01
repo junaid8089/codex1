@@ -21,6 +21,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_commoncode.*
 import kotlinx.android.synthetic.main.activity_mpin.eight
 import kotlinx.android.synthetic.main.activity_mpin.et_1
 import kotlinx.android.synthetic.main.activity_mpin.et_2
@@ -692,29 +693,10 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                     lastupateEditer.commit()
 
 
+                                    loadCommonApiDetailsFetch(commonCode)
 
-                                    intent = Intent(applicationContext, HomeActivity::class.java)
-                                    startActivity(intent)
-                                    finish()
-                                   /* val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
-                                    if (Userpref.getString("UserType",null) != null &&
-                                        !Userpref.getString( "UserType",null )!!.isEmpty() &&
-                                        Userpref.getString("UserType", null) == "1" ) {
-                                        intent = Intent(applicationContext, AdminHomeActivity::class.java)
-                                        startActivity(intent)
-                                        finish()
-                                    }
-                                    else if (Userpref.getString("UserType",null) != null &&
-                                        !Userpref.getString( "UserType",null )!!.isEmpty() &&
-                                        Userpref.getString("UserType", null) == "2" ) {
-                                        intent = Intent(applicationContext, AdminHomeActivity::class.java)
-                                        startActivity(intent)
-                                        finish()
-                                    }else {
-                                        intent = Intent(applicationContext, HomeActivity::class.java)
-                                        startActivity(intent)
-                                        finish()
-                                    }*/
+
+
                                 }
                               else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
@@ -828,6 +810,142 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                     pbutton.setTextColor(Color.RED)
                 }
             }
+        }
+
+    }
+
+    private fun loadCommonApiDetailsFetch(appcode: String) {
+        try {
+            when(ConnectivityUtils.isConnected(this)) {
+                true -> {
+                    progressDialog = ProgressDialog(this@MpinActivity, R.style.Progress)
+                    progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                    progressDialog!!.setCancelable(false)
+                    progressDialog!!.setIndeterminate(true)
+                    progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                    progressDialog!!.show()
+                    try{
+                        val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                        val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                        val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                        val apiService = retrofit.create(ApiInterface::class.java!!)
+                        val requestObject1 = JSONObject()
+                        try {
+
+                            requestObject1.put("BankKey",  appcode)
+                            requestObject1.put("CommonCode",  appcode)
+                            Log.v("dfsdasdasdss","req  "+requestObject1)
+
+                        } catch (e: Exception) {
+                            progressDialog!!.dismiss()
+                            e.printStackTrace()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+
+                        val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                        val call = apiService.getCommoncode("perfect_url","",body)
+                        call.enqueue(object: retrofit2.Callback<String> {
+                            override fun onResponse(call: retrofit2.Call<String>, response:
+                            Response<String>
+                            ) {
+                                try {
+                                    progressDialog!!.dismiss()
+                                    val jObject = JSONObject(response.body())
+                                    if (jObject.getString("StatusCode") == "0") {
+
+                                        val commonapiurl =jObject.getString("CommonAPIURL")
+                                        val commonapiurlSP = applicationContext.getSharedPreferences(Config.SHARED_PREF33,0)
+                                        val commonapiurlSPEditer = commonapiurlSP.edit()
+                                        commonapiurlSPEditer.putString("CommonAPIURL", commonapiurl)
+                                        commonapiurlSPEditer.commit()
+
+                                        val commonapi =jObject.getString("CommonAPI")
+                                        val commonapiSP = applicationContext.getSharedPreferences(Config.SHARED_PREF32,0)
+                                        val commonapiSPEditer = commonapiSP.edit()
+                                        commonapiSPEditer.putString("CommonAPI", commonapi)
+                                        commonapiSPEditer.commit()
+
+                                        intent = Intent(applicationContext, HomeActivity::class.java)
+                                        startActivity(intent)
+                                        finish()
+
+                                    }
+                                    else if (jObject.getString("StatusCode") == "1") {
+
+                                        //val jobjt = jObject.getJSONObject("EXMessage")
+                                        val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                                        dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                    dialog, id ->
+                                                dialog.dismiss()
+                                                etxt_appcode.setText("")
+
+                                            })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+                                    }
+                                    else
+                                    {
+                                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                            jObject.getString("EXMessage"), Snackbar.LENGTH_SHORT
+                                        )
+                                        mySnackbar.show()
+                                    }
+                                } catch (e: Exception) {
+                                    Log.e("sdfsfsdfdf","3341     "+e.toString())
+                                    progressDialog!!.dismiss()
+                                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    )
+                                    mySnackbar.show()
+                                    e.printStackTrace()
+                                }
+                            }
+                            override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                                progressDialog!!.dismiss()
+                                Log.e("sdfsfsdfdf","3342     "+t.message)
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                            }
+                        })
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        Log.e("sdfsfsdfdf","3343    "+e.toString())
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+                }
+                false -> {
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                    mySnackbar.show()
+                }
+            }
+        }catch (e:java.lang.Exception)
+        {
+            e.printStackTrace()
         }
 
     }

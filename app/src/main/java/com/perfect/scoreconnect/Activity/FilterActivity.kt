@@ -564,17 +564,17 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         edt_txt_area.setOnClickListener(this@FilterActivity)
                                     } else {
                                         areajarray = jobj.getJSONArray("AreaDetailsList")
-                                        if (areajarray!!.length() == 1) {
-                                            for (k in 0 until areajarray!!.length()) {
-                                                val jsonObject = areajarray!!.getJSONObject(k)
-                                                edt_txt_area.setText(jsonObject.getString("AreaName"))
-                                                strAreaName = jsonObject.getString("AreaName")
-                                                strArea = jsonObject.getString("ID_Area")
-                                            }
-                                        } else {
+//                                        if (areajarray!!.length() == 1) {
+//                                            for (k in 0 until areajarray!!.length()) {
+//                                                val jsonObject = areajarray!!.getJSONObject(k)
+//                                                edt_txt_area.setText(jsonObject.getString("AreaName"))
+//                                                strAreaName = jsonObject.getString("AreaName")
+//                                                strArea = jsonObject.getString("ID_Area")
+//                                            }
+//                                        } else {
 
                                             edt_txt_area.setOnClickListener(this@FilterActivity)
-                                        }
+//                                        }
                                     }
 
                                 } else if (jObject.getString("StatusCode") == "1") {
