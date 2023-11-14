@@ -64,10 +64,7 @@ class SplashActivity : AppCompatActivity() {
 
 			if (chkstatus.equals("")) {
 				getcommonappheck()
-				/*val i = Intent(this, Imagelistload::class.java)
-				this.startActivity(i)*/
 			}
-
 		}
         else {
                   getThread()
@@ -113,6 +110,7 @@ class SplashActivity : AppCompatActivity() {
 							requestObject1.put("BankKey",  "")
 							Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
 							Log.e(TAG,"requestObject1   252 "+requestObject1)
+							Log.v("dsfsdfdsddd","req "+requestObject1.toString())
 
 						} catch (e: Exception) {
 							progressDialog!!.dismiss()
@@ -132,6 +130,7 @@ class SplashActivity : AppCompatActivity() {
 							) {
 
 								Log.e(TAG,"RESPONSE COMMONAPP     "+response.body())
+								Log.v("dsfsdfdsddd","res "+response.body())
 								try {
 									progressDialog!!.dismiss()
 									val jObject = JSONObject(response.body())
