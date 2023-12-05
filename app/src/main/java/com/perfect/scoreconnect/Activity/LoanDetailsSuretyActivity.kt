@@ -5,9 +5,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -91,7 +91,10 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         tvTitle!!.text= ""+suretyJobjArrayList.length().toString()+""
 
         if(suretyJobjArrayList.length()>0){
-                val lLayout = GridLayoutManager(this@LoanDetailsSuretyActivity, 1)
+                val lLayout = GridLayoutManager(
+                    this@LoanDetailsSuretyActivity,
+                    1
+                )
                 rvsuretylist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                 rvsuretylist!!.setHasFixedSize(true)
                 val adapter = SuretyListAdapter(this@LoanDetailsSuretyActivity, suretyJobjArrayList,personalJobjArrayList,findViewById(R.id.rl_main),SubModule,FK_Account, FK_OdMonUsers!!,Custname,MemberNo,AccountNo,listString)

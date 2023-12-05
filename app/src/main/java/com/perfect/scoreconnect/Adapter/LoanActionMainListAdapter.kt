@@ -2,7 +2,7 @@ package com.perfect.scoreconnect.Adapter
 
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,7 +17,7 @@ import java.text.NumberFormat
 import java.util.*
 import android.app.Activity
 import android.content.Intent
-import android.support.v7.widget.GridLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import kotlinx.android.synthetic.main.activity_loan_action_summary.*
 
@@ -42,7 +42,8 @@ class LoanActionMainListAdapter(internal var context: Context, internal var json
                 holder.tvDate.text = jsonObject!!.getString("Date")
 
                 val jarray = jsonObject!!.getJSONArray("loanData")
-                val lLayout = GridLayoutManager(context, 1)
+                val lLayout =
+                    GridLayoutManager(context, 1)
                 holder.rvActionsublist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                 holder.rvActionsublist!!.setHasFixedSize(true)
                 val adapter = LoanActionSubListAdapter(context, jarray)

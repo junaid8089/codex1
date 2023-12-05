@@ -6,9 +6,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
@@ -205,7 +205,11 @@ class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
                         val gson = Gson()
                         val listString = gson.toJson(transactionlist, object : TypeToken<ArrayList<AccountModel>>() {}.type)
                         val jsnarray = JSONArray(listString)
-                        val lLayout = GridLayoutManager(this@OfflineLoanListingActivity, 1)
+                        val lLayout =
+                            GridLayoutManager(
+                                this@OfflineLoanListingActivity,
+                                1
+                            )
                         offline_data_list!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                         offline_data_list!!.setHasFixedSize(true)
                         val adapter = OfflineLoanListAdapter(this@OfflineLoanListingActivity, jsnarray)

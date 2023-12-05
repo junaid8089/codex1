@@ -15,10 +15,10 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -170,7 +170,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
             ) {
 
 
-                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
                         .setMessage("This app wants to change your app permissions.")
                         .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

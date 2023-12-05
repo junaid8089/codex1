@@ -13,12 +13,12 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputEditText
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.CardView
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -2654,7 +2654,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             ) {
 
 
-                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

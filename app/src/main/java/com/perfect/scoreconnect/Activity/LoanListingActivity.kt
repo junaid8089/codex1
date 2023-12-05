@@ -9,11 +9,11 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -780,11 +780,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                             )
                                         }
 
-                                        rv_recycler_view.layoutManager = LinearLayoutManager(
+                                        rv_recycler_view.layoutManager =
+                                            LinearLayoutManager(
                                                 this@LoanListingActivity,
                                                 LinearLayout.VERTICAL,
                                                 false
-                                        )
+                                            )
                                         Useradapter = UserListViewAdapter(this@LoanListingActivity,
                                                 jArray,
                                                 UserList { ListData ->
@@ -1322,7 +1323,11 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                                     val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
                                     tvTitle!!.text= ""+jarray.length().toString()+""
-                                    val lLayout = GridLayoutManager(this@LoanListingActivity, 1)
+                                    val lLayout =
+                                        GridLayoutManager(
+                                            this@LoanListingActivity,
+                                            1
+                                        )
                                     rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)

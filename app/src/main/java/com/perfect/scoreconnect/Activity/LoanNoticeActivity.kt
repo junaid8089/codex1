@@ -4,9 +4,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
@@ -59,7 +59,10 @@ class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
         val listString = intent.getStringExtra("CourtActionJobjArrayList")
         val CourtActionJobjArrayList = JSONArray(listString)
         if(CourtActionJobjArrayList.length()>0){
-            val lLayout = GridLayoutManager(this@LoanNoticeActivity, 1)
+            val lLayout = GridLayoutManager(
+                this@LoanNoticeActivity,
+                1
+            )
             rvNoticelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             rvNoticelist!!.setHasFixedSize(true)
             val adapter = NoticeListAdapter(this@LoanNoticeActivity, CourtActionJobjArrayList)

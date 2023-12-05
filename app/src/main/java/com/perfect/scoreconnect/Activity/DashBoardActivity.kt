@@ -7,11 +7,11 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -1745,7 +1745,11 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     l.setEnabled(false);
 
                                     rvOverduelist!!.adapter=null
-                                    val lLayout = GridLayoutManager(this@DashBoardActivity, 1)
+                                    val lLayout =
+                                        GridLayoutManager(
+                                            this@DashBoardActivity,
+                                            1
+                                        )
                                     rvOverduelist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvOverduelist!!.setHasFixedSize(true)
                                     val adapter = DashBoardlistAdapter(this@DashBoardActivity, lstKey)

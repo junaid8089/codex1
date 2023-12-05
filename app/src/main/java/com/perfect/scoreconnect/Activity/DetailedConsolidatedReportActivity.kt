@@ -7,11 +7,11 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -179,7 +179,11 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jobjt = jObject.getJSONObject("UserWiseConsolidatedDetailedRpt")
                                     val jarray = jobjt.getJSONArray("UserWiseConsolidatedDetailedRptList")
-                                    val lLayout = GridLayoutManager(this@DetailedConsolidatedReportActivity, 1)
+                                    val lLayout =
+                                        GridLayoutManager(
+                                            this@DetailedConsolidatedReportActivity,
+                                            1
+                                        )
                                     rvreportlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvreportlist!!.setHasFixedSize(true)
                                     val adapter = DetailedConsolidatedReportAdapter(this@DetailedConsolidatedReportActivity, jarray)
@@ -328,7 +332,11 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                                 if (jObject.getString("StatusCode") == "0") {
 
                                     val jarray = jobjt.getJSONArray("FromTodateConsolidatedDetailsList")
-                                    val lLayout = GridLayoutManager(this@DetailedConsolidatedReportActivity, 1)
+                                    val lLayout =
+                                        GridLayoutManager(
+                                            this@DetailedConsolidatedReportActivity,
+                                            1
+                                        )
                                     rvreportlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                     rvreportlist!!.setHasFixedSize(true)
                                     val adapter = DetailedConsolidatedReportAdapter(this@DetailedConsolidatedReportActivity, jarray)

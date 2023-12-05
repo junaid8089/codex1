@@ -15,10 +15,10 @@ import android.hardware.fingerprint.FingerprintManager
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
-import android.support.annotation.RequiresApi
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v7.app.AppCompatActivity
+import androidx.annotation.RequiresApi
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.app.ActivityCompat
+import androidx.appcompat.app.AppCompatActivity
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.view.View
@@ -27,6 +27,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.biometric.BiometricManager
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
@@ -92,7 +93,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_mpin)
 
         setRegViews()
-        if(checkBiometricSupport())
+        if(checkBiometricFeatureAvailability(this@MpinActivity))
         {
             finger_print.visibility=View.VISIBLE
             authenticateUser()
@@ -133,6 +134,34 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 //        }
 //        return false
 //    }
+
+    fun checkBiometricFeatureAvailability(context: Context): Boolean {
+        val biometricManager = BiometricManager.from(context)
+
+        when (biometricManager.canAuthenticate()) {
+            BiometricManager.BIOMETRIC_SUCCESS -> {
+                return true
+                Log.v("Biometric Status ","success")
+            }
+            BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
+                // No biometric features available on this device
+                Log.v("Biometric Status ","No biometric features available on this device")
+                return false
+            }
+            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
+                // Biometric features are currently unavailable
+                Log.v("Biometric Status ","Biometric features are currently unavailable")
+                return false
+            }
+            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
+                // No biometric features enrolled on this device
+                Log.v("Biometric Status ","No biometric features enrolled on this device")
+                notifyUser("No biometric features enrolled on this device")
+                return false
+            }
+        }
+        return false
+    }
 
     private fun checkBiometricSupport(): Boolean {
 

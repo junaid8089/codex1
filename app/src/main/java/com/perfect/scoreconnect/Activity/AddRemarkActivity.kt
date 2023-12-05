@@ -14,8 +14,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.CallLog
 import android.provider.CallLog.Calls.LIMIT_PARAM_KEY
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
+import androidx.appcompat.app.AppCompatActivity
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher

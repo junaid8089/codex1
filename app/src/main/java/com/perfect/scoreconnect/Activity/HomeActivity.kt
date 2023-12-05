@@ -12,15 +12,15 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.CalendarContract
-import android.support.design.widget.NavigationView
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v4.view.GravityCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.LinearSnapHelper
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.navigation.NavigationView
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.GravityCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.RecyclerView
 import android.text.method.PasswordTransformationMethod
 import android.util.Base64
 import android.util.Log
@@ -512,11 +512,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                         })
                                     rcyData.adapter = adapter
-                                    val manager = LinearLayoutManager(
-                                        applicationContext,
-                                        LinearLayoutManager.HORIZONTAL,
-                                        false
-                                    )
+                                    val manager =
+                                        LinearLayoutManager(
+                                            applicationContext,
+                                            LinearLayoutManager.HORIZONTAL,
+                                            false
+                                        )
                                     rcyData.layoutManager = manager
                                     val radius = 10
                                     val dotsHeight = 20
@@ -533,7 +534,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             color
                                         )
                                     )
-                                    val linearHelper = LinearSnapHelper()
+                                    val linearHelper =
+                                        LinearSnapHelper()
                                     linearHelper.attachToRecyclerView(rcyData)
                                     val timer = Timer()
                                     timer.schedule(object : TimerTask() {
@@ -1964,7 +1966,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             ) {
 
 
-                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

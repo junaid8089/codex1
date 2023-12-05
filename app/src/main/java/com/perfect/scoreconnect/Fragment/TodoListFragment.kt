@@ -8,13 +8,13 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.CalendarContract
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputLayout
-import android.support.v4.app.ActivityCompat
-import android.support.v4.app.Fragment
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputLayout
+import androidx.core.app.ActivityCompat
+import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -257,7 +257,11 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                                     tvTitle!!.text= "Count : "+jarray.length().toString()
 
                                     if(jarray.length()>0) {
-                                        val lLayout = GridLayoutManager(activity, 1)
+                                        val lLayout =
+                                            GridLayoutManager(
+                                                activity,
+                                                1
+                                            )
                                         rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
                                         rvOverduelist!!.setHasFixedSize(true)

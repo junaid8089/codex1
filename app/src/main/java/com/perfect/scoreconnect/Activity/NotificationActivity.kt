@@ -7,10 +7,10 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v7.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.appcompat.app.AppCompatActivity
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -494,20 +494,20 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
         }
     }
 
-    class PageAdapter(fm: FragmentManager?, var context: Context) : FragmentPagerAdapter(fm) {
+    class PageAdapter(fm: FragmentManager?, var context: Context) : FragmentPagerAdapter(fm!!) {
         var tabTitles = arrayOf(/*"UserList", */"Higher Authority")
 
         override fun getCount(): Int {
             return tabTitles.size
         }
 
-        override fun getItem(position: Int): Fragment? {
+        override fun getItem(position: Int): Fragment {
             when (position) {
              //   0 -> return UserListFragment()
             //    1 -> return HigherAuthFragment()
                 0 -> return HigherAuthFragment()
             }
-            return null
+            return HigherAuthFragment()
         }
 
         override fun getPageTitle(position: Int): CharSequence? {

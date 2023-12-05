@@ -4,9 +4,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -83,7 +83,10 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
         tvTitle!!.text= ""+strCount+""
 
         if(callsummaryJobjArrayList.length()>0) {
-            val lLayout = GridLayoutManager(this@LoanActionSummaryActivity, 1)
+            val lLayout = GridLayoutManager(
+                this@LoanActionSummaryActivity,
+                1
+            )
             rvActionlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             rvActionlist!!.setHasFixedSize(true)
             val adapter = LoanActionMainListAdapter(this@LoanActionSummaryActivity, callsummaryJobjArrayList)

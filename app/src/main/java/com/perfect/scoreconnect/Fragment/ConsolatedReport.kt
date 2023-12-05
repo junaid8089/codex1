@@ -10,12 +10,12 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputEditText
-import android.support.v4.app.Fragment
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
+import androidx.fragment.app.Fragment
+import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -86,7 +86,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     private var etxtsearch:EditText? =null
     private var edt_txt_branch:EditText? =null
     private var edt_txt_cheked:TextView? =null
-    private var admin_info_detail:CardView? =null
+    private var admin_info_detail: CardView? =null
     private var edt_txt_branch0:EditText? =null
     private var edt_txt_assignedto:EditText? =null
     private var list_view: ListView?=null
@@ -552,7 +552,11 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                                     if (userWiseConsolidatedArrayList.length()>0){
                                         llUserReport!!.visibility = View.VISIBLE
-                                        val lLayout = GridLayoutManager(context, 1)
+                                        val lLayout =
+                                            GridLayoutManager(
+                                                context,
+                                                1
+                                            )
                                         rvConsolidate!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                         //            recyCustomer!!.setHasFixedSize(true)
                                         //            val adapter = CountryDetailAdapter(this@LeadGenerationActivity, countryArrayList)

@@ -7,9 +7,9 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -149,7 +149,11 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                     txtHeader!!.text= ""+jsArray.length().toString()+""
                                     if(jsArray.length()>0){
 
-                                        val lLayout = GridLayoutManager(this@NotificationPostInboxActivity, 1)
+                                        val lLayout =
+                                            GridLayoutManager(
+                                                this@NotificationPostInboxActivity,
+                                                1
+                                            )
                                         rcyNotif.layoutManager = lLayout as RecyclerView.LayoutManager?
                                        // rcyNotif.addItemDecoration(SimpleDividerDecoration(this@NotificationPostInboxActivity))
                                         rcyNotif.setHasFixedSize(true)

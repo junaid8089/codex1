@@ -11,8 +11,8 @@ import android.media.MediaPlayer
 import android.media.MediaRecorder
 import android.os.Environment
 import android.os.IBinder
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import android.telephony.PhoneStateListener
 import android.telephony.TelephonyManager
 import android.util.Log

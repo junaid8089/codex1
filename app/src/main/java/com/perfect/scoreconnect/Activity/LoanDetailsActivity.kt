@@ -15,14 +15,14 @@ import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.*
-import android.support.annotation.RequiresApi
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.annotation.RequiresApi
+import com.google.android.material.snackbar.Snackbar
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -1199,7 +1199,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             rv_split_details!!.visibility = View.VISIBLE
 
 
-            val lLayout = GridLayoutManager(this@LoanDetailsActivity, 1)
+            val lLayout = GridLayoutManager(
+                this@LoanDetailsActivity,
+                1
+            )
             rv_split_details!!.layoutManager = lLayout
             rv_split_details!!.setHasFixedSize(true)
             val adapter = DueListAdapter(this@LoanDetailsActivity, date, dat)

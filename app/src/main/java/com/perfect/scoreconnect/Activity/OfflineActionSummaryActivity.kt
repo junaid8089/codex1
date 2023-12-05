@@ -8,9 +8,9 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -70,7 +70,11 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
         val listString          = gson.toJson(sitevisitlist, object : TypeToken<ArrayList<SiteVisitModel>>() {}.type)
         jsnarray                        = JSONArray(listString)
         Log.e(TAG,"jsnarray  69   "+jsnarray)
-        val lLayout                     = GridLayoutManager(this@OfflineActionSummaryActivity, 1)
+        val lLayout                     =
+            GridLayoutManager(
+                this@OfflineActionSummaryActivity,
+                1
+            )
             sitevisit_data_list!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             sitevisit_data_list!!.setHasFixedSize(true)
         val adapter = OfflineSiteVisitAdapter(this@OfflineActionSummaryActivity, jsnarray)
