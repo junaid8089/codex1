@@ -585,7 +585,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         val latitude: Double = lat.toDouble()//here lat is string
         val longitude: Double = longi.toDouble()//here long is string
             // Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
-        addresses = geocoder.getFromLocation(latitude, longitude, 1)
+        addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
         val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
         val city = addresses.get(0).getLocality()
        location = address + "." + city
@@ -973,7 +973,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         }
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                        // requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
@@ -1396,7 +1396,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", submodule)
@@ -1772,7 +1772,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 val contentURI = data!!.data
 
                 Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
-                val picturePath = getRealPathFromURI(contentURI)
+                val picturePath = getRealPathFromURI(contentURI!!)
                 Log.e(TAG,"picturePath   16601    "+picturePath)
                 val file = File(picturePath)
 
@@ -1789,7 +1789,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 //                    if (megabytes < 2){
                         try {
-                            var selectedImageUri: Uri = data.getData()
+                            var selectedImageUri: Uri = data.getData()!!
 
 //                            val bitmap1 = BitmapFactory.decodeFile(file.absolutePath)
 //                            val stream = ByteArrayOutputStream()
@@ -2219,7 +2219,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -2558,7 +2558,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -2800,7 +2800,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0

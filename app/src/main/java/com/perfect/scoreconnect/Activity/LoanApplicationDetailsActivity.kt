@@ -104,16 +104,16 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         setContentView(R.layout.activity_loan_application_details)
         checkLocationPermission()
 
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
-        ID_Customer = intent.getStringExtra("ID_Customer")
-        accno = intent.getStringExtra("AccountNo")
-        customername = intent.getStringExtra("Custname")
-        AppliedDate = intent.getStringExtra("AppliedDate")
-        AppliedAmount = intent.getStringExtra("AppliedAmount")
-        LoanPurpose = intent.getStringExtra("LoanPurpose")
-        LoanType = intent.getStringExtra("LoanType")
-        BranchName = intent.getStringExtra("BranchName")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
+        ID_Customer = intent.getStringExtra("ID_Customer")!!
+        accno = intent.getStringExtra("AccountNo")!!
+        customername = intent.getStringExtra("Custname")!!
+        AppliedDate = intent.getStringExtra("AppliedDate")!!
+        AppliedAmount = intent.getStringExtra("AppliedAmount")!!
+        LoanPurpose = intent.getStringExtra("LoanPurpose")!!
+        LoanType = intent.getStringExtra("LoanType")!!
+        BranchName = intent.getStringExtra("BranchName")!!
 
 
         val i = Intent(this@LoanApplicationDetailsActivity, PhoneCallStatesService::class.java)
@@ -593,7 +593,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1200,7 +1200,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     try {
                         var sp1    = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -1210,7 +1210,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                         requestObject1.put("Subject", messagesubdata)
                         requestObject1.put("CustomerMessage", messagedata)
                         requestObject1.put("Mobile", Mobile)
-                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
+                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null)!!.toInt())
                         requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
@@ -1343,7 +1343,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("SubModule",SubModule)

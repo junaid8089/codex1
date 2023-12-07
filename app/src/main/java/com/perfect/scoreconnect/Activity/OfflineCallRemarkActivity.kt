@@ -150,8 +150,8 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         val sdf1 = SimpleDateFormat("hh:mm a")
         val currentTime = sdf1.format(Date())
         tv_time.setText(currentTime)
-        Accno       = intent.getStringExtra("AccountNo")
-        Custname    = intent.getStringExtra("Custname")
+        Accno       = intent.getStringExtra("AccountNo")!!
+        Custname    = intent.getStringExtra("Custname")!!
 
      //   membernumb = intent.getStringExtra("membernumb")
 
@@ -162,8 +162,8 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
        tvcustname!!.text = Custname
      //   tvcustname!!.text = Custname + "\n("+ membernumb+")"
         tvaccno!!.text = Accno
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
         request     = intent.getBooleanExtra("Request",false)
        // getCallHystory()
         dbHelper = DBHandler(this)
@@ -425,7 +425,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 null,
                 CallLog.Calls.DATE + " DESC limit 1;"
             )
-            val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val number = managedCursor!!.getColumnIndex(CallLog.Calls.NUMBER)
             val type = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
             val date = managedCursor.getColumnIndex(CallLog.Calls.DATE)
             val duration = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
@@ -490,7 +490,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 managedCursor  = getContentResolver().query(
                     CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(CallLog.Calls.LIMIT_PARAM_KEY, "1")
                         .build(),
-                    null, null, null, CallLog.Calls.DATE+" DESC")
+                    null, null, null, CallLog.Calls.DATE+" DESC")!!
 
 
 

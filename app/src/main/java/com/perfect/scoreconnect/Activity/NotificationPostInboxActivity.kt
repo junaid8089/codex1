@@ -121,7 +121,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                     var token1:String=""
                     try {
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         val fromDate =  tv_from_date.text.toString()
                         val Todate =  tv_to_date.text.toString()

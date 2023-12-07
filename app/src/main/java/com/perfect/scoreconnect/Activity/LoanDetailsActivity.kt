@@ -179,22 +179,22 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_loan_details)
 
         if (getIntent().hasExtra("SubModule")) {
-            SubModule   = intent.getStringExtra("SubModule")
+            SubModule   = intent.getStringExtra("SubModule")!!
         }
         if (getIntent().hasExtra("FK_Account")) {
-            FK_Account  = intent.getStringExtra("FK_Account")
+            FK_Account  = intent.getStringExtra("FK_Account")!!
         }
         if (getIntent().hasExtra("ReqTypeMode")) {
-            ReqTypeMode = intent.getStringExtra("ReqTypeMode")
+            ReqTypeMode = intent.getStringExtra("ReqTypeMode")!!
         }
         if (getIntent().hasExtra("ID_Customer")) {
-            ID_Customer = intent.getStringExtra("ID_Customer")
+            ID_Customer = intent.getStringExtra("ID_Customer")!!
         }
         if (getIntent().hasExtra("AccountNo")) {
-            accno = intent.getStringExtra("AccountNo")
+            accno = intent.getStringExtra("AccountNo")!!
         }
         if (getIntent().hasExtra("Custname")) {
-            customername = intent.getStringExtra("Custname")
+            customername = intent.getStringExtra("Custname")!!
         }
 
 
@@ -1484,7 +1484,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -2450,7 +2450,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -2462,7 +2462,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put(
                                 "FK_OdMonUsers",
-                                sp1.getString("FK_OdMonUsers", null).toInt()
+                                sp1.getString("FK_OdMonUsers", null)!!.toInt()
                         )
                         requestObject1.put("BankKey", commonCode)
 
@@ -2672,7 +2672,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                                 "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -2833,7 +2833,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Reqmode", "22")
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
@@ -2982,7 +2982,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -3609,7 +3609,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     try {
                         var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "0")
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -3619,7 +3619,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Subject", subject)
                         requestObject1.put("CustomerMessage", message)
                         requestObject1.put("Mobile", mobile)
-                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
+                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null)!!.toInt())
                         requestObject1.put("BankKey", commonCode)
                         requestObject1.put("EnabledSMS", chkText)
                         requestObject1.put("EnabledEMAIL", chkEmail)
@@ -3791,7 +3791,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -3994,7 +3994,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                             "FK_OdMonUsers", FK_OdMonUsers.getString(

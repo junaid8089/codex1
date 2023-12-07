@@ -72,10 +72,10 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
         window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
         setContentView(R.layout.activity_statement_view)
 
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("accno")
-        FromDate = intent.getStringExtra("FromDate")
-        ToDate = intent.getStringExtra("ToDate")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("accno")!!
+        FromDate = intent.getStringExtra("FromDate")!!
+        ToDate = intent.getStringExtra("ToDate")!!
 
         initialization()
         setRegViews()
@@ -153,7 +153,7 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
 
 

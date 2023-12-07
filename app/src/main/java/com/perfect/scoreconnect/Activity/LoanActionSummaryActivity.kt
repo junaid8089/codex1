@@ -51,9 +51,9 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 //        val jsonObject: JSONObject = list2.getJSONObject(0)
 //        val memberno= jsonObject.get("ShaNumber")
 
-        AccountNo  = intent.getStringExtra("AccountNo")
-        Custname  = intent.getStringExtra("Custname")
-        ShaNumber = intent.getStringExtra("ShaNumber")
+        AccountNo  = intent.getStringExtra("AccountNo")!!
+        Custname  = intent.getStringExtra("Custname")!!
+        ShaNumber = intent.getStringExtra("ShaNumber")!!
         MemberNo = ShaNumber.toString()
 
         tvTitle  = findViewById(R.id.tvTitle)

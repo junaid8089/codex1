@@ -501,7 +501,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                         jsArray = JSONArray()
                         val TokenSP     = context.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  context.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")
@@ -665,7 +665,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     var token1:String=""
                     try {
                         val TokenSP     = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val BranchCodesp: SharedPreferences = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("Reqmode", "14")

@@ -159,13 +159,13 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     private fun getModule() {
         try {
             val builder = AlertDialog.Builder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val inflater1 = requireContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.modulereport)
-            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
+            val adapter = ArrayAdapter(requireContext(),R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
@@ -199,14 +199,14 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     private fun getReportType() {
         try {
             val builder = AlertDialog.Builder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val inflater1 = requireContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.report_type_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.report)
             Log.e("TAG","listItem   2081   "+listItem)
-            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
+            val adapter = ArrayAdapter(requireContext(),R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
@@ -334,9 +334,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                             strtodate= formatter.format(parser.parse(tv_todate.text.toString()))
                         }
 
-                        val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val FK_OdMonUsers = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
 
 //                        val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        val strUserId = strUserIds.getString("strUserId", null)
@@ -732,7 +732,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(
+            context!!,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_fromdate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -748,7 +749,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(
+            context!!,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_todate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -840,9 +842,9 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
-                        val TokenSP = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
-                        val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireContext().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
+                        val sharedPref: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
@@ -852,7 +854,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(requireActivity().findViewById(R.id.rl_main),
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
@@ -1066,18 +1068,18 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                         .build()
 
                     val sharedPref: SharedPreferences =
-                        activity!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        requireActivity().getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
-                    val usertypesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                    val BranchCodesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+                    val usertypesp: SharedPreferences =  requireActivity().getSharedPreferences(Config.SHARED_PREF16, 0)
+                    val BranchCodesp: SharedPreferences =  requireActivity().getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
 
-                        val TokenSP = activity!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val TokenSP = requireActivity().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null).toString()
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")

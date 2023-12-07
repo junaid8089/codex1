@@ -365,7 +365,7 @@ class SuretyListAdapter(
                     try {
 
                         val TokenSP = context.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val Fkodmonuser = context.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Fkcustomer = context.getSharedPreferences(Config.SHARED_PREF2, 0)
                         requestObject1.put("Reqmode", "20")
@@ -924,7 +924,7 @@ class SuretyListAdapter(
                     var token1:String=""
                     try {
                         val TokenSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)

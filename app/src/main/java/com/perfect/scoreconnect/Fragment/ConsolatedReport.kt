@@ -166,13 +166,13 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     private fun getModule() {
         try {
             val builder = AlertDialog.Builder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val inflater1 = requireContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.modulereport)
-            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
+            val adapter = ArrayAdapter(requireContext(),R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
@@ -324,9 +324,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
-                        val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val FK_OdMonUsers = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","2")
                         requestObject1.put("Submode","0")
                         requestObject1.put("SubModule",strSubModule)
@@ -505,9 +505,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
 
 
-                        val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val FK_OdMonUsers = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireActivity().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","4")
                         requestObject1.put("Submode","0")
                         requestObject1.put("SubModule",strSubModule)
@@ -983,7 +983,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(
+            requireContext(),
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_fromdate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -999,7 +1000,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(
+            context!!,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_todate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -1067,9 +1069,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
-                        val TokenSP = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
-                        val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireContext().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
+                        val sharedPref: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
@@ -1080,7 +1082,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(requireActivity().findViewById(R.id.rl_main),
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
@@ -1331,8 +1333,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     var token1:String=""
                     try {
 
-                        val TokenSP = activity!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val TokenSP = requireActivity().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -1486,7 +1488,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                             .build()
 
                     val sharedPref: SharedPreferences =
-                            context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                            requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
@@ -1494,8 +1496,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     var token1:String=""
                     try {
 
-                        val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val TokenSP = requireContext().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -1505,7 +1507,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(requireActivity().findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
@@ -1677,18 +1679,18 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                             .build()
 
                     val sharedPref: SharedPreferences =
-                            activity!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                            requireActivity().getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
-                    val usertypesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                    val BranchCodesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+                    val usertypesp: SharedPreferences =  requireActivity().getSharedPreferences(Config.SHARED_PREF16, 0)
+                    val BranchCodesp: SharedPreferences =  requireActivity().getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
 
-                        val TokenSP = activity!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val TokenSP = requireActivity().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
@@ -1704,7 +1706,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(requireActivity().findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()

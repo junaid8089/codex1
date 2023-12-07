@@ -317,7 +317,7 @@ class PhoneCallStatesService : Service() {
         //         fileName = root.absolutePath + "/VoiceRecorderSimplifiedCoding/Audios/" + (System.currentTimeMillis()
         fileName = root.absolutePath + "/ScoreCoonectCalling/Audios/" + (System.currentTimeMillis()
             .toString() + ".mp3")
-        Log.d("filename", fileName)
+        Log.d("filename", fileName!!)
         mRecorder!!.setOutputFile(fileName)
 
         // ADD

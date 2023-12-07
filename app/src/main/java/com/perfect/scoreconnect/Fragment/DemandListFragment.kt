@@ -108,9 +108,9 @@ class DemandListFragment : Fragment() {
                     var token1:String=""
 
                     try {
-                        val FK_OdMonUsers = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val TokenSP = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val FK_OdMonUsers = requireContext().applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP = requireContext().applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FromDate",strfromdate)

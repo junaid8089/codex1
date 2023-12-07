@@ -127,7 +127,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
         else{
             landmark_header.text = "LANDMARK TWO"
         }
-        setImage(intent.getStringExtra("ReqMode"),intent.getStringExtra("ID_Customer"))
+        setImage(intent.getStringExtra("ReqMode")!!, intent.getStringExtra("ID_Customer")!!)
         setRegViews()
 
         personalJobjArrayList = JSONArray(intent.getStringExtra("personalJobjArrayList"))
@@ -192,7 +192,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                         try {
 
                             val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                            token1=TokenSP.getString("Token", null)
+                            token1= TokenSP.getString("Token", null)!!
                             val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                             requestObject1.put("Token", TokenSP.getString("Token", null))

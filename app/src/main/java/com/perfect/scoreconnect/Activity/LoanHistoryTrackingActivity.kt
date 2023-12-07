@@ -83,8 +83,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_loan_history_traking)
 
-        SubModule   = intent.getStringExtra("SubModule")
-        AccountNo = intent.getStringExtra("AccountNo")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        AccountNo = intent.getStringExtra("AccountNo")!!
         Log.i("ACC",AccountNo)
         val tokens = StringTokenizer(AccountNo, "(")
         acc1 = tokens.nextToken() // this will contain "Fruit"
@@ -92,17 +92,17 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
 
 
-        ID_Customer = intent.getStringExtra("ID_Customer")
-        Custname = intent.getStringExtra("Custname")
-        address = intent.getStringExtra("address")
-        cusAddress1 = intent.getStringExtra("cusAddress1")
-        Place = intent.getStringExtra("Place")
-        Post = intent.getStringExtra("Post")
-        District = intent.getStringExtra("District")
-        CusMobile = intent.getStringExtra("CusMobile")
-        Email = intent.getStringExtra("Email")
-        CusNumber = intent.getStringExtra("CusNumber")
-        ShaNumber = intent.getStringExtra("ShaNumber")
+        ID_Customer = intent.getStringExtra("ID_Customer")!!
+        Custname = intent.getStringExtra("Custname")!!
+        address = intent.getStringExtra("address")!!
+        cusAddress1 = intent.getStringExtra("cusAddress1")!!
+        Place = intent.getStringExtra("Place")!!
+        Post = intent.getStringExtra("Post")!!
+        District = intent.getStringExtra("District")!!
+        CusMobile = intent.getStringExtra("CusMobile")!!
+        Email = intent.getStringExtra("Email")!!
+        CusNumber = intent.getStringExtra("CusNumber")!!
+        ShaNumber = intent.getStringExtra("ShaNumber")!!
 
         setRegViews()
 
@@ -270,7 +270,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)
@@ -440,7 +440,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)

@@ -91,7 +91,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
             val lati=intent.getStringExtra("lat")
             val longi=intent.getStringExtra("long")
 
-            if(lati.isEmpty()&&longi.isEmpty()){
+            if(lati!!.isEmpty()&& longi!!.isEmpty()){
                 val builder = AlertDialog.Builder(this@MapsActivity)
                 val inflater1 = this@MapsActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                 val layout = inflater1.inflate(R.layout.location_notfound, null)
@@ -154,7 +154,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
                 var lat = lati.toString()
                 var long = longi.toString()
                 mMap = googleMap
-                val latLng = LatLng(lat.toDouble(), longi.toDouble())
+                val latLng = LatLng(lat.toDouble(), longi!!.toDouble())
                 val markerOptions = MarkerOptions()
                 markerOptions.position(latLng)
                 markerOptions.title("Current Location")

@@ -187,7 +187,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                     try {
                         jsArray = JSONArray()
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")

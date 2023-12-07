@@ -147,7 +147,7 @@ class SplashActivity : AppCompatActivity() {
 										var status2=commonappstatus.getString("appcheckstatus", null)
 										//var status2="false"
 										if(status2.equals("true")) {
-											Log.i("APPSTATUS", status2)
+											Log.i("APPSTATUS", status2!!)
 											//appcodepopup()
 											val i = Intent(this@SplashActivity, CommonCodeActivity::class.java)
 											startActivity(i)

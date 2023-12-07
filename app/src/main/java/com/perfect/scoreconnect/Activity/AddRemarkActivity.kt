@@ -144,8 +144,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         setContentView(R.layout.activity_add_remark)
 
         try {
-            Accno       = intent.getStringExtra("AccountNo")
-            Custname    = intent.getStringExtra("Custname")
+            Accno       = intent.getStringExtra("AccountNo")!!
+            Custname    = intent.getStringExtra("Custname")!!
             personalJobDet = intent.getStringExtra("personalJobjArrayList")
             val listString1 = intent.getStringExtra("personalJobjArrayList")
             val list2 = JSONArray(listString1)
@@ -153,7 +153,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             val memberno= jsonObject.get("ShaNumber")
             MemberNo = memberno.toString()
             if(intent.getStringExtra("audiofile")!=null){
-                AudioFile   = intent.getStringExtra("audiofile")
+                AudioFile   = intent.getStringExtra("audiofile")!!
             }else{
                 AudioFile = "";
             }
@@ -181,11 +181,11 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         tvcustname!!.text = Custname
         tvaccno!!.text = "Loan Account : "+Accno
         tvmemberno!!.text = "[ Member No : "+MemberNo+" ]"
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
         request     = intent.getBooleanExtra("Request", false)
-        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")
-        CallType     = intent.getStringExtra("CallType")
+        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")!!
+        CallType     = intent.getStringExtra("CallType")!!
 
 
         Log.e(TAG,"request   194   "+request)
@@ -482,7 +482,8 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             try {
                 val managedCursor: Cursor
 
-                managedCursor = contentResolver.query(CallLog.Calls.CONTENT_URI, null, null, null, CallLog.Calls.DATE + " DESC limit 1;")
+                managedCursor =
+                    contentResolver.query(CallLog.Calls.CONTENT_URI, null, null, null, CallLog.Calls.DATE + " DESC limit 1;")!!
                 //   Log.i("CURSOR", managedCursor.toString())
 
                 val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
@@ -560,7 +561,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     managedCursor  = getContentResolver().query(
                         CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(LIMIT_PARAM_KEY, "1")
                             .build(),
-                        null, null, null, CallLog.Calls.DATE+" DESC")
+                        null, null, null, CallLog.Calls.DATE+" DESC")!!
 
 
 
@@ -752,9 +753,9 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
             try {
                 val managedCursor: Cursor
                 managedCursor  = getContentResolver().query(
-                        CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(LIMIT_PARAM_KEY, "1")
-                                .build(),
-                        null, null, null, CallLog.Calls.DATE+" DESC")
+                    CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(LIMIT_PARAM_KEY, "1")
+                        .build(),
+                    null, null, null, CallLog.Calls.DATE+" DESC")!!
 
 
 
@@ -1349,7 +1350,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         /* val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
                          requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))*/
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1747,7 +1748,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                             null,
                             CallLog.Calls.DATE + " DESC limit 1;"
                     )*/
-            val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val number = managedCursor!!.getColumnIndex(CallLog.Calls.NUMBER)
             val type = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
             val date = managedCursor.getColumnIndex(CallLog.Calls.DATE)
             val duration = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
@@ -1817,7 +1818,6 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                     strCallStatus = "1"
                     tv_callStatus.setText("Attended")
                 }
-                Log.i("DIR", dir)
 
 
 
@@ -2071,7 +2071,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         // requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("TransDate", transDate)
@@ -2596,7 +2596,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -2841,7 +2841,7 @@ class AddRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0

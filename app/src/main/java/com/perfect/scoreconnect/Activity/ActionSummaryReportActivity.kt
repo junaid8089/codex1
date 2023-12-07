@@ -37,7 +37,7 @@ class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
         reporttype = intent.getStringExtra("reporttype")
         tv_typereport.text = reporttype
         val listString = intent.getStringExtra("jarray")
-        getConsolatedList(listString)
+        getConsolatedList(listString!!)
     }
 
     private fun setRegViews() {

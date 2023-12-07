@@ -281,7 +281,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = context!!.getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0

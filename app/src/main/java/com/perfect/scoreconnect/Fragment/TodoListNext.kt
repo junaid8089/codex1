@@ -215,7 +215,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                         val currentDate = sdf.format(Date())
                         requestObject1.put("TransDate",currentDate)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey",  commonCode)
 //                        val strUserId = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
@@ -488,7 +488,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                 val gson = Gson()
                 val json = sharedPreferences!!.getString("Set", "")
                 var lstChkArray = ArrayList<String>()
-                if (json.isNotEmpty()){
+                if (json!!.isNotEmpty()){
                     val collectionType: Type = object : TypeToken<List<String?>?>() {}.getType()
                     val arrPackageData: List<String> = gson.fromJson(json, collectionType)
                     for (accountNos in arrPackageData) {
@@ -620,7 +620,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
             mYear = c.get(Calendar.YEAR)
             mMonth = c.get(Calendar.MONTH)
             mDay = c.get(Calendar.DAY_OF_MONTH)
-            val datePickerDialog = DatePickerDialog(context,
+            val datePickerDialog = DatePickerDialog(
+                requireContext(),
                 DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                     yr = year
                     month = monthOfYear
@@ -852,11 +853,11 @@ class TodoListNext: Fragment(), View.OnClickListener {
                     var token1:String=""
 
                     try {
-                        val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
-                        val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val usertypesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                        val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+                        val TokenSP = requireContext().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
+                        val sharedPref: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val usertypesp: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF16, 0)
+                        val BranchCodesp: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
@@ -1068,18 +1069,18 @@ class TodoListNext: Fragment(), View.OnClickListener {
                         .client(client)
                         .build()
 
-                    val sharedPref: SharedPreferences = context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                    val sharedPref: SharedPreferences = requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
-                    val usertypesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
-                    val BranchCodesp: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+                    val usertypesp: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF16, 0)
+                    val BranchCodesp: SharedPreferences =  requireContext().getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
 
-                        val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        val TokenSP = requireContext().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
@@ -1096,7 +1097,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(requireActivity().findViewById(R.id.rl_main),
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()

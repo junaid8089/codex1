@@ -129,7 +129,7 @@ class ContactUsActivity : AppCompatActivity(),View.OnClickListener {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","7")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))

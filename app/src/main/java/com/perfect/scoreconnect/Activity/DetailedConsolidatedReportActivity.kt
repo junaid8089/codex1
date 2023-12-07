@@ -135,7 +135,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("Reqmode","4")
                         requestObject1.put("Submode",strSubmode)
@@ -291,7 +291,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","2")
                         requestObject1.put("Submode",strsubmode)
                         requestObject1.put("SubModule",strSubModule)

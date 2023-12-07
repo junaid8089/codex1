@@ -24,11 +24,11 @@ class PerformanceDetialActivity : AppCompatActivity(), View.OnClickListener {
 
         setRegViews()
 
-        OdMonPerformance   = intent.getStringExtra("ID_OdMonPerformance")
-        FK_OdMonUsers  = intent.getStringExtra("FK_OdMonUsers")
-        Point = intent.getStringExtra("Point")
-        PerformanceName = intent.getStringExtra("PerformanceName")
-        Image = intent.getStringExtra("Image")
+        OdMonPerformance   = intent.getStringExtra("ID_OdMonPerformance")!!
+        FK_OdMonUsers  = intent.getStringExtra("FK_OdMonUsers")!!
+        Point = intent.getStringExtra("Point")!!
+        PerformanceName = intent.getStringExtra("PerformanceName")!!
+        Image = intent.getStringExtra("Image")!!
 
 
     }

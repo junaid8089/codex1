@@ -183,7 +183,7 @@ class PhonecallReceiver : BroadcastReceiver() {
         }
         fileName = root.absolutePath + "/VoiceRecorderSimplifiedCoding/Audios/" + (System.currentTimeMillis()
             .toString() + ".mp3")
-        Log.d("filename", fileName)
+        Log.d("filename", fileName!!)
         mRecorder!!.setOutputFile(fileName)
         mRecorder!!.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB)
         try {

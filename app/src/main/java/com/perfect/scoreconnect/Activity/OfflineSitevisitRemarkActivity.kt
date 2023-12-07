@@ -1166,7 +1166,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
                 val contentURI = data!!.data
 
                 Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
-                val picturePath = getRealPathFromURI(contentURI)
+                val picturePath = getRealPathFromURI(contentURI!!)
                 Log.e(TAG,"picturePath   16601    "+picturePath)
                 val file = File(picturePath)
 
@@ -1183,7 +1183,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
 //                    if (megabytes < 2){
                         try {
-                            var selectedImageUri: Uri = data.getData()
+                            var selectedImageUri: Uri = data.getData()!!
                           //  data.getData()
 
                             val bitmap2 = BitmapFactory.decodeFile(file.absolutePath)

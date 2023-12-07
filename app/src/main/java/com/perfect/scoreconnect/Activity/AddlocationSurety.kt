@@ -123,48 +123,48 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
 
 
-        submodule = intent.getStringExtra("submodule")
-        fkacnt = intent.getStringExtra("fkaccount")
+        submodule = intent.getStringExtra("submodule")!!
+        fkacnt = intent.getStringExtra("fkaccount")!!
 //        fkodmonuser = intent.getStringExtra("fkodmonuser")
-        custname = intent.getStringExtra("custname")
-        memberno = intent.getStringExtra("memberno")
-        accno = intent.getStringExtra("accno")
-        list = intent.getStringExtra("list")
+        custname = intent.getStringExtra("custname")!!
+        memberno = intent.getStringExtra("memberno")!!
+        accno = intent.getStringExtra("accno")!!
+        list = intent.getStringExtra("list")!!
 
         setRegViews()
         if (getIntent().hasExtra("cusname")) {
-            cusname = intent.getStringExtra("cusname")
+            cusname = intent.getStringExtra("cusname")!!
             tv_name.text=cusname
         }
         if (getIntent().hasExtra("cusid")) {
-            cusid = intent.getStringExtra("cusid")
+            cusid = intent.getStringExtra("cusid")!!
 
         }
         if (getIntent().hasExtra("parentname")) {
-            parentname = intent.getStringExtra("parentname")
+            parentname = intent.getStringExtra("parentname")!!
             tv_address.text = parentname
 
         }
         if (getIntent().hasExtra("address")) {
-            address = intent.getStringExtra("address")
+            address = intent.getStringExtra("address")!!
             tv_CusAddress1.text = address
         }
 
         if (getIntent().hasExtra("post")) {
-            post = intent.getStringExtra("post")
+            post = intent.getStringExtra("post")!!
             tv_Post.text = post
 
         }
         if (getIntent().hasExtra("ReqTypeMode")) {
-            reqtype = intent.getStringExtra("ReqTypeMode")
+            reqtype = intent.getStringExtra("ReqTypeMode")!!
 
         }
         if (getIntent().hasExtra("mobile")) {
-            mobile = intent.getStringExtra("mobile")
+            mobile = intent.getStringExtra("mobile")!!
             tv_mob_no.text = mobile
         }
         if (getIntent().hasExtra("email")) {
-            email = intent.getStringExtra("email")
+            email = intent.getStringExtra("email")!!
             tv_Email.text = email
 
         }
@@ -282,7 +282,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             geocoder = Geocoder(this, Locale.getDefault())
             val latitude: Double = lat.toDouble()//here lat is string
             val longitude: Double = longi.toDouble()//here long is string
-            addresses = geocoder.getFromLocation(latitude, longitude, 1)
+            addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
             val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
             val city = addresses.get(0).getLocality()
             location = address + "." + city}
@@ -438,7 +438,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         var token1:String=""
                         try {
                             val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                            token1=TokenSP.getString("Token", null)
+                            token1= TokenSP.getString("Token", null)!!
                             val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                             val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                             requestObject1.put("Reqmode", "19")
@@ -689,7 +689,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             if (data != null) {
                 val contentURI = data!!.data
                 try {
-                    var selectedImageUri: Uri = data.getData()
+                    var selectedImageUri: Uri = data.getData()!!
                     data.getData()
                     if(strImage.equals("1")) {
 

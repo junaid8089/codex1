@@ -51,7 +51,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         imHome.setOnClickListener(this)
 
         var sp1   = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-        FK_OdMonUsers   = sp1.getString("FK_OdMonUsers", null).toInt()
+        FK_OdMonUsers   = sp1.getString("FK_OdMonUsers", null)!!.toInt()
 
         val listString = intent.getStringExtra("suretyJobjArrayList")
         val listString1 = intent.getStringExtra("personalJobjArrayList")
@@ -67,12 +67,12 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
-        AccountNo  = intent.getStringExtra("AccountNo")
-        Custname  = intent.getStringExtra("Custname")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
+        AccountNo  = intent.getStringExtra("AccountNo")!!
+        Custname  = intent.getStringExtra("Custname")!!
         MemberNo = memberno.toString()
-        list= listString
+        list= listString!!
 
         tvTitle  = findViewById(R.id.tvTitle)
         tvcustname  = findViewById(R.id.tvcustname)

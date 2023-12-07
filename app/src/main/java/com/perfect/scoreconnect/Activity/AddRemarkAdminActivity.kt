@@ -178,18 +178,18 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
 
 
-        Accno       = intent.getStringExtra("AccountNo")
-        Custname    = intent.getStringExtra("Custname")
+        Accno       = intent.getStringExtra("AccountNo")!!
+        Custname    = intent.getStringExtra("Custname")!!
         /* AudioFile   = intent.getStringExtra("audiofile")*/
         if(intent.getStringExtra("audiofile")!=null){
-            AudioFile   = intent.getStringExtra("audiofile")
+            AudioFile   = intent.getStringExtra("audiofile")!!
         }else{
             AudioFile = "";
         }
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
         request     = intent.getBooleanExtra("Request",false)
-        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")
+        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")!!
 
         setRegViews()
         getPersonalDetail()
@@ -723,7 +723,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1024,7 +1024,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", SubModule)
@@ -1246,7 +1246,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         }
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         // requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
@@ -1678,7 +1678,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -1923,7 +1923,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0

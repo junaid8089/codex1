@@ -56,15 +56,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_locdetailsurety)
-        Custid = intent.getStringExtra("cusid")
-        Custname = intent.getStringExtra("cusname")
-        from = intent.getStringExtra("from")
+        Custid = intent.getStringExtra("cusid")!!
+        Custname = intent.getStringExtra("cusname")!!
+        from = intent.getStringExtra("from")!!
 
-        submodule = intent.getStringExtra("submodule")
-        fkacnt = intent.getStringExtra("fkaccount")
+        submodule = intent.getStringExtra("submodule")!!
+        fkacnt = intent.getStringExtra("fkaccount")!!
      //   fkodmonuser = intent.getStringExtra("fkodmonuser")
-        cusname = intent.getStringExtra("custname")
-        memberno = intent.getStringExtra("memberno")
+        cusname = intent.getStringExtra("custname")!!
+        memberno = intent.getStringExtra("memberno")!!
 
         if (intent.getStringExtra("from").equals("1")) {
             landmark_header.text = "LANDMARK ONE"
@@ -121,7 +121,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                     var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                         requestObject1.put("Reqmode", "20")

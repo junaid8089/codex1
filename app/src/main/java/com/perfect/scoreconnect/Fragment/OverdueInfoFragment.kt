@@ -197,12 +197,12 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
-                        val TokenSP = context!!.getSharedPreferences(
+                        val TokenSP = requireContext().getSharedPreferences(
                                 Config.SHARED_PREF3,
                                 0
                         )
-                        token1=TokenSP.getString("Token", null)
-                        val sharedPref: SharedPreferences = context!!.getSharedPreferences(
+                        token1= TokenSP.getString("Token", null)!!
+                        val sharedPref: SharedPreferences = requireContext().getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
                         )

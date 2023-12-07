@@ -56,8 +56,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
         setRegViews()
         edtFocus()
 
-         FK_OdMonUsers =intent.getStringExtra("FK_OdMonUsers")
-         FK_Customer =intent.getStringExtra("FK_Customer")
+         FK_OdMonUsers = intent.getStringExtra("FK_OdMonUsers")!!
+         FK_Customer = intent.getStringExtra("FK_Customer")!!
 
         et_otp1.requestFocus()
         delFocus()
@@ -263,7 +263,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                     var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "2")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers)

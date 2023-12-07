@@ -38,7 +38,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
         setContentView(R.layout.activity_offline_loan_details)
 
-        jsonObjectString        = intent.getStringExtra("jsonObject")
+        jsonObjectString        = intent.getStringExtra("jsonObject")!!
         jsonObject              = JSONObject(jsonObjectString)
 
         tvName.text             = jsonObject!!.getString("cusname")

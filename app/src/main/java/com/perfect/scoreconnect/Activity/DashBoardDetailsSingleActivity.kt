@@ -60,7 +60,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_dash_board_details_single)
 
-        mode = intent.getStringExtra("mode")
+        mode = intent.getStringExtra("mode")!!
         setRegViews()
 
         if (mode.equals("1")){
@@ -152,7 +152,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
 
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
 
                         requestObject1.put("Reqmode","17")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))

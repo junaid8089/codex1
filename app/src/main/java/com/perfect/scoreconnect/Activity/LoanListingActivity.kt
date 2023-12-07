@@ -134,58 +134,58 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             strUserName = intent.getStringExtra("strUserName")
         }
         if (getIntent().hasExtra("module")) {
-            module = intent.getStringExtra("module")
+            module = intent.getStringExtra("module")!!
         }
         if (getIntent().hasExtra("strSubModule")) {
-        SubModule = intent.getStringExtra("strSubModule")
+        SubModule = intent.getStringExtra("strSubModule")!!
         }
         if(getIntent().hasExtra("accountType")) {
-        accountType = intent.getStringExtra("accountType")
+        accountType = intent.getStringExtra("accountType")!!
         }
         if (getIntent().hasExtra("TypeCode")) {
-        TypeCode = intent.getStringExtra("TypeCode")
+        TypeCode = intent.getStringExtra("TypeCode")!!
         }
         if (getIntent().hasExtra("area")) {
-        area = intent.getStringExtra("area")
+        area = intent.getStringExtra("area")!!
         }
         if (getIntent().hasExtra("areacode")) {
-        areacode = intent.getStringExtra("areacode")
+        areacode = intent.getStringExtra("areacode")!!
         }
         if (getIntent().hasExtra("mobile_number")) {
-        mobile_number = intent.getStringExtra("mobile_number")
+        mobile_number = intent.getStringExtra("mobile_number")!!
         }
         if (getIntent().hasExtra("pending_installment")) {
-        pending_installment = intent.getStringExtra("pending_installment")
+        pending_installment = intent.getStringExtra("pending_installment")!!
         }
         if (getIntent().hasExtra("callstatus")) {
-        callstatus = intent.getStringExtra("callstatus")
+        callstatus = intent.getStringExtra("callstatus")!!
         }
         if (getIntent().hasExtra("last_call")) {
-        last_call = intent.getStringExtra("last_call")
+        last_call = intent.getStringExtra("last_call")!!
         }
         if (getIntent().hasExtra("AccountStatus")) {
-        AccountStatus = intent.getStringExtra("AccountStatus")
+        AccountStatus = intent.getStringExtra("AccountStatus")!!
         }
         if (getIntent().hasExtra("AccountRiskType")) {
-        AccountRiskType = intent.getStringExtra("AccountRiskType")
+        AccountRiskType = intent.getStringExtra("AccountRiskType")!!
         }
         if (getIntent().hasExtra("strRiskname")) {
-            strRiskname = intent.getStringExtra("strRiskname")
+            strRiskname = intent.getStringExtra("strRiskname")!!
         }
         if (getIntent().hasExtra("sitevisit")) {
-        sitevisit = intent.getStringExtra("sitevisit")
+        sitevisit = intent.getStringExtra("sitevisit")!!
         }
         if (getIntent().hasExtra("strSiteVisitname")) {
-            strSiteVisitname = intent.getStringExtra("strSiteVisitname")
+            strSiteVisitname = intent.getStringExtra("strSiteVisitname")!!
         }
         if (getIntent().hasExtra("strCallStatusname")) {
-            strCallStatusname = intent.getStringExtra("strCallStatusname")
+            strCallStatusname = intent.getStringExtra("strCallStatusname")!!
         }
         if (getIntent().hasExtra("strPendingInstname")) {
-            strPendingInstname = intent.getStringExtra("strPendingInstname")
+            strPendingInstname = intent.getStringExtra("strPendingInstname")!!
         }
         if (getIntent().hasExtra("PendingInstcriteria")) {
-            PendingInstcriteria = intent.getStringExtra("PendingInstcriteria")
+            PendingInstcriteria = intent.getStringExtra("PendingInstcriteria")!!
         }
 
         if (getIntent().hasExtra("MemberNumber")) {
@@ -193,29 +193,25 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         }
 
         if (getIntent().hasExtra("CustomerName")) {
-            strCustname = intent.getStringExtra("CustomerName")
+            strCustname = intent.getStringExtra("CustomerName")!!
         }
 
         if (getIntent().hasExtra("DueDateMode")){
             if (getIntent().getStringExtra("DueDateMode").equals("0")){
                 if (getIntent().hasExtra("DueDate")) {
                     strduedate = intent.getStringExtra("DueDate")
-                    //  strduedate = "09-03-2022"
-                    Log.i("strduedate  2002223   ", strduedate);
                 }
             }
             if (getIntent().getStringExtra("DueDateMode").equals("1")){
                 if (getIntent().hasExtra("DueDate")) {
                     strdueday = intent.getStringExtra("DueDate")
-                    //  strdueday = "09"
-                    Log.i("strdueday  2002224   ", strdueday);
                 }
             }
 
         }
 
         if (getIntent().hasExtra("strBranchTypecode")) {
-            strBranchTypecode = intent.getStringExtra("strBranchTypecode")
+            strBranchTypecode = intent.getStringExtra("strBranchTypecode")!!
         }
 
        // strduedate="5-4-2018"
@@ -363,7 +359,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                 var accountNo: String = ""
                 val gson = Gson()
                 val json = sharedPreferences!!.getString("Set", "")
-                if (json.isEmpty()) {
+                if (json!!.isEmpty()) {
                     Toast.makeText(applicationContext, "Select Notification", Toast.LENGTH_LONG)
                             .show();
                 } else {
@@ -730,7 +726,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                     var token1:String=""
                     try {
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val BranchCodesp: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF17,
@@ -976,7 +972,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                         jsArray = JSONArray()
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")
@@ -1225,7 +1221,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             .getSharedPreferences(Config.SHARED_PREF30, 0)
                         val commonCode = CommonCodepref.getString("commonappcode", null)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                                 "FK_OdMonUsers", FK_OdMonUsers.getString(

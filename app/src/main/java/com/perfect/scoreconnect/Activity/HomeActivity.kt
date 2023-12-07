@@ -307,7 +307,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     try {
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "16")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -655,7 +655,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put(
                             "FK_OdMonUsers",
@@ -1397,7 +1397,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     try {
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "5")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
@@ -1829,7 +1829,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             )
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode", "11")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put(
@@ -2043,7 +2043,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         )
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode", "7")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put(
@@ -2283,7 +2283,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         val FK_OdMonUsers =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = Token.getString("Token", null)
+                        token1 = Token.getString("Token", null)!!
                         requestObject1.put("Reqmode", "15")
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(

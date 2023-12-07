@@ -296,10 +296,10 @@ class HigherAuthFragment : Fragment() {
                     val requestObject1 = JSONObject()
                     var token1:String=""
                     try {
-                        val TokenSP     = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
-                        val sharedPref  =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val BranchCodesp: SharedPreferences = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
+                        val TokenSP     = requireContext().getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= TokenSP.getString("Token", null)!!
+                        val sharedPref  =  requireContext().getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val BranchCodesp: SharedPreferences = requireContext().getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("Reqmode", "14")
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))

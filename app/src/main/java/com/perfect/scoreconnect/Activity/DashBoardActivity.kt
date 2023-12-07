@@ -209,7 +209,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null).toString()
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -513,7 +513,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null).toString()
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -743,7 +743,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null).toString()
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -976,7 +976,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1= TokenSP.getString("Token", null).toString()
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -1205,7 +1205,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
@@ -1475,7 +1475,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -1661,7 +1661,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","17")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FromDate",strfromdate)

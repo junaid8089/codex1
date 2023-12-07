@@ -245,7 +245,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                 val mpinSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
                 val MPIN=mpinSP.getString("Mpin", null)
                 Log.v("sfsdfdsddd","mpin "+MPIN)
-                MpinVerification(MPIN)
+                MpinVerification(MPIN!!)
 //                notifyUser("Authentication Succeeded")
 
             }
@@ -821,7 +821,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                             applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1 = TokenSP.getString("Token", null)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "4")
                         requestObject1.put(
@@ -882,7 +882,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                     lastupateEditer.commit()
 
 
-                                    loadCommonApiDetailsFetch(commonCode)
+                                    loadCommonApiDetailsFetch(commonCode!!)
 
 
                                 } else if (jObject.getString("StatusCode") == "1") {
