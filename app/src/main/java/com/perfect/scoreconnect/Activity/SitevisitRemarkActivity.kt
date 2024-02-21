@@ -1867,7 +1867,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             val pixel2 = scaled.getPixel(0, 1)
                             Log.e(TAG,"pixel2        169332  "+pixel2)
 
-                            destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+                            destination = File((applicationContext.filesDir).toString() + "/" +
                                     getString(R.string.app_name),
                                 "IMG_" + System.currentTimeMillis() + ".jpg"
                             )
@@ -1980,7 +1980,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         val bytes = ByteArrayOutputStream()
                         thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
                         destination = File(
-                            (Environment.getExternalStorageDirectory()).toString() + "/" +
+                            (applicationContext.filesDir).toString() + "/" +
                                     getString(R.string.app_name),
                             "IMG_" + System.currentTimeMillis() + ".jpg"
                         )

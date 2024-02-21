@@ -343,8 +343,11 @@
     <string name="digitsEnglish">abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789 &amp;amp</string>
 
 
-<string name="BankKey">-12345</string>
- <string name="BankName">Perfect Score Bank</string>
+    <string name="BankKey">-12345</string>
+    <string name="BankName">Perfect Score Bank</string>
+
+<!--    <string name="BankKey">d.22333</string>-->
+<!--    <string name="BankName">Perfect Score Bank</string>-->
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

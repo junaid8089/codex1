@@ -6,7 +6,7 @@ apply plugin: 'kotlin-android-extensions'
 android {
     compileSdkVersion 33
     defaultConfig {
-        applicationId "com.perfect.scoreconnectdev"
+        applicationId "com.perfect.scoreconnect"
         minSdkVersion 19
         targetSdkVersion 33
         versionCode 2

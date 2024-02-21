@@ -71,6 +71,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     var emailid : String =""
     var lat =""
     private val PERMISSION_REQUEST_CODE = 200
+    private val MY_PERMISSIONS_REQUEST_READ_PHONE_STATE = 201
     var long = ""
     var subjectStr : String ="Intimation"
     lateinit var suretyJobjArrayList : JSONArray
@@ -116,6 +117,20 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         BranchName = intent.getStringExtra("BranchName")!!
 
 
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_PHONE_STATE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                MY_PERMISSIONS_REQUEST_READ_PHONE_STATE
+            )
+        } else {
+            // Permission already granted, perform necessary actions
+
         val i = Intent(this@LoanApplicationDetailsActivity, PhoneCallStatesService::class.java)
         i.putExtra("SubModule",SubModule)
         i.putExtra("FK_Account",FK_Account)
@@ -134,6 +149,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
           tv_due_date.text = LoanType
           tv_Period.text = LoanPurpose
            tv_branch.text = BranchName
+        }
     }
 
     private fun setRegViews() {
@@ -153,6 +169,40 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         tvtrackercount = findViewById(R.id.tvtrackercount)
 
     }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        if (requestCode == MY_PERMISSIONS_REQUEST_READ_PHONE_STATE) {
+            // Check if the permission is granted
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+
+                val i = Intent(this@LoanApplicationDetailsActivity, PhoneCallStatesService::class.java)
+                i.putExtra("SubModule",SubModule)
+                i.putExtra("FK_Account",FK_Account)
+                i.putExtra("AccountNo",accno)
+                i.putExtra("Custname",customername)
+                startService(i)
+
+                setRegViews()
+
+                getPersonalDetail()
+
+                gettrackerListcount()
+                tv_acc_type.text = accno
+                tv_acc_no.text = "₹  "+AppliedAmount
+                tv_start_date.text = AppliedDate
+                tv_due_date.text = LoanType
+                tv_Period.text = LoanPurpose
+                tv_branch.text = BranchName
+            } else {
+                // Permission denied, handle accordingly
+            }
+        }
+    }
+
     private fun checkLocationPermission():Boolean{
 
 

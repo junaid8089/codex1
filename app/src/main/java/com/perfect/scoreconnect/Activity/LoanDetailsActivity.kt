@@ -102,7 +102,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var txtv_slctperd: TextView? = null
     var rv_split_details: RecyclerView? = null
     var card_acountshare: CardView? = null
-
+    private val MY_PERMISSIONS_REQUEST_READ_PHONE_STATE = 201
 
 
     var Custname : String = ""
@@ -127,6 +127,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var rad_last_3_month: RadioButton? = null
     var rad_last_6_month: RadioButton? = null
     var rad_last_12_month: RadioButton? = null
+    var rad_full_loan: RadioButton? = null
     var edt_fromDate: EditText? = null
     var edt_toDate: EditText? = null
     var r1: TextView? = null
@@ -145,6 +146,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ll7: LinearLayout? = null
     var ll8: LinearLayout? = null
     var ll9: LinearLayout? = null
+    var ll55: LinearLayout? = null
 
     var FromDate: String = ""
     var ToDate: String = ""
@@ -205,13 +207,25 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
-
-        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-        i.putExtra("SubModule", SubModule)
-        i.putExtra("FK_Account", FK_Account)
-        i.putExtra("AccountNo", accno)
-        i.putExtra("Custname", customername)
-        startService(i)
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_PHONE_STATE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                MY_PERMISSIONS_REQUEST_READ_PHONE_STATE
+            )
+        } else {
+            val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
+            i.putExtra("SubModule", SubModule)
+            i.putExtra("FK_Account", FK_Account)
+            i.putExtra("AccountNo", accno)
+            i.putExtra("Custname", customername)
+            startService(i)
+            }
 
 //
 //        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesServiceNew::class.java)
@@ -252,10 +266,31 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             llnofinst!!.visibility = View.GONE
             ll7!!.visibility = View.GONE
             ll8!!.visibility = View.GONE
+            ll55!!.visibility = View.VISIBLE
             llSanction!!.visibility = View.GONE
             ll9!!.visibility = View.GONE
             lllasttransdate!!.visibility = View.GONE
             lllasttransamt!!.visibility = View.GONE
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        if (requestCode == MY_PERMISSIONS_REQUEST_READ_PHONE_STATE) {
+            // Check if the permission is granted
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("FK_Account", FK_Account)
+                i.putExtra("AccountNo", accno)
+                i.putExtra("Custname", customername)
+                startService(i)
+            } else {
+                // Permission denied, handle accordingly
+            }
         }
     }
 
@@ -295,6 +330,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         ll6= findViewById(R.id.ll6)
         ll7= findViewById(R.id.ll7)
         ll8= findViewById(R.id.ll8)
+        ll55= findViewById(R.id.ll55)
         ll9= findViewById(R.id.ll9)
 
         llduedates!!.setOnClickListener(this)
@@ -926,6 +962,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
@@ -954,6 +991,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
@@ -983,6 +1021,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = true
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
 
                 FromDate = sdf.format(FirstDay)
@@ -1014,6 +1053,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = true
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
@@ -1043,6 +1083,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = true
+                rad_full_loan!!.isChecked = false
 
                 FromDate = sdf.format(FirstDay)
                 ToDate = sdf.format(LastDay)
@@ -1057,6 +1098,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
                 fromDatePicker()
             }
@@ -1066,8 +1108,38 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 rad_last_3_month!!.isChecked = false
                 rad_last_6_month!!.isChecked = false
                 rad_last_12_month!!.isChecked = false
+                rad_full_loan!!.isChecked = false
 
                 toDatePicker()
+            }
+            R.id.rad_full_loan -> {
+                try {
+                    edt_fromDate!!.setText("")
+                    edt_toDate!!.setText("")
+
+                    rad_current_month!!.isChecked = false
+                    rad_last_month!!.isChecked = false
+                    rad_last_3_month!!.isChecked = false
+                    rad_last_6_month!!.isChecked = false
+                    rad_last_12_month!!.isChecked = false
+                    rad_full_loan!!.isChecked = true
+                    val calendar: Calendar = Calendar.getInstance()
+                    calendar.add(Calendar.MONTH, 0)
+                    calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
+                    val LastDay: Date = calendar.getTime()
+                    val inputFormat = SimpleDateFormat("dd-MM-yyyy")
+                    val outputFormat = SimpleDateFormat("yyyy-MM-dd")
+                    val date: Date = inputFormat.parse(tv_start_date.text.toString())
+                    FromDate = outputFormat.format(date)
+                    ToDate = sdf.format(LastDay)
+                    Log.e(TAG, "rad_full_loan    10612   " + FromDate)
+                    Log.e(TAG, "rad_full_loan    10612   " + ToDate)
+                }
+                catch (e:java.lang.Exception)
+                {
+                    Toast.makeText(applicationContext, "Something went wrong", Toast.LENGTH_SHORT).show()
+                }
+
             }
 
 
@@ -1086,6 +1158,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
             rad_last_6_month = layout.findViewById<RadioButton>(R.id.rad_last_6_month)
             rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
+            rad_full_loan = layout.findViewById<RadioButton>(R.id.rad_full_loan)
 
             edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
             edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
@@ -1099,6 +1172,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             rad_last_3_month!!.setOnClickListener(this)
             rad_last_6_month!!.setOnClickListener(this)
             rad_last_12_month!!.setOnClickListener(this)
+            rad_full_loan!!.setOnClickListener(this)
 
             edt_fromDate!!.setOnClickListener(this)
             edt_toDate!!.setOnClickListener(this)
@@ -1132,9 +1206,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             ll_view!!.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
                     docType = "2"
-                    Log.e(TAG, "SubModule  811   " + SubModule)
-                    Log.e(TAG, "accno      811   " + accno)
-                    validation1()
+                    if (rad_full_loan!!.isChecked) {
+                        Toast.makeText(this@LoanDetailsActivity, "View is not available", Toast.LENGTH_SHORT).show()
+                    } else {
+                        validation1()
+                    }
 
                 }
             })
@@ -1317,22 +1393,27 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun validation1() {
-        if (rad_current_month!!.isChecked || rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked){
-            validation()
-        }
-        else if (edt_fromDate!!.text.toString().equals("")){
+        if (rad_current_month!!.isChecked || rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked || rad_full_loan!!.isChecked) {
+            if (rad_full_loan!!.isChecked) {
+                validation2()
+            } else {
+                validation()
+            }
+        } else if (edt_fromDate!!.text.toString().equals("")) {
 
-        Toast.makeText(applicationContext, "Select From Date", Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext, "Select From Date", Toast.LENGTH_SHORT).show()
 
             // CustomBottomSheeet.Show(this@StatementActivity,"Select From Date","0")
-        }
-        else if (edt_toDate!!.text.toString().equals("")){
+        } else if (edt_toDate!!.text.toString().equals("")) {
 
             Toast.makeText(applicationContext, "Select To Date", Toast.LENGTH_SHORT).show()
 
-        }
-        else {
-            validation()
+        } else {
+            if (rad_full_loan!!.isChecked) {
+                validation2()
+            } else {
+                validation()
+            }
         }
     }
 
@@ -1342,16 +1423,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         val sdf = SimpleDateFormat("yyyy-MM-dd")
 
-        if (FromNo.equals("")){
+        if (FromNo.equals("")) {
             Toast.makeText(applicationContext, "Select Account", Toast.LENGTH_SHORT).show()
 
-        }
-        else if (FromDate.equals("") || ToDate.equals("")){
+        } else if (FromDate.equals("") || ToDate.equals("")) {
             Toast.makeText(applicationContext, "Select a Period OR Date", Toast.LENGTH_SHORT).show()
 
-        }
-        else if(sdf.parse(FromDate).after(sdf.parse(ToDate)))
-        {
+        } else if (sdf.parse(FromDate).after(sdf.parse(ToDate))) {
             Toast.makeText(applicationContext, "Check Date", Toast.LENGTH_SHORT).show()
 
         }
@@ -1359,31 +1437,31 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        {
 //            Toast.makeText(applicationContext, "Check Dates", Toast.LENGTH_SHORT).show()
 //        }
-        else{
+        else {
             Log.e(
-                    TAG, "VALIDATION   405"
-                    + "\n" + "SubModule   " + SubModule
-                    + "\n" + "FromNo   " + accno
-                    + "\n" + "FromDate   " + FromDate
-                    + "\n" + "ToDate   " + ToDate
+                TAG, "VALIDATION   405"
+                        + "\n" + "SubModule   " + SubModule
+                        + "\n" + "FromNo   " + accno
+                        + "\n" + "FromDate   " + FromDate
+                        + "\n" + "ToDate   " + ToDate
             )
-          //  alertDialog!!.dismiss()
+            //  alertDialog!!.dismiss()
             Log.e(
-                    TAG, "VALIDATION   405"
-                    + "\n" + "SubModule   " + SubModule
-                    + "\n" + "FromNo   " + accno
-                    + "\n" + "FromDate   " + FromDate
-                    + "\n" + "ToDate   " + ToDate
+                TAG, "VALIDATION   405"
+                        + "\n" + "SubModule   " + SubModule
+                        + "\n" + "FromNo   " + accno
+                        + "\n" + "FromDate   " + FromDate
+                        + "\n" + "ToDate   " + ToDate
             )
 
-            if (docType.equals("1")){
+            if (docType.equals("1")) {
                 // download
-                if (checkExternalStoragePermission(this@LoanDetailsActivity)){
+                if (checkExternalStoragePermission(this@LoanDetailsActivity)) {
                     DownloadStatementUrl(SubModule, accno, FromDate, ToDate)
                 }
             }
 
-            if (docType.equals("2")){
+            if (docType.equals("2")) {
                 // View
                 val i = Intent(this@LoanDetailsActivity, StatementViewActivity::class.java)
                 i.putExtra("SubModule", SubModule)
@@ -1393,7 +1471,55 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 startActivity(i)
             }
 
-          //  getStatementOfAccountDocs(FromNo)
+            //  getStatementOfAccountDocs(FromNo)
+
+        }
+    }
+
+    private fun validation2() {
+
+        var FromNo = accno
+
+        val sdf = SimpleDateFormat("yyyy-MM-dd")
+
+        if (FromNo.equals("")) {
+            Toast.makeText(applicationContext, "Select Account", Toast.LENGTH_SHORT).show()
+
+        } else {
+            Log.e(
+                TAG, "VALIDATION   405"
+                        + "\n" + "SubModule   " + SubModule
+                        + "\n" + "FromNo   " + accno
+                        + "\n" + "FromDate   " + FromDate
+                        + "\n" + "ToDate   " + ToDate
+            )
+            //  alertDialog!!.dismiss()
+            Log.e(
+                TAG, "VALIDATION   405"
+                        + "\n" + "SubModule   " + SubModule
+                        + "\n" + "FromNo   " + accno
+                        + "\n" + "FromDate   " + FromDate
+                        + "\n" + "ToDate   " + ToDate
+            )
+
+            if (docType.equals("1")) {
+                // download
+                if (checkExternalStoragePermission(this@LoanDetailsActivity)) {
+                    DownloadStatementUrl(SubModule, accno, FromDate, ToDate)
+                }
+            }
+
+            if (docType.equals("2")) {
+                // View
+                val i = Intent(this@LoanDetailsActivity, StatementViewActivity::class.java)
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("accno", accno)
+                i.putExtra("FromDate", FromDate)
+                i.putExtra("ToDate", ToDate)
+                startActivity(i)
+            }
+
+            //  getStatementOfAccountDocs(FromNo)
 
         }
     }
@@ -1791,6 +1917,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                                     "Noofinst"
                                             )
 
+                                    tv_balance.text =
+                                            "₹ " + loanDueJobjArrayList.getJSONObject(
+                                                    0
+                                            ).getString("Balance")
                                     tv_balance_amount.text =
                                             "₹ " + loanDueJobjArrayList.getJSONObject(
                                                     0

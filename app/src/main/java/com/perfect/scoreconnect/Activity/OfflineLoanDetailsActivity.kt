@@ -31,6 +31,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     val TAG :String ="OfflineLoanDetailsActivity"
     var jsonObjectString : String = ""
+    private val MY_PERMISSIONS_REQUEST_READ_PHONE_STATE = 201
     lateinit var jsonObject  : JSONObject
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,12 +99,25 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         setRegViews()
 
-        val i = Intent(this@OfflineLoanDetailsActivity, PhoneCallStatesService::class.java)
-        i.putExtra("SubModule",jsonObject!!.getString("submodule"))
-        i.putExtra("FK_Account",jsonObject!!.getString("fkaccountno"))
-        i.putExtra("AccountNo",jsonObject!!.getString("loannumber"))
-        i.putExtra("Custname",jsonObject!!.getString("cusname"))
-        startService(i)
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_PHONE_STATE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                MY_PERMISSIONS_REQUEST_READ_PHONE_STATE
+            )
+        } else {
+            val i = Intent(this@OfflineLoanDetailsActivity, PhoneCallStatesService::class.java)
+            i.putExtra("SubModule", jsonObject!!.getString("submodule"))
+            i.putExtra("FK_Account", jsonObject!!.getString("fkaccountno"))
+            i.putExtra("AccountNo", jsonObject!!.getString("loannumber"))
+            i.putExtra("Custname", jsonObject!!.getString("cusname"))
+            startService(i)
+        }
     }
 
     private fun setRegViews() {
@@ -114,6 +128,26 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         add_siteremark.setOnClickListener(this)
         add_callremark.setOnClickListener(this)
 
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        if (requestCode == MY_PERMISSIONS_REQUEST_READ_PHONE_STATE) {
+            // Check if the permission is granted
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                val i = Intent(this@OfflineLoanDetailsActivity, PhoneCallStatesService::class.java)
+                i.putExtra("SubModule", jsonObject!!.getString("submodule"))
+                i.putExtra("FK_Account", jsonObject!!.getString("fkaccountno"))
+                i.putExtra("AccountNo", jsonObject!!.getString("loannumber"))
+                i.putExtra("Custname", jsonObject!!.getString("cusname"))
+                startService(i)
+            } else {
+                // Permission denied, handle accordingly
+            }
+        }
     }
 
     @SuppressLint("ResourceAsColor", "LongLogTag")

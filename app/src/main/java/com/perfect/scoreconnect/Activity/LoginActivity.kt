@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.PendingIntent.getActivity
 import android.app.ProgressDialog
@@ -112,6 +113,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         }
     }
 
+    @SuppressLint("MissingPermission")
     private fun getdeviceId() {
         try {
             telephonyManager = this.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
@@ -318,10 +320,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         CrtfcteSPEditer.putString("sslcertificate",sslcrtfcte)
                                         CrtfcteSPEditer.commit()
 
-                                        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-                                        val loginEditer = loginSP.edit()
-                                        loginEditer.putString("loginsession", "Yes")
-                                        loginEditer.commit()
+
 
                                         val lastupateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF31,0)
                                         val lastupateEditer = lastupateSP.edit()
