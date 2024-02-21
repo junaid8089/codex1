@@ -153,6 +153,14 @@
                                 android:buttonTint="@color/greydark"
                                 android:text="Last 1 year"
                                 android:textColor="@color/greydark" />
+                            <RadioButton
+                                android:id="@+id/rad_full_loan"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:buttonTint="@color/greydark"
+                                android:text="All Transaction"
+                                android:textColor="@color/greydark" />
                         </LinearLayout>
 
                     </LinearLayout>
