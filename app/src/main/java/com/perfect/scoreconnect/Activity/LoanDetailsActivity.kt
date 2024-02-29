@@ -8,9 +8,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Color
+import android.graphics.*
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
@@ -19,6 +17,7 @@ import android.support.annotation.RequiresApi
 import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+import android.support.v4.content.FileProvider
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.support.v7.widget.GridLayoutManager
@@ -42,6 +41,7 @@ import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
 import kotlinx.android.synthetic.main.activity_loan_details.*
+import kotlinx.android.synthetic.main.duedate_popup.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -51,10 +51,7 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.IOException
+import java.io.*
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -74,6 +71,9 @@ import javax.net.ssl.*
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     val TAG: String = "LoanDetailsActivity";
+    var bitmapt: Bitmap? = null
+    lateinit var file: File
+    var uri: Uri? = null
     private var tvtrackercount: TextView? = null
     lateinit var dbHelper: DBHandler
     private var progressDialog: ProgressDialog? = null
@@ -131,6 +131,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var r2: TextView? = null
 
     var ll_cancel: LinearLayout? = null
+    var ll_share: LinearLayout? = null
     var ll_download: LinearLayout? = null
     var ll_view: LinearLayout? = null
 
@@ -143,6 +144,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var ll7: LinearLayout? = null
     var ll8: LinearLayout? = null
     var ll9: LinearLayout? = null
+    var ll55: LinearLayout? = null
+    var ll56: LinearLayout? = null
 
     var FromDate: String = ""
     var ToDate: String = ""
@@ -176,7 +179,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_loan_details)
-
+        val builder = StrictMode.VmPolicy.Builder()
+        StrictMode.setVmPolicy(builder.build())
         SubModule = intent.getStringExtra("SubModule")
         FK_Account = intent.getStringExtra("FK_Account")
         ID_Customer = intent.getStringExtra("ID_Customer")
@@ -208,6 +212,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         if (SubModule.equals("SLJL")) {
             tvSurety!!.visibility = View.GONE
             tvNotices!!.visibility = View.GONE
+            ll56!!.visibility = View.VISIBLE
 
 
         }
@@ -233,6 +238,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             ll8!!.visibility = View.GONE
             llSanction!!.visibility = View.GONE
             ll9!!.visibility = View.GONE
+            ll55!!.visibility = View.VISIBLE
             lllasttransdate!!.visibility = View.GONE
             lllasttransamt!!.visibility = View.GONE
         }
@@ -275,7 +281,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         ll7 = findViewById(R.id.ll7)
         ll8 = findViewById(R.id.ll8)
         ll9 = findViewById(R.id.ll9)
-
+        ll55= findViewById(R.id.ll55)
+        ll56= findViewById(R.id.ll56)
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
 
@@ -1065,10 +1072,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     ToDate = sdf.format(LastDay)
                     Log.e(TAG, "rad_full_loan    10612   " + FromDate)
                     Log.e(TAG, "rad_full_loan    10612   " + ToDate)
-                }
-                catch (e:java.lang.Exception)
-                {
-                    Toast.makeText(applicationContext, "Something went wrong", Toast.LENGTH_SHORT).show()
+                } catch (e: java.lang.Exception) {
+                    Toast.makeText(applicationContext, "Something went wrong", Toast.LENGTH_SHORT)
+                        .show()
                 }
 
             }
@@ -1163,7 +1169,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     Log.e(TAG, "SubModule  811   " + SubModule)
                     Log.e(TAG, "accno      811   " + accno)
                     if (rad_full_loan!!.isChecked) {
-                        Toast.makeText(this@LoanDetailsActivity, "View is not available", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this@LoanDetailsActivity,
+                            "View is not available",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } else {
                         validation1()
                     }
@@ -1204,26 +1214,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             val dates: Date = df.parse(dat)
             Log.i("Dates", dates.toString())
-
             val outputFormatter: DateFormat = SimpleDateFormat("dd-MM-yyyy")
             val output = outputFormatter.format(dates)
-
             txtv_slctperd!!.setText("Due Details as on " + output)
-
-
-            //  rad_last_3_month = layout.findViewById<RadioButton>(R.id.rad_last_3_month)
             r2 = layout.findViewById<TextView>(R.id.rad_last_6_month)
-            //  rad_last_12_month = layout.findViewById<RadioButton>(R.id.rad_last_12_month)
-
-            // tv_dueamount!!.setText(date)
-            //   tv_head= layout.findViewById<TextView>(R.id.tv_head)
-            //  edt_fromDate = layout.findViewById<EditText>(R.id.edt_fromDate)
-            //   edt_toDate = layout.findViewById<EditText>(R.id.edt_toDate)
-
+            ll_share = layout.findViewById<LinearLayout>(R.id.ll_share)
+            val lnr_success = layout.findViewById(R.id.lnr_success) as LinearLayout
             ll_cancel = layout.findViewById<LinearLayout>(R.id.ll_cancel)
             rv_split_details = layout.findViewById(R.id.rv_split_details)
-            //   ll_download = layout.findViewById<LinearLayout>(R.id.ll_download)
-            //  ll_view = layout.findViewById<LinearLayout>(R.id.ll_view)
             rv_split_details!!.visibility = View.VISIBLE
 
 
@@ -1232,71 +1230,90 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             rv_split_details!!.setHasFixedSize(true)
             val adapter = DueListAdapter(this@LoanDetailsActivity, date, dat)
             rv_split_details!!.adapter = adapter
-
-
-            /* if (date.length() != 0) {
-                 var Keyvalue = ""
-                 var Keyvalue1 = ""
-                 var amt = ""
-                 for (k in 0 until date.length()) {
-                     val DetailsjsonObject =
-                         date.getJSONObject(k)
-                     val num =
-                         DetailsjsonObject.getString("Value").toDouble()
-                     val Amount =
-                         "\u20B9 " + NumberFormat.getNumberInstance(Locale.US)
-                             .format(num)
-                    // Keyvalue += DetailsjsonObject.getString("Key") + " : "
-                   //  amt = Amount
-                   //  Keyvalue ="\n"+DetailsjsonObject.getString("Key")+"      :"+Amount
-                     Keyvalue += """
-                     ${DetailsjsonObject.getString("Key")} : $Amount"""
-                    *//* Keyvalue1 += """
-                    ${DetailsjsonObject.getString("Key")} : $Amount"""*//*
-                }
-
-                 //tv_dueamount!!.setText("\n" + amt)
-                tv_dueamount!!.setText(Keyvalue)
-
-            }*/
-
-
-
             builder.setView(layout)
             val alertDialog = builder.create()
+
             ll_cancel!!.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
                     alertDialog.dismiss()
 
                 }
             })
-            /*   ll_download!!.setOnClickListener(object : View.OnClickListener {
-                   override fun onClick(v: View?) {
-                       docType = "1"
-                       Log.e(TAG, "SubModule  811   " + SubModule)
-                       Log.e(TAG, "accno      811   " + accno)
-                       validation1()
+            ll_share!!.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    val bitmap = Bitmap.createBitmap(
+                        lnr_success.width,
+                        lnr_success.height, Bitmap.Config.ARGB_8888
+                    )
+                    val canvas = Canvas(bitmap)
+                    canvas.drawColor(Color.WHITE)
+                    lnr_success.draw(canvas)
+                    try {
+                        val file: File = saveBitmap(
+                            bitmap,
+                            "Deposit" + "_" + System.currentTimeMillis() + ".png"
+                        )!!
+                        val bmpUri = Uri.fromFile(file)
+                        Log.i("Uri", bmpUri.toString())
+                        val contentUri = FileProvider.getUriForFile(
+                            this@LoanDetailsActivity,
+                            "com.perfect.scoreconnect1.fileprovider",
+                            file
+                        )
+                        val shareIntent = Intent(Intent.ACTION_SEND)
+                        shareIntent.type = "image/png" // Adjust MIME type accordingly
+                        // Set the content URI as an extra
+                        shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri)
+                        // Grant read permission to the content URI
+                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        // Verify that the intent will resolve to an activity
+                        if (shareIntent.resolveActivity(packageManager) != null) {
+                            // Start the activity
+                            startActivity(Intent.createChooser(shareIntent, "Share File"))
+                        } else {
+                            // No app can handle this intent
+                            // Handle this scenario accordingly, maybe show a message to the user
+                        }
+                    } catch (e: java.lang.Exception) {
+                        e.printStackTrace()
+                        Log.e(TAG, "Exception   2496   " + e.toString())
+                    }
 
-                   }
-               })
-               ll_view!!.setOnClickListener(object : View.OnClickListener {
-                   override fun onClick(v: View?) {
-                       docType = "2"
-                       Log.e(TAG, "SubModule  811   " + SubModule)
-                       Log.e(TAG, "accno      811   " + accno)
-                       validation1()
-
-                   }
-               })*/
-//            llTextMsg.setOnClickListener(object : View.OnClickListener{
-//                override fun onClick(v: View?) {
-//                    alertDialog.dismiss()
-//                    locIntent()
-//                }})
+                }
+            })
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun saveBitmap(bm: Bitmap, fileName: String): File? {
+
+        //deprecated issue solved -changes in manifest(legacy)
+        val docsFolder =
+            File(Environment.getExternalStorageDirectory().toString() + "/Download" + "/")
+
+        Log.e("photoURI", "StatementDownloadViewActivity   5682   ")
+        if (!docsFolder.exists()) {
+            // isPresent = docsFolder.mkdir();
+            docsFolder.mkdir()
+            Log.e("photoURI", "StatementDownloadViewActivity   5683   ")
+        }
+        val file = File(docsFolder, fileName)
+        Log.i("Filess", file.toString())
+        if (file.exists()) {
+            file.delete()
+        }
+        try {
+            val fOut = FileOutputStream(file)
+            bm.setHasAlpha(true)
+            bm.compress(Bitmap.CompressFormat.PNG, 100, fOut)
+            fOut.flush()
+            fOut.close()
+        } catch (e: java.lang.Exception) {
+            e.printStackTrace()
+        }
+        return file
     }
 
     private fun fromDatePicker() {
@@ -1845,11 +1862,18 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         loanDueJobjArrayList.getJSONObject(0).getString(
                                             "Noofinst"
                                         )
-
+                                    tv_balance.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getString("Balance")
                                     tv_balance_amount.text =
                                         "₹ " + loanDueJobjArrayList.getJSONObject(
                                             0
                                         ).getString("Balance")
+                                    tv_renewelDue.text =
+                                        "₹ " + loanDueJobjArrayList.getJSONObject(
+                                            0
+                                        ).getString("RenewalDue")
                                     tv_due_amount.text =
                                         "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
                                             "DueAmount"
