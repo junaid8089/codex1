@@ -44,7 +44,6 @@ class SplashActivity : AppCompatActivity() {
 		super.onCreate(savedInstanceState)
 		window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
 		setContentView(R.layout.activity_splash)
-
 	/*	val TokenSP1 = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)VC,
 		val TokenEditer1 = TokenSP1.edit()
 		val sess2 =""
@@ -145,13 +144,15 @@ class SplashActivity : AppCompatActivity() {
 										//var status2="false"
 										if(status2.equals("true")) {
 											Log.i("APPSTATUS", status2!!)
-//											appcodepopup()
 											val i = Intent(this@SplashActivity, CommonCodeActivity::class.java)
 											startActivity(i)
 											finish()
 										}
 										if(status2.equals("false")) {
-
+											val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF30,0)
+											val TokenEditer = TokenSP.edit()
+											TokenEditer.putString("commonappcode", getString(R.string.BankKey))
+											TokenEditer.commit()
 											val i = Intent(this@SplashActivity, LoginActivity::class.java)
 											startActivity(i)
 											finish()
@@ -215,6 +216,8 @@ class SplashActivity : AppCompatActivity() {
 		}
 
 	}
+
+
 
 	private fun appcodepopup() {
 			val dialog = Dialog(this)

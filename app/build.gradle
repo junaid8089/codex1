@@ -2,13 +2,15 @@ apply plugin: 'com.android.application'
 
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
+apply plugin: 'com.google.gms.google-services'
 
 android {
     compileSdkVersion 33
     defaultConfig {
-        applicationId "com.perfect.scoreconnectPush"
+        applicationId "com.perfect.scoreconnect"
         minSdkVersion 19
         targetSdkVersion 33
+        namespace 'com.perfect.scoreconnect'
         versionCode 2
         versionName "2.0.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -49,10 +51,9 @@ dependencies {
     implementation 'me.relex:circleindicator:1.2.2@aar'
     implementation 'com.github.bumptech.glide:glide:4.9.0'
     implementation 'de.hdodenhof:circleimageview:2.1.0'
-    implementation 'com.google.android.gms:play-services-location:15.0.1'
-    implementation 'com.google.android.gms:play-services-places:15.0.1'
+    implementation 'com.google.android.gms:play-services-location:17.0.0'
+    implementation 'com.google.android.gms:play-services-places:17.0.0'
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
-    implementation 'com.google.android.gms:play-services-maps:15.0.1'
     implementation 'com.github.bumptech.glide:glide:4.8.0'
     implementation 'com.github.PhilJay:MPAndroidChart:v2.2.4'
     implementation 'com.coolerfall:android-http-download-manager:1.6.3'
@@ -62,4 +63,5 @@ dependencies {
     implementation 'com.google.android.material:material:1.0.0'
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation 'androidx.multidex:multidex:2.0.0'
+    implementation 'com.google.firebase:firebase-messaging:23.0.0'
 }

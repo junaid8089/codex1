@@ -41,6 +41,15 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_menu_notifications" />
+        <!-- Set color used with incoming notification messages. This is used when no color is set for the incoming
+             notification message. See README(https://goo.gl/6BKBk7) for more. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorAccent" />
+
         <activity android:name=".Activity.SplashRedirectionActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
@@ -385,7 +394,7 @@
             android:windowSoftInputMode="stateHidden|adjustPan" />
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.perfect.scoreconnect2.fileprovider"
+            android:authorities="com.perfect.scoreconnect.fileprovider"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data
@@ -417,8 +426,14 @@
 
         <service android:name=".Service.PhoneCallStatesService"
             android:exported="true"
-
             />
+        <service
+            android:name=".Service.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
 
     </application>
 

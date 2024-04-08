@@ -1430,7 +1430,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         Log.i("Uri", bmpUri.toString())
                         val contentUri = FileProvider.getUriForFile(
                             this@LoanDetailsActivity,
-                            "com.perfect.scoreconnect2.fileprovider",
+                            "com.perfect.scoreconnect.fileprovider",
                             file
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND)

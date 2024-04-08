@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "769587234913",
+    "project_id": "scoreconnect",
+    "storage_bucket": "scoreconnect.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769587234913:android:5fe9810b3c89b49d814220",
+        "android_client_info": {
+          "package_name": "com.perfect.scoreconnect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "769587234913-vbl2b6bh6evv1krnkbul21rj8geecf62.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAG1mhXjal0uorbk6OcV3ewMGjpkOdmjkA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "769587234913-vbl2b6bh6evv1krnkbul21rj8geecf62.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

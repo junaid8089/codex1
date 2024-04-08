@@ -11,11 +11,15 @@ import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RatingBar
 import androidx.appcompat.app.AppCompatActivity
-import com.perfect.scoreconnect.BuildConfig
+import androidx.multidex.BuildConfig
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_more.*
-import kotlinx.android.synthetic.main.feed_back.*
+import kotlinx.android.synthetic.main.activity_more.tv_abt_us
+import kotlinx.android.synthetic.main.activity_more.tv_contact_us
+import kotlinx.android.synthetic.main.activity_more.tv_faq
+import kotlinx.android.synthetic.main.activity_more.tv_feed_back
+import kotlinx.android.synthetic.main.activity_more.tv_rate_us
+import kotlinx.android.synthetic.main.activity_more.tv_version
 
 
 class MoreActivity : AppCompatActivity(), View.OnClickListener {

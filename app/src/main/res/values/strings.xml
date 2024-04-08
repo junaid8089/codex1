@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Score Connect_dev_01_04</string>
+    <string name="app_name">Common Code</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Score Connect</string>
@@ -343,11 +343,11 @@
     <!--//DEVELOPMENT-->
 
 
-<!--      <string name="BankKey"></string>-->
-<!--      <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
+      <string name="BankKey">500</string>
+      <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
 
-    <string name="BankKey">d.22333</string>
-    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
+<!--    <string name="BankKey">d.22333</string>-->
+<!--    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>-->
 
 
 
