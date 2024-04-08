@@ -4,27 +4,29 @@ import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.components.YAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.DecimalRemover1
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_dash_board_details_single.*
+import kotlinx.android.synthetic.main.activity_dash_board_details_single.imHome
+import kotlinx.android.synthetic.main.activity_dash_board_details_single.imback
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -39,7 +41,12 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.DecimalFormat
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener {
@@ -59,7 +66,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_dash_board_details_single)
 
-        mode = intent.getStringExtra("mode")
+        mode = intent.getStringExtra("mode")!!
         setRegViews()
 
         if (mode.equals("1")){
@@ -110,6 +117,15 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DashBoardDetailsSingleActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -135,17 +151,21 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
 
 
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
 
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","17")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Submode", mode)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 
@@ -160,7 +180,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashBoardCountDetailsView(body)
+                    val call = apiService.getDashBoardCountDetailsView("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         @SuppressLint("LongLogTag")

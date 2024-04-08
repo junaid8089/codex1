@@ -24,13 +24,6 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
-import android.support.annotation.RequiresApi
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputLayout
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AlertDialog
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -38,13 +31,29 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
@@ -57,7 +66,6 @@ import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_add_remark_admin.*
 import kotlinx.android.synthetic.main.activity_add_remark_admin.personal_img
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_CusAddress1
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_Email
@@ -66,18 +74,24 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_address
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_mob_no
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_name
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_number
-import kotlinx.android.synthetic.main.activity_addremark.*
 import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
+import kotlinx.android.synthetic.main.activity_addremark.edt_txt_risktype
 import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
 import kotlinx.android.synthetic.main.activity_addremark.etxt_long
 import kotlinx.android.synthetic.main.activity_addremark.imHome
 import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.llReset
+import kotlinx.android.synthetic.main.activity_addremark.ll_loc
+import kotlinx.android.synthetic.main.activity_addremark.ll_location
 import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_addremark.tv_custamt
 import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
 import kotlinx.android.synthetic.main.activity_addremark.tv_custnote
 import kotlinx.android.synthetic.main.activity_addremark.tv_date
 import kotlinx.android.synthetic.main.activity_addremark.tv_time
 import kotlinx.android.synthetic.main.activity_addremark.tvaccno
+import kotlinx.android.synthetic.main.activity_addremark.tvamt
+import kotlinx.android.synthetic.main.activity_addremark.tvcustdate
 import kotlinx.android.synthetic.main.activity_addremark.tvcustname
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -88,7 +102,12 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.*
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.FileOutputStream
+import java.io.IOException
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -97,8 +116,16 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Base64
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
@@ -118,6 +145,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var strImage: String? = null
     private var cusname: String? = null
     private var accountno: String? = null
+    private var ID_Customer: String? = null
     private val PERMISSION_REQUEST_CODE = 200
     private var transDate: String? = null
     private var nxtDate: String? = null
@@ -212,6 +240,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         }
 
         Log.e(TAG,"START  167")
+        Log.v("sdfsdfsdd","ID_Customer  "+ID_Customer)
 
         val sdf = SimpleDateFormat("dd-MM-yyyy")
         val currentDate = sdf.format(Date())
@@ -237,6 +266,11 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             accountno = intent.getStringExtra("AccountNo")
             tvaccno.text = "Loan Account: "+accountno
         }
+        if (getIntent().hasExtra("ID_Customer")) {
+            ID_Customer = intent.getStringExtra("ID_Customer")
+        }
+
+
         mGoogleApiClient = GoogleApiClient.Builder(this)
             .addConnectionCallbacks(this)
             .addOnConnectionFailedListener(this)
@@ -550,7 +584,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         val longitude: Double = longi.toDouble()//here long is string
 
             Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
-        addresses = geocoder.getFromLocation(latitude, longitude, 1)
+        addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
         val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
         val city = addresses.get(0).getLocality()
        location = address + "." + city
@@ -845,9 +879,19 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     }
 
 
+    @SuppressLint("Range")
     private fun syncData(){
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -871,6 +915,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
 
@@ -890,10 +935,13 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         }
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                        // requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
@@ -976,7 +1024,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUpdateOffLineDataInfo(body)
+                    val call  = apiService.getUpdateOffLineDataInfo("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -1187,6 +1235,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private fun getAddRemark() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1266,6 +1323,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     }
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         transTime=tv_time.text.toString()
                         val sdf3 = SimpleDateFormat("hh:mm a")
@@ -1292,6 +1350,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", submodule)
@@ -1314,9 +1373,12 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("CuslocLocName", location)
                         requestObject1.put("CuslocLandMark1", encode1)
                         requestObject1.put("CuslocLandMark2", encode2)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("CallType", "0")
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
+                        requestObject1.put("FK_customer", ID_Customer)
                         requestObject1.put("SaveNoteParty", SaveNoteUser) // true/false  // customer
                         requestObject1.put("RemarksTypeUser", RemarksTypeParty) // eng 2 /mal 1  // agent
                         requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1  // agent
@@ -1357,7 +1419,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonActionDetails(body)
+                    val call = apiService.getOdMonActionDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -1658,7 +1720,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 val contentURI = data!!.data
 
                 Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
-                val picturePath = getRealPathFromURI(contentURI)
+                val picturePath = getRealPathFromURI(contentURI!!)
                 Log.e(TAG,"picturePath   16601    "+picturePath)
                 val file = File(picturePath)
 
@@ -1675,7 +1737,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 //                    if (megabytes < 2){
                         try {
-                            var selectedImageUri: Uri = data.getData()
+                            var selectedImageUri: Uri = data.getData()!!
 
 //                            val bitmap1 = BitmapFactory.decodeFile(file.absolutePath)
 //                            val stream = ByteArrayOutputStream()
@@ -2049,6 +2111,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private fun getPersonalDetail() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -2071,17 +2142,21 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", submodule)
                         requestObject1.put("FK_Account", fkaccount)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("ReqTypeMode",  "2")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
@@ -2101,7 +2176,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -2370,6 +2445,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -2393,11 +2477,13 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -2410,7 +2496,9 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
@@ -2426,7 +2514,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(
@@ -2600,6 +2688,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -2623,11 +2720,13 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -2640,7 +2739,9 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeParty", RemarksTypeUser)
@@ -2655,7 +2756,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(

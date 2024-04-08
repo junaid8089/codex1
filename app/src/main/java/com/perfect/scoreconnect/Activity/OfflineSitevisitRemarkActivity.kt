@@ -23,12 +23,6 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
-import android.support.annotation.RequiresApi
-import android.support.design.widget.TextInputLayout
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AlertDialog
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -36,11 +30,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.widget.*
+import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.textfield.TextInputLayout
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
 import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
@@ -697,6 +697,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         }
     }
 
+    @SuppressLint("Range")
     private fun getAgentNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase
@@ -788,6 +789,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         }
     }
 
+    @SuppressLint("Range")
     private fun getCustomerNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase
@@ -1166,7 +1168,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
                 val contentURI = data!!.data
 
                 Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
-                val picturePath = getRealPathFromURI(contentURI)
+                val picturePath = getRealPathFromURI(contentURI!!)
                 Log.e(TAG,"picturePath   16601    "+picturePath)
                 val file = File(picturePath)
 
@@ -1183,7 +1185,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
 //                    if (megabytes < 2){
                         try {
-                            var selectedImageUri: Uri = data.getData()
+                            var selectedImageUri: Uri = data.getData()!!
                           //  data.getData()
 
                             val bitmap2 = BitmapFactory.decodeFile(file.absolutePath)

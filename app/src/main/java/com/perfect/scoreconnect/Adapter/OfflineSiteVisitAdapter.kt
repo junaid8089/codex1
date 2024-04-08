@@ -2,23 +2,15 @@ package com.perfect.scoreconnect.Adapter
 
 
 import android.content.Context
-import android.content.Intent
-import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.TextView
-import com.perfect.scoreconnect.Activity.OfflineLoanDetailsActivity
-import com.perfect.scoreconnect.Activity.OfflineSitevisitRemarkActivity
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.text.DecimalFormat
-import java.text.NumberFormat
-import java.util.*
 
 
 class OfflineSiteVisitAdapter(internal var context: Context, internal var jsonArray: JSONArray) :

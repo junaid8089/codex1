@@ -3,15 +3,16 @@ package com.perfect.scoreconnect.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanStarPerformerlistAdapter
@@ -19,7 +20,9 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_loan_listing.*
+import kotlinx.android.synthetic.main.activity_loan_listing.imHome
+import kotlinx.android.synthetic.main.activity_loan_listing.imback
+import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -36,8 +39,15 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -93,6 +103,15 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
     private fun getList() {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@StarPerformerListingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -116,14 +135,18 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = Token.getString("Token", null)!!
                         requestObject1.put("Reqmode", "15")
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("TransDate",  getCurrentDate())
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
 
@@ -136,7 +159,7 @@ class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getPerformanceList(body)
+                    val call = apiService.getPerformanceList("perfect_url", token1, body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

@@ -11,18 +11,21 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
-import com.perfect.scoreconnect.Adapter.AreaListAdapter
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
 import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
@@ -31,9 +34,9 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_admin_home.*
+import kotlinx.android.synthetic.main.activity_admin_home.buttonSubmit
 import kotlinx.android.synthetic.main.activity_admin_home.edt_txt_branch
-import kotlinx.android.synthetic.main.fragment_consolated_report.*
+import kotlinx.android.synthetic.main.activity_admin_home.tvHeaderdata
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -49,8 +52,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.util.*
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -205,6 +212,15 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@AdminHomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -234,13 +250,17 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                     val BranchCodesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
 
@@ -254,7 +274,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserDetailst(body)
+                    val call = apiService.getUserDetailst("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -425,6 +445,15 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -448,15 +477,19 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         val usertypesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF16, 0)
                         val BranchCodesp: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
 
@@ -471,7 +504,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

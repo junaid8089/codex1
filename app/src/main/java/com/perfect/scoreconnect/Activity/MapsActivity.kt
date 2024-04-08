@@ -4,10 +4,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
 import android.view.View
 import android.view.WindowManager
-
+import androidx.appcompat.app.AppCompatActivity
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -17,7 +16,9 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_maps.*
+import kotlinx.android.synthetic.main.activity_maps.imHome
+import kotlinx.android.synthetic.main.activity_maps.imback
+import kotlinx.android.synthetic.main.activity_maps.tv_loc
 
 class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListener  {
 
@@ -48,7 +49,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
             val lati=intent.getStringExtra("lat")
             val longi=intent.getStringExtra("long")
 
-            if(lati.isEmpty()&&longi.isEmpty()){
+            if(lati!!.isEmpty()&&longi!!.isEmpty()){
                 val dialogBuilder = android.app.AlertDialog.Builder(
                     this@MapsActivity,
                     R.style.MyDialogTheme
@@ -70,7 +71,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
                 var lat = lati.toString()
                 var long = longi.toString()
                 mMap = googleMap
-                val latLng = LatLng(lat.toDouble(), longi.toDouble())
+                val latLng = LatLng(lat.toDouble(), longi!!.toDouble())
                 val markerOptions = MarkerOptions()
                 markerOptions.position(latLng)
                 markerOptions.title("Current Location")

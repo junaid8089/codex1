@@ -9,37 +9,68 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.WindowManager
-import android.widget.*
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanDuelistAdapter
-import com.perfect.scoreconnect.Adapter.ModuleListAdapter
 import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Model.ModuleModel
-import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_dash_board.*
-import kotlinx.android.synthetic.main.activity_loan_listing.*
+import kotlinx.android.synthetic.main.activity_loan_listing.FilterData
+import kotlinx.android.synthetic.main.activity_loan_listing.cvFilterData
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
+import kotlinx.android.synthetic.main.activity_loan_listing.llaccount
+import kotlinx.android.synthetic.main.activity_loan_listing.llarea
+import kotlinx.android.synthetic.main.activity_loan_listing.llcall
+import kotlinx.android.synthetic.main.activity_loan_listing.llcallDays
+import kotlinx.android.synthetic.main.activity_loan_listing.llcstnme
+import kotlinx.android.synthetic.main.activity_loan_listing.llduedte
+import kotlinx.android.synthetic.main.activity_loan_listing.llmember
+import kotlinx.android.synthetic.main.activity_loan_listing.llmobile
+import kotlinx.android.synthetic.main.activity_loan_listing.llmodule
+import kotlinx.android.synthetic.main.activity_loan_listing.llpending
+import kotlinx.android.synthetic.main.activity_loan_listing.llrisk
+import kotlinx.android.synthetic.main.activity_loan_listing.llsiteVist
+import kotlinx.android.synthetic.main.activity_loan_listing.lluser
 import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
+import kotlinx.android.synthetic.main.activity_loan_listing.tvCallDays
+import kotlinx.android.synthetic.main.activity_loan_listing.tvRiskType
+import kotlinx.android.synthetic.main.activity_loan_listing.tvSetIntimation
+import kotlinx.android.synthetic.main.activity_loan_listing.tvSiteVist
+import kotlinx.android.synthetic.main.activity_loan_listing.tvUserName
+import kotlinx.android.synthetic.main.activity_loan_listing.tvacctype
+import kotlinx.android.synthetic.main.activity_loan_listing.tvarea
+import kotlinx.android.synthetic.main.activity_loan_listing.tvcall
+import kotlinx.android.synthetic.main.activity_loan_listing.tvcustnme
+import kotlinx.android.synthetic.main.activity_loan_listing.tvduedte
+import kotlinx.android.synthetic.main.activity_loan_listing.tvheading
+import kotlinx.android.synthetic.main.activity_loan_listing.tvmember
+import kotlinx.android.synthetic.main.activity_loan_listing.tvmobile
+import kotlinx.android.synthetic.main.activity_loan_listing.tvmodule
+import kotlinx.android.synthetic.main.activity_loan_listing.tvpending
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -59,8 +90,14 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -134,58 +171,58 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
             strUserName = intent.getStringExtra("strUserName")
         }
         if (getIntent().hasExtra("module")) {
-            module = intent.getStringExtra("module")
+            module = intent.getStringExtra("module")!!
         }
         if (getIntent().hasExtra("strSubModule")) {
-        SubModule = intent.getStringExtra("strSubModule")
+        SubModule = intent.getStringExtra("strSubModule")!!
         }
         if(getIntent().hasExtra("accountType")) {
-        accountType = intent.getStringExtra("accountType")
+        accountType = intent.getStringExtra("accountType")!!
         }
         if (getIntent().hasExtra("TypeCode")) {
-        TypeCode = intent.getStringExtra("TypeCode")
+        TypeCode = intent.getStringExtra("TypeCode")!!
         }
         if (getIntent().hasExtra("area")) {
-        area = intent.getStringExtra("area")
+        area = intent.getStringExtra("area")!!
         }
         if (getIntent().hasExtra("areacode")) {
-        areacode = intent.getStringExtra("areacode")
+        areacode = intent.getStringExtra("areacode")!!
         }
         if (getIntent().hasExtra("mobile_number")) {
-        mobile_number = intent.getStringExtra("mobile_number")
+        mobile_number = intent.getStringExtra("mobile_number")!!
         }
         if (getIntent().hasExtra("pending_installment")) {
-        pending_installment = intent.getStringExtra("pending_installment")
+        pending_installment = intent.getStringExtra("pending_installment")!!
         }
         if (getIntent().hasExtra("callstatus")) {
-        callstatus = intent.getStringExtra("callstatus")
+        callstatus = intent.getStringExtra("callstatus")!!
         }
         if (getIntent().hasExtra("last_call")) {
-        last_call = intent.getStringExtra("last_call")
+        last_call = intent.getStringExtra("last_call")!!
         }
         if (getIntent().hasExtra("AccountStatus")) {
-        AccountStatus = intent.getStringExtra("AccountStatus")
+        AccountStatus = intent.getStringExtra("AccountStatus")!!
         }
         if (getIntent().hasExtra("AccountRiskType")) {
-        AccountRiskType = intent.getStringExtra("AccountRiskType")
+        AccountRiskType = intent.getStringExtra("AccountRiskType")!!
         }
         if (getIntent().hasExtra("strRiskname")) {
-            strRiskname = intent.getStringExtra("strRiskname")
+            strRiskname = intent.getStringExtra("strRiskname")!!
         }
         if (getIntent().hasExtra("sitevisit")) {
-        sitevisit = intent.getStringExtra("sitevisit")
+        sitevisit = intent.getStringExtra("sitevisit")!!
         }
         if (getIntent().hasExtra("strSiteVisitname")) {
-            strSiteVisitname = intent.getStringExtra("strSiteVisitname")
+            strSiteVisitname = intent.getStringExtra("strSiteVisitname")!!
         }
         if (getIntent().hasExtra("strCallStatusname")) {
-            strCallStatusname = intent.getStringExtra("strCallStatusname")
+            strCallStatusname = intent.getStringExtra("strCallStatusname")!!
         }
         if (getIntent().hasExtra("strPendingInstname")) {
-            strPendingInstname = intent.getStringExtra("strPendingInstname")
+            strPendingInstname = intent.getStringExtra("strPendingInstname")!!
         }
         if (getIntent().hasExtra("PendingInstcriteria")) {
-            PendingInstcriteria = intent.getStringExtra("PendingInstcriteria")
+            PendingInstcriteria = intent.getStringExtra("PendingInstcriteria")!!
         }
 
         if (getIntent().hasExtra("MemberNumber")) {
@@ -193,7 +230,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         }
 
         if (getIntent().hasExtra("CustomerName")) {
-            strCustname = intent.getStringExtra("CustomerName")
+            strCustname = intent.getStringExtra("CustomerName")!!
         }
 
         if (getIntent().hasExtra("DueDateMode")){
@@ -201,21 +238,20 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                 if (getIntent().hasExtra("DueDate")) {
                     strduedate = intent.getStringExtra("DueDate")
                     //  strduedate = "09-03-2022"
-                    Log.i("strduedate  2002223   ", strduedate);
+                    Log.i("strduedate  2002223   ", strduedate!!);
                 }
             }
             if (getIntent().getStringExtra("DueDateMode").equals("1")){
                 if (getIntent().hasExtra("DueDate")) {
                     strdueday = intent.getStringExtra("DueDate")
                     //  strdueday = "09"
-                    Log.i("strdueday  2002224   ", strdueday);
                 }
             }
 
         }
 
         if (getIntent().hasExtra("strBranchTypecode")) {
-            strBranchTypecode = intent.getStringExtra("strBranchTypecode")
+            strBranchTypecode = intent.getStringExtra("strBranchTypecode")!!
         }
 
        // strduedate="5-4-2018"
@@ -363,7 +399,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                 var accountNo: String = ""
                 val gson = Gson()
                 val json = sharedPreferences!!.getString("Set", "")
-                if (json.isEmpty()) {
+                if (json!!.isEmpty()) {
                     Toast.makeText(applicationContext, "Select Notification", Toast.LENGTH_LONG)
                             .show();
                 } else {
@@ -696,6 +732,15 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     progressDialog = ProgressDialog(this, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -718,8 +763,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val BranchCodesp: SharedPreferences = getSharedPreferences(
                                 Config.SHARED_PREF17,
@@ -734,7 +781,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1    655   "+requestObject1)
                     } catch (e: java.lang.Exception) {
@@ -744,7 +793,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getHigerAutList(body)
+                    val call = apiService.getHigerAutList("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {
@@ -769,7 +818,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                                         rv_recycler_view.layoutManager = LinearLayoutManager(
                                                 this@LoanListingActivity,
-                                                LinearLayout.VERTICAL,
+                                                RecyclerView.VERTICAL,
                                                 false
                                         )
                                         Useradapter = UserListViewAdapter(this@LoanListingActivity,
@@ -932,6 +981,15 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                     progressDialog!!.setIndeterminate(true)
                     progressDialog!!.setIndeterminateDrawable(resources.getDrawable(R.drawable.progress))
                     progressDialog!!.show()
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -948,10 +1006,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         jsArray = JSONArray()
                         val TokenSP = getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")
@@ -974,7 +1034,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("TransDate", formattedDate)
                         requestObject1.put("List", jsArray)
                         requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1  569  " + requestObject1)
 
@@ -986,7 +1048,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getNotificationData(body)
+                    val call = apiService.getNotificationData("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
 
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
@@ -1130,34 +1192,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
-
-//                        Log.e(TAG,"DATA SEARCH    294    "
-//                                +"\n"+"User_ID            : "+strUserId
-//                              //  +"\n"+"strUserName          : "+strUserName
-//                              //  +"\n"+"module               : "+module
-//                                +"\n"+"SubModule         : "+SubModule
-//                            //    +"\n"+"strAccounttype       : "+accountType
-//                                +"\n"+"TypeCode             : "+TypeCode
-//                             //   +"\n"+"area                 : "+area
-//                                +"\n"+"ID_Area             : "+areacode
-//                                +"\n"+"Mobile        : "+mobile_number
-//                                +"\n"+"PendingInst  : "+pending_installment
-//                                +"\n"+" CallStatusId          : "+callstatus
-//                                +"\n"+"CallDays            : "+last_call
-//                                +"\n"+"CallDays       : " +AccountStatus
-//                                +"\n"+"AccountRiskType      : "+AccountRiskType
-//                                +"\n"+"SiteVisitRequest            : "+sitevisit
-//                               // +"\n"+"strSiteVisitname     : "   +strSiteVisitname
-//                               // +"\n"+"strCallStatusname    : "+strCallStatusname
-//                               // +"\n"+"strRiskname          : "+strRiskname
-//                               // +"\n"+"strPendingInstname   : "+strPendingInstname
-//                                +"\n"+"PendingInstcriteria  : "+PendingInstcriteria
-//                                +"\n"+"MemberNumber          : "+strMemberNo
-//                                +"\n"+"CustomerName          : "+strCustname
-//                                +"\n"+"DueDate              : "+strduedate
-//                                +"\n"+"BranchCode    : "+strBranchTypecode)
 
 
                         Log.e(TAG,"DATA SEARCH    7391    "
@@ -1187,7 +1224,17 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                 Config.SHARED_PREF1,
                                 0
                         )
+                        val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                        val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
+                        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                        val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF30, 0)
+                        val commonCode = CommonCodepref.getString("commonappcode", null)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                                 "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -1207,7 +1254,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("AccountRiskType", AccountRiskType)
                         requestObject1.put("SiteVisitRequest", sitevisit)
                         requestObject1.put("PendingInstcriteria", PendingInstcriteria)
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
                         requestObject1.put("MemberNumber", strMemberNo)
                         requestObject1.put("CustomerName", strCustname)
                         requestObject1.put("BranchCode", strBranchTypecode)
@@ -1230,6 +1277,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mode", strMode)
                         requestObject1.put("criteria", strCriteria)
                         requestObject1.put("criteria", strCriteria)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1  7392 " + requestObject1)
 
@@ -1248,7 +1297,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getList(body)
+                    val call = apiService.getList("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>, response:

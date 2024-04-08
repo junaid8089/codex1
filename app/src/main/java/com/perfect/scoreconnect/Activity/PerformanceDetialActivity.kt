@@ -1,10 +1,10 @@
 package com.perfect.scoreconnect.Activity
 
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_filter.*
 
@@ -24,11 +24,11 @@ class PerformanceDetialActivity : AppCompatActivity(), View.OnClickListener {
 
         setRegViews()
 
-        OdMonPerformance   = intent.getStringExtra("ID_OdMonPerformance")
-        FK_OdMonUsers  = intent.getStringExtra("FK_OdMonUsers")
-        Point = intent.getStringExtra("Point")
-        PerformanceName = intent.getStringExtra("PerformanceName")
-        Image = intent.getStringExtra("Image")
+        OdMonPerformance   = intent.getStringExtra("ID_OdMonPerformance")!!
+        FK_OdMonUsers  = intent.getStringExtra("FK_OdMonUsers")!!
+        Point = intent.getStringExtra("Point")!!
+        PerformanceName = intent.getStringExtra("PerformanceName")!!
+        Image = intent.getStringExtra("Image")!!
 
 
     }

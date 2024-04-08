@@ -7,21 +7,30 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.util.Base64
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_landmark_image.*
+import kotlinx.android.synthetic.main.activity_landmark_image.imHome
+import kotlinx.android.synthetic.main.activity_landmark_image.imLandmark
+import kotlinx.android.synthetic.main.activity_landmark_image.imback
+import kotlinx.android.synthetic.main.activity_landmark_image.landmark_header
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_CusAddress1
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Email
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Post
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_address
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_mob_no
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_name
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -40,7 +49,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -61,7 +75,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
         else{
             landmark_header.text = "LANDMARK TWO"
         }
-        setImage(intent.getStringExtra("ReqMode"),intent.getStringExtra("ID_Customer"))
+        setImage(intent.getStringExtra("ReqMode")!!, intent.getStringExtra("ID_Customer")!!)
         setRegViews()
 
         personalJobjArrayList = JSONArray(intent.getStringExtra("personalJobjArrayList"))
@@ -86,6 +100,15 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
     private fun setImage(ReqMode:String,fkId:String) {
         try {
 
+            val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+            val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF33, 0)
+            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+            val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF30, 0)
+            val commonCode = CommonCodepref.getString("commonappcode", null)
             when(ConnectivityUtils.isConnected(this)) {
                 true -> {
                     progressDialog = ProgressDialog(this@LandmarkImageActivity, R.style.Progress)
@@ -111,15 +134,19 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                         val apiService = retrofit.create(ApiInterface::class.java!!)
                         val requestObject1 = JSONObject()
+                        var token1:String=""
                         try {
 
                             val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                            token1=TokenSP.getString("Token", null)!!
                             val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                             requestObject1.put("Token", TokenSP.getString("Token", null))
                             requestObject1.put("Reqmode", ReqMode)
                             requestObject1.put("FK_customer", fkId)
-                            requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("BankKey", commonCode)
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
 
                             Log.e("tag","12441  "+ requestObject1.toString())
 
@@ -132,7 +159,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             mySnackbar.show()
                         }
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                        val call = apiService.getCustomerLocationImages(body)
+                        val call = apiService.getCustomerLocationImages("perfect_url",token1,body)
                         call.enqueue(object: retrofit2.Callback<String> {
                             override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                                 try {

@@ -3,23 +3,31 @@ package com.perfect.scoreconnect.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_otp.*
+import kotlinx.android.synthetic.main.activity_otp.et_otp1
+import kotlinx.android.synthetic.main.activity_otp.et_otp2
+import kotlinx.android.synthetic.main.activity_otp.et_otp3
+import kotlinx.android.synthetic.main.activity_otp.et_otp4
+import kotlinx.android.synthetic.main.activity_otp.et_otp5
+import kotlinx.android.synthetic.main.activity_otp.et_otp6
+import kotlinx.android.synthetic.main.activity_otp.tv_back
+import kotlinx.android.synthetic.main.activity_otp.tv_resend
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -35,7 +43,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class OtpActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -51,8 +64,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
         setRegViews()
         edtFocus()
 
-         FK_OdMonUsers =intent.getStringExtra("FK_OdMonUsers")
-         FK_Customer =intent.getStringExtra("FK_Customer")
+         FK_OdMonUsers =intent.getStringExtra("FK_OdMonUsers")!!
+         FK_Customer =intent.getStringExtra("FK_Customer")!!
 
         et_otp1.requestFocus()
         delFocus()
@@ -227,6 +240,15 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try{
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -243,14 +265,18 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "2")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers)
                         requestObject1.put("FK_Customer", FK_Customer)
                         requestObject1.put("OTP", varOtp)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e("reqstOTP  2701  ",requestObject1.toString())
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -262,7 +288,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getOTPVerification(body)
+                    val call = apiService.getOTPVerification("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

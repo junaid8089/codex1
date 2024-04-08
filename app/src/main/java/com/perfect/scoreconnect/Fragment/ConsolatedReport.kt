@@ -10,19 +10,26 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputEditText
-import android.support.v4.app.Fragment
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.cardview.widget.CardView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
@@ -36,10 +43,18 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_filter.*
-import kotlinx.android.synthetic.main.fragment_consolated_report.*
-import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_branch
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_accType
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_area
 import kotlinx.android.synthetic.main.fragment_consolated_report.edt_txt_module
+import kotlinx.android.synthetic.main.fragment_consolated_report.llconsolatedlist
+import kotlinx.android.synthetic.main.fragment_consolated_report.tvUserName
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_DuringPendingCount
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_FutureActionPendingCount
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_NoActionPendingCount
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_OpeningPendingCount
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_TotalCompletedCount
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_fromdate
+import kotlinx.android.synthetic.main.fragment_consolated_report.tv_todate
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -57,8 +72,14 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
@@ -86,7 +107,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     private var etxtsearch:EditText? =null
     private var edt_txt_branch:EditText? =null
     private var edt_txt_cheked:TextView? =null
-    private var admin_info_detail:CardView? =null
+    private var admin_info_detail: CardView? =null
     private var edt_txt_branch0:EditText? =null
     private var edt_txt_assignedto:EditText? =null
     private var list_view: ListView?=null
@@ -132,16 +153,16 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
         Log.e("TAG","Userpref   "+Userpref.getString("UserType",null))
         if (Userpref.getString("UserType",null) != null &&
-                !Userpref.getString( "UserType",null )!!.isEmpty() &&
-                Userpref.getString("UserType", null) == "1" ) {
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "1" ) {
             admin_info_detail!!.visibility=View.VISIBLE
             strAdminMode ="ADMIN"
             edt_txt_cheked!!.setText(""+strAdminMode)
             headerData()
         }
         else if (Userpref.getString("UserType",null) != null &&
-                !Userpref.getString( "UserType",null )!!.isEmpty() &&
-                Userpref.getString("UserType", null) == "2" ) {
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "2" ) {
             admin_info_detail!!.visibility=View.VISIBLE
             strAdminMode ="MANAGER"
             edt_txt_cheked!!.setText(""+strAdminMode)
@@ -159,7 +180,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
 
             headerData()
-          //  getModuleList()
+            //  getModuleList()
         }
 
     }
@@ -172,7 +193,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             builder.setView(layout)
             val alertDialog = builder.create()
             val listItem = resources.getStringArray(R.array.modulereport)
-            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
+            val adapter = ArrayAdapter(context!!,R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
@@ -256,32 +277,32 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         tv_todate.setText(""+currentDate)
 
 
-/*        val SubModule = context!!.getSharedPreferences(Config.SHARED_PREF9, 0)
-        strSubModule= SubModule.getString("SubModule", null)
-        if(!strSubModule.equals("null")) {
-            if (strSubModule.equals("TLML")) {
+        /*        val SubModule = context!!.getSharedPreferences(Config.SHARED_PREF9, 0)
+                strSubModule= SubModule.getString("SubModule", null)
+                if(!strSubModule.equals("null")) {
+                    if (strSubModule.equals("TLML")) {
 
-                strModule = "Member Loan"
-                strSubModule = "TLML"
-                edt_txt_module.setText(""+strModule)
-            }
-            if (strSubModule.equals("TLOD")) {
+                        strModule = "Member Loan"
+                        strSubModule = "TLML"
+                        edt_txt_module.setText(""+strModule)
+                    }
+                    if (strSubModule.equals("TLOD")) {
 
-                strModule = "Cash Credit Loan"
-                strSubModule = "TLOD"
-                edt_txt_module.setText(strModule)
-            }
-            if (strSubModule.equals("ODGD")) {
-                strModule = "Group Deposit Scheme"
-                strSubModule = "ODGD"
-                edt_txt_module.setText(strModule)
-            }
-            if (strSubModule.equals("SLJL")) {
-                strModule = "Jewel Loan"
-                strSubModule = "SLJL"
-                edt_txt_module.setText(""+strModule)
-            }
-        }*/
+                        strModule = "Cash Credit Loan"
+                        strSubModule = "TLOD"
+                        edt_txt_module.setText(strModule)
+                    }
+                    if (strSubModule.equals("ODGD")) {
+                        strModule = "Group Deposit Scheme"
+                        strSubModule = "ODGD"
+                        edt_txt_module.setText(strModule)
+                    }
+                    if (strSubModule.equals("SLJL")) {
+                        strModule = "Jewel Loan"
+                        strSubModule = "SLJL"
+                        edt_txt_module.setText(""+strModule)
+                    }
+                }*/
 
     }
 
@@ -290,6 +311,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         llconsolatedlist.visibility = View.GONE
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
+                val CommonAPIpref: SharedPreferences = activity!!.applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = activity!!.applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = activity!!.applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -313,9 +343,11 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","2")
                         requestObject1.put("Submode","0")
                         requestObject1.put("SubModule",strSubModule)
@@ -325,7 +357,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                         Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
@@ -341,7 +375,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getFromTodateConsolidatedRpt(body)
+                    val call = apiService.getFromTodateConsolidatedRpt("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -432,6 +466,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         llUserReport!!.visibility = View.GONE
         when(activity?.let { ConnectivityUtils.isConnected(it) }) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -455,6 +498,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
 
@@ -477,13 +521,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                         val FromDate = sdf.parse(tv_fromdate.text.toString())
                         val ToDate = sdf.parse(tv_todate.text.toString())
-                         strFromDate = output.format(FromDate)
-                         strToDate = output.format(ToDate)
+                        strFromDate = output.format(FromDate)
+                        strToDate = output.format(ToDate)
 
 
 
                         val FK_OdMonUsers = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = activity!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","4")
                         requestObject1.put("Submode","0")
                         requestObject1.put("SubModule",strSubModule)
@@ -496,7 +541,9 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
 //                        requestObject1.put("User_ID", "0")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                         Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
@@ -512,7 +559,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserWiseConsolidatedRpt(body)
+                    val call = apiService.getUserWiseConsolidatedRpt("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -954,7 +1001,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(context!!,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_fromdate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -970,7 +1017,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         mYear = c.get(Calendar.YEAR)
         mMonth = c.get(Calendar.MONTH)
         mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(context,
+        val datePickerDialog = DatePickerDialog(context!!,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
                 tv_todate.setText(
                     dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
@@ -985,7 +1032,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         try {
             val builder = AlertDialog.Builder(context)
             val inflater1 =
-              context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -1004,6 +1051,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1027,13 +1083,17 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = context!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1044,7 +1104,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1088,7 +1148,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 //                                            }
                                             strBranchtype=array_sort1[position].BranchName
                                             strBranchTypecode=array_sort1[position].BranchCode
-                                          //  getUser()
+                                            //  getUser()
 //                                            edt_txt_assignedto!!.setText("")
 //                                            strUserName=""
 //                                            strUserId=""
@@ -1214,7 +1274,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         val strUserIds =context!!.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
-      //  edt_txt_assignedto!!.setText(""+strdata)
+        //  edt_txt_assignedto!!.setText(""+strdata)
 
         Log.e("TAG","Branch  "+strBranchTypecode+"  User   "+strUserId)
 
@@ -1224,7 +1284,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             !Userpref.getString( "UserType",null )!!.isEmpty() &&
             Userpref.getString("UserType", null) == "1" ) {
 
-           // strUserId = ""
+            // strUserId = ""
             edt_txt_assignedto!!.setText(""+CustomerName.getString("CustomerName",""))
 
 
@@ -1251,6 +1311,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1259,31 +1328,35 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val sharedPref: SharedPreferences = activity!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = activity!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
@@ -1295,12 +1368,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleDetails(body)
+                    val call = apiService.getModuleDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1315,7 +1388,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                                 if (jObject.getInt("StatusCode").equals(0)){
                                     if (jobj.getString("ModuleDetailsList") == "null") {
-                                       // edt_txt_module.setOnClickListener(context)
+                                        // edt_txt_module.setOnClickListener(context)
                                     }
                                     else {
                                         modulejarray = jobj.getJSONArray("ModuleDetailsList")
@@ -1330,7 +1403,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                                             }
                                         }else{
-                                           // edt_txt_module.setOnClickListener(t)
+                                            // edt_txt_module.setOnClickListener(t)
                                         }
 
 
@@ -1341,12 +1414,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                                dologoutchanges()
-                                                startActivity(Intent(context, SplashActivity::class.java))
-                                            })
+                                            dologoutchanges()
+                                            startActivity(Intent(context, SplashActivity::class.java))
+                                        })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1363,7 +1436,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)*/
-                                  //  edt_txt_module.setOnClickListener(context)
+                                    //  edt_txt_module.setOnClickListener(context)
                                 }
 
 
@@ -1375,7 +1448,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1385,7 +1458,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -1400,6 +1473,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1410,42 +1492,46 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
 
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val sharedPref: SharedPreferences =
-                            context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", subModule)
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleTypeAreaAndPendingInst(body)
+                    val call = apiService.getModuleTypeAreaAndPendingInst("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1461,7 +1547,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                 if (jObject.getInt("StatusCode").equals(0)){
 
                                     if (jobj.getString("ModuleTypeDetailsLists") == "null") {
-                                       // edt_txt_accType.setOnClickListener(context!!)
+                                        // edt_txt_accType.setOnClickListener(context!!)
                                     }
                                     else {
                                         accountjarray = jobj.getJSONArray("ModuleTypeDetailsLists")
@@ -1473,12 +1559,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                                 strTypecode = jsonObject.getString("TypeCode")
                                             }
                                         }else{
-                                          //  edt_txt_accType.setOnClickListener(context!!)
+                                            //  edt_txt_accType.setOnClickListener(context!!)
                                         }
                                     }
 
                                     if (jobj.getString("AreaDetailsList") == "null") {
-                                     //   edt_txt_area.setOnClickListener(context!!)
+                                        //   edt_txt_area.setOnClickListener(context!!)
                                     }
                                     else {
                                         areajarray = jobj.getJSONArray("AreaDetailsList")
@@ -1491,7 +1577,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                             }
                                         }else{
 
-                                          //  edt_txt_area.setOnClickListener(context!!)
+                                            //  edt_txt_area.setOnClickListener(context!!)
                                         }
                                     }
 
@@ -1500,12 +1586,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                                dologoutchanges()
-                                                startActivity(Intent(context, SplashActivity::class.java))
-                                            })
+                                            dologoutchanges()
+                                            startActivity(Intent(context, SplashActivity::class.java))
+                                        })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -1522,8 +1608,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                      alert.show()
                                      val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                      pbutton.setTextColor(Color.RED)*/
-                                   // edt_txt_accType.setOnClickListener(this@FilterActivity)
-                                   // edt_txt_area.setOnClickListener(this@FilterActivity)
+                                    // edt_txt_accType.setOnClickListener(this@FilterActivity)
+                                    // edt_txt_area.setOnClickListener(this@FilterActivity)
                                 }
 
                             } catch (e: Exception) {
@@ -1534,7 +1620,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1544,7 +1630,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -1560,7 +1646,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         try {
             val builder = AlertDialog.Builder(context)
             val inflater1 =
-                    context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchuser_popup, null)
             list_view4 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
@@ -1581,6 +1667,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context!!, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1589,34 +1684,38 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 progressDialog!!.show()
                 try{
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val sharedPref: SharedPreferences =
-                            activity!!.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        activity!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
 
                     val usertypesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF16, 0)
                     val BranchCodesp: SharedPreferences =  activity!!.getSharedPreferences(Config.SHARED_PREF17, 0)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = activity!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("Reqmode", "10")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("UserType", usertypesp.getString("UserType", null))
                         requestObject1.put("BranchCode", strBranchTypecode) // Add
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
@@ -1627,12 +1726,12 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUserDetailst(body)
+                    val call = apiService.getUserDetailst("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -1657,16 +1756,16 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                             val jsonObject = jarray.getJSONObject(k)
 
                                             searchNamesArrayList4.add(
-                                                    UserModel(
-                                                            jsonObject.getString("User_ID"),
-                                                            jsonObject.getString("UserName")
-                                                    )
+                                                UserModel(
+                                                    jsonObject.getString("User_ID"),
+                                                    jsonObject.getString("UserName")
+                                                )
                                             )
                                             array_sort4.add(
-                                                    UserModel(
-                                                            jsonObject.getString("User_ID"),
-                                                            jsonObject.getString("UserName")
-                                                    )
+                                                UserModel(
+                                                    jsonObject.getString("User_ID"),
+                                                    jsonObject.getString("UserName")
+                                                )
                                             )
                                         }
                                         sadapter4 = UserListAdapter(context!!, array_sort4)
@@ -1699,7 +1798,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 //                                            val FK_OdMonAssignmentUsersEditer = FK_OdMonAssignmentUsersSP.edit()
 //                                            FK_OdMonAssignmentUsersEditer.putString("FK_OdMonAssignmentUsers", )
 //                                            FK_OdMonAssignmentUsersEditer.commit()
-                                           // strUserId
+                                            // strUserId
                                             dialog.dismiss()
 
                                             getModuleList()
@@ -1721,7 +1820,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                             for (i in searchNamesArrayList.indices) {
                                                 if (textlength <= searchNamesArrayList4[i].UserName!!.length) {
                                                     if (searchNamesArrayList4[i].UserName!!.toLowerCase().trim().contains(
-                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+                                                            etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                     ) {
                                                         array_sort4.add(searchNamesArrayList4[i])
                                                     }
@@ -1736,7 +1835,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                        ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
 //                                    progressDialog!!.dismiss()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -1756,7 +1855,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
                                     progressDialog!!.dismiss()
                                     val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                            ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
+                                        ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
 //                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
@@ -1779,7 +1878,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
                             progressDialog!!.dismiss()
                             val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
                         }
@@ -1789,7 +1888,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
                     val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
@@ -1807,7 +1906,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             val jsonObject = userWiseConsolidatedArrayList.getJSONObject(position)
             Log.e(TAG,"  1738    "+jsonObject.getString("Name"))
             val ID_OdMonUsers = jsonObject.getString("ID_OdMonUsers")
-            
+
             val i = Intent(context, ConsolidateReportUserActivity::class.java)
             i.putExtra("strSubModule",strSubModule )
             i.putExtra("strBranchcode",strBranchTypecode )

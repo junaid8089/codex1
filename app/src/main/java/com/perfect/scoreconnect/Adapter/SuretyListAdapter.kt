@@ -8,27 +8,36 @@ import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.*
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RelativeLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.AddlocationSurety
+import com.perfect.scoreconnect.Activity.LoanActionSummaryActivity
 import com.perfect.scoreconnect.Activity.LocationDetailsSurety
 import com.perfect.scoreconnect.Activity.MapsActivity
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import com.perfect.scoreconnect.Service.PhoneCallStatesService
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -46,7 +55,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class SuretyListAdapter(
@@ -60,12 +74,13 @@ class SuretyListAdapter(
     internal var custname: String,
     internal var memberNo: String,
     internal var accountNo: String,
-    internal var listString: String):
+    internal var listString: String,
+    internal var Callsummarydetails: String
+):
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
 
     internal val TAG : String = "SuretyListAdapter"
-    internal var jsonObject: JSONObject? = null
    // internal var jsonObject1: JSONObject? = null
     private var progressDialog: ProgressDialog? = null
     var subjectStr : String ="Intimation"
@@ -79,10 +94,14 @@ class SuretyListAdapter(
         return vh
     }
 
+    interface clickListner {
+        fun callHistory()
+    }
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
             Log.e(TAG,"jsonArray   86   "+jsonArray.length())
-            jsonObject = jsonArray.getJSONObject(position)
+            var jsonObject = jsonArray.getJSONObject(position)
           //  jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
 
@@ -158,6 +177,24 @@ class SuretyListAdapter(
                                         )
                                     }
                                 } else {
+                                    val i = Intent(context, PhoneCallStatesService::class.java)
+                                    i.putExtra("SubModule", SubModule)
+                                    i.putExtra("FK_Account", FK_Account)
+                                    i.putExtra("AccountNo", accountNo)
+                                    i.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
+                                    i.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
+                                    i.putExtra("type", "loanee")
+                                    context.startService(i)
+
+                                    val recCall = context.getSharedPreferences(
+                                        Config.SHARED_PREF23,
+                                        0
+                                    )
+                                    val CallRec = recCall.edit()
+                                    CallRec.putString("SCall", "ScCall")
+
+                                    // CallRec.putString("Record", "Yes")
+                                    CallRec.commit()
                                    val intent =
                                         Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
                                     context.startActivity(intent)
@@ -184,6 +221,16 @@ class SuretyListAdapter(
                         e.printStackTrace()
                         Log.e(TAG,"Exception   1732   "+e.toString())
                     }
+                })
+                holder.tvhistory.setOnClickListener(View.OnClickListener {
+                    val intent = Intent(context, LoanActionSummaryActivity::class.java)
+                    intent.putExtra("Callsummarydetails", Callsummarydetails.toString())
+//                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                    intent.putExtra("ShaNumber", jsonObject!!.getString("Sec_MemberNo"))
+                    intent.putExtra("AccountNo", jsonObject!!.getString("Sec_CusNumber"))
+                    intent.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
+                    intent.putExtra("fk_account", jsonObject!!.getString("Sec_CustomerId"))
+                    context.startActivity(intent)
                 })
 
                 holder.tvlocation.setTag(position)
@@ -212,8 +259,11 @@ class SuretyListAdapter(
                         i.putExtra("ReqTypeMode", "1")
                         i.putExtra("mobile",jsonObject!!.getString("Sec_Mobile") )
                         i.putExtra("email",jsonObject!!.getString("Sec_Email") )
-
+                        i.putExtra("Callsummarydetails", Callsummarydetails.toString())
                         i.putExtra("submodule",submodule)
+
+//                        i.putExtra("Sec_LocationLandMark1",jsonObject!!.getString("Sec_LocationLandMark1"))
+//                        i.putExtra("Sec_LocationLandMark2",jsonObject!!.getString("Sec_LocationLandMark2"))
                         i.putExtra("fkaccount",fkacnt)
                         i.putExtra("list",listString)
                         i.putExtra("custname",custname)
@@ -226,7 +276,7 @@ class SuretyListAdapter(
 
                     } catch (e: JSONException) {
                         e.printStackTrace()
-                        Log.e(TAG,"Exception   1733   "+e.toString())
+
                     }
                 })
                 holder.tvlocation1.setTag(position)
@@ -313,12 +363,22 @@ class SuretyListAdapter(
     private fun getcustomerlocationfetch(custid: String, submodule: String, fkaccount: String, custname: String, memberNo: String, accno: String, list: String) {
         when (ConnectivityUtils.isConnected(context)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(context.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
+                var token1:String=""
                 try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -340,12 +400,15 @@ class SuretyListAdapter(
                     try {
 
                         val TokenSP = context.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val Fkodmonuser = context.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Fkcustomer = context.getSharedPreferences(Config.SHARED_PREF2, 0)
                         requestObject1.put("Reqmode", "20")
                         requestObject1.put("FK_OdMonUsers", Fkodmonuser.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey", context.resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FK_Customer", custid)
 
                         Log.e("requestObject1","requestObject1adp   328  "+requestObject1)
@@ -362,7 +425,7 @@ class SuretyListAdapter(
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashBoardcustlocationdets(body)
+                    val call = apiService.getDashBoardcustlocationdets("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -588,10 +651,11 @@ class SuretyListAdapter(
         internal var tvsuretyemail          : TextView
         internal var tv_CusAddress1           : TextView
         internal var tv_Post            : TextView
-        internal var tvCall            : TextView
-        internal var tvmsg            : TextView
-        internal var tvlocation       : TextView
-        internal var tvlocation1       : TextView
+        internal var tvCall            : LinearLayout
+        internal var tvmsg            : LinearLayout
+        internal var tvlocation       : LinearLayout
+        internal var tvlocation1       : LinearLayout
+        internal var tvhistory       : LinearLayout
         internal var txtv_cusid       : TextView
 
         init {
@@ -602,10 +666,11 @@ class SuretyListAdapter(
             tvsuretyemail       = v.findViewById<View>(R.id.tvsuretyemail) as TextView
             tv_CusAddress1        = v.findViewById<View>(R.id.tv_CusAddress1) as TextView
             tv_Post         = v.findViewById<View>(R.id.tv_Post) as TextView
-            tvCall         = v.findViewById<View>(R.id.tvCall) as TextView
-            tvmsg         = v.findViewById<View>(R.id.tvmsg) as TextView
-            tvlocation         = v.findViewById<View>(R.id.tvlocation) as TextView
-            tvlocation1         = v.findViewById<View>(R.id.tvlocation1) as TextView
+            tvCall         = v.findViewById<View>(R.id.tvCall) as LinearLayout
+            tvmsg         = v.findViewById<View>(R.id.tvmsg) as LinearLayout
+            tvlocation         = v.findViewById<View>(R.id.tvlocation) as LinearLayout
+            tvlocation1         = v.findViewById<View>(R.id.tvlocation1) as LinearLayout
+            tvhistory         = v.findViewById<View>(R.id.tvhistory) as LinearLayout
         }
     }
 
@@ -857,6 +922,15 @@ class SuretyListAdapter(
     private fun sendData(Reqmode:Int,ID_Customer:String,Mailid: String,messagesubdata: String, messagedata: String,Mobile: String) {
         when(ConnectivityUtils.isConnected(context)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(context, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -880,8 +954,10 @@ class SuretyListAdapter(
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -892,7 +968,9 @@ class SuretyListAdapter(
                         requestObject1.put("CustomerMessage", messagedata)
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers)
-                        requestObject1.put("BankKey",  context.resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                     } catch (e: Exception) {
@@ -904,7 +982,7 @@ class SuretyListAdapter(
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getCustomerSendMessage(body)
+                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

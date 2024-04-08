@@ -4,16 +4,16 @@ import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DetailedConsolidatedReportAdapter
@@ -21,11 +21,10 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_detailed_consolidated_report.*
-import kotlinx.android.synthetic.main.activity_loan_listing.*
+import kotlinx.android.synthetic.main.activity_detailed_consolidated_report.rvreportlist
+import kotlinx.android.synthetic.main.activity_detailed_consolidated_report.tv_status0
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
-import kotlinx.android.synthetic.main.fragment_consolated_report.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -41,7 +40,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListener {
 
@@ -81,7 +85,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
         Log.e(TAG,"strSubmode  821    "+strSubmode)
 
-        if (strSubmode.equals("1") || strSubmode.equals("2")){
+        if (strSubmode.equals("1") || strSubmode.equals("2")|| strSubmode.equals("9")){
             tv_status0.visibility = View.GONE
             vw_action!!.visibility = View.GONE
         }
@@ -99,6 +103,15 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DetailedConsolidatedReportActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -121,9 +134,11 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("Reqmode","4")
                         requestObject1.put("Submode",strSubmode)
@@ -134,9 +149,12 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("User_ID", strUserId)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1  170    "+requestObject1)
+                        Log.v("sdfsdfdddd","sdfsdfsdfdsf "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -152,7 +170,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getUserWiseConsolidatedDetailedRpt(body)
+                    val call = apiService.getUserWiseConsolidatedDetailedRpt("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -161,6 +179,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                             try {
                                 progressDialog!!.dismiss()
 
+                                Log.v("sdfsdfdddd","respoonse "+response.body())
                                 Log.e(TAG,"response  154    "+response.body())
                                 val jObject = JSONObject(response.body())
                                 if (jObject.getString("StatusCode") == "0") {
@@ -236,6 +255,15 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
     private fun getConsolatedList(strsubmode: String?,strBranchcode: String?, strSubModule: String?, strfromdate: String?, strtodate: String?,struserid: String?) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DetailedConsolidatedReportActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -259,10 +287,12 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","2")
                         requestObject1.put("Submode",strsubmode)
                         requestObject1.put("SubModule",strSubModule)
@@ -274,7 +304,9 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         requestObject1.put("User_ID",struserid)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG", "requestObject12   " + requestObject1)
 
@@ -289,7 +321,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getFromTodateConsolidatedDetailsRpt(body)
+                    val call = apiService.getFromTodateConsolidatedDetailsRpt("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

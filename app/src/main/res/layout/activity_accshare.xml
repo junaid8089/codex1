@@ -52,12 +52,12 @@
             android:layout_weight="3"
             android:layout_height="match_parent"/>
     </LinearLayout>
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_marginTop="10dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_accshare"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -67,9 +67,7 @@
             android:background="@color/grey"
             app:layout_constraintBottom_toTopOf="@+id/llShare"
             app:layout_constraintTop_toTopOf="parent"
-            tools:layout_editor_absoluteX="0dp">
-
-        </android.support.v7.widget.RecyclerView>
+            tools:layout_editor_absoluteX="0dp"/>
 
         <LinearLayout
             android:id="@+id/llShare"
@@ -95,7 +93,7 @@
 
         </LinearLayout>
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
 </LinearLayout>

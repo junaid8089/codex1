@@ -3,25 +3,25 @@ package com.perfect.scoreconnect.Fragment
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v4.app.Fragment
-import android.support.v7.widget.LinearLayoutManager
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
-import com.perfect.scoreconnect.Activity.LoginActivity
 import com.perfect.scoreconnect.Activity.SplashActivity
 import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.fragment_user_list.*
 import okhttp3.OkHttpClient
@@ -230,6 +230,15 @@ class UserListFragment : Fragment() {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     progressDialog = ProgressDialog(context!!, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -253,20 +262,24 @@ class UserListFragment : Fragment() {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP     = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("Reqmode", "10")
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserType", "1")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUserList(body)
+                    val call  = apiService.getUserList("perfect_url",token1,body)
                     call.enqueue(object :retrofit2.Callback<String>{
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {
@@ -289,7 +302,7 @@ class UserListFragment : Fragment() {
                                             )
                                         }
 
-                                        rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, LinearLayout.VERTICAL, false)
+                                        rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, RecyclerView.VERTICAL, false)
                                         Useradapter  = UserListViewAdapter(context!!,jArray,
                                                 UserList { ListData ->
                                                     val jsonData = JSONObject()

@@ -4,16 +4,17 @@ import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.View.GONE
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.LoanHistoryTrackerAdapter
@@ -28,8 +29,13 @@ import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
 import kotlinx.android.synthetic.main.activity_loan_details.tv_address
 import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
 import kotlinx.android.synthetic.main.activity_loan_details.tv_name
-import kotlinx.android.synthetic.main.activity_loan_history_traking.*
+import kotlinx.android.synthetic.main.activity_loan_history_traking.btn_drctliablty
+import kotlinx.android.synthetic.main.activity_loan_history_traking.btn_indrctliablty
+import kotlinx.android.synthetic.main.activity_loan_history_traking.included
+import kotlinx.android.synthetic.main.activity_loan_history_traking.rvOverduelist1
 import kotlinx.android.synthetic.main.activity_loan_history_traking.tvTitle
+import kotlinx.android.synthetic.main.activity_loan_history_traking.tv_membernumb
+import kotlinx.android.synthetic.main.activity_loan_history_traking.txtvheading
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
@@ -49,8 +55,14 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Date
+import java.util.StringTokenizer
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
@@ -82,8 +94,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_loan_history_traking)
 
-        SubModule   = intent.getStringExtra("SubModule")
-        AccountNo = intent.getStringExtra("AccountNo")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        AccountNo = intent.getStringExtra("AccountNo")!!
         Log.i("ACC",AccountNo)
         val tokens = StringTokenizer(AccountNo, "(")
         acc1 = tokens.nextToken() // this will contain "Fruit"
@@ -91,17 +103,17 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
 
 
-        ID_Customer = intent.getStringExtra("ID_Customer")
-        Custname = intent.getStringExtra("Custname")
-        address = intent.getStringExtra("address")
-        cusAddress1 = intent.getStringExtra("cusAddress1")
-        Place = intent.getStringExtra("Place")
-        Post = intent.getStringExtra("Post")
-        District = intent.getStringExtra("District")
-        CusMobile = intent.getStringExtra("CusMobile")
-        Email = intent.getStringExtra("Email")
-        CusNumber = intent.getStringExtra("CusNumber")
-        ShaNumber = intent.getStringExtra("ShaNumber")
+        ID_Customer = intent.getStringExtra("ID_Customer")!!
+        Custname = intent.getStringExtra("Custname")!!
+        address = intent.getStringExtra("address")!!
+        cusAddress1 = intent.getStringExtra("cusAddress1")!!
+        Place = intent.getStringExtra("Place")!!
+        Post = intent.getStringExtra("Post")!!
+        District = intent.getStringExtra("District")!!
+        CusMobile = intent.getStringExtra("CusMobile")!!
+        Email = intent.getStringExtra("Email")!!
+        CusNumber = intent.getStringExtra("CusNumber")!!
+        ShaNumber = intent.getStringExtra("ShaNumber")!!
 
         setRegViews()
 
@@ -237,6 +249,15 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try{
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -253,9 +274,11 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)
@@ -264,7 +287,9 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("requestindirect  2001 ",requestObject1.toString())
 
@@ -279,8 +304,9 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getLoanHistoryDetails(body)
+                    val call = apiService.getLoanHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
+                        @SuppressLint("SuspiciousIndentation")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
@@ -382,6 +408,15 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
     private fun getdirectList(active: String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 rvOverduelist.adapter = null
                 progressDialog = ProgressDialog(this@LoanHistoryTrackingActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -406,9 +441,11 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("DirectLiability",DirectLiability)
@@ -417,7 +454,9 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("requestdirect  2001   ",requestObject1.toString())
 
@@ -432,7 +471,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getLoanHistoryDetails(body)
+                    val call = apiService.getLoanHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

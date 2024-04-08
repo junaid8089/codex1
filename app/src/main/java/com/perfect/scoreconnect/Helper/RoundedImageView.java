@@ -11,7 +11,9 @@ import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.util.AttributeSet;
 
-public class RoundedImageView extends android.support.v7.widget.AppCompatImageView {
+import androidx.appcompat.widget.AppCompatImageView;
+
+public class RoundedImageView extends AppCompatImageView {
 
     private int borderWidth = 4;
     private int viewWidth;

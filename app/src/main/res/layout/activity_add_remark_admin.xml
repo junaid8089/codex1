@@ -59,7 +59,7 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:id="@+id/pers_info_detail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -196,10 +196,10 @@
                         </LinearLayout>
 
                     </LinearLayout>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
 
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
@@ -248,7 +248,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <android.support.design.widget.TextInputLayout
+                            <com.google.android.material.textfield.TextInputLayout
                                 style="@style/TextInputLayoutStyle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -257,7 +257,7 @@
                                 android:layout_marginRight="5dp"
                                 android:layout_weight="1">
 
-                                <android.support.design.widget.TextInputEditText
+                                <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/tv_date"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
@@ -267,9 +267,9 @@
                                     android:inputType="textPersonName"
                                     android:padding="10dp"
                                     android:textColorHint="@color/colorPrimaryDark" />
-                            </android.support.design.widget.TextInputLayout>
+                            </com.google.android.material.textfield.TextInputLayout>
 
-                            <android.support.design.widget.TextInputLayout
+                            <com.google.android.material.textfield.TextInputLayout
                                 style="@style/TextInputLayoutStyle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -278,7 +278,7 @@
                                 android:layout_marginRight="20dp"
                                 android:layout_weight="1">
 
-                                <android.support.design.widget.TextInputEditText
+                                <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/tv_time"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
@@ -288,11 +288,11 @@
                                     android:inputType="textPersonName"
                                     android:padding="10dp"
                                     android:textColorHint="@color/colorPrimaryDark" />
-                            </android.support.design.widget.TextInputLayout>
+                            </com.google.android.material.textfield.TextInputLayout>
                         </LinearLayout>
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -301,7 +301,7 @@
                             android:layout_marginRight="20dp"
                             android:layout_weight="1">
 
-                            <android.support.design.widget.TextInputEditText
+                            <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/tv_risk"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -311,7 +311,7 @@
                                 android:inputType="textPersonName"
                                 android:padding="10dp"
                                 android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -326,13 +326,13 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1">
 
-                                <android.support.design.widget.TextInputLayout
+                                <com.google.android.material.textfield.TextInputLayout
                                     android:id="@+id/til_agentnote"
                                     style="@style/TextInputLayoutStyle"
                                     android:layout_width="match_parent"
                                     android:layout_height="90dp">
 
-                                    <android.support.design.widget.TextInputEditText
+                                    <com.google.android.material.textfield.TextInputEditText
                                         android:id="@+id/tv_agentnote"
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
@@ -341,7 +341,7 @@
                                         android:inputType="textPersonName"
                                         android:padding="10dp"
                                         android:textColorHint="@color/colorPrimaryDark" />
-                                </android.support.design.widget.TextInputLayout>
+                                </com.google.android.material.textfield.TextInputLayout>
 
                                 <LinearLayout
                                     android:layout_width="wrap_content"
@@ -400,7 +400,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1">
 
-                                <android.support.design.widget.TextInputLayout
+                                <com.google.android.material.textfield.TextInputLayout
                                     android:id="@+id/til_custnote"
                                     style="@style/TextInputLayoutStyle"
                                     android:layout_width="match_parent"
@@ -408,7 +408,7 @@
                                     android:hint="Customer Note"
                                     android:textColorHint="@color/greydark">
 
-                                    <android.support.design.widget.TextInputEditText
+                                    <com.google.android.material.textfield.TextInputEditText
                                         android:id="@+id/tv_custnote"
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
@@ -421,7 +421,7 @@
                                         android:text=""
                                         android:textColorHint="@color/colorPrimaryDark" />
                                     <!--                            android:hint="Customer Note"-->
-                                </android.support.design.widget.TextInputLayout>
+                                </com.google.android.material.textfield.TextInputLayout>
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
@@ -497,7 +497,7 @@
                         </LinearLayout>
 
 
-                        <android.support.design.widget.TextInputLayout
+                        <com.google.android.material.textfield.TextInputLayout
                             style="@style/TextInputLayoutStyle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -507,7 +507,7 @@
                             android:layout_marginBottom="10dp"
                             android:layout_weight="1">
 
-                            <android.support.design.widget.TextInputEditText
+                            <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/tv_custdate"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -516,7 +516,7 @@
                                 android:inputType="textPersonName"
                                 android:padding="10dp"
                                 android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
+                        </com.google.android.material.textfield.TextInputLayout>
 
 
                         <LinearLayout
@@ -557,9 +557,9 @@
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </LinearLayout>
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
-                <android.support.v7.widget.CardView
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
@@ -661,12 +661,51 @@
 
 
                             </LinearLayout>
+
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="10dp"
+                                android:layout_gravity="center"
+                                android:gravity="center">
+                                <CheckBox
+                                    android:id="@+id/chkReview1"
+                                    android:text="Admin Review"
+                                    android:layout_weight="1"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"
+                                    android:layout_gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"/>
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/tl_adminReview"
+                                    android:layout_marginBottom="10dp"
+                                    style="@style/TextInputLayoutStyle"
+                                    android:layout_weight="1"
+                                    android:layout_marginTop="10dp"
+                                    android:visibility="gone"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/tv_adminReview"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:minHeight="80dp"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:hint="Admin Review Reason"
+                                        android:padding="10dp"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                            </LinearLayout>
                         </LinearLayout>
 
 
                     </LinearLayout>
 
-                </android.support.v7.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
 
             </LinearLayout>
@@ -679,7 +718,7 @@
             android:layout_alignParentBottom="true"
             android:orientation="horizontal">
             <LinearLayout
-               android:id="@+id/llResets"
+                android:id="@+id/llResets"
                 android:layout_width="match_parent"
                 android:gravity="center"
                 android:layout_weight="1"

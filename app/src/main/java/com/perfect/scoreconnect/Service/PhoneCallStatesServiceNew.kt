@@ -11,12 +11,12 @@ import android.media.MediaPlayer
 import android.media.MediaRecorder
 import android.os.Environment
 import android.os.IBinder
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
 import android.telephony.PhoneStateListener
 import android.telephony.TelephonyManager
 import android.util.Log
 import android.widget.Toast
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.perfect.scoreconnect.Activity.AddRemarkActivity
 import com.perfect.scoreconnect.Activity.OfflineCallRemarkActivity
 import com.perfect.scoreconnect.Helper.Config
@@ -200,7 +200,7 @@ class PhoneCallStatesServiceNew : Service() {
         }
         fileName = root.absolutePath + "/VoiceRecorderSimplifiedCoding/Audios/" + (System.currentTimeMillis()
             .toString() + ".mp3")
-        Log.d("filename", fileName)
+        Log.d("filename", fileName!!)
         mRecorder!!.setOutputFile(fileName)
         mRecorder!!.setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB)
         try {

@@ -4,13 +4,9 @@ import android.app.DatePickerDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
@@ -18,6 +14,10 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.github.mikephil.charting.animation.Easing
 import com.github.mikephil.charting.charts.PieChart
 import com.github.mikephil.charting.components.Legend
@@ -28,6 +28,7 @@ import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.formatter.PercentFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DashBoardlistAdapter
@@ -36,7 +37,13 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.DecimalRemover
 import com.perfect.scoreconnect.Model.DashModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_dash_board.*
+import kotlinx.android.synthetic.main.activity_dash_board.imHome
+import kotlinx.android.synthetic.main.activity_dash_board.imback
+import kotlinx.android.synthetic.main.activity_dash_board.piechart
+import kotlinx.android.synthetic.main.activity_dash_board.rvOverduelist
+import kotlinx.android.synthetic.main.activity_dash_board.tv_date
+import kotlinx.android.synthetic.main.activity_dash_board.tv_fromdate
+import kotlinx.android.synthetic.main.activity_dash_board.tv_todate
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -52,8 +59,14 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
@@ -170,6 +183,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogTotal = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogTotal!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogTotal!!.setCancelable(false)
@@ -195,15 +217,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Submode", "1")
 
                         Log.e(TAG,"requestObject1   20911     "+requestObject1)
@@ -218,7 +244,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -460,6 +486,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogFollow = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogFollow!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogFollow!!.setCancelable(false)
@@ -485,15 +520,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
 
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Submode", "5")
 
                         Log.e(TAG,"requestObject1   20915     "+requestObject1)
@@ -507,7 +546,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -678,6 +717,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogVerification = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogVerification!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogVerification!!.setCancelable(false)
@@ -703,15 +751,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
 
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Submode", "4")
 
                         Log.e(TAG,"requestObject1   20914     "+requestObject1)
@@ -726,7 +778,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -899,6 +951,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogSite = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogSite!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogSite!!.setCancelable(false)
@@ -924,15 +985,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
 
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Submode", "3")
                         Log.e(TAG,"requestObject1   20913     "+requestObject1)
                     } catch (e: Exception) {
@@ -945,7 +1010,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1116,6 +1181,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogCall = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialogCall!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogCall!!.setCancelable(false)
@@ -1141,15 +1215,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
 
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Submode", "2")
 
                         Log.e(TAG,"requestObject1   20912     "+requestObject1)
@@ -1163,7 +1241,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1372,6 +1450,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1397,15 +1484,19 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
 
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","18")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 
@@ -1419,7 +1510,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard(body)
+                    val call = apiService.getDashboard("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {
@@ -1546,6 +1637,15 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
 
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DashBoardActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1571,16 +1671,20 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
 
+                    var token1:String=""
                     try {
                         Log.e(TAG,"requestObject1   "+strfromdate+"  "+strtodate)
                         val FK_OdMonUsers = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext!!.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode","17")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FromDate",strfromdate)
                         requestObject1.put("ToDate",strtodate)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 
@@ -1594,7 +1698,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashboard1(body)
+                    val call = apiService.getDashboard1("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>, response: Response<String>) {

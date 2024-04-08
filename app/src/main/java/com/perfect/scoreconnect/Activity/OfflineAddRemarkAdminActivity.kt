@@ -13,16 +13,23 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteException
 import android.graphics.Color
 import android.graphics.Typeface
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.Switch
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.textfield.TextInputLayout
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
 import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
@@ -31,13 +38,12 @@ import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_add_remark.*
-import kotlinx.android.synthetic.main.activity_add_remark_admin.*
 import kotlinx.android.synthetic.main.activity_add_remark_admin.btnSubmit
 import kotlinx.android.synthetic.main.activity_add_remark_admin.chkNotice
 import kotlinx.android.synthetic.main.activity_add_remark_admin.chkVisit
 import kotlinx.android.synthetic.main.activity_add_remark_admin.imHome
 import kotlinx.android.synthetic.main.activity_add_remark_admin.imback
+import kotlinx.android.synthetic.main.activity_add_remark_admin.llResets
 import kotlinx.android.synthetic.main.activity_add_remark_admin.pers_info_detail
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_agentnote
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_custdate
@@ -47,10 +53,9 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_risk
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_time
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tvaccno
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tvcustname
-import kotlinx.android.synthetic.main.activity_addremark.*
-
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Calendar
+import java.util.Date
 
 class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener{
 
@@ -588,7 +593,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
         }
     }
 
-    @SuppressLint("LongLogTag")
+    @SuppressLint("LongLogTag", "Range")
     private fun getAgentNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase
@@ -680,7 +685,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
         }
     }
 
-    @SuppressLint("LongLogTag")
+    @SuppressLint("LongLogTag", "Range")
     private fun getCustomerNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase

@@ -8,12 +8,12 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
@@ -24,7 +24,10 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_offlineactionsummary.*
+import kotlinx.android.synthetic.main.activity_offlineactionsummary.imHome
+import kotlinx.android.synthetic.main.activity_offlineactionsummary.imback
+import kotlinx.android.synthetic.main.activity_offlineactionsummary.llSyncData
+import kotlinx.android.synthetic.main.activity_offlineactionsummary.sitevisit_data_list
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -43,38 +46,44 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
-import kotlin.collections.ArrayList
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
-class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  {
+class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 
-    val TAG  :String? ="OfflineActionSummaryActivity"
-    lateinit var dbHelper : DBHandler
+    val TAG: String? = "OfflineActionSummaryActivity"
+    lateinit var dbHelper: DBHandler
     internal var sitevisitlist = ArrayList<SiteVisitModel>()
-    private var result:Boolean? = null
-    var jsnarray  = JSONArray()
+    private var result: Boolean? = null
+    var jsnarray = JSONArray()
     private var progressDialog: ProgressDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_FULLSCREEN,
+            WindowManager.LayoutParams.FLAG_FULLSCREEN
+        )
         setContentView(R.layout.activity_offlineactionsummary)
 
         dbHelper = DBHandler(this)
-      //  dbHelper.deleteSiteVisitData()
-        sitevisitlist =ArrayList(dbHelper.readAllData())
+        //  dbHelper.deleteSiteVisitData()
+        sitevisitlist = ArrayList(dbHelper.readAllData())
 
-        sitevisit_data_list.visibility  = View.VISIBLE
-        val gson                        = Gson()
-        val listString          = gson.toJson(sitevisitlist, object : TypeToken<ArrayList<SiteVisitModel>>() {}.type)
-        jsnarray                        = JSONArray(listString)
-        Log.e(TAG,"jsnarray  69   "+jsnarray)
-        val lLayout                     = GridLayoutManager(this@OfflineActionSummaryActivity, 1)
-            sitevisit_data_list!!.layoutManager = lLayout as RecyclerView.LayoutManager?
-            sitevisit_data_list!!.setHasFixedSize(true)
+        sitevisit_data_list.visibility = View.VISIBLE
+        val gson = Gson()
+        val listString =
+            gson.toJson(sitevisitlist, object : TypeToken<ArrayList<SiteVisitModel>>() {}.type)
+        jsnarray = JSONArray(listString)
+        val lLayout = GridLayoutManager(this@OfflineActionSummaryActivity, 1)
+        sitevisit_data_list!!.layoutManager = lLayout as RecyclerView.LayoutManager?
+        sitevisit_data_list!!.setHasFixedSize(true)
         val adapter = OfflineSiteVisitAdapter(this@OfflineActionSummaryActivity, jsnarray)
-            sitevisit_data_list!!.adapter = adapter
+        sitevisit_data_list!!.adapter = adapter
         setRegViews()
     }
 
@@ -84,27 +93,40 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
         llSyncData.setOnClickListener(this)
     }
 
-        @SuppressLint("ResourceAsColor")
+    @SuppressLint("ResourceAsColor")
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.imback -> {
                 super.onBackPressed()
             }
-            R.id.imHome->{
+
+            R.id.imHome -> {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
-            R.id.llSyncData->{
+
+            R.id.llSyncData -> {
                 syncData()
             }
         }
     }
 
-    private fun syncData(){
-        when(ConnectivityUtils.isConnected(this!!)) {
+    @SuppressLint("Range")
+    private fun syncData() {
+        when (ConnectivityUtils.isConnected(this!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
-                    progressDialog = ProgressDialog(this@OfflineActionSummaryActivity, R.style.Progress)
+                    progressDialog =
+                        ProgressDialog(this@OfflineActionSummaryActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
                     progressDialog!!.setIndeterminate(true)
@@ -126,14 +148,22 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
-                        val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref  =  getSharedPreferences(Config.SHARED_PREF1, 0)
-                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        val TokenSP =
+                            applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
+                        val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
+                        requestObject1.put(
+                            "FK_OdMonUsers",
+                            sharedPref.getString("FK_OdMonUsers", null)
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
@@ -145,135 +175,213 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                 val jsonObject1 = JSONObject()
                                 try {
 
-                                    var strDate = cursor.getString(cursor.getColumnIndex("transdate"))
+                                    var strDate =
+                                        cursor.getString(cursor.getColumnIndex("transdate"))
                                     val sdf1 = SimpleDateFormat("dd-MM-yyyy")
                                     val DtDate = sdf1.parse(strDate)
                                     val sdf2 = SimpleDateFormat("yyyy-MM-dd")
                                     strDate = sdf2.format(DtDate)
 
-                                    var strTime = cursor.getString(cursor.getColumnIndex("actiontime"))
+                                    var strTime =
+                                        cursor.getString(cursor.getColumnIndex("actiontime"))
                                     val sdf3 = SimpleDateFormat("hh:mm a")
                                     val TmTime = sdf3.parse(strTime)
                                     val sdf4 = SimpleDateFormat("HH:mm:ss")
                                     strTime = sdf4.format(TmTime)
 
-                                    var strNextDate = cursor.getString(cursor.getColumnIndex("nextactiondate"))
-                                    if (!strNextDate.equals("")){
+                                    var strNextDate =
+                                        cursor.getString(cursor.getColumnIndex("nextactiondate"))
+                                    if (!strNextDate.equals("")) {
                                         val DtNextDate = sdf1.parse(strNextDate)
                                         strNextDate = sdf2.format(DtNextDate)
                                     }
 
-                                    Log.e(TAG,"1651     "+cursor.getString(cursor.getColumnIndex("cusloclandmark1")))
-                                    Log.e(TAG,"1652     "+cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
-
-                                    jsonObject1.put("FK_OdMonUsers", cursor.getString(cursor.getColumnIndex("fkodmonusers")))
+                                    jsonObject1.put(
+                                        "FK_OdMonUsers",
+                                        cursor.getString(cursor.getColumnIndex("fkodmonusers"))
+                                    )
                                     jsonObject1.put("TransDate", strDate)
-                                    jsonObject1.put("SubModule", cursor.getString(cursor.getColumnIndex("submodule")))
-                                    jsonObject1.put("FK_AccountCode", cursor.getString(cursor.getColumnIndex("fkaccount")))
-                                    jsonObject1.put("OdmdtlRemarksByParty", cursor.getString(cursor.getColumnIndex("remarksbyparty")))
-                                    jsonObject1.put("OdmdtlRemarksByUser", cursor.getString(cursor.getColumnIndex("remarksbyuser")))
+                                    jsonObject1.put(
+                                        "SubModule",
+                                        cursor.getString(cursor.getColumnIndex("submodule"))
+                                    )
+                                    jsonObject1.put(
+                                        "FK_AccountCode",
+                                        cursor.getString(cursor.getColumnIndex("fkaccount"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRemarksByParty",
+                                        cursor.getString(cursor.getColumnIndex("remarksbyparty"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRemarksByUser",
+                                        cursor.getString(cursor.getColumnIndex("remarksbyuser"))
+                                    )
                                     jsonObject1.put("OdmdtlNextActDate", strNextDate)
-                                    jsonObject1.put("OdmdtlActionMode", cursor.getString(cursor.getColumnIndex("actionmode")))
-                                    jsonObject1.put("OdmdtlActionReqNotice", cursor.getString(cursor.getColumnIndex("actionreqnotice")))
-                                    jsonObject1.put("OdmdtlActionReqSitevisit", cursor.getString(cursor.getColumnIndex("actionreqsitevisit")))
+                                    jsonObject1.put(
+                                        "OdmdtlActionMode",
+                                        cursor.getString(cursor.getColumnIndex("actionmode"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlActionReqNotice",
+                                        cursor.getString(cursor.getColumnIndex("actionreqnotice"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlActionReqSitevisit",
+                                        cursor.getString(cursor.getColumnIndex("actionreqsitevisit"))
+                                    )
                                     jsonObject1.put("OdmdtlActTime", strTime)
-                                    jsonObject1.put("OdmdtlActDur", cursor.getString(cursor.getColumnIndex("actionduration")))
-                                    jsonObject1.put("OdmdtlCallStatus", cursor.getInt(cursor.getColumnIndex("callstatus")))
-                                    jsonObject1.put("OdMonactdtlLandMark", cursor.getString(cursor.getColumnIndex("landmarkimg")))
-                                    jsonObject1.put("OdMonactdtlVoice", cursor.getString(cursor.getColumnIndex("voicenote")))
-                                    jsonObject1.put("OdmdtlRiskType", cursor.getInt(cursor.getColumnIndex("accountrisktype")))
-                                    jsonObject1.put("OdmdtlCollectionAmount", cursor.getInt(cursor.getColumnIndex("collectionamount")))
-                                    jsonObject1.put("CuslocLongitude", cursor.getString(cursor.getColumnIndex("cusloclongitude")))
-                                    jsonObject1.put("CuslocLatitude", cursor.getString(cursor.getColumnIndex("cusloclatitude")))
-                                    jsonObject1.put("CuslocLocName", cursor.getString(cursor.getColumnIndex("cuslocname")))
-                                    jsonObject1.put("CuslocLandMark1", cursor.getString(cursor.getColumnIndex("cusloclandmark1")))
-                                    jsonObject1.put("CuslocLandMark2", cursor.getString(cursor.getColumnIndex("cusloclandmark2")))
-                                    jsonObject1.put("OdmdtlAckMenthod", cursor.getInt(cursor.getColumnIndex("sendackno")))
-                                    jsonObject1.put("SaveNoteUser", cursor.getString(cursor.getColumnIndex("savenoteparty")))
-                                    jsonObject1.put("RemarksTypeUser", cursor.getString(cursor.getColumnIndex("remarktypeparty")))
-                                    jsonObject1.put("RemarksTypeParty", cursor.getString(cursor.getColumnIndex("remarktypeuser")))
-                                    jsonObject1.put("RemarksMode", cursor.getString(cursor.getColumnIndex("remarkmode")))
-                                    jsonObject1.put("SaveNoteParty", cursor.getString(cursor.getColumnIndex("savenoteuser")))
+                                    jsonObject1.put(
+                                        "OdmdtlActDur",
+                                        cursor.getString(cursor.getColumnIndex("actionduration"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlCallStatus",
+                                        cursor.getInt(cursor.getColumnIndex("callstatus"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdMonactdtlLandMark",
+                                        cursor.getString(cursor.getColumnIndex("landmarkimg"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdMonactdtlVoice",
+                                        cursor.getString(cursor.getColumnIndex("voicenote"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlRiskType",
+                                        cursor.getInt(cursor.getColumnIndex("accountrisktype"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlCollectionAmount",
+                                        cursor.getInt(cursor.getColumnIndex("collectionamount"))
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLongitude",
+                                        cursor.getString(cursor.getColumnIndex("cusloclongitude"))
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLatitude",
+                                        cursor.getString(cursor.getColumnIndex("cusloclatitude"))
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLocName",
+                                        cursor.getString(cursor.getColumnIndex("cuslocname"))
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLandMark1",
+                                        cursor.getString(cursor.getColumnIndex("cusloclandmark1"))
+                                    )
+                                    jsonObject1.put(
+                                        "CuslocLandMark2",
+                                        cursor.getString(cursor.getColumnIndex("cusloclandmark2"))
+                                    )
+                                    jsonObject1.put(
+                                        "OdmdtlAckMenthod",
+                                        cursor.getInt(cursor.getColumnIndex("sendackno"))
+                                    )
+                                    jsonObject1.put(
+                                        "SaveNoteUser",
+                                        cursor.getString(cursor.getColumnIndex("savenoteparty"))
+                                    )
+                                    jsonObject1.put(
+                                        "RemarksTypeUser",
+                                        cursor.getString(cursor.getColumnIndex("remarktypeparty"))
+                                    )
+                                    jsonObject1.put(
+                                        "RemarksTypeParty",
+                                        cursor.getString(cursor.getColumnIndex("remarktypeuser"))
+                                    )
+                                    jsonObject1.put(
+                                        "RemarksMode",
+                                        cursor.getString(cursor.getColumnIndex("remarkmode"))
+                                    )
+                                    jsonObject1.put(
+                                        "SaveNoteParty",
+                                        cursor.getString(cursor.getColumnIndex("savenoteuser"))
+                                    )
 
 
-
-
-                                }
-                                catch (e: JSONException) {
+                                } catch (e: JSONException) {
                                     e.printStackTrace()
                                 }
 
                                 try {
                                     jsonArray.put(i, jsonObject1)
-                                }
-                                catch (e: JSONException) {
+                                } catch (e: JSONException) {
                                     e.printStackTrace()
                                 }
                                 i++
-                            }
-                            while (cursor.moveToNext())
+                            } while (cursor.moveToNext())
                         }
                         cursor.close()
 
                         requestObject1.put("OffLineData", jsonArray)
 
-                        Log.e("TAG","requestObject1   1921    "+requestObject1)
-                        Log.e("TAG","requestObject1   1921    "+requestObject1)
+                        Log.e("TAG", "requestObject1   1921    " + requestObject1)
+                        Log.e("TAG", "requestObject1   1921    " + requestObject1)
 
-                    }
-                    catch (e: Exception) {
+                    } catch (e: Exception) {
                         e.printStackTrace()
                     }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUpdateOffLineDataInfo(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getUpdateOffLineDataInfo("perfect_url",token1,body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
                             try {
                                 val jObject = JSONObject(response.body())
-                                Log.e("TAG","response   1922    "+response.body())
+                                Log.e("TAG", "response   1922    " + response.body())
                                 if (jObject.getString("StatusCode") == "0") {
                                     var i = 0
-                                    var size:Int = jsnarray.length()
-                                    for (i in 0..size-1) {
-                                        val jsonObject=jsnarray.getJSONObject(i)
-                                        result = dbHelper.insertArchCusSiteVisit(SiteVisitModel(
-                                            cusname             = jsonObject.getString("cusname"),
-                                            loannumber          = jsonObject.getString("loannumber"),
-                                            fkodmonusers        = jsonObject.getString("fkodmonusers"),
-                                            transdate           = jsonObject.getString("transdate"),
-                                            submodule           = jsonObject.getString("submodule"),
-                                            fkaccount           = jsonObject.getString("fkaccount"),
-                                            remarksbyparty      = jsonObject.getString("remarksbyparty"),
-                                            remarksbyuser       = jsonObject.getString("remarksbyuser"),
-                                            nextactiondate      = jsonObject.getString("nextactiondate"),
-                                            actionmode          = jsonObject.getString("actionmode"),
-                                            actionreqnotice     = jsonObject.getString("actionreqnotice"),
-                                            actionreqsitevisit  = jsonObject.getString("actionreqsitevisit"),
-                                            actiontime          = jsonObject.getString("actiontime"),
-                                            actionduration      = jsonObject.getString("actionduration"),
-                                            callstatus          = jsonObject.getString("callstatus"),
-                                            landmarkimg         = jsonObject.getString("landmarkimg"),
-                                            voicenote           = jsonObject.getString("voicenote"),
-                                            accountrisktype     = jsonObject.getString("accountrisktype"),
-                                            collectionamount    = jsonObject.getString("collectionamount"),
-                                            cusloclongitude     = jsonObject.getString("cusloclongitude"),
-                                            cusloclatitude      = jsonObject.getString("cusloclatitude"),
-                                            cuslocname          = jsonObject.getString("cuslocname"),
-                                            cusloclandmark1     = jsonObject.getString("cusloclandmark1"),
-                                            cusloclandmark2     = jsonObject.getString("cusloclandmark2"),
-                                            sendackno           = jsonObject.getString("sendackno"),
-                                            customermessage     = jsonObject.getString("customermessage"),
-                                            savenoteparty = jsonObject.getString("savenoteparty"),
-                                            savenoteuser = jsonObject.getString("savenoteuser"),
-                                            remarktypeparty = jsonObject.getString("remarktypeparty"),
-                                            remarktypeuser = jsonObject.getString("remarktypeuser"),
-                                            remarkmode = jsonObject.getString("remarkmode")
-                                        ))
+                                    var size: Int = jsnarray.length()
+                                    for (i in 0..size - 1) {
+                                        val jsonObject = jsnarray.getJSONObject(i)
+                                        result = dbHelper.insertArchCusSiteVisit(
+                                            SiteVisitModel(
+                                                cusname = jsonObject.getString("cusname"),
+                                                loannumber = jsonObject.getString("loannumber"),
+                                                fkodmonusers = jsonObject.getString("fkodmonusers"),
+                                                transdate = jsonObject.getString("transdate"),
+                                                submodule = jsonObject.getString("submodule"),
+                                                fkaccount = jsonObject.getString("fkaccount"),
+                                                remarksbyparty = jsonObject.getString("remarksbyparty"),
+                                                remarksbyuser = jsonObject.getString("remarksbyuser"),
+                                                nextactiondate = jsonObject.getString("nextactiondate"),
+                                                actionmode = jsonObject.getString("actionmode"),
+                                                actionreqnotice = jsonObject.getString("actionreqnotice"),
+                                                actionreqsitevisit = jsonObject.getString("actionreqsitevisit"),
+                                                actiontime = jsonObject.getString("actiontime"),
+                                                actionduration = jsonObject.getString("actionduration"),
+                                                callstatus = jsonObject.getString("callstatus"),
+                                                landmarkimg = jsonObject.getString("landmarkimg"),
+                                                voicenote = jsonObject.getString("voicenote"),
+                                                accountrisktype = jsonObject.getString("accountrisktype"),
+                                                collectionamount = jsonObject.getString("collectionamount"),
+                                                cusloclongitude = jsonObject.getString("cusloclongitude"),
+                                                cusloclatitude = jsonObject.getString("cusloclatitude"),
+                                                cuslocname = jsonObject.getString("cuslocname"),
+                                                cusloclandmark1 = jsonObject.getString("cusloclandmark1"),
+                                                cusloclandmark2 = jsonObject.getString("cusloclandmark2"),
+                                                sendackno = jsonObject.getString("sendackno"),
+                                                customermessage = jsonObject.getString("customermessage"),
+                                                savenoteparty = jsonObject.getString("savenoteparty"),
+                                                savenoteuser = jsonObject.getString("savenoteuser"),
+                                                remarktypeparty = jsonObject.getString("remarktypeparty"),
+                                                remarktypeuser = jsonObject.getString("remarktypeuser"),
+                                                remarkmode = jsonObject.getString("remarkmode")
+                                            )
+                                        )
                                     }
                                     dbHelper.deleteSiteVisitData()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineActionSummaryActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@OfflineActionSummaryActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Data Synced Successffully.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -282,30 +390,41 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                                 finish()
                                                 dialog.dismiss()
                                             })
-                                    val alert= dialogBuilder.create()
+                                    val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.BLUE)
-                                }
-                                else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineActionSummaryActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@OfflineActionSummaryActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@OfflineActionSummaryActivity, SplashActivity::class.java))
-                                        })
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@OfflineActionSummaryActivity,
+                                                        SplashActivity::class.java
+                                                    )
+                                                )
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else{
+                                } else {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineActionSummaryActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@OfflineActionSummaryActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -313,28 +432,32 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                             })
-                                    val alert= dialogBuilder.create()
+                                    val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.BLUE)
                                 }
                             } catch (e: Exception) {
                                 e.printStackTrace()
-                                progressDialog!!.dismiss()}
+                                progressDialog!!.dismiss()
+                            }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {progressDialog!!.dismiss()}
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                        }
                     })
-                }
-                catch (e: Exception) {
+                } catch (e: Exception) {
                     e.printStackTrace()
                 }
             }
+
             false -> {
                 val dialogBuilder = AlertDialog.Builder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
-                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                            dialog, id -> dialog.dismiss()
+                    .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
                     })
                 val alert = dialogBuilder.create()
                 alert.show()
@@ -343,7 +466,6 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
             }
         }
     }
-
 
 
     private fun getHostnameVerifier(): HostnameVerifier {
@@ -415,82 +537,82 @@ class OfflineActionSummaryActivity: AppCompatActivity() , View.OnClickListener  
     private fun dologoutchanges() {
 
 
-        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val loginEditer = loginSP.edit()
-            loginEditer.putString("loginsession", "No")
-            loginEditer.commit()
+        loginEditer.putString("loginsession", "No")
+        loginEditer.commit()
 
-        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
         val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
-            FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
-            FK_OdMonUsersEditer.commit()
+        FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
+        FK_OdMonUsersEditer.commit()
 
-        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
         val FK_CustomerEditer = FK_CustomerSP.edit()
-            FK_CustomerEditer.putString("FK_Customer", "")
-            FK_CustomerEditer.commit()
+        FK_CustomerEditer.putString("FK_Customer", "")
+        FK_CustomerEditer.commit()
 
-        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
         val TokenEditer = TokenSP.edit()
-            TokenEditer.putString("Token", "")
-            TokenEditer.commit()
+        TokenEditer.putString("Token", "")
+        TokenEditer.commit()
 
-        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         val CustomerNameEditer = CustomerNameSP.edit()
-            CustomerNameEditer.putString("CustomerName", "")
-            CustomerNameEditer.commit()
+        CustomerNameEditer.putString("CustomerName", "")
+        CustomerNameEditer.commit()
 
-        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
         val ID_AreaEditer = ID_AreaSP.edit()
-            ID_AreaEditer.putString("ID_Area", "")
-            ID_AreaEditer.commit()
+        ID_AreaEditer.putString("ID_Area", "")
+        ID_AreaEditer.commit()
 
-        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
         val AreaNameEditer = AreaNameSP.edit()
-            AreaNameEditer.putString("AreaName", "")
-            AreaNameEditer.commit()
+        AreaNameEditer.putString("AreaName", "")
+        AreaNameEditer.commit()
 
-        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
         val TypeCodeEditer = TypeCodeSP.edit()
-            TypeCodeEditer.putString("TypeCode", "")
-            TypeCodeEditer.commit()
+        TypeCodeEditer.putString("TypeCode", "")
+        TypeCodeEditer.commit()
 
-        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
         val TypeNameEditer = TypeNameSP.edit()
-            TypeNameEditer.putString("TypeName", "")
-            TypeNameEditer.commit()
+        TypeNameEditer.putString("TypeName", "")
+        TypeNameEditer.commit()
 
-        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
         val SubModuleEditer = SubModuleSP.edit()
-            SubModuleEditer.putString("SubModule", "")
-            SubModuleEditer.commit()
+        SubModuleEditer.putString("SubModule", "")
+        SubModuleEditer.commit()
 
-        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
         val BranchEditer = BranchSP.edit()
-            BranchEditer.putString("Branch", "")
-            BranchEditer.commit()
+        BranchEditer.putString("Branch", "")
+        BranchEditer.commit()
 
-        val DesignationEditerSP      = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
-        val DesignationEditer   = DesignationEditerSP.edit()
-            DesignationEditer.putString("Designation", "")
-            DesignationEditer.commit()
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
+        val DesignationEditer = DesignationEditerSP.edit()
+        DesignationEditer.putString("Designation", "")
+        DesignationEditer.commit()
 
-        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val CusImageEditer = CusImageSP.edit()
-            CusImageEditer.putString("CusImage", "")
-            CusImageEditer.commit()
+        CusImageEditer.putString("CusImage", "")
+        CusImageEditer.commit()
 
-        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
         val MpinEditer = MpinSP.edit()
         MpinEditer.putString("Mpin", "")
         MpinEditer.commit()
 
-        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
         val FromEditer = FromSP.edit()
         FromEditer.putString("From", "")
         FromEditer.commit()
 
-        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
         val LastSyncEditer = LastSyncSP.edit()
         LastSyncEditer.putString("LastSync", "")
         LastSyncEditer.commit()

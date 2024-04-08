@@ -2,7 +2,6 @@ package com.perfect.scoreconnect.Activity
 
 import android.app.Dialog
 import android.content.Intent
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.view.Window
@@ -11,6 +10,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RatingBar
+import androidx.appcompat.app.AppCompatActivity
 import com.perfect.scoreconnect.BuildConfig
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R

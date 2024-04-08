@@ -1,41 +1,43 @@
 package com.perfect.scoreconnect.Activity
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
-import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.Toast
-import com.bumptech.glide.Glide
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
+import com.google.gson.GsonBuilder
+import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import java.security.KeyStore
-import java.security.cert.CertificateFactory
+import okhttp3.OkHttpClient
 import okhttp3.RequestBody
+import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
-import java.security.cert.CertificateException
-import java.security.cert.X509Certificate
-import javax.net.ssl.*
-import okhttp3.OkHttpClient
-import com.google.gson.GsonBuilder
-import com.perfect.bizcorelite.Api.ApiInterface
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import org.json.JSONObject
+import java.security.KeyStore
+import java.security.cert.CertificateException
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
+
 class SplashActivity : AppCompatActivity() {
 	private var progressDialog: ProgressDialog? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +54,7 @@ class SplashActivity : AppCompatActivity() {
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 		var sessi = Loginpref.getString("loginsession", "")
 		System.out.println("Loginsession"+sessi)
-	/*	if (Loginpref.getString("loginsession", "").equals("")||Loginpref.getString("loginsession", "").equals("No")) {
+		if (Loginpref.getString("loginsession", "").equals("")||Loginpref.getString("loginsession", "").equals("No")) {
 			val ID_CommonApp =
 				applicationContext.getSharedPreferences(Config.SHARED_PREF28, 0)
 			var chkstatus = ID_CommonApp.getString("appcheck", "")
@@ -63,9 +65,9 @@ class SplashActivity : AppCompatActivity() {
 			}
 
 		}
-        else {*/
+        else {
                   getThread()
-		//}
+		}
 
 	}
 
@@ -142,8 +144,11 @@ class SplashActivity : AppCompatActivity() {
 										var status2=commonappstatus.getString("appcheckstatus", null)
 										//var status2="false"
 										if(status2.equals("true")) {
-											Log.i("APPSTATUS", status2)
-											appcodepopup()
+											Log.i("APPSTATUS", status2!!)
+//											appcodepopup()
+											val i = Intent(this@SplashActivity, CommonCodeActivity::class.java)
+											startActivity(i)
+											finish()
 										}
 										if(status2.equals("false")) {
 
@@ -287,7 +292,7 @@ class SplashActivity : AppCompatActivity() {
 
 						val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
 						Log.e(TAG,"BODY_COMMONAPPCODE    "+body.toString())
-						val call = apiService.getCommoncode(body)
+						val call = apiService.getCommoncode("perfect_url","",body)
 						call.enqueue(object: retrofit2.Callback<String> {
 							override fun onResponse(call: retrofit2.Call<String>, response:
 							Response<String>

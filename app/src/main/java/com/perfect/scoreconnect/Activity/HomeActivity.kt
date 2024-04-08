@@ -1,8 +1,17 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
-import android.app.*
-import android.content.*
+import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.app.DatePickerDialog
+import android.app.Dialog
+import android.app.ProgressDialog
+import android.app.TimePickerDialog
+import android.content.ContentValues
+import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -12,34 +21,61 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.CalendarContract
-import android.support.design.widget.NavigationView
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v4.view.GravityCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.LinearSnapHelper
-import android.support.v7.widget.RecyclerView
 import android.text.method.PasswordTransformationMethod
 import android.util.Base64
 import android.util.Log
-import android.view.*
-import android.view.View.*
-import android.widget.*
+import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.view.View.GONE
+import android.view.View.INVISIBLE
+import android.view.View.VISIBLE
+import android.view.Window
+import android.view.WindowManager
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.GravityCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.android.material.navigation.NavigationView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BannerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
-import com.perfect.scoreconnect.Helper.*
+import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.DotsIndicatorDecoration
+import com.perfect.scoreconnect.Helper.PicassoTrustAll
+import com.perfect.scoreconnect.Helper.RcyPerformClick
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import de.hdodenhof.circleimageview.CircleImageView
-import kotlinx.android.synthetic.main.activity_contact_us.*
-import kotlinx.android.synthetic.main.activity_filter.*
-import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.content_main.*
+import kotlinx.android.synthetic.main.activity_main.drawer_layout
+import kotlinx.android.synthetic.main.activity_main.nav_view
+import kotlinx.android.synthetic.main.activity_main.tv_version
+import kotlinx.android.synthetic.main.content_main.btn_menu
+import kotlinx.android.synthetic.main.content_main.imgBanner
+import kotlinx.android.synthetic.main.content_main.llDemandlist
+import kotlinx.android.synthetic.main.content_main.llLoanapplication
+import kotlinx.android.synthetic.main.content_main.lldefaulters
+import kotlinx.android.synthetic.main.content_main.llnotification
+import kotlinx.android.synthetic.main.content_main.lloffline
+import kotlinx.android.synthetic.main.content_main.llreminder
+import kotlinx.android.synthetic.main.content_main.llreport
+import kotlinx.android.synthetic.main.content_main.llsearch
+import kotlinx.android.synthetic.main.content_main.lltodolist
+import kotlinx.android.synthetic.main.content_main.rcyData
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -61,8 +97,18 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Locale
+import java.util.StringTokenizer
+import java.util.TimeZone
+import java.util.Timer
+import java.util.TimerTask
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, View.OnClickListener  {
 
@@ -107,7 +153,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvreportcount: TextView? = null
     internal var tvaccountsearch: TextView? = null
     internal var imaccountsearch: ImageView? = null
-
+    private val REQUEST_READ_PHONE_STATE = 123
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -140,6 +186,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             requestPermission()
         }
         checkLocationPermission()
+        checkPhoneStatePermission()
 
 
         getVersionDetails()
@@ -165,7 +212,25 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         validateAdminMode()
     }
 
+    private fun checkPhoneStatePermission() {
 
+// Check for permission
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_PHONE_STATE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Permission is not granted, request it
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                REQUEST_READ_PHONE_STATE
+            )
+        } else {
+            // Permission is already granted
+            // Proceed with your logic for listening to phone call states
+        }
+    }
 
 
     private fun validateAdminMode() {
@@ -219,6 +284,18 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try {
+                    val CommonAPIpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
                             .hostnameVerifier(getHostnameVerifier())
@@ -240,13 +317,17 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     var customer = sharedPref2.getString("FK_Customer", null)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "16")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("TransDate", getCurrentDate())
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG, "Star_perfomer  182  " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -262,7 +343,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getBannerPerformanceList(body)
+                    val call = apiService.getBannerPerformanceList("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                             try {
@@ -468,9 +549,19 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    @SuppressLint("Range")
     private fun syncData(){
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -488,14 +579,18 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
@@ -578,7 +673,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getUpdateOffLineDataInfo(body)
+                    val call = apiService.getUpdateOffLineDataInfo("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -646,6 +741,23 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
             false -> {
 
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        if (requestCode == REQUEST_READ_PHONE_STATE) {
+            // If request is cancelled, the result arrays are empty.
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission was granted
+                // Proceed with your logic for listening to phone call states
+            } else {
+                // Permission denied
+                // Handle accordingly, maybe show a message to the user
             }
         }
     }
@@ -1085,6 +1197,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     ) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@HomeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1113,16 +1234,19 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     var customer = sharedPref2.getString("FK_Customer", null)
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "5")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         requestObject1.put("OldMPIN", oldpin)
                         requestObject1.put("MPIN", confirm)
                         requestObject1.put("FK_customer", customer)
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
-
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         Log.e(TAG,"requestObject1   1154    "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -1138,7 +1262,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getChangeMPIN(body)
+                    val call = apiService.getChangeMPIN("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>, response:
@@ -1483,6 +1607,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                progressDialog!!.setIndeterminate(true)
 //                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
 //                progressDialog!!.show()
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1500,14 +1633,18 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val FK_OdMonUsers = applicationContext.applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode", "11")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1   1366 " + requestObject1)
 
@@ -1523,7 +1660,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getNotificationList(body)
+                    val call = apiService.getNotificationList("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>) {
@@ -1625,7 +1762,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             ) {
 
 
-                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                val dialog = AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
@@ -1664,6 +1801,15 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()*/
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -1681,14 +1827,18 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Reqmode", "7")
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                         Log.e(TAG, "requestObject1  Bankdetail  " + requestObject1)
@@ -1705,7 +1855,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBankDetails(body)
+                    val call = apiService.getBankDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -1762,10 +1912,30 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                     try {
 
-                                        var imgpath = Config.IMAGE_URL + "/" + first+"/"+second
-                                        PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).error(android.R.color.transparent).into(imgv_bnkicon!!)
-                                      //  PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
-                                      //  Picasso.with(this@HomeActivity).load(imgpath).into(imgv_bnkicon)
+                                        val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                                        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                                        if(CommonAPI.equals("true"))
+                                        {
+                                            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                                                .getSharedPreferences(Config.SHARED_PREF33, 0)
+                                            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                                            var imgpath =
+                                                CommonAPIURL + "/" + first + "/" + second
+                                            Log.v("sdfsdfsdfds","imagepath "+imgpath)
+                                            PicassoTrustAll.getInstance(this@HomeActivity)!!
+                                                .load(imgpath).error(android.R.color.transparent)
+                                                .into(imgv_bnkicon!!)
+                                        }
+                                        else {
+                                            var imgpath =
+                                                Config.IMAGE_URL + "/" + first + "/" + second
+                                            PicassoTrustAll.getInstance(this@HomeActivity)!!
+                                                .load(imgpath).error(android.R.color.transparent)
+                                                .into(imgv_bnkicon!!)
+                                            //  PicassoTrustAll.getInstance(this@HomeActivity)!!.load(imgpath).into(imgv_bnkicon!!)
+                                            //  Picasso.with(this@HomeActivity).load(imgpath).into(imgv_bnkicon)
+                                        }
                                     } catch (e: Exception) {
                                         e.printStackTrace()
                                     }

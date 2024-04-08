@@ -1,7 +1,6 @@
 package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
-import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +16,7 @@ import java.text.NumberFormat
 import java.util.*
 import android.content.Intent
 import android.widget.Toast
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Activity.AddRemarkAdminActivity
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
@@ -82,6 +82,7 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
                    // i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                     i.putExtra("AccountNo",jsonObject!!.getString("AccountNumber"))
                     i.putExtra("Custname",jsonObject!!.getString("CustomerName"))
+                    i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                     i.putExtra("ReqTypeMode", "1")
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     context.startActivity(i)

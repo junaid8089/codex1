@@ -2,12 +2,13 @@ package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
 import android.content.Intent
-import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Activity.LoanApplicationDetailsActivity
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
@@ -65,6 +66,7 @@ class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSON
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
                     try {
                         jsonObject = jsonArray.getJSONObject(position)
+                        Log.v("sfsdfsddd","ID_Customer3 "+jsonObject!!.getString("FK_customer"))
                         val i = Intent(context, LoanApplicationDetailsActivity::class.java)
                         i.putExtra("SubModule",jsonObject!!.getString("SubMobule") )
                         i.putExtra("FK_Account",jsonObject!!.getString("FK_AccountCode") )

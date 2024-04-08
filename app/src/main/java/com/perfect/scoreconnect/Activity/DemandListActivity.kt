@@ -10,17 +10,19 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DemandListAdapter
@@ -30,8 +32,12 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.DemandListModel
 import com.perfect.scoreconnect.Model.ModuleModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_demandlist.*
-import kotlinx.android.synthetic.main.activity_filter.*
+import kotlinx.android.synthetic.main.activity_demandlist.imFilter
+import kotlinx.android.synthetic.main.activity_demandlist.imSort
+import kotlinx.android.synthetic.main.activity_demandlist.imgSearch
+import kotlinx.android.synthetic.main.activity_demandlist.tvTitle
+import kotlinx.android.synthetic.main.activity_demandlist.tv_demandmodules
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_listing.rvOverduelist
@@ -52,8 +58,14 @@ import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class DemandListActivity: AppCompatActivity(), View.OnClickListener {
     val TAG : String ="DemandListActivity";
@@ -112,6 +124,15 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         DemandArrayList.clear()
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@DemandListActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -135,9 +156,11 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
 
                         val sdf = SimpleDateFormat("yyyy-MM-dd")
@@ -149,7 +172,9 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("TransDate",transDate)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("Mobile",  strMobiles)
                         requestObject1.put("SubModule",  strSubModules)
 //                        requestObject1.put("MinAmount",  strMinAmnts)
@@ -175,7 +200,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                     Log.e(TAG,"requestObject callstatus   "+requestObject1)
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDemandList(body)
+                    val call = apiService.getDemandList("perfect_url",token1,body)
                     Log.e(TAG,""+body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("SuspiciousIndentation")
@@ -337,6 +362,15 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
     private fun getModuleList(){
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialogm = ProgressDialog(this@DemandListActivity, R.style.Progress)
                 progressDialogm!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialogm!!.setCancelable(false)
@@ -364,13 +398,17 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "9")
                         requestObject1.put("FK_OdMonUsers", odmonuser)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
                         requestObject1.put("User_ID", strUserId.getString("strUserId", null))
 
@@ -384,7 +422,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getModuleDetails(body)
+                    val call = apiService.getModuleDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:

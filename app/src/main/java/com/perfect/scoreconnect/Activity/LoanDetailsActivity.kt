@@ -2,46 +2,136 @@ package com.perfect.scoreconnect.Activity
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.*
+import android.app.Activity
+import android.app.AlertDialog
+import android.app.DatePickerDialog
+import android.app.Dialog
+import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.*
-import android.support.annotation.RequiresApi
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v4.content.FileProvider
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.CardView
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.os.Handler
+import android.os.StrictMode
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
-import android.widget.*
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.coolerfall.download.*
+import com.coolerfall.download.DownloadCallback
+import com.coolerfall.download.DownloadRequest
+import com.coolerfall.download.Logger
+import com.coolerfall.download.OkHttpDownloader
+import com.coolerfall.download.Priority
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
+import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
-import kotlinx.android.synthetic.main.activity_loan_details.*
-import kotlinx.android.synthetic.main.duedate_popup.*
+import kotlinx.android.synthetic.main.activity_loan_details.add_callremark
+import kotlinx.android.synthetic.main.activity_loan_details.btn_due_info
+import kotlinx.android.synthetic.main.activity_loan_details.btn_loan_info
+import kotlinx.android.synthetic.main.activity_loan_details.btn_more
+import kotlinx.android.synthetic.main.activity_loan_details.call_lonee
+import kotlinx.android.synthetic.main.activity_loan_details.cardLastTransDetail
+import kotlinx.android.synthetic.main.activity_loan_details.imHome
+import kotlinx.android.synthetic.main.activity_loan_details.imback
+import kotlinx.android.synthetic.main.activity_loan_details.llIntPeriod
+import kotlinx.android.synthetic.main.activity_loan_details.llLastTransDetail
+import kotlinx.android.synthetic.main.activity_loan_details.llROI
+import kotlinx.android.synthetic.main.activity_loan_details.llacountshare
+import kotlinx.android.synthetic.main.activity_loan_details.llstatement
+import kotlinx.android.synthetic.main.activity_loan_details.ln_info
+import kotlinx.android.synthetic.main.activity_loan_details.more_info
+import kotlinx.android.synthetic.main.activity_loan_details.more_infotab
+import kotlinx.android.synthetic.main.activity_loan_details.overdue_info
+import kotlinx.android.synthetic.main.activity_loan_details.personal_img
+import kotlinx.android.synthetic.main.activity_loan_details.swtrecCall
+import kotlinx.android.synthetic.main.activity_loan_details.tvIntrest
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransAmount
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransAmountDot
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransAmountLabel
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransDate
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransDateDot
+import kotlinx.android.synthetic.main.activity_loan_details.tvLastTransDateLabel
+import kotlinx.android.synthetic.main.activity_loan_details.tvLoc
+import kotlinx.android.synthetic.main.activity_loan_details.tvMsg
+import kotlinx.android.synthetic.main.activity_loan_details.tvNotices
+import kotlinx.android.synthetic.main.activity_loan_details.tvPenal
+import kotlinx.android.synthetic.main.activity_loan_details.tvSanction
+import kotlinx.android.synthetic.main.activity_loan_details.tvSurety
+import kotlinx.android.synthetic.main.activity_loan_details.tv_CourtExpenseAmount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_CusAddress1
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Email
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Period
+import kotlinx.android.synthetic.main.activity_loan_details.tv_Post
+import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_no
+import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_type
+import kotlinx.android.synthetic.main.activity_loan_details.tv_address
+import kotlinx.android.synthetic.main.activity_loan_details.tv_balance
+import kotlinx.android.synthetic.main.activity_loan_details.tv_balance_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_branch
+import kotlinx.android.synthetic.main.activity_loan_details.tv_court_action
+import kotlinx.android.synthetic.main.activity_loan_details.tv_due_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_due_date
+import kotlinx.android.synthetic.main.activity_loan_details.tv_insta_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_insta_period
+import kotlinx.android.synthetic.main.activity_loan_details.tv_intrest
+import kotlinx.android.synthetic.main.activity_loan_details.tv_lasttransamt
+import kotlinx.android.synthetic.main.activity_loan_details.tv_lasttransdate
+import kotlinx.android.synthetic.main.activity_loan_details.tv_loan_roi
+import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
+import kotlinx.android.synthetic.main.activity_loan_details.tv_name
+import kotlinx.android.synthetic.main.activity_loan_details.tv_number
+import kotlinx.android.synthetic.main.activity_loan_details.tv_paid_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_penal_intrest
+import kotlinx.android.synthetic.main.activity_loan_details.tv_pending_instalment
+import kotlinx.android.synthetic.main.activity_loan_details.tv_renewelDue
+import kotlinx.android.synthetic.main.activity_loan_details.tv_sanc_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_start_date
+import kotlinx.android.synthetic.main.activity_loan_details.tv_tax_amount
+import kotlinx.android.synthetic.main.activity_loan_details.tv_total_due
+import kotlinx.android.synthetic.main.activity_loan_details.tv_total_expa
+import kotlinx.android.synthetic.main.activity_loan_details.tv_total_overdue
+import kotlinx.android.synthetic.main.activity_loan_details.tvbalance
+import kotlinx.android.synthetic.main.activity_loan_details.tvdueamt
+import kotlinx.android.synthetic.main.activity_loan_details.tvheading
+import kotlinx.android.synthetic.main.activity_loan_details.tvtracker
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -51,7 +141,11 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.*
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -63,9 +157,17 @@ import java.text.DateFormat
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.StringTokenizer
 import java.util.concurrent.TimeUnit
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
@@ -88,6 +190,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var strtext: String = ""
     var subjectStr: String = "Intimation"
     lateinit var suretyJobjArrayList: JSONArray
+    lateinit var SpcialInstructionDetails: JSONArray
     lateinit var actionSummaryJobjArrayList: JSONArray
     lateinit var personalJobjArrayList: JSONArray
     lateinit var securitypledgeArrayList: JSONArray
@@ -159,6 +262,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     val handler: Handler = Handler()
 
     private var mYear: Int = 0
+    private var isSpecialFirst: Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
     val REQUEST_EXTERNAL_PERMISSION_CODE = 666
@@ -181,22 +285,32 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_loan_details)
         val builder = StrictMode.VmPolicy.Builder()
         StrictMode.setVmPolicy(builder.build())
-        SubModule = intent.getStringExtra("SubModule")
-        FK_Account = intent.getStringExtra("FK_Account")
-        ID_Customer = intent.getStringExtra("ID_Customer")
-        accno = intent.getStringExtra("AccountNo")
-        customername = intent.getStringExtra("Custname")
+        SubModule = intent.getStringExtra("SubModule")!!
+        FK_Account = intent.getStringExtra("FK_Account")!!
+        ID_Customer = intent.getStringExtra("ID_Customer")!!
+        accno = intent.getStringExtra("AccountNo")!!
+        customername = intent.getStringExtra("Custname")!!
+Log.v("sdfsdfdsf","ID_Customer "+ID_Customer)
+Log.v("sdfsdfdsf","FK_Account "+FK_Account)
+        Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + ID_Customer)
 
-        Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + customername)
 
+        try {
 
         val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
         i.putExtra("SubModule", SubModule)
         i.putExtra("FK_Account", FK_Account)
         i.putExtra("AccountNo", accno)
         i.putExtra("Custname", customername)
+        i.putExtra("ID_Customer", ID_Customer)
+        i.putExtra("type", "loanee")
         startService(i)
 
+        }
+        catch (e:Exception)
+        {
+            Log.v("dfdsfsdfddd","exce  "+e)
+        }
 //
 //        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesServiceNew::class.java)
 //        i.putExtra("SubModule",SubModule)
@@ -222,9 +336,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         getPersonalDetail()
         gettrackerListcount()
-
-
-
         if (SubModule.equals("PDDD")) {
 
             llbottom!!.visibility = View.GONE
@@ -244,7 +355,61 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    @SuppressLint("MissingInflatedId")
+    private fun alertSpeacialInstruction(jsonArray: JSONArray) {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =
+                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
+            val txt_close = layout.findViewById<TextView>(R.id.txt_close)
+            val txt_head = layout.findViewById<TextView>(R.id.txt_head)
+            val recycler = layout.findViewById<RecyclerView>(R.id.recycler)
 
+            var adapter = SpeacialInstructionAdapter(this@LoanDetailsActivity, jsonArray)
+            recycler!!.setHasFixedSize(true)
+            recycler!!.setLayoutManager(LinearLayoutManager(this@LoanDetailsActivity))
+            recycler!!.setAdapter(adapter);
+
+            builder.setView(layout)
+//            txt_body.setText(message)
+            val alertDialog = builder.create()
+            txt_close.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+                }
+            })
+            alertDialog.window!!.setBackgroundDrawableResource(android.R.drawable.screen_background_light_transparent)
+            alertDialog.show()
+        } catch (e: Exception) {
+            Log.v("dsfdsfdd","exp1 "+e)
+            e.printStackTrace()
+        }
+    }
+//    @SuppressLint("MissingInflatedId")
+//    private fun alertSpeacialInstruction(message: String)
+//    {
+//        try {
+//            val builder = AlertDialog.Builder(this)
+//            val inflater1 =
+//                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+//            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
+//            val txt_close = layout.findViewById<TextView>(R.id.txt_close)
+//            val txt_head = layout.findViewById<TextView>(R.id.txt_head)
+//            val txt_body = layout.findViewById<TextView>(R.id.txt_body)
+//            builder.setView(layout)
+//            txt_body.setText(message)
+//            val alertDialog = builder.create()
+//            txt_close.setOnClickListener(object : View.OnClickListener {
+//                override fun onClick(v: View?) {
+//                    alertDialog.dismiss()
+//                }
+//            })
+//            alertDialog.show()
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//        }
+//    }
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
@@ -332,20 +497,27 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 jsonObject.put("CusImage", "")
                 val CusImage1 = jsonObject.get("CusImage")
 
-//                val jImage: JSONObject = JobjArrayList.getJSONObject(0).get("District")
-                Log.e(TAG, "jImage   34221 " + CusImage)
-                Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-//                jImage.re("CusImage","")
-//
-//                Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+                var memberno = ""
+                try {
+                    val list2 = personalJobjArrayList as JSONArray
+                    val jsonObject: JSONObject = list2.getJSONObject(0)
+                    memberno = jsonObject.get("ShaNumber").toString()
 
+                } catch (e: Exception) {
+                    Log.v("dsfdsfdsfd", "exp " + e);
+                }
+                Log.v(
+                    "dsfdsfdsfd",
+                    "actionSummaryJobjArrayList " + actionSummaryJobjArrayList.length()
+                );
                 val i = Intent(this, LoanDetailsSuretyActivity::class.java)
                 i.putExtra("suretyJobjArrayList", suretyJobjArrayList.toString())
-                //  i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                i.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
                 i.putExtra("personalJobjArrayList", JobjArrayList.toString())
                 i.putExtra("SubModule", SubModule)
                 i.putExtra("FK_Account", FK_Account)
                 i.putExtra("AccountNo", accno)
+                i.putExtra("ShaNumber", memberno)
                 i.putExtra("Custname", customername)
                 //     i.putExtra("ShaNumber",ShaNumber)
                 startActivity(i)
@@ -734,7 +906,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
-
+                intent.putExtra("fk_account", ID_Customer)
                 startActivity(intent)
 
 
@@ -798,6 +970,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         intent.putExtra("Request", true)
                         intent.putExtra("AccountNo", accno)
                         intent.putExtra("Custname", customername)
+                        intent.putExtra("ID_Customer", ID_Customer)
                         intent.putExtra("CallType", "2")
                         intent.putExtra("ReqTypeMode", "1")
                         intent.putExtra("ShaNumber", ShaNumber)
@@ -1257,7 +1430,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         Log.i("Uri", bmpUri.toString())
                         val contentUri = FileProvider.getUriForFile(
                             this@LoanDetailsActivity,
-                            "com.perfect.scoreconnect1.fileprovider",
+                            "com.perfect.scoreconnect2.fileprovider",
                             file
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND)
@@ -1512,6 +1685,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         cardLastTransDetail!!.visibility = View.GONE
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1534,6 +1716,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
@@ -1541,6 +1724,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -1554,8 +1738,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
+                        requestObject1.put("FK_customer", ID_Customer)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
@@ -1574,7 +1761,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -1745,6 +1932,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     var EnableAccountShare = loanDueJobjArrayList.getJSONObject(0)
                                         .getString("EnableAccountShare")
 
+
                                     if (EnableAccountShare.equals("true")) {
                                         card_acountshare!!.visibility = View.VISIBLE
                                     } else {
@@ -1902,6 +2090,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         loanDueJobjArrayList.getJSONObject(0).getString(
                                             "CourtExpense"
                                         )
+                                    tv_CourtExpenseAmount.text =
+                                        loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "CourtExpenseAmount"
+                                        )
                                     tv_total_due.text =
                                         "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
                                             "TotalDue"
@@ -1912,6 +2104,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         ).getString("TotalOverdue")
 
                                     suretyJobjArrayList = jobjt.getJSONArray("securityDetailsList")
+                                    SpcialInstructionDetails = jobjt.getJSONArray("SpcialInstructionDetails")
+                                    Log.v("dsfdsfdd","SpcialInstructionDetails size "+SpcialInstructionDetails.length())
+                                    if (isSpecialFirst == 0) {
+                                        isSpecialFirst = 1
+                                        if (SpcialInstructionDetails.length() > 0) {
+                                            alertSpeacialInstruction(SpcialInstructionDetails)
+                                        }
+                                    }
                                     actionSummaryJobjArrayList =
                                         jobjt.getJSONArray("CallSummaryDetailsinfo")
                                     CourtActionJobjArrayList =
@@ -2482,6 +2682,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     ) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -2505,12 +2714,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -2522,9 +2733,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mobile", Mobile)
                         requestObject1.put(
                             "FK_OdMonUsers",
-                            sp1.getString("FK_OdMonUsers", null).toInt()
+                            sp1.getString("FK_OdMonUsers", null)!!.toInt()
                         )
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
 
                     } catch (e: Exception) {
@@ -2540,7 +2753,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getCustomerSendMessage(body)
+                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -2692,6 +2905,16 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
                 try {
+
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -2708,6 +2931,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val tokens = StringTokenizer(accno, "(")
@@ -2718,6 +2942,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                             "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -2731,7 +2956,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("DirectLiability", "1")
                         requestObject1.put("Active", "0")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1   2361   " + requestObject1)
 
@@ -2749,7 +2976,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getLoanHistoryDetails(body)
+                    val call = apiService.getLoanHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -2838,6 +3065,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private fun getDuedetails(date: String) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     // val sdf = SimpleDateFormat("dd-MM-yyyy")
                     // val sdf = SimpleDateFormat("yyyy-MM-dd")
@@ -2859,12 +3095,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Reqmode", "22")
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
@@ -2882,7 +3120,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Todate", date)
                         //   requestObject1.put("FK_Account", ID_Customer)
                         requestObject1.put("FK_Account", FK_Account)
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG", "requestObject1  Duedet   " + requestObject1)
 
@@ -2900,7 +3140,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getduelistAccnts(body)
+                    val call = apiService.getduelistAccnts("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -2974,6 +3214,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     ) {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -2996,12 +3245,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -3015,7 +3266,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                         )
                         requestObject1.put("SubModule", this.SubModule)
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FromNo", accno)
                         requestObject1.put("FromDate", FromDate)
                         requestObject1.put("ToDate", ToDate)
@@ -3038,7 +3291,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getStatementOfAccountReport(body)
+                    val call = apiService.getStatementOfAccountReport("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -3579,6 +3832,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -3602,10 +3864,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "0")
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -3617,9 +3881,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Mobile", mobile)
                         requestObject1.put(
                             "FK_OdMonUsers",
-                            sp1.getString("FK_OdMonUsers", null).toInt()
+                            sp1.getString("FK_OdMonUsers", null)!!.toInt()
                         )
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("EnabledSMS", chkText)
                         requestObject1.put("EnabledEMAIL", chkEmail)
                         requestObject1.put("EnabledSMEDIA", chkWhats)
@@ -3646,7 +3912,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getCustomerSendMessage(body)
+                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -3787,6 +4053,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private fun getPersonalDetail1() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LoanDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -3809,6 +4084,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
@@ -3816,6 +4092,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -3830,7 +4107,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("FK_customer", ID_Customer)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
@@ -3849,7 +4129,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -3983,6 +4263,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     val sdf = SimpleDateFormat("dd-MM-yyyy")
                     val currentDate = sdf.format(Date())
@@ -4003,12 +4292,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                             "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -4021,7 +4312,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("SubMode", "1")
                         requestObject1.put("AccStatus", "1")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FK_Account", FK_Account)
 
                         Log.e(
@@ -4038,7 +4331,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAccntshare(body)
+                    val call = apiService.getAccntshare("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:

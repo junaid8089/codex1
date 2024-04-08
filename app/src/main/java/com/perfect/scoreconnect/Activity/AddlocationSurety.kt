@@ -1,10 +1,12 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -19,37 +21,43 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AlertDialog
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.RoundedImageView
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_addremark.*
+import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
+import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
+import kotlinx.android.synthetic.main.activity_addremark.etxt_long
 import kotlinx.android.synthetic.main.activity_addremark.imHome
 import kotlinx.android.synthetic.main.activity_addremark.imback
+import kotlinx.android.synthetic.main.activity_addremark.imgv_fileupload
+import kotlinx.android.synthetic.main.activity_addremark.imgv_fileupload2
+import kotlinx.android.synthetic.main.activity_addremark.llReset
+import kotlinx.android.synthetic.main.activity_addremark.ll_loc
+import kotlinx.android.synthetic.main.activity_addremark.ll_location
 import kotlinx.android.synthetic.main.activity_addremark.tv_CusAddress1
 import kotlinx.android.synthetic.main.activity_addremark.tv_Email
 import kotlinx.android.synthetic.main.activity_addremark.tv_Post
 import kotlinx.android.synthetic.main.activity_addremark.tv_address
 import kotlinx.android.synthetic.main.activity_addremark.tv_mob_no
 import kotlinx.android.synthetic.main.activity_addremark.tv_name
-import kotlinx.android.synthetic.main.activity_addremark.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -57,7 +65,12 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.*
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.FileOutputStream
+import java.io.IOException
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -65,13 +78,20 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.util.*
-import javax.net.ssl.*
+import java.util.Base64
+import java.util.Locale
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,
     View.OnClickListener {
     var cusname: String = ""
     var parentname: String = ""
+    var Callsummarydetails: String = ""
     private var progressDialog: ProgressDialog? = null
     private var lat = ""
     private var image1 = ""
@@ -85,6 +105,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     private val GALLERY = 1
     private val CAMERA = 2
     var mobile: String = ""
+    var Sec_LocationLandMark1: String = ""
+    var Sec_LocationLandMark2: String = ""
     var email: String = ""
     private val UPDATE_INTERVAL = (2 * 1000).toLong()  /* 10 secs */
     private val FASTEST_INTERVAL: Long = 2000 /* 2 sec */
@@ -111,6 +133,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     var accno: String = ""
     private var img_image1: ImageView?=null
     private var img_image2: ImageView?=null
+    @SuppressLint("WrongThread")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_addremark1)
@@ -119,48 +142,87 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             requestPermission()
         }*/
 
-        submodule = intent.getStringExtra("submodule")
-        fkacnt = intent.getStringExtra("fkaccount")
+        submodule = intent.getStringExtra("submodule")!!
+        fkacnt = intent.getStringExtra("fkaccount")!!
 //        fkodmonuser = intent.getStringExtra("fkodmonuser")
-        custname = intent.getStringExtra("custname")
-        memberno = intent.getStringExtra("memberno")
-        accno = intent.getStringExtra("accno")
-        list = intent.getStringExtra("list")
+        custname = intent.getStringExtra("custname")!!
+        memberno = intent.getStringExtra("memberno")!!
+        accno = intent.getStringExtra("accno")!!
+        list = intent.getStringExtra("list")!!
 
         setRegViews()
         if (getIntent().hasExtra("cusname")) {
-            cusname = intent.getStringExtra("cusname")
+            cusname = intent.getStringExtra("cusname")!!
             tv_name.text=cusname
         }
         if (getIntent().hasExtra("cusid")) {
-            cusid = intent.getStringExtra("cusid")
+            cusid = intent.getStringExtra("cusid")!!
 
         }
         if (getIntent().hasExtra("parentname")) {
-            parentname = intent.getStringExtra("parentname")
+            parentname = intent.getStringExtra("parentname")!!
             tv_address.text = parentname
 
         }
+        if (getIntent().hasExtra("Callsummarydetails")) {
+            Callsummarydetails = intent.getStringExtra("Callsummarydetails")!!
+
+        }
         if (getIntent().hasExtra("address")) {
-            address = intent.getStringExtra("address")
+            address = intent.getStringExtra("address")!!
             tv_CusAddress1.text = address
         }
 
         if (getIntent().hasExtra("post")) {
-            post = intent.getStringExtra("post")
+            post = intent.getStringExtra("post")!!
             tv_Post.text = post
 
         }
         if (getIntent().hasExtra("ReqTypeMode")) {
-            reqtype = intent.getStringExtra("ReqTypeMode")
+            reqtype = intent.getStringExtra("ReqTypeMode")!!
 
         }
         if (getIntent().hasExtra("mobile")) {
-            mobile = intent.getStringExtra("mobile")
+            mobile = intent.getStringExtra("mobile")!!
             tv_mob_no.text = mobile
         }
+
+//        if (getIntent().hasExtra("Sec_LocationLandMark1")) {
+//            Sec_LocationLandMark1 = intent.getStringExtra("Sec_LocationLandMark1")
+//            Log.v(TAG,"sadasdsssssdfff "+Sec_LocationLandMark1)
+//            imLandmark1.visibility=View.VISIBLE
+//            try {
+//                val decodedString = android.util.Base64.decode(Sec_LocationLandMark1, android.util.Base64.DEFAULT)
+//                ByteArrayToBitmap(decodedString)
+//                val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+//                val stream = ByteArrayOutputStream()
+//                decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
+//                Glide.with(this@AddlocationSurety) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(imLandmark1)
+//            } catch (e: Exception) {
+//                Log.v(TAG,"weweewewe "+e)
+//                e.printStackTrace()
+//                imLandmark1.visibility=View.GONE
+//            }
+//
+//        }
+//        if (getIntent().hasExtra("Sec_LocationLandMark2")) {
+//            Sec_LocationLandMark2 = intent.getStringExtra("Sec_LocationLandMark2")
+//            imLandmark2.visibility=View.VISIBLE
+//            try {
+//                val decodedString = android.util.Base64.decode(Sec_LocationLandMark2, android.util.Base64.DEFAULT)
+//                ByteArrayToBitmap(decodedString)
+//                val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+//                val stream = ByteArrayOutputStream()
+//                decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
+//                Glide.with(this@AddlocationSurety) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(imLandmark2)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//                imLandmark2.visibility=View.GONE
+//            }
+//
+//        }
         if (getIntent().hasExtra("email")) {
-            email = intent.getStringExtra("email")
+            email = intent.getStringExtra("email")!!
             tv_Email.text = email
 
         }
@@ -172,6 +234,11 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             .build()
         mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         checkGPSStatus()
+    }
+
+    fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
+        val arrayInputStream = ByteArrayInputStream(byteArray)
+        return BitmapFactory.decodeStream(arrayInputStream)
     }
 
     private fun setRegViews() {
@@ -276,7 +343,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             geocoder = Geocoder(this, Locale.getDefault())
             val latitude: Double = lat.toDouble()//here lat is string
             val longitude: Double = longi.toDouble()//here long is string
-            addresses = geocoder.getFromLocation(latitude, longitude, 1)
+            addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
             val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
             val city = addresses.get(0).getLocality()
             location = address + "." + city}
@@ -365,6 +432,15 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
             when(ConnectivityUtils.isConnected(this)) {
                 true -> {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     progressDialog = ProgressDialog(this@AddlocationSurety, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -418,14 +494,18 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
                         val apiService = retrofit.create(ApiInterface::class.java!!)
                         val requestObject1 = JSONObject()
+                        var token1:String=""
                         try {
                             val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                            token1=TokenSP.getString("Token", null)!!
                             val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                             val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                             requestObject1.put("Reqmode", "19")
                             requestObject1.put("FK_OdMonUsers", Fkodmonuser.getString("FK_OdMonUsers",null))
                             requestObject1.put("Token", TokenSP.getString("Token", null))
-                            requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("BankKey", commonCode)
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
                             requestObject1.put("FK_Customer",  cusid)
                             requestObject1.put("CuslocLongitude", etxt_long.text.toString())
                             requestObject1.put("CuslocLatitude", etxt_lat.text.toString())
@@ -445,7 +525,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         }
 
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                        val call = apiService.getDashBoardlocationdets(body)
+                        val call = apiService.getDashBoardlocationdets("perfect_url",token1,body)
                         call.enqueue(object: retrofit2.Callback<String> {
                             override fun onResponse(call: retrofit2.Call<String>, response:
                             Response<String>
@@ -465,13 +545,14 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
                                         i.putExtra("SubModule", submodule)
                                         i.putExtra("FK_Account",fkacnt)
-                                        //   i.putExtra("fkodmonuser",fkodmonuser)
+                                        i.putExtra("Callsummarydetails", Callsummarydetails)
                                         i.putExtra("personalJobjArrayList", personalJobDet)
                                         i.putExtra("Custname", custname)
                                         i.putExtra("ShaNumber", memberno)
                                         i.putExtra("AccountNo",accno)
                                         i.putExtra("suretyJobjArrayList",list)
                                         startActivity(i)
+                                        finish()
                                     }
                                     else if(jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()
@@ -650,7 +731,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             if (data != null) {
                 val contentURI = data!!.data
                 try {
-                    var selectedImageUri: Uri = data.getData()
+                    var selectedImageUri: Uri = data.getData()!!
                     data.getData()
                     if(strImage.equals("1")) {
 

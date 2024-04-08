@@ -1,9 +1,9 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.ProgressDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -14,63 +14,59 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.provider.CallLog
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputLayout
-import android.support.v7.app.AppCompatActivity
 import android.text.Editable
-import android.text.InputType
 import android.text.TextWatcher
-import android.text.method.DigitsKeyListener
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.*
-import com.google.gson.GsonBuilder
-import com.perfect.bizcorelite.Api.ApiInterface
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.Switch
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.textfield.TextInputLayout
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
 import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Model.AccountModel
 import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_add_remark.*
 import kotlinx.android.synthetic.main.activity_add_remark.btnSubmit
+import kotlinx.android.synthetic.main.activity_add_remark.chkAcknowledgement
+import kotlinx.android.synthetic.main.activity_add_remark.chkNotice
+import kotlinx.android.synthetic.main.activity_add_remark.chkVisit
 import kotlinx.android.synthetic.main.activity_add_remark.imHome
 import kotlinx.android.synthetic.main.activity_add_remark.imback
+import kotlinx.android.synthetic.main.activity_add_remark.tv_CallDuration
 import kotlinx.android.synthetic.main.activity_add_remark.tv_agentnote
+import kotlinx.android.synthetic.main.activity_add_remark.tv_callStatus
 import kotlinx.android.synthetic.main.activity_add_remark.tv_custdate
 import kotlinx.android.synthetic.main.activity_add_remark.tv_custnote
 import kotlinx.android.synthetic.main.activity_add_remark.tv_date
+import kotlinx.android.synthetic.main.activity_add_remark.tv_risk
 import kotlinx.android.synthetic.main.activity_add_remark.tv_time
-import kotlinx.android.synthetic.main.activity_addremark.*
-import okhttp3.OkHttpClient
-import okhttp3.RequestBody
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import retrofit2.Call
-import retrofit2.Response
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
-import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.IOException
 import java.lang.Long
-import java.security.KeyManagementException
-import java.security.KeyStore
-import java.security.KeyStoreException
-import java.security.NoSuchAlgorithmException
-import java.security.cert.CertificateException
-import java.security.cert.CertificateFactory
-import java.security.cert.X509Certificate
 import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import kotlin.Boolean
+import kotlin.CharSequence
+import kotlin.Exception
+import kotlin.Int
+import kotlin.String
+import kotlin.toString
 
 
 class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
@@ -150,8 +146,8 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         val sdf1 = SimpleDateFormat("hh:mm a")
         val currentTime = sdf1.format(Date())
         tv_time.setText(currentTime)
-        Accno       = intent.getStringExtra("AccountNo")
-        Custname    = intent.getStringExtra("Custname")
+        Accno       = intent.getStringExtra("AccountNo")!!
+        Custname    = intent.getStringExtra("Custname")!!
 
      //   membernumb = intent.getStringExtra("membernumb")
 
@@ -162,8 +158,8 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
        tvcustname!!.text = Custname
      //   tvcustname!!.text = Custname + "\n("+ membernumb+")"
         tvaccno!!.text = Accno
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
         request     = intent.getBooleanExtra("Request",false)
        // getCallHystory()
         dbHelper = DBHandler(this)
@@ -335,6 +331,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
 
     }
 
+    @SuppressLint("Range")
     private fun getData() {
         val jsonArray = JSONArray()
         val cursor = dbHelper.select("sitevisittable")
@@ -425,7 +422,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 null,
                 CallLog.Calls.DATE + " DESC limit 1;"
             )
-            val number = managedCursor.getColumnIndex(CallLog.Calls.NUMBER)
+            val number = managedCursor!!.getColumnIndex(CallLog.Calls.NUMBER)
             val type = managedCursor.getColumnIndex(CallLog.Calls.TYPE)
             val date = managedCursor.getColumnIndex(CallLog.Calls.DATE)
             val duration = managedCursor.getColumnIndex(CallLog.Calls.DURATION)
@@ -490,7 +487,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
                 managedCursor  = getContentResolver().query(
                     CallLog.Calls.CONTENT_URI.buildUpon().appendQueryParameter(CallLog.Calls.LIMIT_PARAM_KEY, "1")
                         .build(),
-                    null, null, null, CallLog.Calls.DATE+" DESC")
+                    null, null, null, CallLog.Calls.DATE+" DESC")!!
 
 
 
@@ -872,6 +869,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
     }
 
+    @SuppressLint("Range")
     private fun getAgentNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase
@@ -963,6 +961,7 @@ class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
         }
     }
 
+    @SuppressLint("Range")
     private fun getCustomerNoteList(dialog: AlertDialog) {
 
         val db = dbHelper.writableDatabase

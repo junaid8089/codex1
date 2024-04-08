@@ -14,10 +14,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -26,7 +23,12 @@ import android.view.View
 import android.view.WindowManager
 import android.util.Base64
 import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat.getSystemService
 import com.bumptech.glide.Glide
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
@@ -168,6 +170,10 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
     private var adapter: CustomerNoteListAdapter? = null
 
+    private var tl_adminReview: TextInputLayout? = null
+    private var tv_adminReview: TextInputEditText? = null
+    var adminReview: String? = "0"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(
@@ -178,18 +184,18 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
 
 
-        Accno       = intent.getStringExtra("AccountNo")
-        Custname    = intent.getStringExtra("Custname")
+        Accno       = intent.getStringExtra("AccountNo")!!
+        Custname    = intent.getStringExtra("Custname")!!
         /* AudioFile   = intent.getStringExtra("audiofile")*/
         if(intent.getStringExtra("audiofile")!=null){
-            AudioFile   = intent.getStringExtra("audiofile")
+            AudioFile   = intent.getStringExtra("audiofile")!!
         }else{
             AudioFile = "";
         }
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule   = intent.getStringExtra("SubModule")!!
+        FK_Account  = intent.getStringExtra("FK_Account")!!
         request     = intent.getBooleanExtra("Request",false)
-        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")
+        ReqTypeMode     = intent.getStringExtra("ReqTypeMode")!!
 
         setRegViews()
         getPersonalDetail()
@@ -381,6 +387,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         chkVisit.setOnClickListener(this)
         llResets.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
+        chkReview1.setOnClickListener(this)
 
 
         imacustnote     = findViewById(R.id.imacustnote)
@@ -389,6 +396,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         imagentsave     = findViewById(R.id.imagentsave)
         imcustsave     = findViewById(R.id.imcustsave)
         im_down     = findViewById(R.id.im_down)
+        tv_adminReview = findViewById(R.id.tv_adminReview)
+        tl_adminReview = findViewById(R.id.tl_adminReview)
 
         til_agentnote     = findViewById(R.id.til_agentnote)
         til_custnote     = findViewById(R.id.til_custnote)
@@ -443,6 +452,19 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                     cNotice = 1
                 }else{
                     cNotice = 0
+                }
+            }
+
+            R.id.chkReview1 -> {
+                Log.v("sfsdfsdd", "review Clicked")
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                if (chkReview1.isChecked) {
+                    tl_adminReview!!.visibility = View.VISIBLE
+                    adminReview = "1"
+                } else {
+                    tl_adminReview!!.visibility = View.GONE
+                    tv_adminReview!!.setText("")
+                    adminReview = "0"
                 }
             }
             R.id.llResets ->{
@@ -645,6 +667,23 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         }
         else if(tv_agentnote.text.toString().trim().isEmpty()){
             tv_agentnote.error = "Please Enter Agent Note"
+        }else if (adminReview.equals("1") && tv_adminReview!!.text!!.length == 0) {
+            Log.v("sfsdfsdfs", "in")
+            val dialogBuilder = android.app.AlertDialog.Builder(
+                this@AddRemarkAdminActivity,
+                R.style.MyDialogTheme
+            )
+            dialogBuilder.setMessage("Please Enter Review Reason")
+                .setCancelable(false)
+                .setPositiveButton(
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
         }else{
             offlineActions()
         }
@@ -686,6 +725,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private fun getPersonalDetail() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -708,17 +756,21 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("ReqTypeMode",  "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
@@ -737,7 +789,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -928,6 +980,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private fun saveDataItems() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -973,6 +1034,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                     }
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         transTime=tv_time.text.toString()
                         val sdf3 = SimpleDateFormat("hh:mm a")
@@ -999,6 +1061,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("TransDate", transDate )
                         requestObject1.put("SubModule", SubModule)
@@ -1007,6 +1070,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("RemarksByUser", tv_agentnote.text.toString())
                         requestObject1.put("NextActDate", nxtDate )
                         requestObject1.put("ActionMode", "0")
+                        requestObject1.put("AdminReviewMode", adminReview)
+                        requestObject1.put("AdminReviewReason", tv_adminReview!!.text.toString())
                         requestObject1.put("ActionReqNotice", cNotice)
                         requestObject1.put("ActionReqSitevisit", siteVisit)
                         requestObject1.put("ActionTime", transTime)
@@ -1048,7 +1113,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonActionDetails(body)
+                    val call = apiService.getOdMonActionDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -1167,6 +1232,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         when(ConnectivityUtils.isConnected(this!!)) {
             true -> {
                 try {
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     progressDialog = ProgressDialog(this@AddRemarkAdminActivity, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                     progressDialog!!.setCancelable(false)
@@ -1189,6 +1263,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
 
@@ -1208,10 +1283,13 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         }
                         val TokenSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         // requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("UserAction", "1")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         val jsonArray = JSONArray()
                         val db = DBHandler(this!!)
@@ -1294,7 +1372,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getUpdateOffLineDataInfo(body)
+                    val call  = apiService.getUpdateOffLineDataInfo("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
@@ -1598,6 +1676,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1621,11 +1708,13 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -1638,7 +1727,9 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeCustomer", RemarksTypeUser)
@@ -1654,7 +1745,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(
@@ -1828,6 +1919,15 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -1851,11 +1951,13 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -1868,7 +1970,9 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "24")
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         // requestObject1.put("RemarksType", RemarksType)
                         requestObject1.put("RemarksType", RemarksTypeParty)
                         requestObject1.put("RemarksTypeParty", RemarksTypeUser)
@@ -1883,7 +1987,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAgentNoteHistoryDetails(body)
+                    val call = apiService.getAgentNoteHistoryDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(

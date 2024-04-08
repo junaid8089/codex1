@@ -8,12 +8,12 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
@@ -21,11 +21,38 @@ import com.perfect.scoreconnect.Service.PhoneCallStatesService
 import kotlinx.android.synthetic.main.activity_loan_details.imHome
 import kotlinx.android.synthetic.main.activity_loan_details.imback
 import kotlinx.android.synthetic.main.activity_loan_details.tv_mob_no
-import kotlinx.android.synthetic.main.activity_offline_loan_details.*
+import kotlinx.android.synthetic.main.activity_offline_loan_details.add_callremark
+import kotlinx.android.synthetic.main.activity_offline_loan_details.add_remark
+import kotlinx.android.synthetic.main.activity_offline_loan_details.add_siteremark
+import kotlinx.android.synthetic.main.activity_offline_loan_details.adress
+import kotlinx.android.synthetic.main.activity_offline_loan_details.imCall
+import kotlinx.android.synthetic.main.activity_offline_loan_details.llPenal
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvBalance
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvBranchName
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvDueDate
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvEmail
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvHDBalance
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvHDInterest
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvHDPendingInst
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvHDPrnDueAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvHDSancAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvInterest
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvLoanNo
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvName
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvPenalInterest
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvPendingInst
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvPeriod
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvPrnDueAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvSancAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvStartDate
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvTaxAmount
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvTotalExp
+import kotlinx.android.synthetic.main.activity_offline_loan_details.tvTypeName
 import org.json.JSONObject
 import java.text.DecimalFormat
 import java.text.NumberFormat
-import java.util.*
+import java.util.Locale
 
 class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -38,7 +65,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
         setContentView(R.layout.activity_offline_loan_details)
 
-        jsonObjectString        = intent.getStringExtra("jsonObject")
+        jsonObjectString        = intent.getStringExtra("jsonObject")!!
         jsonObject              = JSONObject(jsonObjectString)
 
         tvName.text             = jsonObject!!.getString("cusname")

@@ -6,8 +6,8 @@ import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationManager
@@ -15,26 +15,28 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
 import android.telephony.TelephonyManager
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_login.*
+import kotlinx.android.synthetic.main.activity_login.btnLogin
+import kotlinx.android.synthetic.main.activity_login.etMobileno
+import kotlinx.android.synthetic.main.activity_login.etprefix
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -50,7 +52,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener {
 
@@ -73,6 +80,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     private var longi = ""
     private var location = ""
     var CommonApp: String =""
+    private val REQUEST_READ_PHONE_STATE = 123
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -87,6 +95,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             .build()
         mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         checkGPSStatus()
+        checkPhoneStatePermission()
         if (checkWrite()){} else{
             requestwritePermission()
         }
@@ -108,6 +117,26 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         else
         {
             calenderpermission()
+        }
+    }
+
+    private fun checkPhoneStatePermission() {
+
+// Check for permission
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.READ_PHONE_STATE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Permission is not granted, request it
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                REQUEST_READ_PHONE_STATE
+            )
+        } else {
+            // Permission is already granted
+            // Proceed with your logic for listening to phone call states
         }
     }
 
@@ -240,6 +269,15 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                     progressDialog!!.setIndeterminate(true)
                     progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                     progressDialog!!.show()
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
                     try{
                         val client = OkHttpClient.Builder()
                             .sslSocketFactory(getSSLSocketFactory())
@@ -261,7 +299,9 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                             requestObject1.put("Reqmode", "1")
                             requestObject1.put("User_MobileNumber", etMobileno!!.text.toString())
                             requestObject1.put("IMEI", strIMEI)
-                            requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                            requestObject1.put("BankKey",  commonCode)
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
 
                             Log.e(TAG,"Config.BASE_URL  251  "+Config.BASE_URL)
                             Log.e(TAG,"requestObject1   251  "+requestObject1)
@@ -277,7 +317,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
                         val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                         Log.e(TAG,"BODY_LOGIN 263    "+body.toString())
-                        val call = apiService.getLogin(body)
+                        val call = apiService.getLogin("perfect_url","",body)
                         call.enqueue(object: retrofit2.Callback<String> {
                             override fun onResponse(call: retrofit2.Call<String>, response:
                             Response<String>
@@ -301,10 +341,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         CrtfcteSPEditer.putString("sslcertificate",sslcrtfcte)
                                         CrtfcteSPEditer.commit()
 
-                                        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-                                        val loginEditer = loginSP.edit()
-                                        loginEditer.putString("loginsession", "Yes")
-                                        loginEditer.commit()
+
 
                                         intent = Intent(applicationContext, OtpActivity::class.java)
                                         intent.putExtra("FK_OdMonUsers", jobjt.getString("FK_OdMonUsers"))

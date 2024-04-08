@@ -1,8 +1,8 @@
 package com.perfect.scoreconnect.Helper
 
 import android.content.Context
-import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
+import androidx.appcompat.app.AlertDialog
 import com.perfect.scoreconnect.R
 
 object CustomAlertDialog {

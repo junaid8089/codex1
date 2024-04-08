@@ -4,25 +4,43 @@ import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_otp.*
-import kotlinx.android.synthetic.main.activity_setmpin.*
+import kotlinx.android.synthetic.main.activity_setmpin.clear
+import kotlinx.android.synthetic.main.activity_setmpin.eight
+import kotlinx.android.synthetic.main.activity_setmpin.et_1
+import kotlinx.android.synthetic.main.activity_setmpin.et_2
+import kotlinx.android.synthetic.main.activity_setmpin.et_3
+import kotlinx.android.synthetic.main.activity_setmpin.et_4
+import kotlinx.android.synthetic.main.activity_setmpin.et_5
+import kotlinx.android.synthetic.main.activity_setmpin.et_6
+import kotlinx.android.synthetic.main.activity_setmpin.five
+import kotlinx.android.synthetic.main.activity_setmpin.four
+import kotlinx.android.synthetic.main.activity_setmpin.imgShowPin
+import kotlinx.android.synthetic.main.activity_setmpin.nine
+import kotlinx.android.synthetic.main.activity_setmpin.one
+import kotlinx.android.synthetic.main.activity_setmpin.seven
+import kotlinx.android.synthetic.main.activity_setmpin.showPin
+import kotlinx.android.synthetic.main.activity_setmpin.six
+import kotlinx.android.synthetic.main.activity_setmpin.three
+import kotlinx.android.synthetic.main.activity_setmpin.tvLogout
+import kotlinx.android.synthetic.main.activity_setmpin.two
+import kotlinx.android.synthetic.main.activity_setmpin.zero
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -38,7 +56,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
@@ -633,6 +656,15 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
     private fun setMpin(Mpin:String) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@SetMpinActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -656,16 +688,20 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val FK_Customer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "3")
                         requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
                         requestObject1.put("FK_Customer", FK_Customer.getString("FK_Customer", null))
                         requestObject1.put("MPIN", Mpin)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey",  commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -676,7 +712,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getSetMPIN(body)
+                    val call = apiService.getSetMPIN("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

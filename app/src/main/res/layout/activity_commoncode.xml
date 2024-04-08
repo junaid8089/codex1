@@ -3,52 +3,80 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:id="@+id/rl_main"
+    android:background="@drawable/common_back"
     android:layout_height="match_parent">
 
+
     <LinearLayout
+        android:id="@+id/ll1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="20dp"
-        android:layout_margin="20dp"
-        android:orientation="vertical"
-        android:layout_alignParentTop="true">
+        android:layout_height="900dp"
+        android:layout_centerInParent="true"
+        android:background="#2EFFFFFF"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/idImgV2"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="40dp"
+                android:background="@drawable/sclogo"
+                android:scaleType="fitXY"></ImageView>
+
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/idImgV1"
             android:layout_width="match_parent"
             android:layout_height="100dp"
-            android:layout_alignParentLeft="true"
             android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
             android:layout_alignParentTop="true"
+            android:layout_marginTop="8dp"
             android:contentDescription="TODO"
-            android:paddingLeft="15dp"
             android:paddingStart="15dp"
-            android:visibility="gone"
-            />
+            android:paddingLeft="15dp"
+            android:src="@drawable/passwrdicon"
+            android:visibility="gone" />
+
 
         <TextView
             android:id="@+id/txtHead"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
-            android:layout_alignParentStart="true"
             android:layout_below="@+id/idImgV1"
-            android:layout_marginTop="16dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_marginTop="100dp"
+            android:fontFamily="@font/meera_regular"
             android:gravity="center_horizontal"
             android:text="Please Enter Bank Code"
-            android:textColor="#566573"
-            android:textSize="14sp" />
+            android:textColor="@color/black"
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/txt_failed_attempt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
             android:layout_below="@+id/txtHead"
+            android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:gravity="center_horizontal"
             android:textColor="@color/red_error_snack_bar"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
         <TextView
 
@@ -60,11 +88,10 @@
             android:layout_marginTop="12dp"
             android:gravity="center_horizontal"
             android:text=""
-            android:visibility="invisible"
             android:textColor="#959697"
             android:textSize="15sp"
-            android:textStyle="bold" />
-
+            android:textStyle="bold"
+            android:visibility="invisible" />
 
 
         <Button
@@ -72,53 +99,113 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_above="@id/btn_submit"
-            android:background="@null"
             android:layout_centerHorizontal="true"
+            android:layout_marginTop="5dp"
+            android:background="@null"
             android:text="Resend"
             android:textAllCaps="false"
             android:textColor="#297cca"
             android:textStyle="bold"
-            android:layout_marginTop="5dp"
-            android:visibility="gone"/>
+            android:visibility="gone" />
+
         <LinearLayout
+            android:id="@+id/ll_in"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_above="@id/btn_resend"
-            android:orientation="vertical"
-            android:paddingLeft="80dp"
-            android:paddingRight="80dp">
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:orientation="horizontal">
+
             <EditText
                 android:id="@+id/etxt_appcode"
-                android:textSize="12sp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@null"
-                android:maxLength="10"
-                android:hint="Enter Code"
+                android:layout_marginLeft="5dp"
+                android:layout_marginBottom="15dp"
                 android:gravity="center"
-                android:inputType="text" />
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/blue_variant2"/>
+                android:hint="Enter Code"
+                android:inputType="text"
+                android:maxLength="10"
+                android:paddingTop="4dp"
+                android:textColor="#566573"
+                android:textColorHint="#566573"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+
         </LinearLayout>
+
+        <!--  <LinearLayout
+              android:id="@+id/ll_in"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_above="@id/btn_resend"
+              android:orientation="vertical"
+              android:paddingLeft="80dp"
+              android:paddingRight="80dp">
+
+
+
+
+              <EditText
+                  android:id="@+id/etxt_appcode"
+                  android:layout_width="match_parent"
+                  android:layout_height="match_parent"
+                  android:background="@null"
+                  android:textColor="#566573"
+                  android:gravity="center"
+                  android:textStyle="bold"
+                  android:hint="Enter Code"
+                  android:textColorHint="#566573"
+                  android:fontFamily="@font/lato"
+                  android:inputType="text"
+                  android:maxLength="10"
+                  android:textSize="17sp" />
+
+              <View
+                  android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="@color/blue_variant2"/>
+          </LinearLayout>-->
+        <!--   <Button
+               android:id="@+id/btnRegister"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginTop="20dp"
+               android:layout_marginLeft="15dp"
+               android:layout_marginRight="15dp"
+               android:fontFamily="@font/lato"
+               android:text="@string/confirm"
+               android:layout_alignParentBottom="true"
+               android:textColor="#FFFFFF"
+               android:background="@drawable/loginbackgdbtn1"
+               android:textSize="16sp"
+               android:padding="5dp"
+               android:textStyle="normal"/>-->
+
 
         <Button
 
-            android:id="@+id/btn_submit"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
+            android:id="@+id/btn_Confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
             android:layout_alignParentBottom="true"
-            android:layout_marginTop="15dp"
-            android:layout_marginBottom="15dp"
-            android:layout_marginLeft="85dp"
-            android:layout_marginRight="85dp"
-            android:gravity="center"
             android:layout_gravity="center"
-            android:background="@drawable/button_bg"
-            android:textColor="@color/White"
-            android:text="Confirm" />
+            android:paddingRight="20dp"
+            android:paddingLeft="20dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/loginbackgdbtn1"
+            android:gravity="center"
+            android:text="Confirm"
+            android:textColor="@color/White" />
     </LinearLayout>
+
+
+
+
 
 
 </RelativeLayout>

@@ -1,35 +1,27 @@
 package com.perfect.scoreconnect.Activity
 
-import android.Manifest
-import android.annotation.SuppressLint
-import android.app.*
-import android.content.*
-import android.content.pm.PackageManager
+import android.app.ProgressDialog
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
-import android.provider.CalendarContract
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.app.Fragment
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
-import com.bumptech.glide.Glide
-import com.google.gson.Gson
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
-import com.google.gson.reflect.TypeToken
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
-import com.perfect.scoreconnect.Adapter.ToDueListNextAdapter
 import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
@@ -38,11 +30,6 @@ import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_loan_details.*
-import kotlinx.android.synthetic.main.activity_loan_details.llSanction
-import kotlinx.android.synthetic.main.activity_loan_details.lllasttransamt
-import kotlinx.android.synthetic.main.activity_loan_details.lllasttransdate
-import kotlinx.android.synthetic.main.activity_loan_details.llnofinst
 import kotlinx.android.synthetic.main.activity_loan_details.tv_Period
 import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_no
 import kotlinx.android.synthetic.main.activity_loan_details.tv_acc_type
@@ -58,10 +45,6 @@ import kotlinx.android.synthetic.main.activity_loan_details.tv_sanc_amount
 import kotlinx.android.synthetic.main.activity_loan_details.tv_start_date
 import kotlinx.android.synthetic.main.activity_loan_details.txtv_custno
 import kotlinx.android.synthetic.main.activity_loan_details.txtv_noofinst
-import kotlinx.android.synthetic.main.activity_loan_listing.*
-import kotlinx.android.synthetic.main.activity_loan_listing.tvheading
-import kotlinx.android.synthetic.main.fragment_accntinfo.*
-import kotlinx.android.synthetic.main.sitevisitstatus_popup.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -71,9 +54,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.lang.reflect.Type
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -83,10 +64,16 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.DecimalFormat
 import java.text.NumberFormat
-import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Locale
+import java.util.StringTokenizer
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class AccountInfoFragment : Fragment(), View.OnClickListener {
 
@@ -240,6 +227,15 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
 
         when (ConnectivityUtils.isConnected(context!!)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(activity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -262,6 +258,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                             .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1: String = ""
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
@@ -269,6 +266,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                                 Config.SHARED_PREF3,
                                 0
                         )
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = context!!.getSharedPreferences(
                                 Config.SHARED_PREF1,
                                 0
@@ -283,7 +281,9 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                         requestObject1.put("SubModule", s1)
                         requestObject1.put("FK_Account", s2)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
@@ -302,7 +302,7 @@ class AccountInfoFragment : Fragment(), View.OnClickListener {
                             okhttp3.MediaType.parse("application/json; charset=utf-8"),
                             requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails(body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                                 call: retrofit2.Call<String>,

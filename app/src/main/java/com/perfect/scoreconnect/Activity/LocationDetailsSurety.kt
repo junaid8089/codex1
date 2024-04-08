@@ -3,23 +3,28 @@ package com.perfect.scoreconnect.Activity
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
 import android.util.Base64
 import android.util.Log
 import android.view.View
+import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_landmark_image.*
+import kotlinx.android.synthetic.main.activity_landmark_image.imHome
+import kotlinx.android.synthetic.main.activity_landmark_image.imLandmark
+import kotlinx.android.synthetic.main.activity_landmark_image.imback
+import kotlinx.android.synthetic.main.activity_landmark_image.landmark_header
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_address
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_name
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -37,9 +42,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.util.*
-import javax.net.ssl.*
-import kotlinx.android.synthetic.main.activity_addremark.imback as imback1
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
@@ -55,15 +63,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_locdetailsurety)
-        Custid = intent.getStringExtra("cusid")
-        Custname = intent.getStringExtra("cusname")
-        from = intent.getStringExtra("from")
+        Custid = intent.getStringExtra("cusid")!!
+        Custname = intent.getStringExtra("cusname")!!
+        from = intent.getStringExtra("from")!!
 
-        submodule = intent.getStringExtra("submodule")
-        fkacnt = intent.getStringExtra("fkaccount")
+        submodule = intent.getStringExtra("submodule")!!
+        fkacnt = intent.getStringExtra("fkaccount")!!
      //   fkodmonuser = intent.getStringExtra("fkodmonuser")
-        cusname = intent.getStringExtra("custname")
-        memberno = intent.getStringExtra("memberno")
+        cusname = intent.getStringExtra("custname")!!
+        memberno = intent.getStringExtra("memberno")!!
 
         if (intent.getStringExtra("from").equals("1")) {
             landmark_header.text = "LANDMARK ONE"
@@ -82,6 +90,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     private fun getcustomerlocationfetch() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@LocationDetailsSurety, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -106,14 +123,18 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
                         requestObject1.put("Reqmode", "20")
                         requestObject1.put("FK_OdMonUsers", Fkodmonuser.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
-                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FK_Customer", Custid)
 
                         Log.e("requestObject1","requestObject12 11  328  "+requestObject1)
@@ -128,7 +149,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getDashBoardcustlocationdets(body)
+                    val call = apiService.getDashBoardcustlocationdets("perfect_url",token1,body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>

@@ -12,8 +12,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.provider.CalendarContract
-import android.support.v4.app.ActivityCompat
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -22,6 +20,8 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.app.ActivityCompat
+import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
@@ -252,6 +252,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                         i.putExtra("FK_Account", jsonObject!!.getString("FK_AccountNo"))
                         i.putExtra("AccountNo", jsonObject!!.getString("AccountNo"))
                         i.putExtra("Custname", jsonObject!!.getString("Custname"))
+                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                         i.putExtra("ReqTypeMode", "1")
                         context.startActivity(i)
                         (context as Activity).finish()

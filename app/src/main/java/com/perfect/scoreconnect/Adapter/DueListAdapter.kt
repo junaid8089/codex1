@@ -4,13 +4,13 @@ package com.perfect.scoreconnect.Adapter
 import android.app.ProgressDialog
 import android.content.Context
 import android.graphics.Color
-import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
@@ -18,7 +18,7 @@ import org.json.JSONObject
 import java.text.DateFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
 
 
 class DueListAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var dat: String) :

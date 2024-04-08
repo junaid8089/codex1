@@ -1,33 +1,25 @@
 package com.perfect.scoreconnect.Adapter
 
 
-import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
 import android.content.Context
-import android.content.DialogInterface
-import android.content.Intent
 import android.graphics.Color
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.Window
-import android.widget.*
-import com.perfect.scoreconnect.Activity.LoanDetailsActivity
-import com.perfect.scoreconnect.Activity.OfflineModeActivity
-import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
-import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.text.DecimalFormat
 import java.text.NumberFormat
-import java.time.Period
-import java.util.*
+import java.util.Locale
 
 
 class LoanHistoryTrackerAdapter(internal var context: Context, internal var jsonArray: JSONArray) :

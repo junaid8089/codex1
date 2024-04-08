@@ -12,19 +12,24 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.support.design.widget.Snackbar
-import android.support.v4.app.ActivityCompat
-import android.support.v4.content.ContextCompat
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
-import android.widget.*
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BranchtypeListAdapter
@@ -34,12 +39,14 @@ import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_account_search.*
 import kotlinx.android.synthetic.main.activity_account_search.btnReset
+import kotlinx.android.synthetic.main.activity_account_search.btnSearch
+import kotlinx.android.synthetic.main.activity_account_search.edt_txt_acc_num
 import kotlinx.android.synthetic.main.activity_account_search.edt_txt_branch
+import kotlinx.android.synthetic.main.activity_account_search.edt_txt_cus_name
 import kotlinx.android.synthetic.main.activity_account_search.edt_txt_memberno
 import kotlinx.android.synthetic.main.activity_account_search.edt_txt_memberno_pop
-import kotlinx.android.synthetic.main.activity_filter.*
+import kotlinx.android.synthetic.main.activity_account_search.rvSearchlist
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_mobile
 import kotlinx.android.synthetic.main.activity_filter.edt_txt_module
 import kotlinx.android.synthetic.main.activity_filter.imHome
@@ -59,8 +66,12 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.util.ArrayList
-import javax.net.ssl.*
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
@@ -425,6 +436,15 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
         rvSearchlist.adapter = null
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@AccountSearchActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -448,6 +468,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         if(edt_txt_memberno.text.toString().isEmpty()&&edt_txt_memberno_pop.text.toString().isEmpty()){
                             memberno =""
@@ -461,6 +482,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         memberno =edt_txt_memberno_pop.text.toString() + "-" +edt_txt_memberno.text
                         }
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
@@ -470,7 +492,9 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("Mobile", edt_txt_mobile.text)
                         requestObject1.put("CustomerName", edt_txt_cus_name.text)
                         requestObject1.put("MemberNumber", memberno)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1  356  "+requestObject1)
 
@@ -483,9 +507,9 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getAccountSearchDetails(body)
+                    val call = apiService.getAccountSearchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
-                        @SuppressLint("NewApi")
+                        @SuppressLint("NewApi", "SuspiciousIndentation")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {
@@ -685,6 +709,15 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
@@ -708,13 +741,17 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "8")
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -725,7 +762,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         mySnackbar.show()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call = apiService.getBranchDetails(body)
+                    val call = apiService.getBranchDetails("perfect_url",token1,body)
                     call.enqueue(object: retrofit2.Callback<String> {
                         @SuppressLint("NewApi")
                         override fun onResponse(call: retrofit2.Call<String>, response:
@@ -869,7 +906,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             ) {
 
 
-                val dialog = android.support.v7.app.AlertDialog.Builder(this)
+                val dialog = AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
                         .setMessage("This app wants to change your app permissions.")
                         .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

@@ -11,16 +11,21 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
-import android.support.v4.content.ContextCompat
-import android.support.v4.view.ViewPager
-import android.support.v7.widget.CardView
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.cardview.widget.CardView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager.widget.ViewPager
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -30,8 +35,8 @@ import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
-import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.Model.UserDetailsListItem
+import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -50,8 +55,14 @@ import java.security.cert.X509Certificate
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
-import java.util.*
-import javax.net.ssl.*
+import java.util.Calendar
+import java.util.Locale
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.TrustManagerFactory
+import javax.net.ssl.X509TrustManager
 
 
 class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var strUsername: String) :
@@ -346,6 +357,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                 i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
                                 i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
                                 i.putExtra("Custname",jsonObject!!.getString("Custname") )
+                                i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                                 i.putExtra("ReqTypeMode", "1")
                                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                 context.startActivity(i)
@@ -459,6 +471,15 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         userListData.edit().clear().apply()
         when(ConnectivityUtils.isConnected(context)) {
             true -> {
+                val CommonAPIpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = context!!.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
                 try {
                     progressDialog = ProgressDialog(context, R.style.Progress)
                     progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -482,10 +503,12 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
 
                         jsArray = JSONArray()
                         val TokenSP     = context.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  context.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val strDate = Calendar.getInstance().time
                         val df = SimpleDateFormat("yyyy-MM-dd")
@@ -501,7 +524,9 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                         requestObject1.put("TransDate", formattedDate )
                         requestObject1.put("List",jsArray)
                         requestObject1.put("NotificationMessage", tv_agentnote.text.toString())
-                        requestObject1.put("BankKey",  context.resources.getString(R.string.BankKey))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"requestObject1   "+requestObject1)
 
@@ -510,7 +535,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     }
 
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getNotificationData(body)
+                    val call  = apiService.getNotificationData("perfect_url",token1,body)
                     call.enqueue(object:retrofit2.Callback<String>{
 
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
@@ -635,8 +660,10 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
+                    var token1:String=""
                     try {
                         val TokenSP     = context!!.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
                         val sharedPref  =  context!!.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val BranchCodesp: SharedPreferences = context!!.getSharedPreferences(Config.SHARED_PREF17, 0)
                         requestObject1.put("Reqmode", "14")
@@ -648,7 +675,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                         e.printStackTrace()
                     }
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                    val call  = apiService.getHigerAutList(body)
+                    val call  = apiService.getHigerAutList("perfect_url",token1,body)
                     call.enqueue(object :retrofit2.Callback<String>{
                         override fun onResponse(call: Call<String>?, response: Response<String>?) {
                             try {
@@ -671,7 +698,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                             )
                                         }
 
-                                        rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, LinearLayout.VERTICAL, false)
+                                        rv_recycler_view.layoutManager =  LinearLayoutManager(context!!, RecyclerView.VERTICAL, false)
                                         Useradapter  = UserListViewAdapter(context!!,jArray,
                                                 UserList { ListData ->
                                                     val jsonData = JSONObject()

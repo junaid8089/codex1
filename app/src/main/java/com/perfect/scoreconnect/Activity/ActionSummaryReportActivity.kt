@@ -5,17 +5,17 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
-import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Adapter.ActionSummaryReportAdapter
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_action_summary_report.*
-import kotlinx.android.synthetic.main.activity_loan_details_surety.*
-import kotlinx.android.synthetic.main.activity_loan_listing.*
+import kotlinx.android.synthetic.main.activity_action_summary_report.rvActionSummarylist
+import kotlinx.android.synthetic.main.activity_action_summary_report.tv_typereport
+import kotlinx.android.synthetic.main.activity_action_summary_report.txtHeader
 import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import org.json.JSONArray
@@ -37,7 +37,7 @@ class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
         reporttype = intent.getStringExtra("reporttype")
         tv_typereport.text = reporttype
         val listString = intent.getStringExtra("jarray")
-        getConsolatedList(listString)
+        getConsolatedList(listString!!)
     }
 
     private fun setRegViews() {

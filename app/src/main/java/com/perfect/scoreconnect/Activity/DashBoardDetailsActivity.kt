@@ -2,21 +2,21 @@ package com.perfect.scoreconnect.Activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.TabLayout
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
-import android.support.v4.view.ViewPager
-import android.support.v7.app.AppCompatActivity
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.viewpager.widget.ViewPager
+import com.google.android.material.tabs.TabLayout
 import com.perfect.scoreconnect.Fragment.CallAttendedFragment
 import com.perfect.scoreconnect.Fragment.DemandListFragment
 import com.perfect.scoreconnect.Fragment.LoanApplicationFragment
 import com.perfect.scoreconnect.Fragment.SiteVisitingFragment
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_dash_board_details.*
-import java.util.*
+import kotlinx.android.synthetic.main.activity_dash_board_details.imHome
+import kotlinx.android.synthetic.main.activity_dash_board_details.imback
 
 class DashBoardDetailsActivity : AppCompatActivity(), View.OnClickListener  {
 
@@ -38,7 +38,7 @@ class DashBoardDetailsActivity : AppCompatActivity(), View.OnClickListener  {
         setupViewPager(viewPager!!)
         tabLayout = findViewById(R.id.tabs) as TabLayout
         tabLayout!!.setupWithViewPager(viewPager)
-        tabLayout!!.tabMode=TabLayout.MODE_SCROLLABLE
+        tabLayout!!.tabMode= TabLayout.MODE_SCROLLABLE
         setRegViews()
         viewPager!!.currentItem = 0
 
