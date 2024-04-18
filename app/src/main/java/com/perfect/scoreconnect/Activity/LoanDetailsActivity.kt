@@ -266,6 +266,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private var mMonth: Int = 0
     private var mDay: Int = 0
     val REQUEST_EXTERNAL_PERMISSION_CODE = 666
+    private val REQUEST_READ_PHONE_STATE = 123
 
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
     val PERMISSIONS_EXTERNAL_STORAGE = arrayOf(
@@ -290,26 +291,36 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         ID_Customer = intent.getStringExtra("ID_Customer")!!
         accno = intent.getStringExtra("AccountNo")!!
         customername = intent.getStringExtra("Custname")!!
-Log.v("sdfsdfdsf","ID_Customer "+ID_Customer)
-Log.v("sdfsdfdsf","FK_Account "+FK_Account)
+        Log.v("sdfsdfdsf", "ID_Customer " + ID_Customer)
+        Log.v("sdfsdfdsf", "FK_Account " + FK_Account)
         Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + ID_Customer)
 
 
         try {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.READ_PHONE_STATE
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                // Permission is not granted, request it
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.READ_PHONE_STATE),
+                    REQUEST_READ_PHONE_STATE
+                )
+            } else {
+                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("FK_Account", FK_Account)
+                i.putExtra("AccountNo", accno)
+                i.putExtra("Custname", customername)
+                i.putExtra("ID_Customer", ID_Customer)
+                i.putExtra("type", "loanee")
+                startService(i)
+            }
 
-        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-        i.putExtra("SubModule", SubModule)
-        i.putExtra("FK_Account", FK_Account)
-        i.putExtra("AccountNo", accno)
-        i.putExtra("Custname", customername)
-        i.putExtra("ID_Customer", ID_Customer)
-        i.putExtra("type", "loanee")
-        startService(i)
-
-        }
-        catch (e:Exception)
-        {
-            Log.v("dfdsfsdfddd","exce  "+e)
+        } catch (e: Exception) {
+            Log.v("dfdsfsdfddd", "exce  " + e)
         }
 //
 //        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesServiceNew::class.java)
@@ -382,11 +393,12 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
             alertDialog.window!!.setBackgroundDrawableResource(android.R.drawable.screen_background_light_transparent)
             alertDialog.show()
         } catch (e: Exception) {
-            Log.v("dsfdsfdd","exp1 "+e)
+            Log.v("dsfdsfdd", "exp1 " + e)
             e.printStackTrace()
         }
     }
-//    @SuppressLint("MissingInflatedId")
+
+    //    @SuppressLint("MissingInflatedId")
 //    private fun alertSpeacialInstruction(message: String)
 //    {
 //        try {
@@ -446,8 +458,8 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
         ll7 = findViewById(R.id.ll7)
         ll8 = findViewById(R.id.ll8)
         ll9 = findViewById(R.id.ll9)
-        ll55= findViewById(R.id.ll55)
-        ll56= findViewById(R.id.ll56)
+        ll55 = findViewById(R.id.ll55)
+        ll56 = findViewById(R.id.ll56)
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
 
@@ -460,6 +472,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
             R.id.imback -> {
                 super.onBackPressed()
             }
+
             R.id.tvtracker -> {
                 val i = Intent(this, LoanHistoryTrackingActivity::class.java)
                 i.putExtra("SubModule", SubModule)
@@ -481,6 +494,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 i.putExtra("AccountNo",accno)
                 startActivity(i)*/
             }
+
             R.id.tvSurety -> {
                 val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
                 val repersonalJob = personalJob.edit()
@@ -522,6 +536,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 //     i.putExtra("ShaNumber",ShaNumber)
                 startActivity(i)
             }
+
             R.id.tvNotices -> {
 
                 var memberno = ""
@@ -545,6 +560,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 // i.putExtra("ShaNumber",ShaNumber)
                 startActivity(i)
             }
+
             R.id.tvMsg -> {
                 var toNumber = tv_mob_no.text.toString()
                 toNumber = toNumber.replace("Mobile No : ", "")
@@ -553,6 +569,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 //  sendMessage(toNumber, toEmail)
                 sendMessageValidation(toNumber, toEmail)
             }
+
             R.id.btn_loan_info -> {
                 btn_loan_info.setBackgroundResource(R.color.colorWhite)
                 btn_due_info.setBackgroundResource(0)
@@ -566,6 +583,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 overdue_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
+
             R.id.btn_due_info -> {
 
                 btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
@@ -580,6 +598,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 overdue_info.visibility = View.VISIBLE
                 more_infotab.visibility = View.GONE
             }
+
             R.id.btn_more -> {
 
                 btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
@@ -602,6 +621,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
 
             }
+
             R.id.call_lonee -> {
                 /* if(mobileno.isEmpty()){
                     val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
@@ -874,9 +894,11 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
 
             }
+
             R.id.tvMsg -> {
                 CustomAlertDialog.showOpenDialog(this)
             }
+
             R.id.more_info -> {
 
                 Log.e(
@@ -911,6 +933,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
 
             }
+
             R.id.add_callremark -> {
                 when (ConnectivityUtils.isConnected(this)) {
                     false -> {
@@ -951,6 +974,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         nbutton.setTextColor(Color.BLUE)
 
                     }
+
                     true -> {
 
                         var JobjArrayList: JSONArray
@@ -993,9 +1017,11 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
+
             R.id.imback -> {
                 onBackPressed()
             }
+
             R.id.tvLoc -> {
                 /*   val intent = Intent(this, MapsActivity::class.java)
             intent.putExtra("lat",lat)
@@ -1038,6 +1064,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     e.printStackTrace()
                 }
             }
+
             R.id.swtrecCall -> {
 
 //                if (swtrecCall.isChecked){
@@ -1047,10 +1074,12 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 //                    Toast.makeText(this,"UnCheked",Toast.LENGTH_LONG).show()
 //                }
             }
+
             R.id.llstatement -> {
                 Log.e(TAG, "llstatement  ")
                 StatementPopup()
             }
+
             R.id.llacountshare -> {
                 Log.e(TAG, "llacountshare  ")
                 //  AccountShare()
@@ -1067,6 +1096,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, v)
                 dateSelector()
             }
+
             R.id.llgdsdetls -> {
                 getPersonalDetail1()
 
@@ -1130,6 +1160,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 Log.e(TAG, "rad_last_month    1061   " + FirstDay + "  " + FromDate)
                 Log.e(TAG, "rad_last_month    1061   " + LastDay + "   " + ToDate)
             }
+
             R.id.rad_last_3_month -> {
 
                 FromDate = ""
@@ -1161,6 +1192,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 Log.e(TAG, "rad_last_3_month    1063   " + FirstDay + "  " + FromDate)
                 Log.e(TAG, "rad_last_3_month    1063   " + LastDay + "   " + ToDate)
             }
+
             R.id.rad_last_6_month -> {
 
 
@@ -1192,6 +1224,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 Log.e(TAG, "rad_last_6_month    1066   " + FirstDay + "  " + FromDate)
                 Log.e(TAG, "rad_last_6_month    1066   " + LastDay + "   " + ToDate)
             }
+
             R.id.rad_last_12_month -> {
 
                 FromDate = ""
@@ -1262,6 +1295,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                 fromDatePicker()
             }
+
             R.id.edt_toDate -> {
                 rad_current_month!!.isChecked = false
                 rad_last_month!!.isChecked = false
@@ -1761,7 +1795,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -2104,8 +2138,12 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                                         ).getString("TotalOverdue")
 
                                     suretyJobjArrayList = jobjt.getJSONArray("securityDetailsList")
-                                    SpcialInstructionDetails = jobjt.getJSONArray("SpcialInstructionDetails")
-                                    Log.v("dsfdsfdd","SpcialInstructionDetails size "+SpcialInstructionDetails.length())
+                                    SpcialInstructionDetails =
+                                        jobjt.getJSONArray("SpcialInstructionDetails")
+                                    Log.v(
+                                        "dsfdsfdd",
+                                        "SpcialInstructionDetails size " + SpcialInstructionDetails.length()
+                                    )
                                     if (isSpecialFirst == 0) {
                                         isSpecialFirst = 1
                                         if (SpcialInstructionDetails.length() > 0) {
@@ -2192,6 +2230,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -2714,14 +2753,14 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
                         var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)!!
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -2736,7 +2775,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                             sp1.getString("FK_OdMonUsers", null)!!.toInt()
                         )
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
 
@@ -2753,7 +2792,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
+                    val call = apiService.getCustomerSendMessage("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -2858,6 +2897,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -2906,14 +2946,17 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
             true -> {
                 try {
 
-                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPIpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
                     val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
-                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURLpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
                     val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val CommonCodepref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF30, 0)
                     val commonCode = CommonCodepref.getString("commonappcode", null)
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
@@ -2931,7 +2974,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
 
                         val tokens = StringTokenizer(accno, "(")
@@ -2942,7 +2985,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1= Token.getString("Token", null)!!
+                        token1 = Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                             "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -2957,7 +3000,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         requestObject1.put("DirectLiability", "1")
                         requestObject1.put("Active", "0")
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1   2361   " + requestObject1)
@@ -2976,7 +3019,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getLoanHistoryDetails("perfect_url",token1,body)
+                    val call = apiService.getLoanHistoryDetails("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -3015,6 +3058,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                 }
             }
+
             false -> {
 
             }
@@ -3095,14 +3139,14 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)!!
+                        token1 = Token.getString("Token", null)!!
                         requestObject1.put("Reqmode", "22")
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
@@ -3121,7 +3165,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         //   requestObject1.put("FK_Account", ID_Customer)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e("TAG", "requestObject1  Duedet   " + requestObject1)
@@ -3140,7 +3184,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getduelistAccnts("perfect_url",token1,body)
+                    val call = apiService.getduelistAccnts("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -3181,6 +3225,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                 }
             }
+
             false -> {
 
             }
@@ -3245,14 +3290,14 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         .build()
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
 
                         val TokenSP = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF3,
                             0
                         )
-                        token1=TokenSP.getString("Token", null)!!
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
@@ -3267,7 +3312,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         )
                         requestObject1.put("SubModule", this.SubModule)
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FromNo", accno)
                         requestObject1.put("FromDate", FromDate)
@@ -3291,7 +3336,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getStatementOfAccountReport("perfect_url",token1,body)
+                    val call = apiService.getStatementOfAccountReport("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -3404,6 +3449,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -3833,7 +3879,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
                 val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
-                .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
                 val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
                 val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
                     .getSharedPreferences(Config.SHARED_PREF33, 0)
@@ -3864,12 +3910,12 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
                         var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val TokenSP =
                             applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)!!
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "0")
                         requestObject1.put("FK_Customer", ID_Customer)
@@ -3884,7 +3930,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                             sp1.getString("FK_OdMonUsers", null)!!.toInt()
                         )
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("EnabledSMS", chkText)
                         requestObject1.put("EnabledEMAIL", chkEmail)
@@ -3912,7 +3958,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getCustomerSendMessage("perfect_url",token1,body)
+                    val call = apiService.getCustomerSendMessage("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -4037,6 +4083,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -4129,7 +4176,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url",token1,body)
+                    val call = apiService.getOdMonLoanIndividualDetails("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>,
@@ -4247,6 +4294,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -4292,14 +4340,14 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
                         val FK_OdMonUsers = applicationContext.getSharedPreferences(
                             Config.SHARED_PREF1,
                             0
                         )
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=Token.getString("Token", null)!!
+                        token1 = Token.getString("Token", null)!!
                         requestObject1.put("Token", Token.getString("Token", null))
                         requestObject1.put(
                             "FK_OdMonUsers", FK_OdMonUsers.getString(
@@ -4313,7 +4361,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         requestObject1.put("SubMode", "1")
                         requestObject1.put("AccStatus", "1")
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
                         requestObject1.put("FK_Account", FK_Account)
 
@@ -4331,7 +4379,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         okhttp3.MediaType.parse("application/json; charset=utf-8"),
                         requestObject1.toString()
                     )
-                    val call = apiService.getAccntshare("perfect_url",token1,body)
+                    val call = apiService.getAccntshare("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
                         override fun onResponse(
                             call: retrofit2.Call<String>, response:
@@ -4423,6 +4471,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                 }
             }
+
             false -> {
 
             }

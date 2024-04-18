@@ -12,6 +12,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Helper.Config
@@ -64,13 +65,34 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                     }else{
                         holder.llAudio.visibility=View.GONE
                     }
-
                     if(jsonObject!!.getString("ActionReqSitevisit").equals("2")) {
                         holder.needSitevisite.visibility =View.VISIBLE
                     }else{holder.needSitevisite.visibility =View.GONE}
                     if(jsonObject!!.getString("ActionReqNotice").equals("1")) {
                         holder.sendnotice.visibility =View.VISIBLE
                     }else{holder.sendnotice.visibility =View.GONE}
+
+                    /////////////////////////////////////////////////////////
+                    /////////////////////////////////////////////////////////
+                    var adminReviewMode=jsonObject!!.getString("ReviewMode")
+//                    var adminReviewMode="1"
+                    if(adminReviewMode.equals("1")) {
+                        holder.lin_admin_review.visibility = View.VISIBLE
+                        holder.adminReview.setTextColor(ContextCompat.getColor(context,R.color.red))
+                        holder.adminReview.text="Admin Review Requested"
+                        holder.adminReviewContent.setText(jsonObject!!.getString("ReasonByAdmin"))
+                    }
+                    else if(adminReviewMode.equals("2"))
+                    {
+                        holder.lin_admin_review.visibility = View.VISIBLE
+                        holder.adminReview.setTextColor(ContextCompat.getColor(context,R.color.green))
+                        holder.adminReview.text="Admin Reviewed"
+                        holder.adminReviewContent.setText(jsonObject!!.getString("ReasonByAdmin"))
+                    }else{
+                        holder.lin_admin_review.visibility =View.GONE
+                    }
+
+
                     if(jsonObject!!.getString("AcknowledgementMethod").equals("1")) {
                         holder.sendAck.visibility =View.VISIBLE
                     }else{holder.sendAck.visibility =View.GONE}
@@ -301,13 +323,18 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
         internal var progressBar:SeekBar
         internal var txtDuration:TextView
         internal var txtDue:TextView
+        internal var adminReview:TextView
+        internal var adminReviewContent:TextView
         internal val txtCurrentDuration:TextView
         internal val ll_actiondate:LinearLayout
         internal val ll_collamount:LinearLayout
         internal val ll_custnote:LinearLayout
+        internal var lin_admin_review:LinearLayout
 
         init {
-//            tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
+            lin_admin_review = v.findViewById<View>(R.id.lin_admin_review) as LinearLayout
+            adminReview = v.findViewById<View>(R.id.adminReview) as TextView
+            adminReviewContent = v.findViewById<View>(R.id.adminReviewContent) as TextView
             llcall = v.findViewById<View>(R.id.llcall) as LinearLayout
             llsite = v.findViewById<View>(R.id.llsite) as LinearLayout
             llmsg = v.findViewById<View>(R.id.llmsg) as LinearLayout
