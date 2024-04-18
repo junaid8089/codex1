@@ -44,9 +44,9 @@ class SplashActivity : AppCompatActivity() {
 		setContentView(R.layout.activity_splash)
 
 	/*	val TokenSP1 = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)VC,
+		TokenEditer1.putString("loginsession", sess2)
 		val TokenEditer1 = TokenSP1.edit()
 		val sess2 =""
-		TokenEditer1.putString("loginsession", sess2)
 		TokenEditer1.commit()
 */
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)

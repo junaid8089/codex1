@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -29,6 +30,7 @@ import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
+import com.bumptech.glide.Glide
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.LocationRequest
@@ -50,6 +52,9 @@ import kotlinx.android.synthetic.main.activity_addremark.tv_address
 import kotlinx.android.synthetic.main.activity_addremark.tv_mob_no
 import kotlinx.android.synthetic.main.activity_addremark.tv_name
 import kotlinx.android.synthetic.main.activity_addremark.*
+import kotlinx.android.synthetic.main.activity_addremark1.imLandmark1
+import kotlinx.android.synthetic.main.activity_addremark1.imLandmark2
+import kotlinx.android.synthetic.main.activity_landmark_image.imLandmark
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -72,6 +77,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     View.OnClickListener {
     var cusname: String = ""
     var parentname: String = ""
+    var Callsummarydetails: String = ""
     private var progressDialog: ProgressDialog? = null
     private var lat = ""
     private var image1 = ""
@@ -85,6 +91,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     private val GALLERY = 1
     private val CAMERA = 2
     var mobile: String = ""
+    var Sec_LocationLandMark1: String = ""
+    var Sec_LocationLandMark2: String = ""
     var email: String = ""
     private val UPDATE_INTERVAL = (2 * 1000).toLong()  /* 10 secs */
     private val FASTEST_INTERVAL: Long = 2000 /* 2 sec */
@@ -111,6 +119,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     var accno: String = ""
     private var img_image1: ImageView?=null
     private var img_image2: ImageView?=null
+    @SuppressLint("WrongThread")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_addremark1)
@@ -141,6 +150,10 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             tv_address.text = parentname
 
         }
+        if (getIntent().hasExtra("Callsummarydetails")) {
+            Callsummarydetails = intent.getStringExtra("Callsummarydetails")
+
+        }
         if (getIntent().hasExtra("address")) {
             address = intent.getStringExtra("address")
             tv_CusAddress1.text = address
@@ -159,6 +172,41 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             mobile = intent.getStringExtra("mobile")
             tv_mob_no.text = mobile
         }
+
+//        if (getIntent().hasExtra("Sec_LocationLandMark1")) {
+//            Sec_LocationLandMark1 = intent.getStringExtra("Sec_LocationLandMark1")
+//            Log.v(TAG,"sadasdsssssdfff "+Sec_LocationLandMark1)
+//            imLandmark1.visibility=View.VISIBLE
+//            try {
+//                val decodedString = android.util.Base64.decode(Sec_LocationLandMark1, android.util.Base64.DEFAULT)
+//                ByteArrayToBitmap(decodedString)
+//                val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+//                val stream = ByteArrayOutputStream()
+//                decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
+//                Glide.with(this@AddlocationSurety) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(imLandmark1)
+//            } catch (e: Exception) {
+//                Log.v(TAG,"weweewewe "+e)
+//                e.printStackTrace()
+//                imLandmark1.visibility=View.GONE
+//            }
+//
+//        }
+//        if (getIntent().hasExtra("Sec_LocationLandMark2")) {
+//            Sec_LocationLandMark2 = intent.getStringExtra("Sec_LocationLandMark2")
+//            imLandmark2.visibility=View.VISIBLE
+//            try {
+//                val decodedString = android.util.Base64.decode(Sec_LocationLandMark2, android.util.Base64.DEFAULT)
+//                ByteArrayToBitmap(decodedString)
+//                val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+//                val stream = ByteArrayOutputStream()
+//                decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
+//                Glide.with(this@AddlocationSurety) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(imLandmark2)
+//            } catch (e: Exception) {
+//                e.printStackTrace()
+//                imLandmark2.visibility=View.GONE
+//            }
+//
+//        }
         if (getIntent().hasExtra("email")) {
             email = intent.getStringExtra("email")
             tv_Email.text = email
@@ -172,6 +220,11 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             .build()
         mLocationManager = this.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         checkGPSStatus()
+    }
+
+    fun ByteArrayToBitmap(byteArray: ByteArray): Bitmap {
+        val arrayInputStream = ByteArrayInputStream(byteArray)
+        return BitmapFactory.decodeStream(arrayInputStream)
     }
 
     private fun setRegViews() {
@@ -461,17 +514,24 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                         val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
                                         var personalJobDet = personalJob.getString("personalJobjArrayList","")
                                       //  val i = Intent(this, LoanDetailsSuretyActivity::class.java)
+
+                                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                            " Data Updated", Snackbar.LENGTH_SHORT
+                                        )
+                                        mySnackbar.show()
+
                                         val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
 
                                         i.putExtra("SubModule", submodule)
                                         i.putExtra("FK_Account",fkacnt)
-                                        //   i.putExtra("fkodmonuser",fkodmonuser)
+                                        i.putExtra("Callsummarydetails", Callsummarydetails)
                                         i.putExtra("personalJobjArrayList", personalJobDet)
                                         i.putExtra("Custname", custname)
                                         i.putExtra("ShaNumber", memberno)
                                         i.putExtra("AccountNo",accno)
                                         i.putExtra("suretyJobjArrayList",list)
                                         startActivity(i)
+                                        finish()
                                     }
                                     else if(jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()

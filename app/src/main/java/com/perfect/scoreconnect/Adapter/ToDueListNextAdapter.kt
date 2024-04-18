@@ -252,6 +252,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                         i.putExtra("FK_Account", jsonObject!!.getString("FK_AccountNo"))
                         i.putExtra("AccountNo", jsonObject!!.getString("AccountNo"))
                         i.putExtra("Custname", jsonObject!!.getString("Custname"))
+                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                         i.putExtra("ReqTypeMode", "1")
                         context.startActivity(i)
                         (context as Activity).finish()

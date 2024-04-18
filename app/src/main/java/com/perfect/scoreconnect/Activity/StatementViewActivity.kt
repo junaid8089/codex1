@@ -211,7 +211,6 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                                     val adapter = StatementListAdapter(applicationContext!!, jresult!!)
                                     rvStatementlist!!.adapter = adapter
                                 }
-
                                 else {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(

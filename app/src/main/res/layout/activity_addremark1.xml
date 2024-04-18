@@ -189,7 +189,6 @@
                         android:layout_marginLeft="15dp"
                         android:layout_marginRight="15dp"
                         android:layout_marginTop="5dp"
-                        android:layout_marginBottom="65dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
                     <LinearLayout
@@ -224,151 +223,6 @@
                             android:layout_marginRight="20dp"
                             android:layout_marginTop="10dp"
                             android:text=""/>
-                  <!--      <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:orientation="horizontal">
-                            <android.support.design.widget.TextInputLayout
-                                    style="@style/TextInputLayoutStyle"
-                                    android:layout_weight="1"
-                                    android:layout_marginTop="10dp"
-                                    android:layout_marginLeft="20dp"
-                                    android:layout_marginRight="5dp"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-
-                                <android.support.design.widget.TextInputEditText
-                                        android:id="@+id/tv_date"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent"
-                                        android:background="@drawable/custom_edt_txt_account_border"
-                                        android:drawableRight="@drawable/ic_date"
-                                        android:hint="Date"
-                                        android:layout_weight="1"
-                                        android:inputType="textPersonName"
-                                        android:padding="10dp"
-                                        android:textColorHint="@color/colorPrimaryDark" />
-                            </android.support.design.widget.TextInputLayout>
-                            <android.support.design.widget.TextInputLayout
-                                    style="@style/TextInputLayoutStyle"
-                                    android:layout_weight="1"
-                                    android:layout_marginTop="10dp"
-                                    android:layout_marginLeft="5dp"
-                                    android:layout_marginRight="20dp"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-
-                                <android.support.design.widget.TextInputEditText
-                                        android:id="@+id/tv_time"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent"
-                                        android:background="@drawable/custom_edt_txt_account_border"
-                                        android:hint="Time"
-                                        android:drawableRight="@drawable/ic_time"
-                                        android:inputType="textPersonName"
-                                        android:padding="10dp"
-                                        android:textColorHint="@color/colorPrimaryDark" />
-                            </android.support.design.widget.TextInputLayout>
-                        </LinearLayout>-->
-<!--                        <android.support.design.widget.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_marginLeft="20dp"
-                                android:layout_marginRight="20dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-                            <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/edt_txt_risktype"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:padding="10dp"
-                                    android:drawableRight="@drawable/ic_arrowdown"
-                                    android:hint="Risk Type"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:inputType="textPersonName"/>
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="20dp"
-                                android:layout_marginRight="20dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                            <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_agentnote"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:hint="Agent Note *"
-                                    android:inputType="text"
-                                    android:padding="10dp"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            android:id="@+id/tvcustnote"
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="20dp"
-                                android:layout_marginRight="20dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                            <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_custnote"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:hint="Customer Note"
-                                    android:inputType="textPersonName"
-                                    android:padding="10dp"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                            android:id="@+id/tvcustdate"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="20dp"
-                                android:layout_marginRight="20dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                            <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_custdate"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:hint="Customer Mention Date"
-                                    android:drawableRight="@drawable/ic_date"
-                                    android:inputType="textPersonName"
-                                    android:padding="10dp"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-                        </android.support.design.widget.TextInputLayout>
-
-                        <android.support.design.widget.TextInputLayout
-                            android:id="@+id/tvamt"
-                                android:layout_marginBottom="5dp"
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="20dp"
-                                android:layout_marginRight="20dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-
-                            <android.support.design.widget.TextInputEditText
-                                    android:id="@+id/tv_custamt"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:hint="Amount"
-                                    android:inputType="number"
-                                    android:padding="10dp"
-                                    android:textColorHint="@color/colorPrimaryDark" />
-
-                        </android.support.design.widget.TextInputLayout>-->
 
                         <LinearLayout
                                 android:layout_width="match_parent"
@@ -612,6 +466,21 @@
                         </LinearLayout>
                     </LinearLayout>
                 </android.support.v7.widget.CardView>
+                <ImageView
+                    android:id="@+id/imLandmark1"
+                    android:layout_width="match_parent"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    android:layout_height="500dp"
+                    android:scaleType="fitXY"/>
+                <ImageView
+                    android:id="@+id/imLandmark2"
+                    android:layout_width="match_parent"
+                    android:layout_margin="20dp"
+                    android:visibility="gone"
+                    android:layout_marginBottom="75dp"
+                    android:layout_height="500dp"
+                    android:scaleType="fitXY"/>
                  </LinearLayout>
         </ScrollView>
         <LinearLayout

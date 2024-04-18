@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Score Connect</string>
+    <string name="app_name">Dev</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Score Connect</string>
@@ -57,6 +57,8 @@
     <string name="personal_Details_E">Personal Details</string>
     <string name="title_activity_loan_details_data">LoanDetailsDataActivity</string>
     <string name="are_you_sure">Are You Sure?</string>
+    <string name="review_request_reason"><i>Review Request Reason : </i></string>
+    <string name="admin_response"><b>Admin Review Response : </b></string>
     <string name="dueday">Select a specific day for either a full OD or an installment OD.</string>
     <string name="duedate">The specified Date will validate against the Criteria assigned for the \"OD Status\" option in the Loan Assignment Scheme in Scoreconnect.</string>
 
@@ -218,7 +220,7 @@
         <item>Text Message Send Report</item>
         <item>Email Send Report</item>
         <item>Site Verification Report</item>
-<!--        <item>Social Media Send Report</item>-->
+        <!--        <item>Social Media Send Report</item>-->
     </string-array>
 
     <string-array name="status">
@@ -343,122 +345,18 @@
     <!--//DEVELOPMENT-->
 
 
-<!--<string name="BankKey">-500</string>
-  <string name="BankName">Perfect Software Solutions, chalappuram road, Dialysis Center Building, kozhikode</string>-->
+      <string name="BankKey"></string>
+      <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+
+<!--    <string name="BankKey">d.22333</string>-->
+<!--    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>-->
 
 
 
 
-<!--QA-->
-
-   <!-- <string name="BankKey">-500</string>
-    <string name="BankName">Perfect Score Bank</string>-->
-
- <!--   <string name="BankKey">P1065</string>
-    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
-
- <string name="BankKey">171</string>
-    <string name="BankName">Aranattukara Oriental Service Co-operative Bank Ltd., No.171  HEAD OFFICE</string>
-
-<!--    <string name="BankKey">F.1263</string>
-    <string name="BankName">Thalassery Co-Operative Rural Bank Ltd., No.F.1263, Head Office</string>-->
-
-<!--    MANNUR-->
-<!--        <string name="BankKey"></string>-->
-<!--        <string name="BankName">THE MANNUR SERVICE CO-OPERATIVE RURAL BANK LTD.,NO.F.1621 HEAD OFFICE CUM MAIN BRANCH</string>-->
-
-<!--    &lt;!&ndash;    MEPPAYYUR SCB&ndash;&gt;-->
-<!--            <string name="BankKey">D 2019</string>-->
-<!--            <string name="BankName">Meppayur Service Co-operative Bank Ltd., No.D.2019 HO CUM MAIN BRANCH</string>-->
-
-    <!--    KOTTUR SCB-->
-<!--    <string name="BankKey">F.450</string>-->
-<!--    <string name="BankName">The Kottur Service Co-operative Bank Ltd.No.F.450 HEAD OFFICE CUM MAIN BRANCH</string>-->
-
-
-<!--    CALICUTCITY-->
-<!--        <string name="BankKey"></string>-->
-<!--        <string name="BankName"></string>-->
-
-
-    <!--    CALICUTTOWN-->
-<!--            <string name="BankKey"></string>-->
-<!--            <string name="BankName">The Calicut Town Service Co-operative Bank Ltd.No.D.2665 HO CUM MAIN BRANCH</string>-->
-
-    <!--    MANANTHAVADICUS-->
-<!--    <string name="BankKey">W.221</string>-->
-<!--    <string name="BankName">The Mananthavady Co-operative Urban Society Ltd.No.W.221 HEAD OFFICE CUM MAIN BRANCH</string>-->
-
-    <!--    MEPPAYYUR-->
-<!--    <string name="BankKey"></string>-->
-<!--    <string name="BankName">Meppayur Service Co-operative Bank Ltd., No.D.2019 HO CUM MAIN BRANCH </string>-->
-
-<!--    KAKKUR-->
-<!--    <string name="BankKey"></string>-->
-<!--    <string name="BankName">The Kakkur Service Co-operative Bank Ltd., No.LL.33, HO AND MAIN BRANCH</string>-->
-
-
-    <!--    PARAPPANGADI-->
-<!--    <string name="BankKey"></string>-->
-<!--    <string name="BankName">The Parappanangadi Co-operative Service Bank Ltd., No.F.2302 HEAD OFFICE</string>-->
-
-<!--    MANNARKKAD SCB-->
-<!--    <string name="BankKey">P.922</string>-->
-<!--    <string name="BankName">The Mannarkkad Rural Service Co-Operative Bank Ltd. No. P.922, HO AND MAIN BRANCH</string>-->
-
-    <!--    KAYANNA SCB-->
-<!--    <string name="BankKey">F.761</string>-->
-<!--    <string name="BankName">The Kayanna Service Co-operative Bank Ltd.No.F.761 HEAD OFFICE CUM MAIN BRANCH</string>-->
-
-<!--    &lt;!&ndash;    THEKKUMBHAGAM SCB&ndash;&gt;-->
-<!--    <string name="BankKey">E.31</string>-->
-<!--    <string name="BankName">The Thekkumbhagam Service Co-operative Bank Ltd.No.E.31 HEAD OFFICE CUM MAIN BRANCH</string>-->
-
-    <!--    Kothamangalam SCB-->
-<!--    <string name="BankKey">No.583</string>-->
-<!--    <string name="BankName">Kothamangalam Service Co-operative Bank Ltd., No.583 MAIN BRANCH MAIN BRANCH</string>-->
-
-<!--&lt;!&ndash;    MEPPAYYUR TOWN&ndash;&gt;-->
-<!--    <string name="BankKey">F.1497 </string>-->
-<!--    <string name="BankName">The Meppayur Co-operative Town Bank Ltd</string>-->
-
-    <!--    <string name="BankKey"></string>-->
-<!--    <string name="BankName"></string>-->
-
- <!--  <string name="BankKey">No.583</string>
-    <string name="BankName">Kothamangalam Service Co-operative Bank Ltd., No.583 HEAD OFFICE</string>-->
-
-    <!--Mananthavady bank-->
-<!--    <string name="BankKey">W.221</string>-->
-<!--    <string name="BankName">The Mananthavady Co-operative Urban Society Ltd.No.W.221 HEAD OFFICE CUM MAIN BRANCH</string>- -->
 
     <!-- <string name="BankKey">P.922</string>-->
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!--    //Meppayur town bank-->
-    <!--    <string name="BankKey">F.1497</string>-->
-    <!-- <string name="BankKey">D.2665</string>--> //calicut town bank
-    <!--        <string name="BankKey">P.922</string> //mannarkkad-->
-    <!--    <string name="BankKey">D.2665</string> //The Calicut Town Service Co-operative Bank-->
-    <!--    <string name="BankKey">F.1497</string> //The Meppayur Co-operative-->
-
-
-<!--&lt;!&ndash;meppayyur bank&ndash;&gt;-->
-<!--    <string name="BankKey">F.1497</string>-->
-<!--    &lt;!&ndash;Chekkiad  bank&ndash;&gt;-->
-<!--    <string name="BankKey">F.1657</string>-->
-
-
- <!--   Kayanna-->
-
-   <!-- <string name="BankKey">F.761</string>-->
-<!--    <string name="BankName"></string>-->
-
-   <!-- KUNNAMANGALAM-->
-<!--    <string name="BankKey">F.1246</string>-->
-
-<!--    kuruvattoor-->
-  <!--  <string name="BankKey">""</string>
-    <string name="BankName">""</string>-->
 
 </resources>

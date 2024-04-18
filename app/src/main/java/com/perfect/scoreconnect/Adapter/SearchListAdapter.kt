@@ -82,6 +82,7 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
                    // i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                     i.putExtra("AccountNo",jsonObject!!.getString("AccountNumber"))
                     i.putExtra("Custname",jsonObject!!.getString("CustomerName"))
+                    i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                     i.putExtra("ReqTypeMode", "1")
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     context.startActivity(i)

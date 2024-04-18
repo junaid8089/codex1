@@ -346,6 +346,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                 i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
                                 i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
                                 i.putExtra("Custname",jsonObject!!.getString("Custname") )
+                                i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                                 i.putExtra("ReqTypeMode", "1")
                                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                                 context.startActivity(i)

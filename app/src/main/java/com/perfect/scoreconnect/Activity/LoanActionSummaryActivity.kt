@@ -32,6 +32,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
     var Custname : String = ""
     var MemberNo : String =""
     var ShaNumber : String =""
+    var fk_account : String =""
     var count : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,17 +44,10 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 
         var bundle :Bundle ?= intent.extras
         var message = bundle!!.getString("Callsummarydetails")
-
-//        val listString1 = intent.getStringExtra("personalJobjArrayList")
-//
-//        val list2 = JSONArray(listString1)
-//
-//        val jsonObject: JSONObject = list2.getJSONObject(0)
-//        val memberno= jsonObject.get("ShaNumber")
-
         AccountNo  = intent.getStringExtra("AccountNo")
         Custname  = intent.getStringExtra("Custname")
         ShaNumber = intent.getStringExtra("ShaNumber")
+        fk_account = intent.getStringExtra("fk_account")
         MemberNo = ShaNumber.toString()
 
         tvTitle  = findViewById(R.id.tvTitle)
@@ -71,22 +65,37 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
         tvmemberno!!.text = "[ Member No : "+MemberNo+" ]"
 
         val callsummaryJobjArrayList = JSONArray(message)
-
+        val finalJsonArray = JSONArray()
+        val filteredArray = JSONArray()
         for(i in 0..callsummaryJobjArrayList.length()-1)
         {
-           val jsonObject = callsummaryJobjArrayList.getJSONObject(i)
-           val jarray = jsonObject!!.getJSONArray("loanData")
-            count+=jarray.length()
+            val jsonObject = callsummaryJobjArrayList.getJSONObject(i)
+            val jarray = jsonObject!!.getJSONArray("loanData")
 
+            for (i in 0 until jarray.length()) {
+                // Get the JSON object at index i
+                val loanDataObject = jarray.getJSONObject(i)
+                val Fk_SuretyCusID = loanDataObject.getString("Fk_SuretyCusID")
+                if (Fk_SuretyCusID==fk_account) {
+                    filteredArray.put(loanDataObject)
+                }
+            }
         }
+
+        val jsonObject1 = JSONObject()
+        jsonObject1.put("Date", "24-02-2024")
+        jsonObject1.put("loanData", filteredArray)
+        finalJsonArray.put(jsonObject1)
+        Log.v("sfsdfsdfd","finalJsonArray "+finalJsonArray.toString())
+        count+=filteredArray.length()
         val strCount=count.toString()
         tvTitle!!.text= ""+strCount+""
 
-        if(callsummaryJobjArrayList.length()>0) {
+        if(filteredArray.length()>0) {
             val lLayout = GridLayoutManager(this@LoanActionSummaryActivity, 1)
             rvActionlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             rvActionlist!!.setHasFixedSize(true)
-            val adapter = LoanActionMainListAdapter(this@LoanActionSummaryActivity, callsummaryJobjArrayList)
+            val adapter = LoanActionMainListAdapter(this@LoanActionSummaryActivity, finalJsonArray)
             rvActionlist!!.adapter = adapter
         }else{
             val dialogBuilder = android.app.AlertDialog.Builder(this@LoanActionSummaryActivity, R.style.MyDialogTheme)

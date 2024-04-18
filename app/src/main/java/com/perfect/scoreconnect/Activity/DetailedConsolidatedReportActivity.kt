@@ -81,7 +81,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
         Log.e(TAG,"strSubmode  821    "+strSubmode)
 
-        if (strSubmode.equals("1") || strSubmode.equals("2")){
+        if (strSubmode.equals("1") || strSubmode.equals("2")|| strSubmode.equals("9")){
             tv_status0.visibility = View.GONE
             vw_action!!.visibility = View.GONE
         }
@@ -137,6 +137,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
 
                         Log.e(TAG,"requestObject1  170    "+requestObject1)
+                        Log.v("sdfsdfdddd","sdfsdfsdfdsf "+requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -161,6 +162,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                             try {
                                 progressDialog!!.dismiss()
 
+                                Log.v("sdfsdfdddd","respoonse "+response.body())
                                 Log.e(TAG,"response  154    "+response.body())
                                 val jObject = JSONObject(response.body())
                                 if (jObject.getString("StatusCode") == "0") {

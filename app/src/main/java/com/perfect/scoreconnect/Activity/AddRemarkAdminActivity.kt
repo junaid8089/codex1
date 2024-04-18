@@ -17,6 +17,7 @@ import android.os.Build
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.design.widget.TextInputEditText
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.text.TextWatcher
@@ -167,6 +168,10 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
     private var arraysort =ArrayList<CustomerNoteModel>()
     private var customerNote_ArrayList = ArrayList<CustomerNoteModel>()
     private var adapter: CustomerNoteListAdapter? = null
+
+    private var tl_adminReview: TextInputLayout? = null
+    private var tv_adminReview: TextInputEditText? = null
+    var adminReview: String? = "0"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -381,6 +386,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         chkVisit.setOnClickListener(this)
         llResets.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
+        chkReview1.setOnClickListener(this)
 
 
         imacustnote     = findViewById(R.id.imacustnote)
@@ -390,6 +396,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         imcustsave     = findViewById(R.id.imcustsave)
         im_down     = findViewById(R.id.im_down)
 
+        tv_adminReview = findViewById(R.id.tv_adminReview)
+        tl_adminReview = findViewById(R.id.tl_adminReview)
         til_agentnote     = findViewById(R.id.til_agentnote)
         til_custnote     = findViewById(R.id.til_custnote)
         ll_custnote     = findViewById(R.id.ll_custnote)
@@ -443,6 +451,18 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                     cNotice = 1
                 }else{
                     cNotice = 0
+                }
+            }
+            R.id.chkReview1 -> {
+                Log.v("sfsdfsdd", "review Clicked")
+                Config.Utils.hideSoftKeyBoard(this@AddRemarkAdminActivity, v)
+                if (chkReview1.isChecked) {
+                    tl_adminReview!!.visibility = View.VISIBLE
+                    adminReview = "1"
+                } else {
+                    tl_adminReview!!.visibility = View.GONE
+                    tv_adminReview!!.setText("")
+                    adminReview = "0"
                 }
             }
             R.id.llResets ->{
@@ -645,7 +665,25 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
         }
         else if(tv_agentnote.text.toString().trim().isEmpty()){
             tv_agentnote.error = "Please Enter Agent Note"
+        }else if (adminReview.equals("1") && tv_adminReview!!.text!!.length == 0) {
+            Log.v("sfsdfsdfs", "in")
+            val dialogBuilder = android.app.AlertDialog.Builder(
+                this@AddRemarkAdminActivity,
+                R.style.MyDialogTheme
+            )
+            dialogBuilder.setMessage("Please Enter Review Reason")
+                .setCancelable(false)
+                .setPositiveButton(
+                    "OK",
+                    DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
+                    })
+            val alert = dialogBuilder.create()
+            alert.show()
+            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            pbutton.setTextColor(Color.RED)
         }else{
+            Log.v("sfsdfsdfs", "OK")
             offlineActions()
         }
 
@@ -1007,6 +1045,8 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("RemarksByUser", tv_agentnote.text.toString())
                         requestObject1.put("NextActDate", nxtDate )
                         requestObject1.put("ActionMode", "0")
+                        requestObject1.put("AdminReviewMode", adminReview)
+                        requestObject1.put("AdminReviewReason", tv_adminReview!!.text.toString())
                         requestObject1.put("ActionReqNotice", cNotice)
                         requestObject1.put("ActionReqSitevisit", siteVisit)
                         requestObject1.put("ActionTime", transTime)

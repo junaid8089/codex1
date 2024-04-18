@@ -118,6 +118,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var strImage: String? = null
     private var cusname: String? = null
     private var accountno: String? = null
+    private var ID_Customer: String? = null
     private val PERMISSION_REQUEST_CODE = 200
     private var transDate: String? = null
     private var nxtDate: String? = null
@@ -212,6 +213,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         }
 
         Log.e(TAG,"START  167")
+        Log.v("sdfsdfsdd","ID_Customer  "+ID_Customer)
 
         val sdf = SimpleDateFormat("dd-MM-yyyy")
         val currentDate = sdf.format(Date())
@@ -237,6 +239,11 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             accountno = intent.getStringExtra("AccountNo")
             tvaccno.text = "Loan Account: "+accountno
         }
+        if (getIntent().hasExtra("ID_Customer")) {
+            ID_Customer = intent.getStringExtra("ID_Customer")
+        }
+
+
         mGoogleApiClient = GoogleApiClient.Builder(this)
             .addConnectionCallbacks(this)
             .addOnConnectionFailedListener(this)
@@ -1317,6 +1324,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
                         requestObject1.put("CallType", "0")
                         requestObject1.put("ReqTypeMode", ReqTypeMode)
+                        requestObject1.put("FK_customer", ID_Customer)
                         requestObject1.put("SaveNoteParty", SaveNoteUser) // true/false  // customer
                         requestObject1.put("RemarksTypeUser", RemarksTypeParty) // eng 2 /mal 1  // agent
                         requestObject1.put("RemarksMode", RemarksMode) //save 0 / 1  // agent

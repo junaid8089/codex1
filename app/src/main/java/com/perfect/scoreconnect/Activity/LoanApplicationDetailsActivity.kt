@@ -19,6 +19,8 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -29,12 +31,16 @@ import android.widget.*
 import com.bumptech.glide.Glide
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
+import com.perfect.scoreconnect.Adapter.LoanAppAdapter
+import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.PhoneCallStatesService
+import kotlinx.android.synthetic.main.activity_demandlist.tvTitle
+import kotlinx.android.synthetic.main.activity_loan_application.rvOverduelist
 import kotlinx.android.synthetic.main.activity_loan_details.*
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -61,51 +67,56 @@ import javax.net.ssl.*
 class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private var tvtrackercount: TextView? = null
 
-    lateinit var dbHelper : DBHandler
+    lateinit var dbHelper: DBHandler
     private var progressDialog: ProgressDialog? = null
-    var SubModule : String = ""
-    var FK_Account : String = ""
-    var ID_Customer : String = ""
-    var mobileno : String =""
+    var SubModule: String = ""
+    var FK_Account: String = ""
+    var ID_Customer: String = ""
+    var mobileno: String = ""
     private val MY_PERMISSIONS_REQUEST_LOCATION = 1
-    var emailid : String =""
-    var lat =""
+    var emailid: String = ""
+    var lat = ""
     private val PERMISSION_REQUEST_CODE = 200
     var long = ""
-    var subjectStr : String ="Intimation"
-    lateinit var suretyJobjArrayList : JSONArray
-    lateinit var actionSummaryJobjArrayList : JSONArray
-    lateinit var personalJobjArrayList : JSONArray
-    lateinit var CourtActionJobjArrayList : JSONArray
-    var accno : String = ""
-    var customername : String = ""
-    var AppliedDate : String = ""
-    var AppliedAmount : String = ""
-    var LoanPurpose : String = ""
-    var LoanType : String = ""
-    var BranchName : String = ""
-    var CusNumber : String = ""
-    var ShaNumber : String = ""
+    var subjectStr: String = "Intimation"
+    lateinit var suretyJobjArrayList: JSONArray
+    lateinit var actionSummaryJobjArrayList: JSONArray
+    lateinit var personalJobjArrayList: JSONArray
+    lateinit var CourtActionJobjArrayList: JSONArray
+    lateinit var SpcialInstructionDetails: JSONArray
+    var accno: String = ""
+    var customername: String = ""
+    var AppliedDate: String = ""
+    var AppliedAmount: String = ""
+    var LoanPurpose: String = ""
+    var LoanType: String = ""
+    var BranchName: String = ""
+    var CusNumber: String = ""
+    var ShaNumber: String = ""
+    private var isSpecialFirst: Int = 0
 
-
-    var Custname : String = ""
-    var address : String = ""
-    var cusAddress1 : String = ""
-    var Place : String = ""
-    var Post : String = ""
-    var District : String = ""
-    var CusMobile : String = ""
-    var Email : String = ""
+    var Custname: String = ""
+    var address: String = ""
+    var cusAddress1: String = ""
+    var Place: String = ""
+    var Post: String = ""
+    var District: String = ""
+    var CusMobile: String = ""
+    var Email: String = ""
 
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setFlags( WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN )
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_FULLSCREEN,
+            WindowManager.LayoutParams.FLAG_FULLSCREEN
+        )
         setContentView(R.layout.activity_loan_application_details)
         checkLocationPermission()
-        SubModule   = intent.getStringExtra("SubModule")
-        FK_Account  = intent.getStringExtra("FK_Account")
+        SubModule = intent.getStringExtra("SubModule")
+        FK_Account = intent.getStringExtra("FK_Account")
         ID_Customer = intent.getStringExtra("ID_Customer")
+        Log.v("sfsdfsddd", "ID_Customer1 " + ID_Customer)
         accno = intent.getStringExtra("AccountNo")
         customername = intent.getStringExtra("Custname")
         AppliedDate = intent.getStringExtra("AppliedDate")
@@ -116,10 +127,12 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 
 
         val i = Intent(this@LoanApplicationDetailsActivity, PhoneCallStatesService::class.java)
-        i.putExtra("SubModule",SubModule)
-        i.putExtra("FK_Account",FK_Account)
-        i.putExtra("AccountNo",accno)
-        i.putExtra("Custname",customername)
+        i.putExtra("SubModule", SubModule)
+        i.putExtra("FK_Account", FK_Account)
+        i.putExtra("AccountNo", accno)
+        i.putExtra("Custname", customername)
+        i.putExtra("ID_Customer", ID_Customer)
+        i.putExtra("type", "loanee")
         startService(i)
 
         setRegViews()
@@ -127,12 +140,12 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         getPersonalDetail()
 
         gettrackerListcount()
-          tv_acc_type.text = accno
-          tv_acc_no.text = "₹  "+AppliedAmount
-           tv_start_date.text = AppliedDate
-          tv_due_date.text = LoanType
-          tv_Period.text = LoanPurpose
-           tv_branch.text = BranchName
+        tv_acc_type.text = accno
+        tv_acc_no.text = "₹  " + AppliedAmount
+        tv_start_date.text = AppliedDate
+        tv_due_date.text = LoanType
+        tv_Period.text = LoanPurpose
+        tv_branch.text = BranchName
     }
 
     private fun setRegViews() {
@@ -152,45 +165,51 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         tvtrackercount = findViewById(R.id.tvtrackercount)
 
     }
-    private fun checkLocationPermission():Boolean{
+
+    private fun checkLocationPermission(): Boolean {
 
 
         if (ContextCompat.checkSelfPermission(
-                        this,
-                        Manifest.permission.ACCESS_FINE_LOCATION
-                ) !== PackageManager.PERMISSION_GRANTED
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) !== PackageManager.PERMISSION_GRANTED
         ) {
 
             // Should we show an explanation?
             if (ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.ACCESS_FINE_LOCATION
-                    )
+                    this,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                )
             ) {
 
 
                 val dialog = android.support.v7.app.AlertDialog.Builder(this)
                 dialog.setTitle("Allow application to access permissions")
-                        .setMessage("This app wants to change your app permissions.")
-                        .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
-                            //  val myIntent = Intent(Settings.Intent.ACTION_CALL)
-                            // val callIntent =  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                            //startActivity(callIntent)
-                            startActivity( Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:com.perfect.scoreconnect")));
-                        }
-                        .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
+                    .setMessage("This app wants to change your app permissions.")
+                    .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
+                        //  val myIntent = Intent(Settings.Intent.ACTION_CALL)
+                        // val callIntent =  Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        //startActivity(callIntent)
+                        startActivity(
+                            Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:com.perfect.scoreconnect")
+                            )
+                        );
+                    }
+                    .setNegativeButton("Deny") { paramDialogInterface, paramInt ->
 
-                            val intent = Intent(applicationContext, HomeActivity::class.java)
-                            startActivity(intent)
-                        }
+                        val intent = Intent(applicationContext, HomeActivity::class.java)
+                        startActivity(intent)
+                    }
                 dialog.show()
 
             } else {
                 // No explanation needed, we can request the permission.
                 ActivityCompat.requestPermissions(
-                        this,
-                        arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
-                        MY_PERMISSIONS_REQUEST_LOCATION
+                    this,
+                    arrayOf<String>(Manifest.permission.ACCESS_FINE_LOCATION),
+                    MY_PERMISSIONS_REQUEST_LOCATION
                 )
             }
             return false
@@ -198,72 +217,81 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
             return true
         }
     }
+
     @SuppressLint("ResourceAsColor")
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.imback -> {
                 super.onBackPressed()
             }
+
             R.id.tvtracker -> {
-             /*   val i = Intent(this, LoanHistoryTrackingActivity::class.java)
-                i.putExtra("SubModule",SubModule)
-                i.putExtra("AccountNo",accno)
-                startActivity(i)*/
+                /*   val i = Intent(this, LoanHistoryTrackingActivity::class.java)
+                   i.putExtra("SubModule",SubModule)
+                   i.putExtra("AccountNo",accno)
+                   startActivity(i)*/
                 val i = Intent(this, LoanHistoryTrackingActivity::class.java)
-                i.putExtra("SubModule",SubModule)
-                i.putExtra("ID_Customer",ID_Customer)
-                i.putExtra("AccountNo",accno)
-                i.putExtra("Custname",Custname)
-                i.putExtra("address",address)
-                i.putExtra("cusAddress1",cusAddress1)
-                i.putExtra("Place",Place)
-                i.putExtra("Post",Post)
-                i.putExtra("District",District)
-                i.putExtra("CusMobile",CusMobile)
-                i.putExtra("Email",Email)
-                i.putExtra("CusNumber",CusNumber)
-                i.putExtra("ShaNumber",ShaNumber)
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("ID_Customer", ID_Customer)
+                i.putExtra("AccountNo", accno)
+                i.putExtra("Custname", Custname)
+                i.putExtra("address", address)
+                i.putExtra("cusAddress1", cusAddress1)
+                i.putExtra("Place", Place)
+                i.putExtra("Post", Post)
+                i.putExtra("District", District)
+                i.putExtra("CusMobile", CusMobile)
+                i.putExtra("Email", Email)
+                i.putExtra("CusNumber", CusNumber)
+                i.putExtra("ShaNumber", ShaNumber)
                 startActivity(i)
             }
+
             R.id.tvSurety -> {
 
-                var JobjArrayList : JSONArray
+                var JobjArrayList: JSONArray
                 JobjArrayList = personalJobjArrayList;
                 //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
 
                 val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
                 val CusImage = jsonObject.get("CusImage")
-                jsonObject.put("CusImage","")
+                jsonObject.put("CusImage", "")
 
                 val i = Intent(this, LoanDetailsSuretyActivity::class.java)
                 i.putExtra("suretyJobjArrayList", suretyJobjArrayList.toString())
-               // i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                // i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
                 i.putExtra("personalJobjArrayList", JobjArrayList.toString())
-                i.putExtra("SubModule",SubModule)
-                i.putExtra("FK_Account",FK_Account)
-                i.putExtra("AccountNo",accno)
-                i.putExtra("Custname",customername)
-                i.putExtra("Custid",ID_Customer)
-                i.putExtra("ShaNumber","")
+                i.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("FK_Account", FK_Account)
+                i.putExtra("AccountNo", accno)
+                i.putExtra("Custname", customername)
+                i.putExtra("Custid", ID_Customer)
+                i.putExtra("ShaNumber", "")
                 startActivity(i)
             }
+
             R.id.tvNotices -> {
+                Log.v("sfsdfsddd", "ID_Customer " + ID_Customer)
                 val i = Intent(this, SitevisitRemarkActivity::class.java)
-                i.putExtra("SubModule",SubModule )
-                i.putExtra("FK_Account",FK_Account )
-                i.putExtra("AccountNo",accno)
-                i.putExtra("Custname",customername)
+                i.putExtra("SubModule", SubModule)
+                i.putExtra("FK_Account", FK_Account)
+                i.putExtra("AccountNo", accno)
+                i.putExtra("Custname", customername)
+                i.putExtra("ID_Customer", ID_Customer)
                 i.putExtra("ReqTypeMode", "2")
                 startActivity(i)
             }
+
             R.id.tvMsg -> {
                 var toNumber = tv_mob_no.text.toString()
                 toNumber = toNumber.replace("Mobile No : ", "")
                 var toEmail = tv_Email.text.toString()
                 toEmail = toEmail.replace("Email Id : ", "")
-                sendMessage(toNumber,toEmail)
+                sendMessage(toNumber, toEmail)
             }
-            R.id.btn_loan_info ->{
+
+            R.id.btn_loan_info -> {
                 btn_loan_info.setBackgroundResource(R.color.colorWhite)
                 btn_due_info.setBackgroundResource(0)
 
@@ -273,7 +301,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 ln_info.visibility = View.VISIBLE
                 overdue_info.visibility = View.GONE
             }
-            R.id.btn_due_info ->{
+
+            R.id.btn_due_info -> {
 
                 btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
                 btn_due_info.setTextColor(resources.getColor(R.color.black))
@@ -284,9 +313,13 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.VISIBLE
             }
+
             R.id.call_lonee -> {
-                if(mobileno.isEmpty()){
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                if (mobileno.isEmpty()) {
+                    val dialogBuilder = android.app.AlertDialog.Builder(
+                        this@LoanApplicationDetailsActivity,
+                        R.style.MyDialogTheme
+                    )
                     dialogBuilder.setMessage("No Mobile number registered in this account.")
                         .setCancelable(false)
                         .setPositiveButton(
@@ -294,12 +327,11 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                             DialogInterface.OnClickListener { dialog, id ->
                                 dialog.dismiss()
                             })
-                    val alert= dialogBuilder.create()
+                    val alert = dialogBuilder.create()
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                     pbutton.setTextColor(Color.BLUE)
-                }
-                else {
+                } else {
                     if (ContextCompat.checkSelfPermission(
                             this@LoanApplicationDetailsActivity,
                             Manifest.permission.CALL_PHONE
@@ -336,6 +368,16 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                 )
                             }
                         } else {
+                            val recCall = applicationContext.getSharedPreferences(
+                                Config.SHARED_PREF23,
+                                0
+                            )
+                            val CallRec = recCall.edit()
+                            CallRec.putString("SCall", "ScCall")
+
+//                            CallRec.putString("Record", "Yes")
+                            CallRec.commit()
+                            Log.v("dfdsfddd", "callrec")
                             intent =
                                 Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
                             startActivity(intent)
@@ -344,120 +386,132 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 }
 
 
-               /* if(mobileno.isEmpty()){
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                    dialogBuilder.setMessage("No Mobile number registered in this account.")
-                        .setCancelable(false)
-                        .setPositiveButton(
-                            "OK",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                            })
-                    val alert= dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.BLUE)
-                }
-                else {
+                /* if(mobileno.isEmpty()){
+                     val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                     dialogBuilder.setMessage("No Mobile number registered in this account.")
+                         .setCancelable(false)
+                         .setPositiveButton(
+                             "OK",
+                             DialogInterface.OnClickListener { dialog, id ->
+                                 dialog.dismiss()
+                             })
+                     val alert= dialogBuilder.create()
+                     alert.show()
+                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                     pbutton.setTextColor(Color.BLUE)
+                 }
+                 else {
 
-                    val ALL_PERMISSIONS = 101
+                     val ALL_PERMISSIONS = 101
 
-                    val permissions = arrayOf(
-                        Manifest.permission.CALL_PHONE,
-                        Manifest.permission.READ_CALL_LOG,
-                        Manifest.permission.RECORD_AUDIO
-                    )
-                    if( ContextCompat.checkSelfPermission(
-                            this@LoanDetailsActivity,
-                            Manifest.permission.CALL_PHONE
-                        )+ContextCompat.checkSelfPermission(
-                            this@LoanDetailsActivity,
-                            Manifest.permission.RECORD_AUDIO)
-                        +ContextCompat.checkSelfPermission(
-                            this@LoanDetailsActivity,
-                            Manifest.permission.READ_CALL_LOG
-                        ) != PackageManager.PERMISSION_GRANTED){
-                        ActivityCompat.requestPermissions(this, permissions, ALL_PERMISSIONS)
-                    }else{
-                        intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-                        startActivity(intent)
+                     val permissions = arrayOf(
+                         Manifest.permission.CALL_PHONE,
+                         Manifest.permission.READ_CALL_LOG,
+                         Manifest.permission.RECORD_AUDIO
+                     )
+                     if( ContextCompat.checkSelfPermission(
+                             this@LoanDetailsActivity,
+                             Manifest.permission.CALL_PHONE
+                         )+ContextCompat.checkSelfPermission(
+                             this@LoanDetailsActivity,
+                             Manifest.permission.RECORD_AUDIO)
+                         +ContextCompat.checkSelfPermission(
+                             this@LoanDetailsActivity,
+                             Manifest.permission.READ_CALL_LOG
+                         ) != PackageManager.PERMISSION_GRANTED){
+                         ActivityCompat.requestPermissions(this, permissions, ALL_PERMISSIONS)
+                     }else{
+                         intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
+                         startActivity(intent)
 
-                    }
+                     }
 
-                }*/
-
-
+                 }*/
 
 
             }
+
             R.id.tvMsg -> {
                 CustomAlertDialog.showOpenDialog(this)
             }
+
             R.id.more_info -> {
-                var memberno=""
+                var memberno = ""
                 try {
                     val list2 = personalJobjArrayList as JSONArray
                     val jsonObject: JSONObject = list2.getJSONObject(0)
-                    memberno= jsonObject.get("ShaNumber").toString()
+                    memberno = jsonObject.get("ShaNumber").toString()
 
                 } catch (e: Exception) {
-                    Log.v("dsfdsfdsfd","exp "+e);
+                    Log.v("dsfdsfdsfd", "exp " + e);
                 }
                 val intent = Intent(this, LoanActionSummaryActivity::class.java)
-                intent.putExtra("Callsummarydetails",actionSummaryJobjArrayList.toString())
+                intent.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
 //                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
                 intent.putExtra("ShaNumber", memberno)
-                intent.putExtra("AccountNo",accno)
-                intent.putExtra("Custname",customername)
+                intent.putExtra("AccountNo", accno)
+                intent.putExtra("fk_account", ID_Customer)
+                intent.putExtra("Custname", customername)
                 startActivity(intent)
             }
+
             R.id.add_callremark -> {
 
-            when(ConnectivityUtils.isConnected(this)) {
-                false -> {
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
-                    dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
-                        .setCancelable(false)
-                        .setPositiveButton(
-                            "OK",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                                val fromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
-                                val fromEditer = fromSP.edit()
-                                fromEditer.putString("From", "MPIN")
-                                fromEditer.commit()
-                                intent = Intent(applicationContext, OfflineModeActivity::class.java)
-                                startActivity(intent)
-                                finish()
-                            })
-                        .setNegativeButton(
-                            "cancel",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                            })
-                    val alert= dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.BLUE)
-                    val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-                    nbutton.setTextColor(Color.BLUE)
+                when (ConnectivityUtils.isConnected(this)) {
+                    false -> {
+                        val dialogBuilder = android.app.AlertDialog.Builder(
+                            this@LoanApplicationDetailsActivity,
+                            R.style.MyDialogTheme
+                        )
+                        dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
+                            .setCancelable(false)
+                            .setPositiveButton(
+                                "OK",
+                                DialogInterface.OnClickListener { dialog, id ->
+                                    dialog.dismiss()
+                                    val fromSP = applicationContext.getSharedPreferences(
+                                        Config.SHARED_PREF14,
+                                        0
+                                    )
+                                    val fromEditer = fromSP.edit()
+                                    fromEditer.putString("From", "MPIN")
+                                    fromEditer.commit()
+                                    intent =
+                                        Intent(applicationContext, OfflineModeActivity::class.java)
+                                    startActivity(intent)
+                                    finish()
+                                })
+                            .setNegativeButton(
+                                "cancel",
+                                DialogInterface.OnClickListener { dialog, id ->
+                                    dialog.dismiss()
+                                })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.BLUE)
+                        val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+                        nbutton.setTextColor(Color.BLUE)
 
+                    }
+
+                    true -> {
+                        Log.v("sfsfsdfdsfsd", "ID_Customer " + ID_Customer)
+                        val intent = Intent(this, AddRemarkActivity::class.java)
+                        intent.putExtra("SubModule", SubModule)
+                        intent.putExtra("FK_Account", FK_Account)
+                        intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                        intent.putExtra("Request", true)
+                        intent.putExtra("AccountNo", accno)
+                        intent.putExtra("Custname", customername)
+                        intent.putExtra("ID_Customer", ID_Customer)
+                        intent.putExtra("CallType", "2")
+                        intent.putExtra("ReqTypeMode", "2")
+                        startActivity(intent)
+                    }
                 }
-                true -> {
-                    val intent = Intent(this, AddRemarkActivity::class.java)
-                    intent.putExtra("SubModule",SubModule)
-                    intent.putExtra("FK_Account",FK_Account)
-                    intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
-                    intent.putExtra("Request",true)
-                    intent.putExtra("AccountNo",accno)
-                    intent.putExtra("Custname",customername)
-                    intent.putExtra("CallType","2")
-                    intent.putExtra("ReqTypeMode","2")
-                    startActivity(intent)
-                }
+
             }
-
-        }
 
             /*  {
                   val intent = Intent(this, AddRemarkActivity::class.java)
@@ -468,75 +522,82 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                   intent.putExtra("Custname",customername)
                   startActivity(intent)
               }*/
-            R.id.imHome->{
+            R.id.imHome -> {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
-            R.id.imback->{
+
+            R.id.imback -> {
                 onBackPressed()
             }
-            R.id.tvLoc->{
-         /*   val intent = Intent(this, MapsActivity::class.java)
-            intent.putExtra("lat",lat)
-            intent.putExtra("long",long)
-            startActivity(intent)*/
+
+            R.id.tvLoc -> {
+                /*   val intent = Intent(this, MapsActivity::class.java)
+                   intent.putExtra("lat",lat)
+                   intent.putExtra("long",long)
+                   startActivity(intent)*/
 
 
 
                 try {
                     val builder = AlertDialog.Builder(this)
-                    val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+                    val inflater1 =
+                        getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                     val layout = inflater1.inflate(R.layout.loc_popup, null)
-                    val llWhatsup  = layout.findViewById<LinearLayout>(R.id.llWhatsup)
-                    val llEmail  = layout.findViewById<LinearLayout>(R.id.llEmail)
-                    val llTextMsg  = layout.findViewById<LinearLayout>(R.id.llTextMsg)
+                    val llWhatsup = layout.findViewById<LinearLayout>(R.id.llWhatsup)
+                    val llEmail = layout.findViewById<LinearLayout>(R.id.llEmail)
+                    val llTextMsg = layout.findViewById<LinearLayout>(R.id.llTextMsg)
                     builder.setView(layout)
                     val alertDialog = builder.create()
-                    llWhatsup.setOnClickListener(object : View.OnClickListener{
+                    llWhatsup.setOnClickListener(object : View.OnClickListener {
                         override fun onClick(v: View?) {
                             alertDialog.dismiss()
                             imageIntent("1")
-                        }})
-                    llEmail.setOnClickListener(object : View.OnClickListener{
+                        }
+                    })
+                    llEmail.setOnClickListener(object : View.OnClickListener {
                         override fun onClick(v: View?) {
                             alertDialog.dismiss()
                             imageIntent("2")
 
-                        }})
-                    llTextMsg.setOnClickListener(object : View.OnClickListener{
+                        }
+                    })
+                    llTextMsg.setOnClickListener(object : View.OnClickListener {
                         override fun onClick(v: View?) {
                             alertDialog.dismiss()
                             locIntent()
-                        }})
+                        }
+                    })
                     alertDialog.show()
-                }
-                catch (e: Exception) {
+                } catch (e: Exception) {
                     e.printStackTrace()
                 }
-        }
+            }
         }
     }
 
     private fun locIntent() {
 
         val intent = Intent(this, MapsActivity::class.java)
-        intent.putExtra("lat",lat)
-        intent.putExtra("long",long)
+        intent.putExtra("lat", lat)
+        intent.putExtra("long", long)
         startActivity(intent)
     }
+
     private fun imageIntent(reqmode: String) {
 
         val intent = Intent(this, LandmarkImageActivity::class.java)
-        intent.putExtra("ReqMode",reqmode)
-        intent.putExtra("ID_Customer",ID_Customer)
-        intent.putExtra("personalJobjArrayList",personalJobjArrayList.toString())
+        intent.putExtra("ReqMode", reqmode)
+        intent.putExtra("ID_Customer", ID_Customer)
+        intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
         startActivity(intent)
     }
 
     private fun getPersonalDetail() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
-                progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
+                progressDialog =
+                    ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
                 progressDialog!!.setIndeterminate(true)
@@ -561,18 +622,24 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     try {
                         val todayDate = Calendar.getInstance().getTime()
                         val formatter = SimpleDateFormat("yyyy-MM-dd")
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        val sharedPref: SharedPreferences =  getSharedPreferences(Config.SHARED_PREF1, 0)
-                        requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                        val TokenSP =
+                            applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        val sharedPref: SharedPreferences =
+                            getSharedPreferences(Config.SHARED_PREF1, 0)
+                        requestObject1.put(
+                            "FK_OdMonUsers",
+                            sharedPref.getString("FK_OdMonUsers", null)
+                        )
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("Todate", formatter.format(todayDate))
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        requestObject1.put("ReqTypeMode",  "2")
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        requestObject1.put("FK_customer", ID_Customer)
+                        requestObject1.put("ReqTypeMode", "2")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e("TAG","requestObject1  57331 "+requestObject1)
+                        Log.e("TAG", "requestObject1  57331 " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
@@ -594,100 +661,155 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                             response: Response<String>
                         ) {
                             try {
-                                Log.e("TAG","response  57332  "+response.body())
+                                Log.e("TAG", "response  57332  " + response.body())
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("OdMonLoanDetailsinfo")
                                 if (jObject.getString("StatusCode") == "0") {
 
-                                    tvheading.visibility= View.VISIBLE
+                                    tvheading.visibility = View.VISIBLE
                                     val dateFormat = SimpleDateFormat("dd MMM yyyy")
-                                    tvheading.text = "* Data showing as on "+ dateFormat.format(Date())
+                                    tvheading.text =
+                                        "* Data showing as on " + dateFormat.format(Date())
 
-                                    personalJobjArrayList = jobjt.getJSONArray("personalDetailsList")
+                                    personalJobjArrayList =
+                                        jobjt.getJSONArray("personalDetailsList")
 
-                                    lat = personalJobjArrayList.getJSONObject(0).getString("LocationLatitude")
-                                    long = personalJobjArrayList.getJSONObject(0).getString("LocationLongitude")
+                                    lat = personalJobjArrayList.getJSONObject(0)
+                                        .getString("LocationLatitude")
+                                    long = personalJobjArrayList.getJSONObject(0)
+                                        .getString("LocationLongitude")
 
-                                 /*   if(!lat.equals("") && !long.equals(""))
-                                    {
-                                        tvLoc.visibility = View.VISIBLE
-                                    }else{
-                                        tvLoc.visibility = View.GONE
-                                    }*/
+                                    /*   if(!lat.equals("") && !long.equals(""))
+                                       {
+                                           tvLoc.visibility = View.VISIBLE
+                                       }else{
+                                           tvLoc.visibility = View.GONE
+                                       }*/
 
-                                    Custname = personalJobjArrayList.getJSONObject(0).getString("CusName")
-                                    CusNumber = personalJobjArrayList.getJSONObject(0).getString("CusNumber")
-                                    address = personalJobjArrayList.getJSONObject(0).getString("ParentName")
-                                    cusAddress1 = personalJobjArrayList.getJSONObject(0).getString("CusAddress1")
-                                    Place = personalJobjArrayList.getJSONObject(0).getString("Place")
-                                    Post  = personalJobjArrayList.getJSONObject(0).getString("Post")
-                                    District  = personalJobjArrayList.getJSONObject(0).getString("District")
-                                    CusMobile  = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
-                                    Email  = personalJobjArrayList.getJSONObject(0).getString("Email")
+                                    Custname =
+                                        personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    CusNumber = personalJobjArrayList.getJSONObject(0)
+                                        .getString("CusNumber")
+                                    address = personalJobjArrayList.getJSONObject(0)
+                                        .getString("ParentName")
+                                    cusAddress1 = personalJobjArrayList.getJSONObject(0)
+                                        .getString("CusAddress1")
+                                    Place =
+                                        personalJobjArrayList.getJSONObject(0).getString("Place")
+                                    Post = personalJobjArrayList.getJSONObject(0).getString("Post")
+                                    District =
+                                        personalJobjArrayList.getJSONObject(0).getString("District")
+                                    CusMobile = personalJobjArrayList.getJSONObject(0)
+                                        .getString("CusMobile")
+                                    Email =
+                                        personalJobjArrayList.getJSONObject(0).getString("Email")
 
-                                    tv_name.text        = personalJobjArrayList.getJSONObject(0).getString("CusName")
-                                    tv_address.text     = personalJobjArrayList.getJSONObject(0).getString("ParentName")
-                                    tv_CusAddress1.text = personalJobjArrayList.getJSONObject(0).getString("CusAddress1")+", "+
-                                                            personalJobjArrayList.getJSONObject(0).getString("Place")
-                                    tv_Post.text        = personalJobjArrayList.getJSONObject(0).getString("Post")+", "+
-                                                            personalJobjArrayList.getJSONObject(0).getString("District")
-                                    if(!personalJobjArrayList.getJSONObject(0).getString("CusMobile").isEmpty()) {
-                                        tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(
+                                    tv_name.text =
+                                        personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    tv_address.text = personalJobjArrayList.getJSONObject(0)
+                                        .getString("ParentName")
+                                    tv_CusAddress1.text = personalJobjArrayList.getJSONObject(0)
+                                        .getString("CusAddress1") + ", " +
+                                            personalJobjArrayList.getJSONObject(0)
+                                                .getString("Place")
+                                    tv_Post.text = personalJobjArrayList.getJSONObject(0)
+                                        .getString("Post") + ", " +
+                                            personalJobjArrayList.getJSONObject(0)
+                                                .getString("District")
+                                    if (!personalJobjArrayList.getJSONObject(0)
+                                            .getString("CusMobile").isEmpty()
+                                    ) {
+                                        tv_mob_no.text =
+                                            "Mobile No : " + personalJobjArrayList.getJSONObject(
                                                 0
                                             ).getString("CusMobile")
-                                        mobileno=personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                        mobileno = personalJobjArrayList.getJSONObject(0)
+                                            .getString("CusMobile")
                                     }
-                                    if(!personalJobjArrayList.getJSONObject(0).getString("Email").isEmpty()) {
-                                    tv_Email.text ="Email Id : "+personalJobjArrayList.getJSONObject(0).getString("Email")
-                                    emailid=personalJobjArrayList.getJSONObject(0).getString("Email")
+                                    if (!personalJobjArrayList.getJSONObject(0).getString("Email")
+                                            .isEmpty()
+                                    ) {
+                                        tv_Email.text =
+                                            "Email Id : " + personalJobjArrayList.getJSONObject(0)
+                                                .getString("Email")
+                                        emailid = personalJobjArrayList.getJSONObject(0)
+                                            .getString("Email")
                                     }
 
-                                    val CusImage=personalJobjArrayList.getJSONObject(0).getString("CusImage")
+                                    val CusImage =
+                                        personalJobjArrayList.getJSONObject(0).getString("CusImage")
                                     if (!CusImage!!.isEmpty()) {
                                         try {
-                                            val decodedString = Base64.decode(CusImage, Base64.DEFAULT)
+                                            val decodedString =
+                                                Base64.decode(CusImage, Base64.DEFAULT)
                                             ByteArrayToBitmap(decodedString)
-                                            val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
+                                            val decodedByte = BitmapFactory.decodeByteArray(
+                                                decodedString,
+                                                0,
+                                                decodedString.size
+                                            )
                                             val stream = ByteArrayOutputStream()
-                                            decodedByte.compress(Bitmap.CompressFormat.PNG,100, stream)
-                                            Glide.with(this@LoanApplicationDetailsActivity) .load(stream.toByteArray()) .placeholder(R.drawable.person).error(R.drawable.person).into(personal_img)
+                                            decodedByte.compress(
+                                                Bitmap.CompressFormat.PNG,
+                                                100,
+                                                stream
+                                            )
+                                            Glide.with(this@LoanApplicationDetailsActivity)
+                                                .load(stream.toByteArray())
+                                                .placeholder(R.drawable.person)
+                                                .error(R.drawable.person).into(personal_img)
                                         } catch (e: Exception) {
                                             e.printStackTrace()
                                         }
                                     }
                                     suretyJobjArrayList = jobjt.getJSONArray("securityDetailsList")
-                                    actionSummaryJobjArrayList = jobjt.getJSONArray("CallSummaryDetailsinfo")
-                                    CourtActionJobjArrayList = jobjt.getJSONArray("CourtActionDetails")
+                                    actionSummaryJobjArrayList =
+                                        jobjt.getJSONArray("CallSummaryDetailsinfo")
+                                    CourtActionJobjArrayList =
+                                        jobjt.getJSONArray("CourtActionDetails")
 
                                     val loanDueJobjArrayList = jobjt.getJSONArray("LoanDetailsList")
+                                    var isSpclinstruction = loanDueJobjArrayList.getJSONObject(0)
+                                        .getBoolean("Spclinstruction")
 
-                                   /* if(SubModule.equals("ODGD")){
-                                        tvSanction.setText("Sala Amount")
-                                        tvbalance.setText("Installment Amount")
-                                        tvIntrest.setText("Fine")
-                                        tvdueamt.setText("Bonus Amount")
-                                        tvPenal.setText("Forfeit")
-                                        llIntPeriod.visibility=View.GONE
-                                        llROI.visibility=View.GONE
-                                    }else{
-                                        tvSanction.setText("Sanction Amount")
-                                        tvbalance.setText("Principal Balance")
-                                        tvIntrest.setText("Interest")
-                                        tvdueamt.setText("Principal Due")
-                                        tvPenal.setText("Penal Interest")
-                                        llIntPeriod.visibility=View.VISIBLE
-                                        llROI.visibility=View.VISIBLE
-                                    }*/
+//
+                                    SpcialInstructionDetails = jobjt.getJSONArray("SpcialInstructionDetails")
+                                    Log.v("dsfdsfdd","SpcialInstructionDetails size "+SpcialInstructionDetails.length())
+                                    if (isSpecialFirst == 0) {
+                                        isSpecialFirst = 1
+                                        if (SpcialInstructionDetails.length() > 0) {
+                                            alertSpeacialInstruction(SpcialInstructionDetails)
+                                        }
+                                    }
 
-                                    tv_branch.text = loanDueJobjArrayList.getJSONObject(0).getString("BraName")
-                                  //  tv_acc_type.text = loanDueJobjArrayList.getJSONObject(0).getString("TypeName")
-                                  //  tv_acc_no.text = loanDueJobjArrayList.getJSONObject(0).getString("AccountNo")
-                                 //   tv_start_date.text = loanDueJobjArrayList.getJSONObject(0).getString("StartDate")
-                                  //  tv_due_date.text = loanDueJobjArrayList.getJSONObject(0).getString("DueDate")
-                                  //  tv_Period.text = ""+loanDueJobjArrayList.getJSONObject(0).getInt("Period")
-                                 //   tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
-                                   // tv_paid_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("PaidAmount")
+                                    /* if(SubModule.equals("ODGD")){
+                                         tvSanction.setText("Sala Amount")
+                                         tvbalance.setText("Installment Amount")
+                                         tvIntrest.setText("Fine")
+                                         tvdueamt.setText("Bonus Amount")
+                                         tvPenal.setText("Forfeit")
+                                         llIntPeriod.visibility=View.GONE
+                                         llROI.visibility=View.GONE
+                                     }else{
+                                         tvSanction.setText("Sanction Amount")
+                                         tvbalance.setText("Principal Balance")
+                                         tvIntrest.setText("Interest")
+                                         tvdueamt.setText("Principal Due")
+                                         tvPenal.setText("Penal Interest")
+                                         llIntPeriod.visibility=View.VISIBLE
+                                         llROI.visibility=View.VISIBLE
+                                     }*/
+
+                                    tv_branch.text =
+                                        loanDueJobjArrayList.getJSONObject(0).getString("BraName")
+                                    //  tv_acc_type.text = loanDueJobjArrayList.getJSONObject(0).getString("TypeName")
+                                    //  tv_acc_no.text = loanDueJobjArrayList.getJSONObject(0).getString("AccountNo")
+                                    //   tv_start_date.text = loanDueJobjArrayList.getJSONObject(0).getString("StartDate")
+                                    //  tv_due_date.text = loanDueJobjArrayList.getJSONObject(0).getString("DueDate")
+                                    //  tv_Period.text = ""+loanDueJobjArrayList.getJSONObject(0).getInt("Period")
+                                    //   tv_sanc_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("SanctionAmount")
+                                    // tv_paid_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("PaidAmount")
                                     //tv_insta_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("InstallmentAmount")
                                     //tv_insta_period.text = ""+loanDueJobjArrayList.getJSONObject(0).getInt("InstallmentPeriod")
                                     //tv_loan_roi.text = loanDueJobjArrayList.getJSONObject(0).getString("LoanRoi") + " %"
@@ -695,7 +817,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                     //tv_lasttransamt.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("LastTransactionAmount")
 
 
-                                  //  tv_balance_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("Balance")
+                                    //  tv_balance_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("Balance")
                                     //tv_due_amount.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("DueAmount")
                                     //tv_pending_instalment.text = ""+loanDueJobjArrayList.getJSONObject(0).getInt("PendingInstalments")
 //                                    tv_intrest.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("Interest")
@@ -705,26 +827,33 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 //                                    tv_total_due.text = "₹ "+loanDueJobjArrayList.getJSONObject(0).getString("TotalDue")
 
 
-
-                                }
-                               else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@LoanApplicationDetailsActivity,
+                                        R.style.MyDialogTheme
+                                    )
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@LoanApplicationDetailsActivity, SplashActivity::class.java))
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                dologoutchanges()
+                                                startActivity(
+                                                    Intent(
+                                                        this@LoanApplicationDetailsActivity,
+                                                        SplashActivity::class.java
+                                                    )
+                                                )
 
-                                        })
+                                            })
                                     val alert = dialogBuilder.create()
                                     alert.show()
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
-                                }
-                                else {
+                                } else {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(
                                         this@LoanApplicationDetailsActivity,
@@ -772,6 +901,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     mySnackbar.show()
                 }
             }
+
             false -> {
                 val mySnackbar = Snackbar.make(
                     findViewById(R.id.rl_main),
@@ -784,86 +914,117 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 
     }
 
+    @SuppressLint("MissingInflatedId")
+    private fun alertSpeacialInstruction(jsonArray: JSONArray) {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =
+                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
+            val txt_close = layout.findViewById<ImageView>(R.id.txt_close)
+            val txt_head = layout.findViewById<TextView>(R.id.txt_head)
+            val recycler = layout.findViewById<RecyclerView>(R.id.recycler)
+
+            var adapter = SpeacialInstructionAdapter(this@LoanApplicationDetailsActivity, jsonArray)
+            recycler!!.setHasFixedSize(true)
+            recycler!!.setLayoutManager(LinearLayoutManager(this@LoanApplicationDetailsActivity))
+            recycler!!.setAdapter(adapter);
+
+            builder.setView(layout)
+//            txt_body.setText(message)
+            val alertDialog = builder.create()
+            txt_close.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+                }
+            })
+            alertDialog.window.setBackgroundDrawableResource(android.R.drawable.screen_background_light_transparent)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     private fun dologoutchanges() {
 
 
-        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val loginEditer = loginSP.edit()
         loginEditer.putString("loginsession", "No")
         loginEditer.commit()
 
-        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
         val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
         FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
         FK_OdMonUsersEditer.commit()
 
-        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
         val FK_CustomerEditer = FK_CustomerSP.edit()
         FK_CustomerEditer.putString("FK_Customer", "")
         FK_CustomerEditer.commit()
 
-        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
         val TokenEditer = TokenSP.edit()
         TokenEditer.putString("Token", "")
         TokenEditer.commit()
 
-        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
         val CustomerNameEditer = CustomerNameSP.edit()
         CustomerNameEditer.putString("CustomerName", "")
         CustomerNameEditer.commit()
 
-        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
         val ID_AreaEditer = ID_AreaSP.edit()
         ID_AreaEditer.putString("ID_Area", "")
         ID_AreaEditer.commit()
 
-        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
         val AreaNameEditer = AreaNameSP.edit()
         AreaNameEditer.putString("AreaName", "")
         AreaNameEditer.commit()
 
-        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
         val TypeCodeEditer = TypeCodeSP.edit()
         TypeCodeEditer.putString("TypeCode", "")
         TypeCodeEditer.commit()
 
-        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
         val TypeNameEditer = TypeNameSP.edit()
         TypeNameEditer.putString("TypeName", "")
         TypeNameEditer.commit()
 
-        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
         val SubModuleEditer = SubModuleSP.edit()
         SubModuleEditer.putString("SubModule", "")
         SubModuleEditer.commit()
 
-        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
         val BranchEditer = BranchSP.edit()
         BranchEditer.putString("Branch", "")
         BranchEditer.commit()
 
-        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
         val DesignationEditer = DesignationEditerSP.edit()
         DesignationEditer.putString("Designation", "")
         DesignationEditer.commit()
 
 
-        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
         val CusImageEditer = CusImageSP.edit()
         CusImageEditer.putString("CusImage", "")
         CusImageEditer.commit()
 
-        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
         val MpinEditer = MpinSP.edit()
         MpinEditer.putString("Mpin", "")
         MpinEditer.commit()
 
-        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
         val FromEditer = FromSP.edit()
         FromEditer.putString("From", "")
         FromEditer.commit()
 
-        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
         val LastSyncEditer = LastSyncSP.edit()
         LastSyncEditer.putString("LastSync", "")
         LastSyncEditer.commit()
@@ -918,8 +1079,10 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         })
     }
 
-    @Throws(CertificateException::class, KeyStoreException::class, IOException::class,
-        NoSuchAlgorithmException::class, KeyManagementException::class)
+    @Throws(
+        CertificateException::class, KeyStoreException::class, IOException::class,
+        NoSuchAlgorithmException::class, KeyManagementException::class
+    )
 
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
@@ -942,68 +1105,70 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
     }
 
 
-    private fun sendMessage(Mobile:String,Mailid:String) {
+    private fun sendMessage(Mobile: String, Mailid: String) {
         try {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.msg_popup, null)
-            val llWhatsup  = layout.findViewById<LinearLayout>(R.id.llWhatsup)
-            val llEmail  = layout.findViewById<LinearLayout>(R.id.llEmail)
-            val llTextMsg  = layout.findViewById<LinearLayout>(R.id.llTextMsg)
+            val llWhatsup = layout.findViewById<LinearLayout>(R.id.llWhatsup)
+            val llEmail = layout.findViewById<LinearLayout>(R.id.llEmail)
+            val llTextMsg = layout.findViewById<LinearLayout>(R.id.llTextMsg)
             builder.setView(layout)
             val alertDialog = builder.create()
-            llWhatsup.setOnClickListener(object : View.OnClickListener{
+            llWhatsup.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
                     alertDialog.dismiss()
                     whtsuppopup(Mobile)
-                }})
-            llEmail.setOnClickListener(object : View.OnClickListener{
+                }
+            })
+            llEmail.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
                     alertDialog.dismiss()
-                    if (Mailid.equals("")){
+                    if (Mailid.equals("")) {
 
                         val mAlertDialog = AlertDialog.Builder(this@LoanApplicationDetailsActivity)
                         mAlertDialog.setMessage("There is no EMail id saved against this surety")
-                        mAlertDialog.setNegativeButton("cancel") {
-                                dialogInterface: DialogInterface,
-                                i: Int -> dialogInterface.dismiss() }
+                        mAlertDialog.setNegativeButton("cancel") { dialogInterface: DialogInterface,
+                                                                   i: Int ->
+                            dialogInterface.dismiss()
+                        }
                         mAlertDialog.show()
-                    }
-                    else{
+                    } else {
                         sendEmail(Mailid)
                     }
-                }})
-            llTextMsg.setOnClickListener(object : View.OnClickListener{
+                }
+            })
+            llTextMsg.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
                     alertDialog.dismiss()
                     sendMsg(Mobile)
-                }})
+                }
+            })
             alertDialog.show()
-        }
-        catch (e: Exception) {
+        } catch (e: Exception) {
             e.printStackTrace()
         }
 
     }
 
-    private fun whtsuppopup(Mobile:String) {
+    private fun whtsuppopup(Mobile: String) {
         val dialog = Dialog(this)
-        dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog .setCancelable(true)
-        dialog .setContentView(R.layout.alert_layout)
-        val send = dialog .findViewById(R.id.btn_send) as Button
-        val etxtmsg = dialog .findViewById(R.id.txtMsg) as EditText
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.alert_layout)
+        val send = dialog.findViewById(R.id.btn_send) as Button
+        val etxtmsg = dialog.findViewById(R.id.txtMsg) as EditText
 
         send.setOnClickListener(View.OnClickListener {
             Config.Utils.hideSoftKeyBoard(this@LoanApplicationDetailsActivity, it)
             var msg = etxtmsg.text.toString()
-            openWhatsApp(msg,Mobile)
+            openWhatsApp(msg, Mobile)
             dialog.dismiss()
         })
         dialog.show()
     }
 
-    private fun openWhatsApp(msg:String,Mobile:String) {
+    private fun openWhatsApp(msg: String, Mobile: String) {
         val pm = packageManager
         try {
 
@@ -1013,7 +1178,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 var toNumber = Mobile
                 toNumber = toNumber.replace("+", "").replace(" ", "")
 
-                sendData(5,"","",msg,Mobile)
+                sendData(5, "", "", msg, Mobile)
 
                 val sendIntent = Intent("android.intent.action.MAIN")
                 sendIntent.putExtra("jid", "$toNumber@s.whatsapp.net")
@@ -1053,26 +1218,28 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 
     private fun sendMsg(Mobile: String) {
         val dialog = Dialog(this)
-        dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog .setCancelable(true)
-        dialog .setContentView(R.layout.alert_layout1)
-        val send = dialog .findViewById(R.id.btn_send) as Button
-        val Msg = dialog .findViewById(R.id.txtMsg) as EditText
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.alert_layout1)
+        val send = dialog.findViewById(R.id.btn_send) as Button
+        val Msg = dialog.findViewById(R.id.txtMsg) as EditText
         send.setOnClickListener {
-            if(Msg.text.toString().trim().length>0) {
+            if (Msg.text.toString().trim().length > 0) {
 
                 Config.Utils.hideSoftKeyBoard(this@LoanApplicationDetailsActivity, it)
-                sendData(3,"","",Msg.text.toString(),Mobile)
+                sendData(3, "", "", Msg.text.toString(), Mobile)
 
-                dialog .dismiss()
-            }
-            else{
+                dialog.dismiss()
+            } else {
                 Config.Utils.hideSoftKeyBoard(this@LoanApplicationDetailsActivity, it)
-                val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                val dialogBuilder = android.app.AlertDialog.Builder(
+                    this@LoanApplicationDetailsActivity,
+                    R.style.MyDialogTheme
+                )
                 dialogBuilder.setMessage("Please Enter Message to Send.")
                     .setCancelable(false)
-                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                            dialog, id -> dialog.dismiss()
+                    .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
                     })
                 val alert = dialogBuilder.create()
                 alert.show()
@@ -1080,62 +1247,71 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 pbutton.setTextColor(Color.RED)
             }
         }
-        dialog .show()
+        dialog.show()
     }
 
-    private fun sendEmail(Mailid:String) {
+    private fun sendEmail(Mailid: String) {
         val dialog = Dialog(this)
-        dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog .setCancelable(true)
-        dialog .setContentView(R.layout.emailalert_layout)
-        val send = dialog .findViewById(R.id.btn_send) as Button
-        val Msg = dialog .findViewById(R.id.txtMsg) as EditText
-        val rbIntimation = dialog .findViewById(R.id.rbIntimation) as RadioButton
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.emailalert_layout)
+        val send = dialog.findViewById(R.id.btn_send) as Button
+        val Msg = dialog.findViewById(R.id.txtMsg) as EditText
+        val rbIntimation = dialog.findViewById(R.id.rbIntimation) as RadioButton
         rbIntimation.setOnClickListener {
             subjectStr = "Intimation"
         }
-        val rbReminder = dialog .findViewById(R.id.rbReminder) as RadioButton
+        val rbReminder = dialog.findViewById(R.id.rbReminder) as RadioButton
         rbReminder.setOnClickListener {
             subjectStr = "Reminder"
         }
-        val rbOthers = dialog .findViewById(R.id.rbOthers) as RadioButton
+        val rbOthers = dialog.findViewById(R.id.rbOthers) as RadioButton
         rbOthers.setOnClickListener {
             subjectStr = "Others"
         }
 
         send.setOnClickListener {
             Config.Utils.hideSoftKeyBoard(this@LoanApplicationDetailsActivity, it)
-            if(Msg.text.toString().trim().length<=0) {
-                val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+            if (Msg.text.toString().trim().length <= 0) {
+                val dialogBuilder = android.app.AlertDialog.Builder(
+                    this@LoanApplicationDetailsActivity,
+                    R.style.MyDialogTheme
+                )
                 dialogBuilder.setMessage("Please Enter Message to Send.")
                     .setCancelable(false)
-                    .setPositiveButton("OK", DialogInterface.OnClickListener {
-                            dialog, id -> dialog.dismiss()
+                    .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                        dialog.dismiss()
                     })
                 val alert = dialogBuilder.create()
                 alert.show()
                 val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                 pbutton.setTextColor(Color.RED)
-            }
-            else  {
-                sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
+            } else {
+                sendData(4, Mailid, subjectStr, Msg.text.toString(), "")
 
-                dialog .dismiss()
+                dialog.dismiss()
             }
         }
-        dialog .show()
+        dialog.show()
     }
 
-    private fun sendData(Reqmode:Int,Mailid: String,messagesubdata: String, messagedata: String,Mobile: String) {
-        when(ConnectivityUtils.isConnected(this)) {
+    private fun sendData(
+        Reqmode: Int,
+        Mailid: String,
+        messagesubdata: String,
+        messagedata: String,
+        Mobile: String
+    ) {
+        when (ConnectivityUtils.isConnected(this)) {
             true -> {
-                progressDialog = ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
+                progressDialog =
+                    ProgressDialog(this@LoanApplicationDetailsActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
                 progressDialog!!.setCancelable(false)
                 progressDialog!!.setIndeterminate(true)
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
-                try{
+                try {
                     val client = OkHttpClient.Builder()
                         .sslSocketFactory(getSSLSocketFactory())
                         .hostnameVerifier(getHostnameVerifier())
@@ -1153,94 +1329,128 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        var sp1    = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        var sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val TokenSP =
+                            applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", Reqmode)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
-                        requestObject1.put("Mailid",Mailid)
+                        requestObject1.put("Mailid", Mailid)
                         requestObject1.put("Subject", messagesubdata)
                         requestObject1.put("CustomerMessage", messagedata)
                         requestObject1.put("Mobile", Mobile)
-                        requestObject1.put("FK_OdMonUsers", sp1.getString("FK_OdMonUsers", null).toInt())
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
+                        requestObject1.put(
+                            "FK_OdMonUsers",
+                            sp1.getString("FK_OdMonUsers", null).toInt()
+                        )
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
 
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                        val mySnackbar = Snackbar.make(
+                            findViewById(R.id.rl_main),
                             " Some technical issues.", Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()
                     }
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
                     val call = apiService.getCustomerSendMessage(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
                             try {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-                                if (Reqmode != 5){
+                                if (Reqmode != 5) {
                                     val jobjt = jObject.getJSONObject("CustomerSendMessage")
                                     if (jObject.getString("StatusCode") == "0") {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                            this@LoanApplicationDetailsActivity,
+                                            R.style.MyDialogTheme
+                                        )
                                         dialogBuilder.setMessage(jobjt.getString("Message"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                            })
+                                            .setPositiveButton(
+                                                "OK",
+                                                DialogInterface.OnClickListener { dialog, id ->
+                                                    dialog.dismiss()
+                                                })
                                         val alert = dialogBuilder.create()
                                         alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        val pbutton =
+                                            alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)
                                     }
-                                    if(jObject.getString("StatusCode") == "1") {
+                                    if (jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                            this@LoanApplicationDetailsActivity,
+                                            R.style.MyDialogTheme
+                                        )
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                                dologoutchanges()
-                                                startActivity(Intent(this@LoanApplicationDetailsActivity, SplashActivity::class.java))
+                                            .setPositiveButton(
+                                                "OK",
+                                                DialogInterface.OnClickListener { dialog, id ->
+                                                    dialog.dismiss()
+                                                    dologoutchanges()
+                                                    startActivity(
+                                                        Intent(
+                                                            this@LoanApplicationDetailsActivity,
+                                                            SplashActivity::class.java
+                                                        )
+                                                    )
 
-                                            })
+                                                })
                                         val alert = dialogBuilder.create()
                                         alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        val pbutton =
+                                            alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)
-                                    }
-                                    else {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationDetailsActivity, R.style.MyDialogTheme)
+                                    } else {
+                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                            this@LoanApplicationDetailsActivity,
+                                            R.style.MyDialogTheme
+                                        )
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                            })
+                                            .setPositiveButton(
+                                                "OK",
+                                                DialogInterface.OnClickListener { dialog, id ->
+                                                    dialog.dismiss()
+                                                })
                                         val alert = dialogBuilder.create()
                                         alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        val pbutton =
+                                            alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)
                                     }
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                val mySnackbar = Snackbar.make(
+                                    findViewById(R.id.rl_main),
                                     " Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()
@@ -1249,51 +1459,61 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                    val mySnackbar = Snackbar.make(
+                        findViewById(R.id.rl_main),
                         " Some technical issues.", Snackbar.LENGTH_SHORT
                     )
                     mySnackbar.show()
                 }
             }
+
             false -> {
-                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
+                )
                 mySnackbar.show()
             }
         }
     }
 
     private fun gettrackerListcount() {
-        when(ConnectivityUtils.isConnected(this)) {
+        when (ConnectivityUtils.isConnected(this)) {
             true -> {
-                try{
+                try {
                     val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
                     val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
+                        .setLenient()
+                        .create()
                     val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
 
                     val apiService = retrofit.create(ApiInterface::class.java!!)
                     val requestObject1 = JSONObject()
                     try {
-                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val FK_OdMonUsers =
+                            applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
                         val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                         requestObject1.put("Token", Token.getString("Token", null))
-                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
-                        requestObject1.put("SubModule",SubModule)
-                        requestObject1.put("DirectLiability","1")
-                        requestObject1.put("Active","0")
-                        requestObject1.put("LoanNumber",accno)
+                        requestObject1.put(
+                            "FK_OdMonUsers",
+                            FK_OdMonUsers.getString("FK_OdMonUsers", null)
+                        )
+                        requestObject1.put("SubModule", SubModule)
+                        requestObject1.put("DirectLiability", "1")
+                        requestObject1.put("Active", "0")
+                        requestObject1.put("LoanNumber", accno)
                         requestObject1.put("FK_Customer", ID_Customer)
-                        requestObject1.put("BankKey",  resources.getString(R.string.BankKey))
-                        Log.i("HistResp",requestObject1.toString());
+                        requestObject1.put("BankKey", resources.getString(R.string.BankKey))
+                        Log.i("HistResp", requestObject1.toString());
 
                     } catch (e: Exception) {
 
@@ -1305,11 +1525,15 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                           mySnackbar.show()*/
                     }
 
-                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
                     val call = apiService.getLoanHistoryDetails(body)
-                    call.enqueue(object: retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response:
-                        Response<String>
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
                         ) {
                             try {
                                 //    progressDialog!!.dismiss()
@@ -1317,11 +1541,10 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                 val jobjt = jObject.getJSONObject("LoanHistoryDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
-                                    val count=""+jarray.length()
-                                    tvtrackercount!!.setText(""+jarray.length())
+                                    val count = "" + jarray.length()
+                                    tvtrackercount!!.setText("" + jarray.length())
 
-                                }
-                                else {
+                                } else {
                                     tvtrackercount!!.setText("0")
 
                                 }
@@ -1331,7 +1554,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                 e.printStackTrace()
                             }
                         }
-                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             tvtrackercount!!.setText("0")
 
                         }
@@ -1343,6 +1567,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 
                 }
             }
+
             false -> {
 
             }

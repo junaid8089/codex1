@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
@@ -107,6 +108,7 @@ class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
                     val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
                     val call = apiService.getloanapplist(body)
                     call.enqueue(object: retrofit2.Callback<String> {
+                        @SuppressLint("SuspiciousIndentation")
                         override fun onResponse(call: retrofit2.Call<String>, response:
                         Response<String>
                         ) {

@@ -2,15 +2,18 @@ package com.perfect.scoreconnect.Adapter
 
 
 import android.content.Context
+import android.media.Image
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Handler
+import android.support.v4.content.ContextCompat
 import android.support.v4.content.res.ResourcesCompat
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.TextView
@@ -63,6 +66,27 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
                         holder.llAudio.visibility=View.GONE
                     }else{
                         holder.llAudio.visibility=View.GONE
+                    }
+
+                    /////////////////////////////////////////////////////////
+                    var adminReviewMode=jsonObject!!.getString("ReviewMode")
+//                    var adminReviewMode="1"
+                    if(adminReviewMode.equals("1")) {
+                        holder.lin_admin_review.visibility = View.VISIBLE
+                        holder.adminReview.setTextColor(ContextCompat.getColor(context,R.color.red))
+                        holder.adminReview.text="Admin Review Requested"
+                        holder.adminReviewContent.setText(jsonObject!!.getString("ReasonByAdmin"))
+                        holder.admin_image.setImageResource(R.drawable.admin_image)
+                    }
+                    else if(adminReviewMode.equals("2"))
+                    {
+                        holder.lin_admin_review.visibility = View.VISIBLE
+                        holder.adminReview.setTextColor(ContextCompat.getColor(context,R.color.green))
+                        holder.adminReview.text="Admin Reviewed"
+                        holder.adminReviewContent.setText(jsonObject!!.getString("ReasonByAdmin"))
+                        holder.admin_image.setImageResource(R.drawable.admin_image_verified)
+                    }else{
+                        holder.lin_admin_review.visibility =View.GONE
                     }
 
                     if(jsonObject!!.getString("ActionReqSitevisit").equals("2")) {
@@ -305,9 +329,16 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
         internal val ll_actiondate:LinearLayout
         internal val ll_collamount:LinearLayout
         internal val ll_custnote:LinearLayout
+        internal var adminReview:TextView
+        internal var adminReviewContent:TextView
+        internal var admin_image:ImageView
+        internal var lin_admin_review:LinearLayout
 
         init {
-//            tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
+            admin_image = v.findViewById<View>(R.id.admin_image) as ImageView
+            lin_admin_review = v.findViewById<View>(R.id.lin_admin_review) as LinearLayout
+            adminReview = v.findViewById<View>(R.id.adminReview) as TextView
+            adminReviewContent = v.findViewById<View>(R.id.adminReviewContent) as TextView
             llcall = v.findViewById<View>(R.id.llcall) as LinearLayout
             llsite = v.findViewById<View>(R.id.llsite) as LinearLayout
             llmsg = v.findViewById<View>(R.id.llmsg) as LinearLayout

@@ -20,7 +20,6 @@ import android.telephony.TelephonyManager
 import android.util.Log
 import android.widget.Toast
 import com.perfect.scoreconnect.Activity.AddRemarkActivity
-import com.perfect.scoreconnect.Activity.OfflineCallRemarkActivity
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import java.io.File
@@ -40,11 +39,13 @@ class PhoneCallStatesService : Service() {
     private var acctNo: String? = null
     private var mPlayer: MediaPlayer? = null
     private var fileName: String? = null
-    private var mRecorder:MediaRecorder?=null
 
+    private var ID_Customer: String? = null
+    private var type: String? = null
     private var ScCall: String? = null
     private var CallRecord: String? = null
     private var personalJobDet: String? = null
+    private var mRecorder: MediaRecorder? = null
 
     private var mAudioManager: AudioManager? = null
 
@@ -65,6 +66,8 @@ class PhoneCallStatesService : Service() {
         FK_Account  = intent.getStringExtra("FK_Account")
         acctNo = intent.getStringExtra("AccountNo")
         CusNam = intent.getStringExtra("Custname")
+        type = intent.getStringExtra("type")
+        ID_Customer = intent.getStringExtra("ID_Customer")
 
         // Create a new PhoneStateListener
         listener = object : PhoneStateListener() {
@@ -103,13 +106,17 @@ class PhoneCallStatesService : Service() {
                                     // Internet Available
                                     try {
 
-                                        Log.e(TAG,"onStartCommand  9000 "
+                                        Log.v("sdfsdfdsfd","onStartCommand  90001 "
                                                 +"\n"+"FK_Account   "+FK_Account
                                                 +"\n"+"personalJobDet   "+personalJobDet
                                                 +"\n"+"SubModule   "+SubModule
                                                 +"\n"+"acctNo   "+acctNo
                                                 +"\n"+"fileName   "+fileName
                                                 +"\n"+"false   ");
+
+//                                        val myClassInstance = PhoneCallServiceSupport() // Create an instance of MyClass
+//                                        myClassInstance.myFunction(applicationContext,FK_Account!!,personalJobDet,SubModule!!,CusNam!!,acctNo!!,fileName,false,ID_Customer!!,"1","1")
+
                                         val intent = Intent(applicationContext, AddRemarkActivity::class.java)
                                         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
                                         intent.putExtra("FK_Account", FK_Account)
@@ -119,39 +126,35 @@ class PhoneCallStatesService : Service() {
                                         intent.putExtra("AccountNo", acctNo)
                                         intent.putExtra("audiofile",fileName)
                                         intent.putExtra("Request", false)
-                                        // intent.putExtra("Request", isRecord)
+                                        intent.putExtra("ID_Customer", ID_Customer)
                                         intent.putExtra("CallType", "1")
                                         intent.putExtra("ReqTypeMode", "1")
                                         applicationContext.startActivity(intent)
 
+
+//                                        val intent = Intent(applicationContext, AddRemarkActivity::class.java)
+//                                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//                                        intent.putExtra("FK_Account", FK_Account)
+//                                        intent.putExtra("personalJobjArrayList", personalJobDet)
+//                                        intent.putExtra("SubModule", SubModule)
+//                                        intent.putExtra("Custname", CusNam)
+//                                        intent.putExtra("AccountNo", acctNo)
+//                                        intent.putExtra("audiofile",fileName)
+//                                        intent.putExtra("Request", false)
+//                                        intent.putExtra("ID_Customer", ID_Customer)
+//                                        intent.putExtra("CallType", "1")
+//                                        intent.putExtra("ReqTypeMode", "1")
+//                                        applicationContext.startActivity(intent)
+
+
                                     }
                                     catch (e: Exception){
-                                        Log.e(TAG,"Exception   118   "+e.toString())
+                                        Log.v("sdfsdfdsfd","Exception   118   "+e.toString())
                                     }
 
                                 }
                                 false->{
                                     Log.e(TAG,"CALL_STATE_IDLE   1532   ")
-                                  //  Log.e(TAG,"CALL_STATE_IDLE  99  "+TelephonyManager.CALL_STATE_IDLE);
-                                    //No internet
-
-                                    //HIDE 20.07.2022
-
-//                                    val intOffline = Intent(applicationContext, OfflineCallRemarkActivity::class.java)
-//                                    intOffline.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-//                                    intOffline.putExtra("FK_Account", FK_Account)
-//                                    intent.putExtra("personalJobjArrayList", personalJobDet)
-//                                    intOffline.putExtra("SubModule", SubModule)
-//                                    intOffline.putExtra("Custname", CusNam)
-//                                    intOffline.putExtra("AccountNo", acctNo)
-//                                    intOffline.putExtra("Request", false)
-//                                    // intOffline.putExtra("Request", isRecord)
-//                                    intOffline.putExtra("CallType", "1")
-//                                    intOffline.putExtra("ReqTypeMode", "1")
-//                                    applicationContext.startActivity(intOffline)
-
-                                    //ADD 20.07.2022
-
                                     val intent = Intent(applicationContext, AddRemarkActivity::class.java)
                                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
                                     intent.putExtra("FK_Account", FK_Account)
@@ -159,6 +162,7 @@ class PhoneCallStatesService : Service() {
                                     intent.putExtra("SubModule", SubModule)
                                     intent.putExtra("Custname", CusNam)
                                     intent.putExtra("AccountNo", acctNo)
+                                    intent.putExtra("ID_Customer", ID_Customer)
                                     intent.putExtra("audiofile",fileName)
                                     intent.putExtra("Request", false)
                                     // intent.putExtra("Request", isRecord)

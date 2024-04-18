@@ -24,11 +24,13 @@ import android.widget.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Activity.AddlocationSurety
+import com.perfect.scoreconnect.Activity.LoanActionSummaryActivity
 import com.perfect.scoreconnect.Activity.LocationDetailsSurety
 import com.perfect.scoreconnect.Activity.MapsActivity
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import com.perfect.scoreconnect.Service.PhoneCallStatesService
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -60,12 +62,13 @@ class SuretyListAdapter(
     internal var custname: String,
     internal var memberNo: String,
     internal var accountNo: String,
-    internal var listString: String):
+    internal var listString: String,
+    internal var Callsummarydetails: String
+):
     RecyclerView.Adapter<RecyclerView.ViewHolder>()
 {
 
     internal val TAG : String = "SuretyListAdapter"
-    internal var jsonObject: JSONObject? = null
    // internal var jsonObject1: JSONObject? = null
     private var progressDialog: ProgressDialog? = null
     var subjectStr : String ="Intimation"
@@ -79,10 +82,14 @@ class SuretyListAdapter(
         return vh
     }
 
+    interface clickListner {
+        fun callHistory()
+    }
+
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
             Log.e(TAG,"jsonArray   86   "+jsonArray.length())
-            jsonObject = jsonArray.getJSONObject(position)
+            var jsonObject = jsonArray.getJSONObject(position)
           //  jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
 
@@ -158,6 +165,24 @@ class SuretyListAdapter(
                                         )
                                     }
                                 } else {
+                                    val i = Intent(context, PhoneCallStatesService::class.java)
+                                    i.putExtra("SubModule", SubModule)
+                                    i.putExtra("FK_Account", FK_Account)
+                                    i.putExtra("AccountNo", accountNo)
+                                    i.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
+                                    i.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
+                                    i.putExtra("type", "loanee")
+                                    context.startService(i)
+
+                                    val recCall = context.getSharedPreferences(
+                                        Config.SHARED_PREF23,
+                                        0
+                                    )
+                                    val CallRec = recCall.edit()
+                                    CallRec.putString("SCall", "ScCall")
+
+                                    // CallRec.putString("Record", "Yes")
+                                    CallRec.commit()
                                    val intent =
                                         Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
                                     context.startActivity(intent)
@@ -184,6 +209,16 @@ class SuretyListAdapter(
                         e.printStackTrace()
                         Log.e(TAG,"Exception   1732   "+e.toString())
                     }
+                })
+                holder.tvhistory.setOnClickListener(View.OnClickListener {
+                    val intent = Intent(context, LoanActionSummaryActivity::class.java)
+                    intent.putExtra("Callsummarydetails", Callsummarydetails.toString())
+//                intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                    intent.putExtra("ShaNumber", jsonObject!!.getString("Sec_MemberNo"))
+                    intent.putExtra("AccountNo", jsonObject!!.getString("Sec_CusNumber"))
+                    intent.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
+                    intent.putExtra("fk_account", jsonObject!!.getString("Sec_CustomerId"))
+                    context.startActivity(intent)
                 })
 
                 holder.tvlocation.setTag(position)
@@ -212,8 +247,11 @@ class SuretyListAdapter(
                         i.putExtra("ReqTypeMode", "1")
                         i.putExtra("mobile",jsonObject!!.getString("Sec_Mobile") )
                         i.putExtra("email",jsonObject!!.getString("Sec_Email") )
-
+                        i.putExtra("Callsummarydetails", Callsummarydetails.toString())
                         i.putExtra("submodule",submodule)
+
+//                        i.putExtra("Sec_LocationLandMark1",jsonObject!!.getString("Sec_LocationLandMark1"))
+//                        i.putExtra("Sec_LocationLandMark2",jsonObject!!.getString("Sec_LocationLandMark2"))
                         i.putExtra("fkaccount",fkacnt)
                         i.putExtra("list",listString)
                         i.putExtra("custname",custname)
@@ -226,7 +264,7 @@ class SuretyListAdapter(
 
                     } catch (e: JSONException) {
                         e.printStackTrace()
-                        Log.e(TAG,"Exception   1733   "+e.toString())
+
                     }
                 })
                 holder.tvlocation1.setTag(position)
@@ -588,10 +626,11 @@ class SuretyListAdapter(
         internal var tvsuretyemail          : TextView
         internal var tv_CusAddress1           : TextView
         internal var tv_Post            : TextView
-        internal var tvCall            : TextView
-        internal var tvmsg            : TextView
-        internal var tvlocation       : TextView
-        internal var tvlocation1       : TextView
+        internal var tvCall            : LinearLayout
+        internal var tvmsg            : LinearLayout
+        internal var tvlocation       : LinearLayout
+        internal var tvlocation1       : LinearLayout
+        internal var tvhistory       : LinearLayout
         internal var txtv_cusid       : TextView
 
         init {
@@ -602,10 +641,11 @@ class SuretyListAdapter(
             tvsuretyemail       = v.findViewById<View>(R.id.tvsuretyemail) as TextView
             tv_CusAddress1        = v.findViewById<View>(R.id.tv_CusAddress1) as TextView
             tv_Post         = v.findViewById<View>(R.id.tv_Post) as TextView
-            tvCall         = v.findViewById<View>(R.id.tvCall) as TextView
-            tvmsg         = v.findViewById<View>(R.id.tvmsg) as TextView
-            tvlocation         = v.findViewById<View>(R.id.tvlocation) as TextView
-            tvlocation1         = v.findViewById<View>(R.id.tvlocation1) as TextView
+            tvCall         = v.findViewById<View>(R.id.tvCall) as LinearLayout
+            tvmsg         = v.findViewById<View>(R.id.tvmsg) as LinearLayout
+            tvlocation         = v.findViewById<View>(R.id.tvlocation) as LinearLayout
+            tvlocation1         = v.findViewById<View>(R.id.tvlocation1) as LinearLayout
+            tvhistory         = v.findViewById<View>(R.id.tvhistory) as LinearLayout
         }
     }
 

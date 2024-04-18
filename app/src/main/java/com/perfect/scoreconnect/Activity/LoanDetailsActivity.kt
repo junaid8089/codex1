@@ -21,6 +21,7 @@ import android.support.v4.content.FileProvider
 import android.support.v7.app.AppCompatActivity
 import android.support.v7.widget.CardView
 import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Base64
 import android.util.Log
@@ -34,6 +35,7 @@ import com.coolerfall.download.*
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
+import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -88,6 +90,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var strtext: String = ""
     var subjectStr: String = "Intimation"
     lateinit var suretyJobjArrayList: JSONArray
+    lateinit var SpcialInstructionDetails: JSONArray
     lateinit var actionSummaryJobjArrayList: JSONArray
     lateinit var personalJobjArrayList: JSONArray
     lateinit var securitypledgeArrayList: JSONArray
@@ -159,6 +162,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     val handler: Handler = Handler()
 
     private var mYear: Int = 0
+    private var isSpecialFirst: Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
     val REQUEST_EXTERNAL_PERMISSION_CODE = 666
@@ -186,8 +190,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         ID_Customer = intent.getStringExtra("ID_Customer")
         accno = intent.getStringExtra("AccountNo")
         customername = intent.getStringExtra("Custname")
-
-        Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + customername)
+Log.v("sdfsdfdsf","ID_Customer "+ID_Customer)
+Log.v("sdfsdfdsf","FK_Account "+FK_Account)
+        Log.i(TAG, "START  " + SubModule + "\n" + accno + "  " + ID_Customer)
 
 
         val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
@@ -195,6 +200,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         i.putExtra("FK_Account", FK_Account)
         i.putExtra("AccountNo", accno)
         i.putExtra("Custname", customername)
+        i.putExtra("ID_Customer", ID_Customer)
+        i.putExtra("type", "loanee")
         startService(i)
 
 //
@@ -222,9 +229,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         getPersonalDetail()
         gettrackerListcount()
-
-
-
         if (SubModule.equals("PDDD")) {
 
             llbottom!!.visibility = View.GONE
@@ -244,7 +248,61 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    @SuppressLint("MissingInflatedId")
+    private fun alertSpeacialInstruction(jsonArray: JSONArray) {
+        try {
+            val builder = AlertDialog.Builder(this)
+            val inflater1 =
+                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
+            val txt_close = layout.findViewById<TextView>(R.id.txt_close)
+            val txt_head = layout.findViewById<TextView>(R.id.txt_head)
+            val recycler = layout.findViewById<RecyclerView>(R.id.recycler)
 
+            var adapter = SpeacialInstructionAdapter(this@LoanDetailsActivity, jsonArray)
+            recycler!!.setHasFixedSize(true)
+            recycler!!.setLayoutManager(LinearLayoutManager(this@LoanDetailsActivity))
+            recycler!!.setAdapter(adapter);
+
+            builder.setView(layout)
+//            txt_body.setText(message)
+            val alertDialog = builder.create()
+            txt_close.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+                }
+            })
+            alertDialog.window.setBackgroundDrawableResource(android.R.drawable.screen_background_light_transparent)
+            alertDialog.show()
+        } catch (e: Exception) {
+            Log.v("dsfdsfdd","exp1 "+e)
+            e.printStackTrace()
+        }
+    }
+//    @SuppressLint("MissingInflatedId")
+//    private fun alertSpeacialInstruction(message: String)
+//    {
+//        try {
+//            val builder = AlertDialog.Builder(this)
+//            val inflater1 =
+//                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+//            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
+//            val txt_close = layout.findViewById<TextView>(R.id.txt_close)
+//            val txt_head = layout.findViewById<TextView>(R.id.txt_head)
+//            val txt_body = layout.findViewById<TextView>(R.id.txt_body)
+//            builder.setView(layout)
+//            txt_body.setText(message)
+//            val alertDialog = builder.create()
+//            txt_close.setOnClickListener(object : View.OnClickListener {
+//                override fun onClick(v: View?) {
+//                    alertDialog.dismiss()
+//                }
+//            })
+//            alertDialog.show()
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//        }
+//    }
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
@@ -332,20 +390,27 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 jsonObject.put("CusImage", "")
                 val CusImage1 = jsonObject.get("CusImage")
 
-//                val jImage: JSONObject = JobjArrayList.getJSONObject(0).get("District")
-                Log.e(TAG, "jImage   34221 " + CusImage)
-                Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-//                jImage.re("CusImage","")
-//
-//                Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
+                var memberno = ""
+                try {
+                    val list2 = personalJobjArrayList as JSONArray
+                    val jsonObject: JSONObject = list2.getJSONObject(0)
+                    memberno = jsonObject.get("ShaNumber").toString()
 
+                } catch (e: Exception) {
+                    Log.v("dsfdsfdsfd", "exp " + e);
+                }
+                Log.v(
+                    "dsfdsfdsfd",
+                    "actionSummaryJobjArrayList " + actionSummaryJobjArrayList.length()
+                );
                 val i = Intent(this, LoanDetailsSuretyActivity::class.java)
                 i.putExtra("suretyJobjArrayList", suretyJobjArrayList.toString())
-                //  i.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
+                i.putExtra("Callsummarydetails", actionSummaryJobjArrayList.toString())
                 i.putExtra("personalJobjArrayList", JobjArrayList.toString())
                 i.putExtra("SubModule", SubModule)
                 i.putExtra("FK_Account", FK_Account)
                 i.putExtra("AccountNo", accno)
+                i.putExtra("ShaNumber", memberno)
                 i.putExtra("Custname", customername)
                 //     i.putExtra("ShaNumber",ShaNumber)
                 startActivity(i)
@@ -734,7 +799,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
-
+                intent.putExtra("fk_account", ID_Customer)
                 startActivity(intent)
 
 
@@ -798,6 +863,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         intent.putExtra("Request", true)
                         intent.putExtra("AccountNo", accno)
                         intent.putExtra("Custname", customername)
+                        intent.putExtra("ID_Customer", ID_Customer)
                         intent.putExtra("CallType", "2")
                         intent.putExtra("ReqTypeMode", "1")
                         intent.putExtra("ShaNumber", ShaNumber)
@@ -1554,6 +1620,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
+                        requestObject1.put("FK_customer", ID_Customer)
                         requestObject1.put("Todate", formatter.format(todayDate))
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode", "1")
@@ -1745,6 +1812,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     var EnableAccountShare = loanDueJobjArrayList.getJSONObject(0)
                                         .getString("EnableAccountShare")
 
+
                                     if (EnableAccountShare.equals("true")) {
                                         card_acountshare!!.visibility = View.VISIBLE
                                     } else {
@@ -1902,6 +1970,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         loanDueJobjArrayList.getJSONObject(0).getString(
                                             "CourtExpense"
                                         )
+                                    tv_CourtExpenseAmount.text =
+                                        loanDueJobjArrayList.getJSONObject(0).getString(
+                                            "CourtExpenseAmount"
+                                        )
                                     tv_total_due.text =
                                         "₹ " + loanDueJobjArrayList.getJSONObject(0).getString(
                                             "TotalDue"
@@ -1912,6 +1984,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         ).getString("TotalOverdue")
 
                                     suretyJobjArrayList = jobjt.getJSONArray("securityDetailsList")
+                                    SpcialInstructionDetails = jobjt.getJSONArray("SpcialInstructionDetails")
+                                    Log.v("dsfdsfdd","SpcialInstructionDetails size "+SpcialInstructionDetails.length())
+                                    if (isSpecialFirst == 0) {
+                                        isSpecialFirst = 1
+                                        if (SpcialInstructionDetails.length() > 0) {
+                                            alertSpeacialInstruction(SpcialInstructionDetails)
+                                        }
+                                    }
                                     actionSummaryJobjArrayList =
                                         jobjt.getJSONArray("CallSummaryDetailsinfo")
                                     CourtActionJobjArrayList =
@@ -3830,6 +3910,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("SubModule", SubModule)
                         requestObject1.put("FK_Account", FK_Account)
                         requestObject1.put("Todate", formatter.format(todayDate))
+                        requestObject1.put("FK_customer", ID_Customer)
                         requestObject1.put("BankKey", resources.getString(R.string.BankKey))
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
