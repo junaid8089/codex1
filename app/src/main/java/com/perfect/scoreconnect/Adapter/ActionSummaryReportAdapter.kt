@@ -7,18 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.text.DecimalFormat
-import java.text.NumberFormat
-import java.util.*
-import android.app.Activity
-import android.content.Intent
-import androidx.recyclerview.widget.RecyclerView
-import com.perfect.scoreconnect.Helper.Config
-import kotlinx.android.synthetic.main.activity_loan_action_summary.*
 
 
 class ActionSummaryReportAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
@@ -121,6 +115,15 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                     holder.whtzapptmsg.text = "Message : "+jsonObject!!.getString("OdmdtlRemarksByUser")
                     holder.tvwhtsappdate.text = jsonObject!!.getString("VisiteDate")+" "+jsonObject!!.getString("OdmdtlActTime")
                 }
+                if(jsonObject!!.getString("ActionMode").equals("7")){
+                    holder.llmonitoring.visibility=View.VISIBLE
+                    holder.monitoringtvusernameacc.text = jsonObject!!.getString("CustomerName")+"\n"+jsonObject!!.getString("Address")+"\n["+jsonObject!!.getString("AccountNo")+"]"
+                    holder.tvLastRemark.text =jsonObject!!.getString("LastRemark")
+                    holder.tvLastCallStatus.text =jsonObject!!.getString("LastCallStatus")
+                    holder.tvLastInteractedaccount.text =jsonObject!!.getString("LastInteractedaccount")
+                    holder.tvLastSiteVisitedAc.text =jsonObject!!.getString("LastSiteVisitedAc")
+                    holder.tvLastSiteVisitedDate.text =jsonObject!!.getString("LastSiteVisitedDate")
+                }
             }
         } catch (e: JSONException) {
             e.printStackTrace()
@@ -176,6 +179,13 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
         internal var textmsg: TextView
         internal var emailmsg: TextView
         internal var whtzapptmsg: TextView
+        internal var llmonitoring: LinearLayout
+        internal var monitoringtvusernameacc: TextView
+        internal var tvLastInteractedaccount: TextView
+        internal var tvLastCallStatus: TextView
+        internal var tvLastRemark: TextView
+        internal var tvLastSiteVisitedAc: TextView
+        internal var tvLastSiteVisitedDate: TextView
 
         init {
             tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
@@ -213,6 +223,16 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
             textmsg = v.findViewById<View>(R.id.textmsg) as TextView
             emailmsg = v.findViewById<View>(R.id.emailmsg) as TextView
             whtzapptmsg = v.findViewById<View>(R.id.whtzapptmsg) as TextView
+            llmonitoring = v.findViewById<View>(R.id.llmonitoring) as LinearLayout
+            llmonitoring = v.findViewById<View>(R.id.llmonitoring) as LinearLayout
+            monitoringtvusernameacc = v.findViewById<View>(R.id.monitoringtvusernameacc) as TextView
+            tvLastInteractedaccount = v.findViewById<View>(R.id.tvLastInteractedaccount) as TextView
+            tvLastCallStatus = v.findViewById<View>(R.id.tvLastCallStatus) as TextView
+            tvLastRemark = v.findViewById<View>(R.id.tvLastRemark) as TextView
+            tvLastSiteVisitedAc = v.findViewById<View>(R.id.tvLastSiteVisitedAc) as TextView
+            tvLastSiteVisitedDate = v.findViewById<View>(R.id.tvLastSiteVisitedDate) as TextView
+
+
 
         }
     }

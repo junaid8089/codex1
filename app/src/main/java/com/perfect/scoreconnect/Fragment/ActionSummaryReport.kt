@@ -208,7 +208,16 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.report)
+            val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
+            var listItem: Array<out String>? =null
+            if (Userpref.getString("UserType", null) != null &&
+                !Userpref.getString("UserType", null)!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "1" ) {
+                listItem = resources.getStringArray(R.array.reportAdmin)
+            }
+            else{
+                listItem = resources.getStringArray(R.array.report)
+            }
             Log.e("TAG","listItem   2081   "+listItem)
             val adapter = ArrayAdapter(context!!,R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
@@ -235,6 +244,10 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 if (position == 4) {
                     strType = "Site Verification Report"
                     strSubType = "6"
+                }
+                if (position == 5) {
+                    strType = "Monitoring Report"
+                    strSubType = "7"
                 }
 //                if (position == 5) {
 //                    strType = "Social Media Send Report"

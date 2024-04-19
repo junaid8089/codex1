@@ -222,6 +222,15 @@
         <!--        <item>Social Media Send Report</item>-->
     </string-array>
 
+    <string-array name="reportAdmin">
+        <item>Call Report</item>
+        <item>Site Visit Report</item>
+        <item>Text Message Send Report</item>
+        <item>Email Send Report</item>
+        <item>Site Verification Report</item>
+        <item>Monitoring Report</item>
+    </string-array>
+
     <string-array name="status">
         <item>Attended</item>
         <item>Not connected</item>
