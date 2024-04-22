@@ -223,6 +223,15 @@
         <!--        <item>Social Media Send Report</item>-->
     </string-array>
 
+    <string-array name="reportAdmin">
+        <item>Call Report</item>
+        <item>Site Visit Report</item>
+        <item>Text Message Send Report</item>
+        <item>Email Send Report</item>
+        <item>Site Verification Report</item>
+        <item>Monitoring Report</item>
+    </string-array>
+
     <string-array name="status">
         <item>Attended</item>
         <item>Not connected</item>
@@ -345,11 +354,11 @@
     <!--//DEVELOPMENT-->
 
 
-      <string name="BankKey"></string>
-      <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+<!--      <string name="BankKey">500</string>-->
+<!--      <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
-<!--    <string name="BankKey">d.22333</string>-->
-<!--    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>-->
+    <string name="BankKey">d.22333</string>
+    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
 
 
 

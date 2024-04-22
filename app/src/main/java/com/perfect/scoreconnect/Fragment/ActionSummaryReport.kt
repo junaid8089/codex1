@@ -201,12 +201,21 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             val builder = AlertDialog.Builder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.report_type_popup, null)
+            val Userpref = context!!.getSharedPreferences(Config.SHARED_PREF16, 0)
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.report)
-            Log.e("TAG","listItem   2081   "+listItem)
-            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem )
+            Log.v("sfsdfsdfds","UserType "+Userpref.getString("UserType", null))
+            var listItem: Array<out String>? =null
+            if (Userpref.getString("UserType", null) != null &&
+                !Userpref.getString("UserType", null)!!.isEmpty() &&
+                Userpref.getString("UserType", null) == "1" ) {
+                listItem = resources.getStringArray(R.array.reportAdmin)
+            }
+            else{
+                listItem = resources.getStringArray(R.array.report)
+            }
+            val adapter = ArrayAdapter(context,R.layout.spinner_item, android.R.id.text1, listItem)
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
@@ -232,10 +241,10 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                     strType = "Site Verification Report"
                     strSubType = "6"
                 }
-//                if (position == 5) {
-//                    strType = "Social Media Send Report"
-//                    strSubType = "5"
-//                }
+                if (position == 5) {
+                    strType = "Monitoring Report"
+                    strSubType = "7"
+                }
 
                 Log.e("TAG","listItem   2082   "+strType+"  :   "+strSubType)
                 alertDialog.dismiss()
