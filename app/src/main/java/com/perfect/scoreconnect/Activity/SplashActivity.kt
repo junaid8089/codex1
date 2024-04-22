@@ -153,6 +153,19 @@ class SplashActivity : AppCompatActivity() {
 											val TokenEditer = TokenSP.edit()
 											TokenEditer.putString("commonappcode", getString(R.string.BankKey))
 											TokenEditer.commit()
+
+
+											val commonapiurlSP = applicationContext.getSharedPreferences(Config.SHARED_PREF33,0)
+											val commonapiurlSPEditer = commonapiurlSP.edit()
+											commonapiurlSPEditer.putString("CommonAPIURL", "")
+											commonapiurlSPEditer.commit()
+
+
+											val commonapiSP = applicationContext.getSharedPreferences(Config.SHARED_PREF32,0)
+											val commonapiSPEditer = commonapiSP.edit()
+											commonapiSPEditer.putString("CommonAPI", "false")
+											commonapiSPEditer.commit()
+
 											val i = Intent(this@SplashActivity, LoginActivity::class.java)
 											startActivity(i)
 											finish()

@@ -1,279 +1,299 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/greylight"
+    tools:context=".Activity.OfflineModeActivity">
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentTop="true"
+        android:background="@drawable/headertoolbar"
+        android:orientation="horizontal"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:id="@+id/imback"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentLeft="true"
+            android:layout_gravity="left|center_vertical"
+            android:layout_margin="10dp"
+            android:layout_weight="3"
+            android:src="@drawable/backarrow" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:padding="5dp"
+            android:text="Offline Mode"
+            android:textColor="@color/colorWhite"
+            android:textSize="18dp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/imHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentLeft="true"
+            android:layout_gravity="right|center_vertical"
+            android:layout_margin="10dp"
+            android:layout_weight="3"
+            android:src="@drawable/ic_menu_home" />
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-    android:id="@+id/rl_main"
-        android:background="@color/greylight"
-        tools:context=".Activity.OfflineModeActivity">
-    <LinearLayout
-            android:id="@+id/header"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:orientation="horizontal"
-            android:layout_alignParentTop="true"
-            android:background="@drawable/headertoolbar"
-            tools:ignore="MissingConstraints">
-        <ImageView
-                android:id="@+id/imback"
-                android:src="@drawable/backarrow"
-                android:layout_weight="3"
-                android:layout_gravity="left|center_vertical"
-                android:layout_margin="10dp"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
-        <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="Offline Mode"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"
-                android:layout_weight="1"/>
-        <ImageView
-                android:id="@+id/imHome"
-                android:src="@drawable/ic_menu_home"
-                android:layout_margin="10dp"
-                android:layout_gravity="right|center_vertical"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_weight="3"
-                android:layout_height="match_parent"/>
-    </LinearLayout>
+        android:layout_marginTop="60dp"
+        android:background="@color/colorWhite"
+        android:orientation="vertical">
+
         <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginTop="60dp"
-                android:background="@color/colorWhite"
-                android:orientation="vertical">
-            <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="150dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:background="@drawable/offlinewihtebg"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="80dp"
                 android:layout_gravity="center"
-                android:gravity="center"
-                    android:orientation="vertical"
-                    android:background="@drawable/offlinewihtebg">
-                <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginLeft="59dp"
-                        android:layout_marginRight="59dp"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:background="@drawable/logo"/>
+                android:layout_marginLeft="59dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="59dp"
+                android:background="@drawable/logo"
+                android:gravity="center" />
 
 
-                <blink
+            <blink
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/usage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:visibility="gone">
+                    android:layout_marginLeft="45dip"
+                    android:layout_marginTop="220dip"
+                    android:layout_marginRight="15dip"
+                    android:text="Google "
+                    android:textColor="#030900"
+                    android:typeface="serif" />
 
-                    <TextView
-                        android:id="@+id/usage"
-                        android:layout_marginTop="220dip"
-                        android:layout_marginLeft="45dip"
-                        android:layout_marginRight="15dip"
-                        android:typeface="serif"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Google "
-                        android:textColor="#030900"/>
+            </blink>
+        </LinearLayout>
 
-                </blink>
-            </LinearLayout>
-            <TextView
-                android:id="@+id/tvLastsync"
+        <TextView
+            android:id="@+id/tvLastsync"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="25dp"
+            android:gravity="center"
+            android:text="Last Updated on:"
+            android:textColor="@color/red"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="50dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="30dp"
-                android:text="Last Updated on:"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:layout_marginTop="25dp"
-                android:textSize="15sp"
-                android:textColor="@color/red"/>
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
-                <LinearLayout
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2.5dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/lnrDataSync"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_weight="1"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="50dp"
+                        android:layout_gravity="center"
+                        android:background="@color/colorWhite"
+                        android:gravity="center"
                         android:orientation="vertical">
 
-                    <LinearLayout
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/offlinedatasync" />
+
+                        <TextView
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:orientation="horizontal">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:layout_margin="2.5dp"
-                            app:cardCornerRadius="4dp"
-                            app:cardElevation="4dp">
-                            <LinearLayout
-                                    android:id="@+id/lnrDataSync"
-                                    android:orientation="vertical"
-                                    android:background="@color/colorWhite"
-                                    android:gravity="center"
-                                    android:layout_gravity="center"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-
-                                <ImageView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
-                                    android:gravity="center"
-                                    android:scaleType="fitXY"
-                                    android:src="@drawable/offlinedatasync" />
-                                <TextView
-                                        android:textSize="15dp"
-                                        android:padding="10dp"
-                                        android:gravity="center"
-                                        android:text="DATA SYNC"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="DATA SYNC"
+                            android:textColor="@color/black"
+                            android:textSize="15dp" />
 
 
-                            </LinearLayout>
-
-                        </androidx.cardview.widget.CardView>
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:layout_margin="2.5dp"
-                            app:cardCornerRadius="4dp"
-                            app:cardElevation="4dp">
-                            <LinearLayout
-                                    android:id="@+id/lnrLoanListing"
-                                    android:orientation="vertical"
-                                    android:background="@color/colorWhite"
-                                    android:gravity="center"
-                                    android:layout_gravity="center"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-                                <ImageView
-                                    android:layout_width="80dp"
-                                    android:layout_height="80dp"
-                                        android:gravity="center"
-                                        android:layout_gravity="center"
-                                        android:scaleType="fitXY"
-                                        android:src="@drawable/offlinedefaultlist"/>
-                                <TextView
-                                        android:textSize="15dp"
-                                        android:padding="10dp"
-                                        android:gravity="center"
-                                        android:text="DEFAULTERS LIST"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-
-
-                            </LinearLayout>
-
-                        </androidx.cardview.widget.CardView>
                     </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2.5dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp">
+
                     <LinearLayout
+                        android:id="@+id/lnrLoanListing"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@color/colorWhite"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/offlinedefaultlist" />
+
+                        <TextView
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:orientation="horizontal">
-
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:layout_margin="2.5dp"
-                            app:cardCornerRadius="4dp"
-                            app:cardElevation="4dp">
-                            <LinearLayout
-                                    android:orientation="vertical"
-                                    android:background="@color/colorWhite"
-                                    android:gravity="center"
-                                    android:id="@+id/offline_actions"
-                                    android:layout_gravity="center"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    tools:ignore="InvalidId">
-
-                                <ImageView
-                                    android:layout_width="80dp"
-                                    android:layout_height="80dp"
-                                        android:layout_gravity="center"
-                                        android:gravity="center"
-                                        android:scaleType="fitXY"
-                                        android:src="@drawable/offlinesymbol" />
-                                <TextView
-                                        android:textSize="15dp"
-                                        android:padding="10dp"
-                                        android:gravity="center"
-                                        android:layout_gravity="center"
-                                        android:text="OFFLINE ACTIONS"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="DEFAULTERS LIST"
+                            android:textColor="@color/black"
+                            android:textSize="15dp" />
 
 
-                            </LinearLayout>
-
-                        </androidx.cardview.widget.CardView>
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:layout_margin="2.5dp"
-                            app:cardCornerRadius="4dp"
-                            app:cardElevation="4dp">
-                            <LinearLayout
-                                    android:id="@+id/llarchives"
-                                    android:orientation="vertical"
-                                    android:background="@color/colorWhite"
-                                    android:gravity="center"
-                                    android:layout_gravity="center"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-
-                                <ImageView
-                                    android:layout_width="80dp"
-                                    android:layout_height="80dp"
-                                        android:layout_gravity="center"
-                                        android:gravity="center"
-                                        android:scaleType="fitXY"
-                                        android:src="@drawable/offlinearchivelist" />
-                                <TextView
-                                        android:textSize="15dp"
-                                        android:padding="10dp"
-                                        android:gravity="center"
-                                        android:text="ARCHIVES"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-
-
-                            </LinearLayout>
-
-                        </androidx.cardview.widget.CardView>
                     </LinearLayout>
-                </LinearLayout>
 
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2.5dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/offline_actions"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@color/colorWhite"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        tools:ignore="InvalidId">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/offlinesymbol" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="OFFLINE ACTIONS"
+                            android:textColor="@color/black"
+                            android:textSize="15dp" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2.5dp"
+                    android:layout_weight="1"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:id="@+id/llarchives"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@color/colorWhite"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/offlinearchivelist" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="ARCHIVES"
+                            android:textColor="@color/black"
+                            android:textSize="15dp" />
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
         </LinearLayout>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
