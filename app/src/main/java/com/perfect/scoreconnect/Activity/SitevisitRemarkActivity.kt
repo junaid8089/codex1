@@ -1815,7 +1815,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             val pixel2 = scaled.getPixel(0, 1)
                             Log.e(TAG,"pixel2        169332  "+pixel2)
 
-                            destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+                            destination = File((getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)).toString()+ "/" +
                                     getString(R.string.app_name),
                                 "IMG_" + System.currentTimeMillis() + ".jpg"
                             )
