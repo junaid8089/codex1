@@ -144,15 +144,21 @@
                                 android:layout_marginLeft="80dp"
                                 android:layout_marginTop="20dp"
                                 android:layout_marginRight="80dp"
+                                android:layout_marginBottom="20dp"
+                                android:background="@drawable/button_bg"
+                                android:shadowColor="@color/greylight"
                                 android:text="Activate"
                                 android:textColor="@color/colorWhite"
-                                android:layout_marginBottom="20dp"
                                 android:textSize="15sp"
-                                android:shadowColor="@color/greylight"
-                                android:background="@drawable/button_bg"
-                                android:textStyle="bold"/>
-
-
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/txt_policy"
+                                android:layout_width="match_parent"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:padding="10dp"
+                                android:layout_height="wrap_content"
+                                android:text="Privacy Policy"/>
 
 
                         </LinearLayout>

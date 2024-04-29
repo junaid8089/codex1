@@ -6,6 +6,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
@@ -37,6 +38,7 @@ import kotlinx.android.synthetic.main.activity_mpin.six
 import kotlinx.android.synthetic.main.activity_mpin.three
 import kotlinx.android.synthetic.main.activity_mpin.tvLogout
 import kotlinx.android.synthetic.main.activity_mpin.two
+import kotlinx.android.synthetic.main.activity_mpin.txt_policy1
 import kotlinx.android.synthetic.main.activity_mpin.zero
 import kotlinx.android.synthetic.main.activity_setmpin.clear
 import kotlinx.android.synthetic.main.activity_setmpin.imgShowPin
@@ -93,6 +95,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         zero.setOnClickListener(this)
         clear.setOnClickListener(this)
         showPin.setOnClickListener(this)
+        txt_policy1.setOnClickListener(this)
         et_1.isEnabled = false
         et_2.isEnabled = false
         et_3.isEnabled = false
@@ -126,6 +129,12 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
+            }
+            R.id.txt_policy1->{
+                val intent = Intent(Intent.ACTION_VIEW)
+                intent.setData(Uri.parse(Config.PRIVACY_POLICY_URL))
+                val chooser = Intent.createChooser(intent, "Open with")
+                startActivity(chooser)
             }
             R.id.one -> {
                 if(et_1.length()==1) {

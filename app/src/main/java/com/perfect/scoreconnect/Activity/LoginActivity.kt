@@ -37,6 +37,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_login.btnLogin
 import kotlinx.android.synthetic.main.activity_login.etMobileno
 import kotlinx.android.synthetic.main.activity_login.etprefix
+import kotlinx.android.synthetic.main.activity_login.txt_policy
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -235,6 +236,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
     private fun setRegViews() {
         btnLogin.setOnClickListener(this)
+        txt_policy.setOnClickListener(this)
         etprefix.isFocusable=false
     }
 
@@ -243,6 +245,14 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             R.id.btnLogin->{
                 Config.Utils.hideSoftKeyBoard(this@LoginActivity,v)
                 validation()
+            }
+            R.id.txt_policy->{
+                Log.v("sfsdfsdf", "clicked")
+
+                val intent = Intent(Intent.ACTION_VIEW)
+                intent.setData(Uri.parse(Config.PRIVACY_POLICY_URL))
+                val chooser = Intent.createChooser(intent, "Open with")
+                startActivity(chooser)
             }
         }
     }

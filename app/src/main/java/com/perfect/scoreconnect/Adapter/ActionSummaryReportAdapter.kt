@@ -123,6 +123,7 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
                     holder.tvLastInteractedaccount.text =jsonObject!!.getString("LastInteractedaccount")
                     holder.tvLastSiteVisitedAc.text =jsonObject!!.getString("LastSiteVisitedAc")
                     holder.tvLastSiteVisitedDate.text =jsonObject!!.getString("LastSiteVisitedDate")
+                    holder.tvLastLoginTime.text =jsonObject!!.getString("LastLoginTime")
                 }
             }
         } catch (e: JSONException) {
@@ -186,6 +187,7 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
         internal var tvLastRemark: TextView
         internal var tvLastSiteVisitedAc: TextView
         internal var tvLastSiteVisitedDate: TextView
+        internal var tvLastLoginTime: TextView
 
         init {
             tvagentnote = v.findViewById<View>(R.id.tvagentnote) as TextView
@@ -231,6 +233,7 @@ class ActionSummaryReportAdapter(internal var context: Context, internal var jso
             tvLastRemark = v.findViewById<View>(R.id.tvLastRemark) as TextView
             tvLastSiteVisitedAc = v.findViewById<View>(R.id.tvLastSiteVisitedAc) as TextView
             tvLastSiteVisitedDate = v.findViewById<View>(R.id.tvLastSiteVisitedDate) as TextView
+            tvLastLoginTime = v.findViewById<View>(R.id.tvLastLoginTime) as TextView
 
 
 
