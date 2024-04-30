@@ -10,7 +10,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.*
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.perfect.scoreconnect.Helper.HexagonMaskView
@@ -22,7 +25,7 @@ import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.text.DecimalFormat
 import java.text.NumberFormat
-import java.util.*
+import java.util.Locale
 
 
 class LoanStarPerformerlistAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
@@ -46,22 +49,26 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
 
                 holder.tvLoanid.text = "Point : "+jsonObject!!.getString("Point")
                 holder.tvName.text = jsonObject!!.getString("PerformanceName")
+                if(jsonObject!!.getString("Image").equals(""))
+                {
 
-                val secondString = Base64.decode(
-                    jsonObject!!.getString("Image"),
-                    Base64.DEFAULT
-                )
-                val decodedsecondByte =
-                    BitmapFactory.decodeByteArray(secondString, 0, secondString.size)
-                val secondStream =
-                    ByteArrayOutputStream()
-                decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
-                Glide.with(context)
-                    .load(secondStream.toByteArray())
-                    .placeholder(R.drawable.person)
-                    .error(R.drawable.person)
-                    .into(holder.profile_image)
-
+                }
+                else {
+                    val secondString = Base64.decode(
+                        jsonObject!!.getString("Image"),
+                        Base64.DEFAULT
+                    )
+                    val decodedsecondByte =
+                        BitmapFactory.decodeByteArray(secondString, 0, secondString.size)
+                    val secondStream =
+                        ByteArrayOutputStream()
+                    decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                    Glide.with(context)
+                        .load(secondStream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.profile_image)
+                }
 
                 val point = jsonObject!!.getInt("Point")
                 if(point==1){
