@@ -801,7 +801,7 @@
     </LinearLayout>
     <LinearLayout
         android:id="@+id/llmonitoring"
-        android:visibility="gone"
+        android:visibility="visible"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_marginTop="10dp"
@@ -860,7 +860,7 @@
                     android:layout_height="wrap_content"/>
 
                 <TextView
-                    android:id="@+id/tvLastLLasoginTime"
+                    android:id="@+id/tvLastLoginTime"
                     android:text=""
                     android:textColor="@color/black"
                     android:textSize="15dp"
