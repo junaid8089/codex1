@@ -1897,7 +1897,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
              {*/
                     val bytes = ByteArrayOutputStream()
                     thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
-                    destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+                    destination = File((getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)).toString() + "/" +
                                 getString(R.string.app_name),
                         "IMG_" + System.currentTimeMillis() + ".jpg"
                     )

@@ -47,21 +47,26 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
                 holder.tvLoanid.text = "Point : "+jsonObject!!.getString("Point")
                 holder.tvName.text = jsonObject!!.getString("PerformanceName")
 
-                val secondString = Base64.decode(
-                    jsonObject!!.getString("Image"),
-                    Base64.DEFAULT
-                )
-                val decodedsecondByte =
-                    BitmapFactory.decodeByteArray(secondString, 0, secondString.size)
-                val secondStream =
-                    ByteArrayOutputStream()
-                decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
-                Glide.with(context)
-                    .load(secondStream.toByteArray())
-                    .placeholder(R.drawable.person)
-                    .error(R.drawable.person)
-                    .into(holder.profile_image)
+                if(jsonObject!!.getString("Image").equals(""))
+                {
 
+                }
+                else {
+                    val secondString = Base64.decode(
+                        jsonObject!!.getString("Image"),
+                        Base64.DEFAULT
+                    )
+                    val decodedsecondByte =
+                        BitmapFactory.decodeByteArray(secondString, 0, secondString.size)
+                    val secondStream =
+                        ByteArrayOutputStream()
+                    decodedsecondByte.compress(Bitmap.CompressFormat.PNG, 100, secondStream)
+                    Glide.with(context)
+                        .load(secondStream.toByteArray())
+                        .placeholder(R.drawable.person)
+                        .error(R.drawable.person)
+                        .into(holder.profile_image)
+                }
 
                 val point = jsonObject!!.getInt("Point")
                 if(point==1){
