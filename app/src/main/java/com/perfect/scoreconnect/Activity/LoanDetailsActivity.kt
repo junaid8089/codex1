@@ -980,7 +980,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
 
                 calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar.getTime()
-
+                ll_view!!.visibility=View.VISIBLE
                 rad_current_month!!.isChecked = true
                 rad_last_month!!.isChecked = false
                 rad_last_3_month!!.isChecked = false
@@ -1002,6 +1002,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
 
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -1)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1030,6 +1031,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
 
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -3)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1062,6 +1064,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
 
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -6)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1092,6 +1095,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
 
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -12)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1120,7 +1124,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                 try {
                     edt_fromDate!!.setText("")
                     edt_toDate!!.setText("")
-
+                    ll_view!!.visibility=View.GONE
                     rad_current_month!!.isChecked = false
                     rad_last_month!!.isChecked = false
                     rad_last_3_month!!.isChecked = false
@@ -1139,6 +1143,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                     Log.e(TAG, "rad_full_loan    10612   " + FromDate)
                     Log.e(TAG, "rad_full_loan    10612   " + ToDate)
                 } catch (e: java.lang.Exception) {
+                    Log.e(TAG, "rad_full_loan    10612   e" + e)
                     Toast.makeText(applicationContext, "Something went wrong", Toast.LENGTH_SHORT)
                         .show()
                 }
