@@ -36,6 +36,7 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
 import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
+import com.perfect.scoreconnect.BuildConfig
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -1328,7 +1329,7 @@ Log.v("sdfsdfdsf","FK_Account "+FK_Account)
                         Log.i("Uri", bmpUri.toString())
                         val contentUri = FileProvider.getUriForFile(
                             this@LoanDetailsActivity,
-                            "com.perfect.scoreconnect1.fileprovider",
+                            BuildConfig.APPLICATION_ID + ".fileprovider",
                             file
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND)
