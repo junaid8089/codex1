@@ -22,6 +22,13 @@ object Config {
     val BASE_URL = "https://112.133.227.123:14422/SCORECONNECT/api/"
     val STATEMENT_URL = "https://112.133.227.123:14422/SCORECONNECT/"
     val IMAGE_URL = "https://112.133.227.123:14422/SCORECONNECT/"
+    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "scoreconnectserver.pem"
+//    val BASE_URL = "https://40.81.77.56:14024/SCORECONNECT2024/api/"
+//    val STATEMENT_URL = "https://40.81.77.56:14024/SCORECONNECT2024/"
+//    val IMAGE_URL = "https://40.81.77.56:14024/SCORECONNECT2024/"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
 

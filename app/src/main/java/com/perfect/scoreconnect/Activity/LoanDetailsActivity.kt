@@ -1114,7 +1114,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 calendar.add(Calendar.MONTH, 0)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
                 val FirstDay: Date = calendar.getTime()
-
+                ll_view!!.visibility=View.VISIBLE
                 calendar.set(Calendar.DATE, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
                 val LastDay: Date = calendar.getTime()
 
@@ -1138,7 +1138,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 ToDate = ""
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
-
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -1)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1167,7 +1167,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 ToDate = ""
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
-
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -3)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1200,7 +1200,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 ToDate = ""
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
-
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -6)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1231,7 +1231,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 ToDate = ""
                 edt_fromDate!!.setText("")
                 edt_toDate!!.setText("")
-
+                ll_view!!.visibility=View.VISIBLE
                 val calendar: Calendar = Calendar.getInstance()
                 calendar.add(Calendar.MONTH, -12)
                 calendar.set(Calendar.DATE, calendar.getActualMinimum(Calendar.DAY_OF_MONTH))
@@ -1260,7 +1260,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 try {
                     edt_fromDate!!.setText("")
                     edt_toDate!!.setText("")
-
+                    ll_view!!.visibility=View.GONE
                     rad_current_month!!.isChecked = false
                     rad_last_month!!.isChecked = false
                     rad_last_3_month!!.isChecked = false
