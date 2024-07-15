@@ -66,32 +66,35 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 
         val callsummaryJobjArrayList = JSONArray(message)
         val finalJsonArray = JSONArray()
-        val filteredArray = JSONArray()
         for(i in 0..callsummaryJobjArrayList.length()-1)
         {
+            val jsonObject1 = JSONObject()//
+            val filteredArray = JSONArray()
             val jsonObject = callsummaryJobjArrayList.getJSONObject(i)
             val jarray = jsonObject!!.getJSONArray("loanData")
-
+            val date=jsonObject!!.getString("Date")
+            Log.v("sdfsdfsdf","date "+date)
             for (i in 0 until jarray.length()) {
-                // Get the JSON object at index i
                 val loanDataObject = jarray.getJSONObject(i)
                 val Fk_SuretyCusID = loanDataObject.getString("Fk_SuretyCusID")
                 if (Fk_SuretyCusID==fk_account) {
                     filteredArray.put(loanDataObject)
                 }
             }
+            if(filteredArray.length()!=0) {
+                jsonObject1.put("Date", date)
+                jsonObject1.put("loanData", filteredArray)
+                finalJsonArray.put(jsonObject1)
+            }
         }
 
-        val jsonObject1 = JSONObject()
-        jsonObject1.put("Date", "24-02-2024")
-        jsonObject1.put("loanData", filteredArray)
-        finalJsonArray.put(jsonObject1)
-        Log.v("sfsdfsdfd","finalJsonArray "+finalJsonArray.toString())
-        count+=filteredArray.length()
+
+        //  jsonObject1.put("Date", "24-02-2024")
+        Log.v("sdfsdfsdf","finalJsonArray "+finalJsonArray.toString())
+        count+=finalJsonArray.length()
         val strCount=count.toString()
         tvTitle!!.text= ""+strCount+""
-
-        if(filteredArray.length()>0) {
+        if(finalJsonArray.length()>0) {
             val lLayout = GridLayoutManager(this@LoanActionSummaryActivity, 1)
             rvActionlist!!.layoutManager = lLayout as RecyclerView.LayoutManager?
             rvActionlist!!.setHasFixedSize(true)
