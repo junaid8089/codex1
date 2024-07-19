@@ -2,19 +2,26 @@ package com.perfect.scoreconnect.Activity
 
 import android.app.Dialog
 import android.app.ProgressDialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.hardware.biometrics.BiometricPrompt
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -29,8 +36,10 @@ import kotlinx.android.synthetic.main.activity_mpin.et_3
 import kotlinx.android.synthetic.main.activity_mpin.et_4
 import kotlinx.android.synthetic.main.activity_mpin.et_5
 import kotlinx.android.synthetic.main.activity_mpin.et_6
+import kotlinx.android.synthetic.main.activity_mpin.finger_print
 import kotlinx.android.synthetic.main.activity_mpin.five
 import kotlinx.android.synthetic.main.activity_mpin.four
+import kotlinx.android.synthetic.main.activity_mpin.lin_finger_print
 import kotlinx.android.synthetic.main.activity_mpin.nine
 import kotlinx.android.synthetic.main.activity_mpin.one
 import kotlinx.android.synthetic.main.activity_mpin.seven
@@ -69,8 +78,10 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     var show : Boolean = false
     private var progressDialog: ProgressDialog? = null
+    private var cancellationSignal: CancellationSignal? = null
 
     lateinit var dbHelper: DBHandler
+    @RequiresApi(Build.VERSION_CODES.P)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -78,10 +89,25 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_mpin)
 
         setRegViews()
+//        biometricImplementation()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private fun biometricImplementation() {
+        lin_finger_print.visibility=View.VISIBLE
+        if(checkBiometricFeatureAvailability(this@MpinActivity))
+        {
+            lin_finger_print.visibility=View.VISIBLE
+            authenticateUser()
+        }
+        else
+        {
+            lin_finger_print.visibility=View.GONE
+        }
     }
 
     private fun setRegViews() {
-
+        finger_print.setOnClickListener(this)
         tvLogout.setOnClickListener(this)
         one.setOnClickListener(this)
         two.setOnClickListener(this)
@@ -104,8 +130,100 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         et_6.isEnabled = false
     }
 
+    @RequiresApi(Build.VERSION_CODES.P)
+    fun authenticateUser() {
+        val biometricPrompt = BiometricPrompt.Builder(this)
+            .setTitle("Unlock Score Connect")
+            .setSubtitle("Unlock using fingerprint or MPIN")
+            .setNegativeButton("Use MPIN", this.mainExecutor, DialogInterface.OnClickListener { dialog, which ->
+//                notifyUser("Cancellerd")
+            }).build()
+
+        biometricPrompt.authenticate(getCancellationSignal(), mainExecutor,
+            authenticationCallback)
+    }
+
+    fun checkBiometricFeatureAvailability(context: Context): Boolean {
+        val biometricManager = BiometricManager.from(context)
+
+        when (biometricManager.canAuthenticate()) {
+            BiometricManager.BIOMETRIC_SUCCESS -> {
+                return true
+                Log.v("Biometric Status ","success")
+            }
+            BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
+                // No biometric features available on this device
+                Log.v("Biometric Status ","No biometric features available on this device")
+                return false
+            }
+            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
+                // Biometric features are currently unavailable
+                Log.v("Biometric Status ","Biometric features are currently unavailable")
+                return false
+            }
+            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
+                // No biometric features enrolled on this device
+                Log.v("Biometric Status ","No biometric features enrolled on this device")
+                notifyUser("No biometric features enrolled on this device")
+                return false
+            }
+        }
+        return false
+    }
+
+    private fun notifyUser(message: String) {
+        Toast.makeText(this,
+            message,
+            Toast.LENGTH_LONG).show()
+    }
+
+
+    private fun getCancellationSignal(): CancellationSignal {
+
+        cancellationSignal = CancellationSignal()
+        cancellationSignal?.setOnCancelListener {
+            notifyUser("Cancelled via signal")
+        }
+        return cancellationSignal as CancellationSignal
+    }
+
+    private val authenticationCallback: BiometricPrompt.AuthenticationCallback
+        get() = @RequiresApi(Build.VERSION_CODES.P)
+        object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationError(errorCode: Int,
+                                               errString: CharSequence) {
+                super.onAuthenticationError(errorCode, errString)
+//                notifyUser("Authentication error: $errString")
+            }
+
+            override fun onAuthenticationHelp(helpCode: Int,
+                                              helpString: CharSequence) {
+                super.onAuthenticationHelp(helpCode, helpString)
+            }
+
+            override fun onAuthenticationFailed() {
+                super.onAuthenticationFailed()
+//                notifyUser("Authentication Failed")
+            }
+
+            override fun onAuthenticationSucceeded(result:
+                                                   BiometricPrompt.AuthenticationResult) {
+                super.onAuthenticationSucceeded(result)
+                val mpinSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
+                val MPIN=mpinSP.getString("Mpin", null)
+                Log.v("sfsdfdsddd","mpin "+MPIN)
+                MpinVerification(MPIN!!)
+//                notifyUser("Authentication Succeeded")
+
+            }
+        }
+
+    @RequiresApi(Build.VERSION_CODES.P)
     override fun onClick(v: View) {
         when(v.id){
+            R.id.finger_print->{
+                authenticateUser()
+            }
             R.id.tvLogout->{
                 try {
                     doLogout()

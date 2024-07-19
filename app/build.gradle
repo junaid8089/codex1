@@ -5,14 +5,14 @@ apply plugin: 'kotlin-android-extensions'
 apply plugin: 'com.google.gms.google-services'
 
 android {
-    compileSdkVersion 33
+    compileSdkVersion 34
     defaultConfig {
         applicationId "com.perfect.scoreconnect"
         minSdkVersion 19
-        targetSdkVersion 33
+        targetSdkVersion 34
         namespace 'com.perfect.scoreconnect'
-        versionCode 2
-        versionName "2.1.0"
+        versionCode 5
+        versionName "1.0.5"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         compileOptions {
@@ -64,4 +64,5 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation 'androidx.multidex:multidex:2.0.0'
     implementation 'com.google.firebase:firebase-messaging:23.0.0'
+    implementation 'androidx.biometric:biometric:1.1.0'
 }
