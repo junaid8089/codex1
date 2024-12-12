@@ -168,6 +168,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             edt_txt_cheked!!.setText(""+strAdminMode)
             headerData()
         }
+        else  if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "5" ) {
+            admin_info_detail!!.visibility=View.VISIBLE
+            strAdminMode ="DIRECTOR BOARD"
+            edt_txt_cheked!!.setText(""+strAdminMode)
+            headerData()
+        }
         else {
             admin_info_detail!!.visibility=View.GONE
 
@@ -1171,6 +1179,14 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                                 strUserId=""
 
                                             }
+                                            else  if (Userpref.getString("UserType",null) != null &&
+                                                !Userpref.getString( "UserType",null )!!.isEmpty() &&
+                                                Userpref.getString("UserType", null) == "5" ) {
+                                                edt_txt_assignedto!!.setText("")
+                                                strUserName=""
+                                                strUserId=""
+
+                                            }
 
                                             dialog.dismiss()
                                         })
@@ -1289,6 +1305,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
 
         }
+
         else if (Userpref.getString("UserType",null) != null &&
             !Userpref.getString( "UserType",null )!!.isEmpty() &&
             Userpref.getString("UserType", null) == "2" ) {
@@ -1299,7 +1316,18 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
             edt_txt_assignedto!!.setText(""+CustomerName.getString("CustomerName",""))
 
 
-        }else{
+        }
+        else if (Userpref.getString("UserType",null) != null &&
+            !Userpref.getString( "UserType",null )!!.isEmpty() &&
+            Userpref.getString("UserType", null) == "5" ) {
+
+            // strUserId = ""
+            edt_txt_assignedto!!.setText(""+CustomerName.getString("CustomerName",""))
+
+
+        }
+
+        else{
             edt_txt_branch0!!.isEnabled = false
             edt_txt_branch!!.isEnabled = false
         }
