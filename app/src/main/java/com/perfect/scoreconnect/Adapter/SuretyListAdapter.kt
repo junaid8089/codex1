@@ -101,6 +101,7 @@ class SuretyListAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, @SuppressLint("RecyclerView") position: Int) {
         try {
             Log.e(TAG,"jsonArray   86   "+jsonArray.length())
+            Log.e(TAG,"jsonArray   86   "+jsonArray)
             var jsonObject = jsonArray.getJSONObject(position)
           //  jsonObject1 = personalJobjArrayList.getJSONObject(position)
             if (holder is MainViewHolder) {
@@ -308,6 +309,15 @@ class SuretyListAdapter(
                                     i.putExtra("cusid", jsonObject!!.getString("Sec_CustomerId") )
                                     i.putExtra("cusname",jsonObject!!.getString("Sec_CusName") )
                                     i.putExtra("from", from)
+                                    i.putExtra("Sec_Cusaddress", jsonObject!!.getString("Sec_Cusaddress"))
+                                    i.putExtra("Sec_ParentName", jsonObject!!.getString("Sec_ParentName"))
+                                    i.putExtra("Sec_PlaceName", jsonObject!!.getString("Sec_PlaceName"))
+                                    i.putExtra("Sec_PostName", jsonObject!!.getString("Sec_PostName"))
+                                    i.putExtra("Sec_District", jsonObject!!.getString("Sec_District"))
+                                    i.putExtra("Sec_Mobile", jsonObject!!.getString("Sec_Mobile"))
+                                    i.putExtra("Sec_Email", jsonObject!!.getString("Sec_Email"))
+//
+//                                    Log.e("wwweeeww","bbnnccsee23112"+Sec_Cusaddress)
 
                                     i.putExtra("submodule",submodule)
                                     i.putExtra("fkaccount",fkacnt)
@@ -316,6 +326,8 @@ class SuretyListAdapter(
                                     i.putExtra("memberno",memberno)
                                     i.putExtra("accno",accno)
                                     i.putExtra("list",list)
+
+                                    Log.e("awewewg","nhntyjtyj"+list)
                                     context.startActivity(i)
                                 }})
                             llEmail.setOnClickListener(object : View.OnClickListener{
@@ -326,6 +338,13 @@ class SuretyListAdapter(
                                     i.putExtra("cusid", jsonObject!!.getString("Sec_CustomerId"))
                                     i.putExtra("cusname",jsonObject!!.getString("Sec_CusName") )
                                     i.putExtra("from", from)
+                                    i.putExtra("Sec_Cusaddress", jsonObject!!.getString("Sec_Cusaddress"))
+                                    i.putExtra("Sec_ParentName", jsonObject!!.getString("Sec_ParentName"))
+                                    i.putExtra("Sec_PlaceName", jsonObject!!.getString("Sec_PlaceName"))
+                                    i.putExtra("Sec_PostName", jsonObject!!.getString("Sec_PostName"))
+                                    i.putExtra("Sec_District", jsonObject!!.getString("Sec_District"))
+                                    i.putExtra("Sec_Mobile", jsonObject!!.getString("Sec_Mobile"))
+                                    i.putExtra("Sec_Email", jsonObject!!.getString("Sec_Email"))
 
                                     i.putExtra("submodule",submodule)
                                     i.putExtra("fkaccount",fkacnt)

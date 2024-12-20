@@ -23,7 +23,11 @@ import kotlinx.android.synthetic.main.activity_landmark_image.imHome
 import kotlinx.android.synthetic.main.activity_landmark_image.imLandmark
 import kotlinx.android.synthetic.main.activity_landmark_image.imback
 import kotlinx.android.synthetic.main.activity_landmark_image.landmark_header
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_CusAddress1
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Email
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_Post
 import kotlinx.android.synthetic.main.activity_landmark_image.tv_address
+import kotlinx.android.synthetic.main.activity_landmark_image.tv_mob_no
 import kotlinx.android.synthetic.main.activity_landmark_image.tv_name
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -59,6 +63,13 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
     var fkodmonuser: String = ""
     var cusname: String = ""
     var memberno: String = ""
+    var Sec_Cusaddress: String = ""
+    var Sec_ParentName: String = ""
+    var Sec_PlaceName: String = ""
+    var Sec_PostName: String = ""
+    var Sec_District: String = ""
+    var Sec_Mobile: String = ""
+    var Sec_Email: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,6 +77,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
         Custid = intent.getStringExtra("cusid")!!
         Custname = intent.getStringExtra("cusname")!!
         from = intent.getStringExtra("from")!!
+        Sec_Cusaddress = intent.getStringExtra("Sec_Cusaddress")!!
+        Sec_ParentName = intent.getStringExtra("Sec_ParentName")!!
+        Sec_PlaceName = intent.getStringExtra("Sec_PlaceName")!!
+        Sec_PostName = intent.getStringExtra("Sec_PostName")!!
+        Sec_District = intent.getStringExtra("Sec_District")!!
+        Sec_Mobile = intent.getStringExtra("Sec_Mobile")!!
+        Sec_Email = intent.getStringExtra("Sec_Email")!!
+
+//        Log.e("wwweeeww","bbnnccsee"+Sec_Cusaddress)
 
         submodule = intent.getStringExtra("submodule")!!
         fkacnt = intent.getStringExtra("fkaccount")!!
@@ -168,7 +188,15 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                     val CuslocLongitude = jobjt.getString("CuslocLongitude")
                                     val CuslocLatitude = jobjt.getString("CuslocLatitude")
                                     tv_name.text=Custname
-                                    tv_address.text=CuslocLocName
+//                                    tv_address.text=CuslocLocName
+                                    tv_address.text=Sec_ParentName
+                                    tv_CusAddress1.text=Sec_Cusaddress+","+Sec_PlaceName
+                                    tv_Post.text=Sec_PostName+","+Sec_District
+                                    tv_mob_no.text=Sec_Mobile
+                                    tv_Email.text=Sec_Email
+
+                                    Log.e("ewweeew","rtrtrtrtrfgf"+Custname)
+                                    Log.e("ewweeew","rtrtrtrtrfgf32321"+CuslocLocName)
                                     if(from.equals("1"))
                                     {
                                         if (!CuslocLandmark1!!.isEmpty()) {

@@ -296,6 +296,7 @@ class SplashActivity : AppCompatActivity() {
 							requestObject1.put("BankKey",  "")
 							requestObject1.put("CommonCode",  appcode)
 							Log.e(TAG,"requestObject1  commonappcode "+requestObject1)
+							Log.e(TAG,"requestObject1  commonappcode "+Config.BASE_URL)
 
 						} catch (e: Exception) {
 							progressDialog!!.dismiss()

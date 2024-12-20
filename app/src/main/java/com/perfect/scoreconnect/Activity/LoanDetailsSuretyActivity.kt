@@ -83,6 +83,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
         listString = intent.getStringExtra("suretyJobjArrayList")!!
         val listString1 = intent.getStringExtra("personalJobjArrayList")
         Callsummarydetails = intent.getStringExtra("Callsummarydetails")!!
+        Log.e("erwfqaf","jbiknbns"+listString)
 
         val list2 = JSONArray(listString1)
 

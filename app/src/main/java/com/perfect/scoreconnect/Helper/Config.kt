@@ -12,6 +12,7 @@ object Config {
 //    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
 //    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
 //    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 //    val CERT_NAME = "scoreqa.pem"
 //    val BASE_URL = "https://112.133.227.123:14013/scoreconnect/api/"
