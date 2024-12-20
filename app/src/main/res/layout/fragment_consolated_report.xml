@@ -45,11 +45,10 @@
                     android:text="ADMIN"
                     android:gravity="center"
                     android:paddingRight="10dp"
-                    android:drawableRight="@drawable/ic_refresh"
                     android:textColor="@color/colorPrimaryDark"
                     android:layout_weight="1"/>
 
-
+<!--                android:drawableRight="@drawable/ic_refresh"-->
 
 
             </LinearLayout>
