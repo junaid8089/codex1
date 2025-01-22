@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import PermissionManager
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -274,6 +275,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         Manifest.permission.WRITE_EXTERNAL_STORAGE
     )
 
+
+    private lateinit var permissionManager: PermissionManager
 
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1364,7 +1367,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     docType = "1"
                     Log.e(TAG, "SubModule  811   " + SubModule)
                     Log.e(TAG, "accno      811   " + accno)
-                    validation1()
+                    validation1(alertDialog)
 
                 }
 
@@ -1382,7 +1385,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
-                        validation1()
+                        validation1(alertDialog)
                     }
 
                 }
@@ -1393,6 +1396,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                    locIntent()
 //                }})
             alertDialog.show()
+
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -1565,12 +1569,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         dpd.show()
     }
 
-    private fun validation1() {
+    private fun validation1(alertDialog : AlertDialog) {
         if (rad_current_month!!.isChecked || rad_last_month!!.isChecked || rad_last_3_month!!.isChecked || rad_last_6_month!!.isChecked || rad_last_12_month!!.isChecked || rad_full_loan!!.isChecked) {
             if (rad_full_loan!!.isChecked) {
-                validation2()
+                validation2(alertDialog)
             } else {
-                validation()
+                validation(alertDialog)
             }
         } else if (edt_fromDate!!.text.toString().equals("")) {
 
@@ -1583,14 +1587,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
         } else {
             if (rad_full_loan!!.isChecked) {
-                validation2()
+                validation2(alertDialog)
             } else {
-                validation()
+                validation(alertDialog)
             }
         }
     }
 
-    private fun validation() {
+    private fun validation(alertDialog : AlertDialog) {
 
         var FromNo = accno
 
@@ -1626,8 +1630,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         + "\n" + "FromDate   " + FromDate
                         + "\n" + "ToDate   " + ToDate
             )
+            alertDialog.dismiss()
 
             if (docType.equals("1")) {
+
+
                 // download
                 if (checkExternalStoragePermission(this@LoanDetailsActivity)) {
                     DownloadStatementUrl(SubModule, accno, FromDate, ToDate)
@@ -1649,7 +1656,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    private fun validation2() {
+    private fun validation2(alertDialog : AlertDialog) {
 
         var FromNo = accno
 
@@ -1666,7 +1673,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         + "\n" + "FromDate   " + FromDate
                         + "\n" + "ToDate   " + ToDate
             )
-            //  alertDialog!!.dismiss()
+              alertDialog!!.dismiss()
             Log.e(
                 TAG, "VALIDATION   405"
                         + "\n" + "SubModule   " + SubModule
@@ -3232,24 +3239,95 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+//    fun checkExternalStoragePermission(activity: Activity?): Boolean {
+//        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
+//            return true
+//        }
+//        val readStoragePermissionState =
+//            ContextCompat.checkSelfPermission(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE)
+//        val writeStoragePermissionState =
+//            ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//        val externalStoragePermissionGranted =
+//            readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
+//                    writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
+//        if (!externalStoragePermissionGranted) {
+//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+//                requestPermissions(PERMISSIONS_EXTERNAL_STORAGE, REQUEST_EXTERNAL_PERMISSION_CODE)
+//            }
+//        }
+//        return externalStoragePermissionGranted
+//    }
+
     fun checkExternalStoragePermission(activity: Activity?): Boolean {
+        if (activity == null) return false
+
+        // For Android versions below API 16, permissions are automatically granted.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
             return true
         }
-        val readStoragePermissionState =
-            ContextCompat.checkSelfPermission(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE)
-        val writeStoragePermissionState =
-            ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        val externalStoragePermissionGranted =
-            readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
-                    writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
-        if (!externalStoragePermissionGranted) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                requestPermissions(PERMISSIONS_EXTERNAL_STORAGE, REQUEST_EXTERNAL_PERMISSION_CODE)
+
+        val externalStoragePermissionGranted: Boolean
+
+        // Handle permissions based on Android version
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // For Android 13+ (API 33), check for specific media permissions
+            val readMediaImagesPermission = ContextCompat.checkSelfPermission(
+                activity, Manifest.permission.READ_MEDIA_IMAGES
+            )
+            val readMediaVideoPermission = ContextCompat.checkSelfPermission(
+                activity, Manifest.permission.READ_MEDIA_VIDEO
+            )
+            val readMediaAudioPermission = ContextCompat.checkSelfPermission(
+                activity, Manifest.permission.READ_MEDIA_AUDIO
+            )
+
+            externalStoragePermissionGranted =
+                readMediaImagesPermission == PackageManager.PERMISSION_GRANTED &&
+                        readMediaVideoPermission == PackageManager.PERMISSION_GRANTED &&
+                        readMediaAudioPermission == PackageManager.PERMISSION_GRANTED
+
+            if (!externalStoragePermissionGranted) {
+                ActivityCompat.requestPermissions(
+                    activity,
+                    arrayOf(
+                        Manifest.permission.READ_MEDIA_IMAGES,
+                        Manifest.permission.READ_MEDIA_VIDEO,
+                        Manifest.permission.READ_MEDIA_AUDIO
+                    ),
+                    REQUEST_EXTERNAL_PERMISSION_CODE
+                )
             }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // For Android 6 to Android 12 (API 23-32), check READ/WRITE_EXTERNAL_STORAGE
+            val readStoragePermissionState = ContextCompat.checkSelfPermission(
+                activity, Manifest.permission.READ_EXTERNAL_STORAGE
+            )
+            val writeStoragePermissionState = ContextCompat.checkSelfPermission(
+                activity, Manifest.permission.WRITE_EXTERNAL_STORAGE
+            )
+
+            externalStoragePermissionGranted =
+                readStoragePermissionState == PackageManager.PERMISSION_GRANTED &&
+                        writeStoragePermissionState == PackageManager.PERMISSION_GRANTED
+
+            if (!externalStoragePermissionGranted) {
+                ActivityCompat.requestPermissions(
+                    activity,
+                    arrayOf(
+                        Manifest.permission.READ_EXTERNAL_STORAGE,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    ),
+                    REQUEST_EXTERNAL_PERMISSION_CODE
+                )
+            }
+        } else {
+            // Below Android 6, permissions are automatically granted
+            externalStoragePermissionGranted = true
         }
+
         return externalStoragePermissionGranted
     }
+
 
     private fun DownloadStatementUrl(
         SubModule: String,

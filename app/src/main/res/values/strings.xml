@@ -353,11 +353,14 @@
     <!--//DEVELOPMENT-->
 
 
-    <string name="BankKey">500</string>
-    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+<!--    <string name="BankKey">500</string>-->
+<!--    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
-<!--        <string name="BankKey">d.22333</string>-->
-<!--        <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>-->
+    <string name="BankKey">d.22333</string>
+    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
+
+<!--        <string name="BankKey">D.2777</string>-->
+<!--        <string name="BankName">The Calicut City Service Co-operative Bank Ltd No.D2777,  HO  Main Br.</string>-->
 
     <!--    <string name="BankKey">VAS17</string>-->
     <!--    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
@@ -367,6 +370,8 @@
 
 <!--        <string name="BankKey">VAS17</string>-->
 <!--        <string name="BankName">PERFECT SCORE BANK VAS HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+
 
 
     <!-- <string name="BankKey">P.922</string>-->

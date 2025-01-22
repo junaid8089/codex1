@@ -1,11 +1,15 @@
 package com.perfect.scoreconnect.Activity
 
+import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
 import android.graphics.Color
+import android.location.Geocoder
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -19,6 +23,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_maps.imHome
 import kotlinx.android.synthetic.main.activity_maps.imback
 import kotlinx.android.synthetic.main.activity_maps.tv_loc
+import java.util.Locale
 
 class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListener  {
 
@@ -72,19 +77,60 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
                 var long = longi.toString()
                 mMap = googleMap
                 val latLng = LatLng(lat.toDouble(), longi!!.toDouble())
+                val geocoder = Geocoder(this, Locale.getDefault())
+                var addressText = "Current Location"
+                val addresses = geocoder.getFromLocation(lat.toDouble(), long.toDouble(), 1)
+                if (!addresses.isNullOrEmpty()) {
+                    val address = addresses[0]
+                    addressText = address.getAddressLine(0) // Full address line
+                }
                 val markerOptions = MarkerOptions()
                 markerOptions.position(latLng)
-                markerOptions.title("Current Location")
+                markerOptions.title(addressText)
                 markerOptions.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE))
                 mCurrLocationMarker = mMap!!.addMarker(markerOptions)
+               // mCurrLocationMarker?.showInfoWindow()
 
                 mMap!!.moveCamera(CameraUpdateFactory.newLatLng(latLng))
                 mMap!!.animateCamera(CameraUpdateFactory.zoomTo(11f))
+
+//                mMap.setOnMarkerClickListener { marker ->
+//                 //   openGoogleMaps(marker.position.latitude, marker.position.longitude)
+//                    true
+//                }
             }
         }catch (e:Exception){
             e.printStackTrace()
         }
 
+    }
+
+    fun openGoogleMaps(lat: Double, long: Double) {
+        val gmmIntentUri = Uri.parse("google.navigation:q=$lat,$long")
+        val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+        mapIntent.setPackage("com.google.android.apps.maps")
+
+        try {
+            // Check if Google Maps is installed and enabled
+            val packageManager = packageManager
+            if (mapIntent.resolveActivity(packageManager) != null) {
+                startActivity(mapIntent)
+            } else {
+                // Fallback to web browser if Google Maps is not available
+                val webIntent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://www.google.com/maps/dir/?api=1&destination=$lat,$long")
+                )
+                startActivity(webIntent)
+            }
+        } catch (e: ActivityNotFoundException) {
+            // Handle case where neither Maps app nor browser is available
+            Toast.makeText(
+                this,
+                "Unable to open directions. Please install or enable Google Maps.",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 
     private fun setRegViews() {
