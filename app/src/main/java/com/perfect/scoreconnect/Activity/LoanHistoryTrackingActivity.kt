@@ -284,7 +284,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("DirectLiability",DirectLiability)
                         requestObject1.put("Active", active)
                         Log.i("values indirect",DirectLiability+"\n"+ active);
-                        requestObject1.put("SubModule",SubModule)
+//                        requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("SubModule","")
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  commonCode)
@@ -451,7 +452,8 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         requestObject1.put("DirectLiability",DirectLiability)
                         Log.i("values",DirectLiability+"\n"+ active);
                         requestObject1.put("Active", active)
-                        requestObject1.put("SubModule",SubModule)
+//                        requestObject1.put("SubModule",SubModule)
+                        requestObject1.put("SubModule","")
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  commonCode)

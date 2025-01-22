@@ -3399,6 +3399,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
                         Log.e(TAG, "requestObject1 1984     " + requestObject1)
+                        Log.e(TAG, "base 1984     " +Config.BASE_URL )
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
