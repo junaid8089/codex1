@@ -758,6 +758,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
         } else if (requestCode == CAMERA) {
             try {
+
+                Log.e(TAG,"1111220  ")
                 if (ContextCompat.checkSelfPermission(
                         this,
                         Manifest.permission.WRITE_EXTERNAL_STORAGE
@@ -781,13 +783,44 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         )
                     }
                 } else {
+                    Log.e(TAG,"1111221  ")
+//                    val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
+//                    val bytes = ByteArrayOutputStream()
+//                    thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
+//                    destination = File(
+//                        (Environment.getExternalStorageDirectory()).toString() + "/" +
+//                                getString(R.string.app_name),
+//                        "IMG_" + System.currentTimeMillis() + ".jpg"
+//                    )
+//                    val fo: FileOutputStream
+//
+//                    try {
+//                        if (!destination!!.getParentFile().exists()) {
+//                            destination!!.getParentFile().mkdirs()
+//                        }
+//                        if (!destination!!.exists()) {
+//                            destination!!.createNewFile()
+//                        }
+//                        fo = FileOutputStream(destination)
+//                        fo.write(bytes.toByteArray())
+//                        fo.close()
+//                    } catch (e: FileNotFoundException) {
+//                        Log.e(TAG,"1111222  ")
+//                        e.printStackTrace()
+//
+//                    } catch (e: IOException) {
+//                        e.printStackTrace()
+//                        Log.e(TAG,"1111223  "+e.toString())
+//                    }
+//
 
                     val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
+
                     val bytes = ByteArrayOutputStream()
                     thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
+
                     destination = File(
-                        (Environment.getExternalStorageDirectory()).toString() + "/" +
-                                getString(R.string.app_name),
+                        getExternalFilesDir(Environment.DIRECTORY_PICTURES),
                         "IMG_" + System.currentTimeMillis() + ".jpg"
                     )
                     val fo: FileOutputStream
@@ -804,11 +837,14 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         fo.close()
                     } catch (e: FileNotFoundException) {
                         e.printStackTrace()
-
+                        Log.e(TAG,"0011221   :  "+e)
                     } catch (e: IOException) {
+                        Log.e(TAG,"0011222   :  "+e)
                         e.printStackTrace()
                     }
 
+
+                    Log.e(TAG,"1111224  ")
                     if (strImage.equals("1")) {
                         image1 = destination!!.getAbsolutePath()
                         destination = File(image1)

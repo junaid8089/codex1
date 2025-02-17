@@ -606,59 +606,62 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     override fun onClick(v: View) {
         when(v.id) {
             R.id.ll_location -> {
-                Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
-                checkLocationPermission()
-                if(lat!=null && longi !=null)
-                {
-                    ll_loc.visibility=View.VISIBLE
-                    etxt_lat.text = Editable.Factory.getInstance().newEditable(lat)
-                    etxt_long.text = Editable.Factory.getInstance().newEditable(longi)
+               if ( checkGPSStatus1()){
+                   Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
+                   checkLocationPermission()
+                   if(lat!=null && longi !=null)
+                   {
+                       ll_loc.visibility=View.VISIBLE
+                       etxt_lat.text = Editable.Factory.getInstance().newEditable(lat)
+                       etxt_long.text = Editable.Factory.getInstance().newEditable(longi)
 
 
-                }
+                   }
 
-              if(lat.equals("0")&& longi .equals("0")){
-                    ll_loc.visibility=View.GONE
-                    try {
-                        val dialog1 = Dialog(this)
-                        dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-                        dialog1 .setCancelable(false)
-                        dialog1 .setContentView(R.layout.popup_loc)
-                        val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-                        val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-                        btn_No.setOnClickListener {
-                            dialog1 .dismiss()
-                        }
-                        btn_Yes.setOnClickListener {
-                            dialog1.dismiss()
+                   if(lat.equals("0")&& longi .equals("0")){
+                       ll_loc.visibility=View.GONE
+                       try {
+                           val dialog1 = Dialog(this)
+                           dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                           dialog1 .setCancelable(false)
+                           dialog1 .setContentView(R.layout.popup_loc)
+                           val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                           val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                           btn_No.setOnClickListener {
+                               dialog1 .dismiss()
+                           }
+                           btn_Yes.setOnClickListener {
+                               dialog1.dismiss()
 
-                        }
-                        dialog1.show()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                }
-                if(lat.equals("")&& longi .equals("")){
-                    ll_loc.visibility=View.GONE
-                    try {
-                        val dialog1 = Dialog(this)
-                        dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-                        dialog1 .setCancelable(false)
-                        dialog1 .setContentView(R.layout.popup_loc)
-                        val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-                        val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-                        btn_No.setOnClickListener {
-                            dialog1 .dismiss()
-                        }
-                        btn_Yes.setOnClickListener {
-                            dialog1.dismiss()
+                           }
+                           dialog1.show()
+                       } catch (e: Exception) {
+                           e.printStackTrace()
+                       }
+                   }
+                   if(lat.equals("")&& longi .equals("")){
+                       ll_loc.visibility=View.GONE
+                       try {
+                           val dialog1 = Dialog(this)
+                           dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                           dialog1 .setCancelable(false)
+                           dialog1 .setContentView(R.layout.popup_loc)
+                           val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                           val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                           btn_No.setOnClickListener {
+                               dialog1 .dismiss()
+                           }
+                           btn_Yes.setOnClickListener {
+                               dialog1.dismiss()
 
-                        }
-                        dialog1.show()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                }
+                           }
+                           dialog1.show()
+                       } catch (e: Exception) {
+                           e.printStackTrace()
+                       }
+                   }
+               }
+
             }
             R.id.imgv_fileupload -> {
                 try
@@ -1192,6 +1195,19 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         }
 
 
+    }
+
+    private fun checkGPSStatus1(): Boolean {
+        val gpsEnabled = mLocationManager?.isProviderEnabled(LocationManager.GPS_PROVIDER) ?: false
+        val networkEnabled = mLocationManager?.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ?: false
+
+        if (!gpsEnabled && !networkEnabled) {
+            // Notify user
+            showLocationIsDisabledAlert()
+        }
+
+        // Return true if either GPS or Network is enabled, otherwise false
+        return gpsEnabled || networkEnabled
     }
 
     private fun showLocationIsDisabledAlert() {
@@ -1951,10 +1967,15 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
              {*/
                     val bytes = ByteArrayOutputStream()
                     thumbnail!!.compress(Bitmap.CompressFormat.JPEG, 90, bytes)
-                    destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
-                                getString(R.string.app_name),
-                        "IMG_" + System.currentTimeMillis() + ".jpg"
-                    )
+//                    destination = File((Environment.getExternalStorageDirectory()).toString() + "/" +
+//                                getString(R.string.app_name),
+//                        "IMG_" + System.currentTimeMillis() + ".jpg"
+//                    )
+
+                destination = File(
+                    getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                    "IMG_" + System.currentTimeMillis() + ".jpg"
+                )
                     val fo: FileOutputStream
 
                     try {
@@ -1969,7 +1990,9 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         fo.close()
                     } catch (e: FileNotFoundException) {
                         e.printStackTrace()
+                        Log.e(TAG,"0011221   :  "+e)
                     } catch (e: IOException) {
+                        Log.e(TAG,"0011222   :  "+e)
                         e.printStackTrace()
                     }
                 if (strImage.equals("1")) {
