@@ -1,26 +1,36 @@
 {
   "project_info": {
-    "project_number": "840663782242",
-    "project_id": "scoreconnect-7e54d",
-    "storage_bucket": "scoreconnect-7e54d.firebasestorage.app"
+    "project_number": "769587234913",
+    "project_id": "scoreconnect",
+    "storage_bucket": "scoreconnect.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:840663782242:android:984857adcbb5adc2d6123b",
+        "mobilesdk_app_id": "1:769587234913:android:5fe9810b3c89b49d814220",
         "android_client_info": {
-          "package_name": "com.perfect.scoreconnect_ccscb"
+          "package_name": "com.perfect.scoreconnect"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "769587234913-vbl2b6bh6evv1krnkbul21rj8geecf62.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyA_0AHWfz1QAut7fiZikYSHMuiV8XnswUg"
+          "current_key": "AIzaSyAG1mhXjal0uorbk6OcV3ewMGjpkOdmjkA"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "769587234913-vbl2b6bh6evv1krnkbul21rj8geecf62.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

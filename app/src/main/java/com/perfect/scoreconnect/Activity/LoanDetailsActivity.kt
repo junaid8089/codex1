@@ -3573,8 +3573,12 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //        val dir =
 //            File(Environment.getExternalStorageDirectory().toString() + "/Download/AldoFiles")
             val appName = getResources().getString(R.string.app_name)
-            val dir =
-                File(Environment.getExternalStorageDirectory().toString() + "/Download" + "/")
+
+//            val dir =
+//                File(Environment.getExternalStorageDirectory().toString() + "/Download" + "/")
+
+            val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            val dir = File(downloadsDir, appName)
             //  val dir = File(Environment.getExternalStorageDirectory().toString() + "/" + appName)
             if (!dir.exists()) {
                 dir.mkdir()

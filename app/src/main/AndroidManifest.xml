@@ -405,7 +405,7 @@
             android:windowSoftInputMode="stateHidden|adjustPan" />
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.perfect.scoreconnect_ccscb.fileprovider"
+            android:authorities="com.perfect.scoreconnect.fileprovider"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data

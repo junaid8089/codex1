@@ -17,13 +17,13 @@ android {
 
     compileSdkVersion 34
     defaultConfig {
-       // applicationId "com.perfect.scoreconnect"
-        applicationId "com.perfect.scoreconnect_ccscb"
+        applicationId "com.perfect.scoreconnect"
+//        applicationId "com.perfect.scoreconnect_ccscb"
         minSdkVersion 19
         targetSdkVersion 34
         namespace 'com.perfect.scoreconnect'
-        versionCode 5
-        versionName "2.0.3"
+        versionCode 6
+        versionName "2.0.4"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
         compileOptions {
