@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "840663782242",
-    "project_id": "scoreconnect-7e54d",
-    "storage_bucket": "scoreconnect-7e54d.firebasestorage.app"
+    "project_number": "784414341758",
+    "project_id": "scoreconnect-ecf29",
+    "storage_bucket": "scoreconnect-ecf29.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:840663782242:android:984857adcbb5adc2d6123b",
+        "mobilesdk_app_id": "1:784414341758:android:aeadb9c43a7b728ac1f62f",
         "android_client_info": {
-          "package_name": "com.perfect.scoreconnect_ccscb"
+          "package_name": "com.perfect.scoreconnect"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA_0AHWfz1QAut7fiZikYSHMuiV8XnswUg"
+          "current_key": "AIzaSyA8BPlItZgiM_jyiqQE8aGMBlKrHuhJw4A"
         }
       ],
       "services": {

@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Activity
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.Dialog
@@ -49,6 +50,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.android.material.navigation.NavigationView
 import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BannerAdapter
@@ -60,6 +62,7 @@ import com.perfect.scoreconnect.Helper.PicassoTrustAll
 import com.perfect.scoreconnect.Helper.RcyPerformClick
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
+import com.perfect.scoreconnect.Service.MyFirebaseMessagingService
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_main.drawer_layout
 import kotlinx.android.synthetic.main.activity_main.nav_view
@@ -175,7 +178,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         profile_image = findViewById<CircleImageView>(R.id.profile_image)
         setRegViews()
 
-
+        ServiceStart(this)
+        requestFCMToken()
         if (checkcalenderpermission()) {
 
         } else {
@@ -211,6 +215,38 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
 
         validateAdminMode()
+    }
+
+    fun ServiceStart(context: Context) {
+        val isMyServiceRunning = isServiceRunning(context, MyFirebaseMessagingService::class.java)
+        if (!isMyServiceRunning){
+            context.startService(Intent(context, MyFirebaseMessagingService::class.java))
+        }
+
+    }
+    fun isServiceRunning(context: Context, serviceClass: Class<*>): Boolean {
+        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+
+        for (serviceInfo in activityManager.getRunningServices(Int.MAX_VALUE)) {
+            if (serviceClass.name == serviceInfo.service.className) {
+                // Service is running
+                return true
+            }
+        }
+        // Service is not running
+        return false
+    }
+    private fun requestFCMToken() {
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                val token = task.result
+                Log.e(TAG,"123456  token  :   "+token)
+            } else {
+                // Handle error
+                Log.e(TAG,"123456  exception  :   "+task.exception?.message)
+                println("Failed to fetch FCM token: ${task.exception?.message}")
+            }
+        }
     }
 
     private fun checkPhoneStatePermission() {

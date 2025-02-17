@@ -20,35 +20,23 @@ import java.util.Random
 class MyFirebaseMessagingService : FirebaseMessagingService() {
     private val CHANNEL_NAME = "Channel1"
     private val CHANNEL_DESCRIPTION = "Your Channel Description"
+    var TAG = "MyFirebaseMessagingService"
 
     @SuppressLint("RemoteViewLayout")
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         // TODO(developer): Handle FCM messages here.
         // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
         Log.v("sdfsdfsdfdd", "From: ${remoteMessage.from}")
+        Log.e(TAG, "1234567   Message data payload : ${remoteMessage.data}")
+        if (remoteMessage.data.isNotEmpty() || remoteMessage.notification != null){
+            createNotificationChannel(this)
+            sendNotification(this, remoteMessage)
 
-        if (remoteMessage.data.isNotEmpty()) {
-        createNotificationChannel(this)
-        sendNotification(this, remoteMessage)
-
-
-        // Check if message contains a data payload.
-
-            Log.v("sdfsdfsdfdd", "Message data payload: ${remoteMessage.data}")
-
-            // Check if data needs to be processed by long running job
-//            if (needsToBeScheduled()) {
-//                // For long-running tasks (10 seconds or more) use WorkManager.
-//                scheduleJob()
-//            } else {
-//                // Handle message within 10 seconds
-//                handleNow()
-//            }
         }
 
         // Check if message contains a notification payload.
         remoteMessage.notification?.let {
-            Log.v("sdfsdfsdfdd", "Message Notification Body: ${it.body}")
+            Log.e("sdfsdfsdfdd", "Message Notification Body: ${it.body}")
         }
 
         // Also if you intend on generating your own notifications as a result of a received FCM
