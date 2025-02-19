@@ -1402,8 +1402,6 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         requestObject1.put("RemarksTypeParty", RemarksTypeUser)// eng 2 /mal 1 // customer
                         requestObject1.put("SaveNoteUser", SaveNoteParty)  //true/false  // agent
 
-                        Log.e(TAG,"encode1  12261    "+encode1)
-                        Log.e(TAG,"encode2  12261    "+encode2)
                         Log.e(TAG,"requestObject1  12261    "+requestObject1)
                         Log.e(TAG,"requestObject1  12261    "+requestObject1)
 
@@ -1723,8 +1721,6 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         startActivityForResult(photo, CAMERA)
     }
 
-
-
     private fun requestStoragePermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // Android 13+ request READ_MEDIA_IMAGES
@@ -1976,8 +1972,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
             }
 
-        }
-        else if (requestCode == CAMERA) {
+        } else if (requestCode == CAMERA) {
             try {
               /*  if (checkCamera()){*/
             /*    if (ContextCompat.checkSelfPermission(
