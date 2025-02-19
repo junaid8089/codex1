@@ -104,6 +104,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     private var location = ""
     private val GALLERY = 1
     private val CAMERA = 2
+    private val  STORAGE_PERMISSION_CODE = 3
     var mobile: String = ""
     var Sec_LocationLandMark1: String = ""
     var Sec_LocationLandMark2: String = ""
@@ -138,9 +139,9 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_addremark1)
 
-       /* if (checkCamera()){} else{
-            requestPermission()
-        }*/
+        /* if (checkCamera()){} else{
+             requestPermission()
+         }*/
 
         submodule = intent.getStringExtra("submodule")!!
         fkacnt = intent.getStringExtra("fkaccount")!!
@@ -360,7 +361,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         when (v.id) {
             R.id.ll_location -> {
                 Config.Utils.hideSoftKeyBoard(this@AddlocationSurety, v)
-          //      checkLocationPermission()
+                //      checkLocationPermission()
                 if (lat != null && longi != null) {
                     ll_loc.visibility = View.VISIBLE
                     etxt_lat.text = Editable.Factory.getInstance().newEditable(lat)
@@ -398,8 +399,8 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             R.id.btnSubmit -> {
                 customerlocationfetch(submodule,fkacnt,custname,memberno,accno,list)
 
-              //  startActivity(Intent(this@AddlocationSurety, LoanDetailsSuretyActivity::class.java))
-              //  finish()
+                //  startActivity(Intent(this@AddlocationSurety, LoanDetailsSuretyActivity::class.java))
+                //  finish()
             }
             R.id.llReset -> {
                 Config.Utils.hideSoftKeyBoard(this@AddlocationSurety,v)
@@ -430,180 +431,133 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
 
     private fun customerlocationfetch(submodule: String, fkacnt: String, custname: String, memberno: String, accno: String, list: String) {
 
-            when(ConnectivityUtils.isConnected(this)) {
-                true -> {
-                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF32, 0)
-                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
-                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF33, 0)
-                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
-                        .getSharedPreferences(Config.SHARED_PREF30, 0)
-                    val commonCode = CommonCodepref.getString("commonappcode", null)
-                    progressDialog = ProgressDialog(this@AddlocationSurety, R.style.Progress)
-                    progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
-                    progressDialog!!.setCancelable(false)
-                    progressDialog!!.setIndeterminate(true)
-                    progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
-                    progressDialog!!.show()
-                    try{
-                        val client = OkHttpClient.Builder()
-                            .sslSocketFactory(getSSLSocketFactory())
-                            .hostnameVerifier(getHostnameVerifier())
-                            .build()
-                        val gson = GsonBuilder()
-                            .setLenient()
-                            .create()
-                        val retrofit = Retrofit.Builder()
-                            .baseUrl(Config.BASE_URL)
-                            .addConverterFactory(ScalarsConverterFactory.create())
-                            .addConverterFactory(GsonConverterFactory.create(gson))
-                            .client(client)
-                            .build()
-                        if(image1.equals(""))
-                        {
-                            encode1 = ""
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
+                progressDialog = ProgressDialog(this@AddlocationSurety, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try{
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+//                        if(image1.equals(""))
+//                        {
+//                            encode1 = ""
+//                        }
+//                        else
+//                        {
+//                            val bitmap = BitmapFactory.decodeFile(image1)
+//                            val stream =  ByteArrayOutputStream()
+//                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+//                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//                                encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+//                            } else {
+//                                encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+//                            }
+//                        }
+//                        if(image2.equals(""))
+//                        {
+//                            encode2 = ""
+//                        }
+//                        else
+//                        {
+//                            val bitmap = BitmapFactory.decodeFile(image2)
+//                            val stream =  ByteArrayOutputStream()
+//                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+//                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//                                encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
+//                            } else {
+//                                encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+//                            }
+//                        }
+
+                    if(image1.equals(""))
+                    {
+                        encode1 = ""
+                    }
+                    else
+                    {
+                        val bitmap = BitmapFactory.decodeFile(image1)
+                        val stream =  ByteArrayOutputStream()
+                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+                        } else {
+                            encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
                         }
-                        else
-                        {
-                            val bitmap = BitmapFactory.decodeFile(image1)
-                            val stream =  ByteArrayOutputStream()
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
-                            } else {
-                                encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
-                            }
+                    }
+                    if(image2.equals(""))
+                    {
+                        encode2 = ""
+                    }
+                    else
+                    {
+                        val bitmap = BitmapFactory.decodeFile(image2)
+                        val stream =  ByteArrayOutputStream()
+                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
+                        } else {
+                            encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
                         }
-                        if(image2.equals(""))
-                        {
-                            encode2 = ""
-                        }
-                        else
-                        {
-                            val bitmap = BitmapFactory.decodeFile(image2)
-                            val stream =  ByteArrayOutputStream()
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
-                            } else {
-                                encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
-                            }
-                        }
+                    }
 
-                        val apiService = retrofit.create(ApiInterface::class.java!!)
-                        val requestObject1 = JSONObject()
-                        var token1:String=""
-                        try {
-                            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                            token1=TokenSP.getString("Token", null)!!
-                            val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
-                            val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
-                            requestObject1.put("Reqmode", "19")
-                            requestObject1.put("FK_OdMonUsers", Fkodmonuser.getString("FK_OdMonUsers",null))
-                            requestObject1.put("Token", TokenSP.getString("Token", null))
-                            requestObject1.put("BankKey", commonCode)
-                            requestObject1.put("CommonAPIURL",CommonAPIURL)
-                            requestObject1.put("CommonAPI", CommonAPI)
-                            requestObject1.put("FK_Customer",  cusid)
-                            requestObject1.put("CuslocLongitude", etxt_long.text.toString())
-                            requestObject1.put("CuslocLatitude", etxt_lat.text.toString())
-                            requestObject1.put("CuslocLocName", "")
-                            requestObject1.put("CuslocLandMark1", encode1)
-                            requestObject1.put("CuslocLandMark2", encode2)
-
-                            Log.i("tag1",requestObject1.toString())
-
-                        } catch (e: Exception) {
-                            progressDialog!!.dismiss()
-                            e.printStackTrace()
-                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
-                            )
-                            mySnackbar.show()
-                        }
-
-                        val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-                        val call = apiService.getDashBoardlocationdets("perfect_url",token1,body)
-                        call.enqueue(object: retrofit2.Callback<String> {
-                            override fun onResponse(call: retrofit2.Call<String>, response:
-                            Response<String>
-                            ) {
-                                try {
-                                    progressDialog!!.dismiss()
-                                    val jObject = JSONObject(response.body())
-                                    Log.i("Location response",response.body())
-                               //     val jobjt = jObject.getJSONObject("UserLoginInfodet")
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1:String=""
+                    try {
 
 
-                                    if (jObject.getString("StatusCode") == "0") {
-                                        val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
-                                        var personalJobDet = personalJob.getString("personalJobjArrayList","")
-                                      //  val i = Intent(this, LoanDetailsSuretyActivity::class.java)
-                                        val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
-
-                                        i.putExtra("SubModule", submodule)
-                                        i.putExtra("FK_Account",fkacnt)
-                                        i.putExtra("Callsummarydetails", Callsummarydetails)
-                                        i.putExtra("personalJobjArrayList", personalJobDet)
-                                        i.putExtra("Custname", custname)
-                                        i.putExtra("ShaNumber", memberno)
-                                        i.putExtra("AccountNo",accno)
-                                        i.putExtra("suretyJobjArrayList",list)
-                                        startActivity(i)
-                                        finish()
-                                    }
-                                    else if(jObject.getString("StatusCode") == "1") {
-                                        progressDialog!!.dismiss()
-
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                                //dologoutchanges()
-                                                startActivity(Intent(this@AddlocationSurety, SplashActivity::class.java))
-
-                                            })
-                                        val alert = dialogBuilder.create()
-                                        alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)
-                                    }
-                                    else {
-                                      /*  progressDialog!!.dismiss()
-
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                            })
-                                        val alert = dialogBuilder.create()
-                                        alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)*/
-                                    }
-                                } catch (e: Exception) {
-                                    progressDialog!!.dismiss()
-                                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                        " Some technical issues.", Snackbar.LENGTH_SHORT
-                                    )
-                                    mySnackbar.show()
-                                    e.printStackTrace()
-                                }
-                            }
-                            override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-                                progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT
-                                )
-                                mySnackbar.show()
-                            }
-                        })
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
+                        val Fkodmonuser = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Fkcustomer = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
+                        requestObject1.put("Reqmode", "19")
+                        requestObject1.put("FK_OdMonUsers", Fkodmonuser.getString("FK_OdMonUsers",null))
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        Log.e(TAG,"509001  ")
+                        requestObject1.put("FK_Customer",  cusid)
+                        Log.e(TAG,"509002  ")
+                        requestObject1.put("CuslocLongitude", etxt_long.text.toString())
+                        Log.e(TAG,"509003  ")
+                        requestObject1.put("CuslocLatitude", etxt_lat.text.toString())
+                        Log.e(TAG,"509004  ")
+                        requestObject1.put("CuslocLocName", "")
+                        Log.e(TAG,"509005  ")
+                        requestObject1.put("CuslocLandMark1", encode1)
+                        Log.e(TAG,"509006  ")
+                        requestObject1.put("CuslocLandMark2", encode2)
+                        Log.e(TAG,"509007  ")
+                        Log.e(TAG,"requestObject1 5166  :  "+requestObject1.toString())
 
                     } catch (e: Exception) {
+                        Log.e(TAG,"509008  ")
                         progressDialog!!.dismiss()
                         e.printStackTrace()
                         val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
@@ -611,19 +565,112 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         )
                         mySnackbar.show()
                     }
-                }
-                false -> {
-                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getDashBoardlocationdets("perfect_url",token1,body)
+                    call.enqueue(object: retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            Log.e(TAG,"509009  ")
+                            try {
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.i("Location response",response.body())
+                                //     val jobjt = jObject.getJSONObject("UserLoginInfodet")
+
+                                Log.e(TAG,"5090091  "+response.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val personalJob = applicationContext.getSharedPreferences(Config.SHARED_PREF25, 0)
+                                    var personalJobDet = personalJob.getString("personalJobjArrayList","")
+                                    //  val i = Intent(this, LoanDetailsSuretyActivity::class.java)
+                                    val i = Intent(applicationContext, LoanDetailsSuretyActivity::class.java)
+
+                                    i.putExtra("SubModule", submodule)
+                                    i.putExtra("FK_Account",fkacnt)
+                                    i.putExtra("Callsummarydetails", Callsummarydetails)
+                                    i.putExtra("personalJobjArrayList", personalJobDet)
+                                    i.putExtra("Custname", custname)
+                                    i.putExtra("ShaNumber", memberno)
+                                    i.putExtra("AccountNo",accno)
+                                    i.putExtra("suretyJobjArrayList",list)
+                                    startActivity(i)
+                                    finish()
+                                }
+                                else if(jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            //dologoutchanges()
+                                            startActivity(Intent(this@AddlocationSurety, SplashActivity::class.java))
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                                else {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("EXMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                Log.e(TAG,"5090092  ")
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+                        override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                            Log.e(TAG,"5090093  ")
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    Log.e(TAG,"5090094  ")
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
                     mySnackbar.show()
                 }
             }
+            false -> {
+                Log.e(TAG,"5090095  ")
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
+        }
 
 
     }
 
     private fun checkCamera(): Boolean {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-                != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED) {
             // Permission is not granted
             return false;
         }
@@ -634,9 +681,9 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     private fun requestPermission() {
 
         ActivityCompat.requestPermissions(
-                this,
-                arrayOf<String>(Manifest.permission.CAMERA),
-                PERMISSION_REQUEST_CODE)
+            this,
+            arrayOf<String>(Manifest.permission.CAMERA),
+            PERMISSION_REQUEST_CODE)
     }
     private fun showPictureDialog() {
         val pictureDialog = AlertDialog.Builder(this)
@@ -645,7 +692,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         pictureDialog.setItems(pictureDialogItems
         ) { dialog, which ->
             when (which) {
-                0 -> choosePhotoFromGallary()
+                0 -> choosePhotoFromGallery()
                 1 -> takePhotoFromCamera()
             }
         }
@@ -657,10 +704,54 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         startActivityForResult(photo, CAMERA)
     }
 
-    private fun choosePhotoFromGallary() {
-        val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        startActivityForResult(galleryIntent, GALLERY)
+    private fun requestStoragePermission() {
+        Log.e(TAG,"hasStoragePermission()11  :   ")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Log.e(TAG,"hasStoragePermission()112  :   ")
+            // Android 13+ request READ_MEDIA_IMAGES
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_MEDIA_IMAGES),
+                STORAGE_PERMISSION_CODE
+            )
+        } else {
+            // Android 12 and below request READ_EXTERNAL_STORAGE
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
+                STORAGE_PERMISSION_CODE
+            )
+        }
     }
+
+    private fun choosePhotoFromGallery() {
+        Log.e(TAG,"hasStoragePermission()  :   "+hasStoragePermission())
+        if (hasStoragePermission()) {
+            val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+            startActivityForResult(galleryIntent, GALLERY)
+        } else {
+            requestStoragePermission()
+        }
+    }
+
+    private fun hasStoragePermission(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13+ requires READ_MEDIA_IMAGES
+            ContextCompat.checkSelfPermission(
+                this, Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            // Android 12 and below require READ_EXTERNAL_STORAGE
+            ContextCompat.checkSelfPermission(
+                this, Manifest.permission.READ_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+//    private fun choosePhotoFromGallary() {
+//        val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+//        startActivityForResult(galleryIntent, GALLERY)
+//    }
 
     private fun checkLocationPermission():Boolean{
 
@@ -727,36 +818,244 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         super.onActivityResult(requestCode, resultCode, data)
 
         val bitmap: Bitmap
+//        if (requestCode == GALLERY) {
+//            if (data != null) {
+//                val contentURI = data!!.data
+//                try {
+//                    var selectedImageUri: Uri = data.getData()!!
+//                    data.getData()
+//                    if(strImage.equals("1")) {
+//
+//
+//                        img_image1!!.setImageURI(contentURI)
+//                        image1 = getRealPathFromURI(selectedImageUri)
+//                        if (image1 != null) {
+//                        }
+//                    }
+//                    if(strImage.equals("2")) {
+//
+//
+//                        img_image2!!.setImageURI(contentURI)
+//                        image2 = getRealPathFromURI(selectedImageUri)
+//                        if (image2 != null) {
+//                        }
+//                    }
+//                } catch (e: IOException) {
+//                    e.printStackTrace()
+//                    Toast.makeText(this@AddlocationSurety, "Failed!", Toast.LENGTH_SHORT).show()
+//                }
+//
+//            }
+//
+//        }
+
         if (requestCode == GALLERY) {
             if (data != null) {
                 val contentURI = data!!.data
-                try {
-                    var selectedImageUri: Uri = data.getData()!!
-                    data.getData()
-                    if(strImage.equals("1")) {
+
+                Log.e(TAG,"fileSizeInKB   16601    "+contentURI.toString())
+                val picturePath = getRealPathFromURI(contentURI!!)
+                Log.e(TAG,"picturePath   16601    "+picturePath)
+                val file = File(picturePath)
+
+                if (file.exists()) {
+                    val bytes = file.length().toDouble()
+                    val kilobytes = bytes / 1024
+                    // converting file size to bytes to kb
+                    val megabytes = kilobytes / 1024
+                    // converting file size tolb to mb
+                    val gigabytes = megabytes / 1024
+                    Log.e(TAG,"bytes   166011    "+bytes)
+                    Log.e(TAG,"kilobytes   166012    "+kilobytes)
+                    Log.e(TAG,"megabytes   166013    "+megabytes)
+
+//                    if (megabytes < 2){
+                    try {
+                        var selectedImageUri: Uri = data.getData()!!
+
+//                            val bitmap1 = BitmapFactory.decodeFile(file.absolutePath)
+//                            val stream = ByteArrayOutputStream()
+//                            bitmap1!!.compress(Bitmap.CompressFormat.JPEG, 90, stream)
+//                            val image = stream.toByteArray()
+//                            Log.e(TAG,"image        1689100    "+image)
+//
+//                            val pixel1 = bitmap1.getPixel(0, 0)
+//                            Log.e(TAG,"pixel        1689111    "+pixel1)
+
+                        val bitmap2 = BitmapFactory.decodeFile(file.absolutePath)
+                        Log.e(TAG,"WIDTH HEIGHT  16890    "+bitmap2.width+"     "+bitmap2.height)
+
+                        val pixel = bitmap2.getPixel(0, 1)
+                        Log.e(TAG,"pixel        169331    "+pixel)
+
+                        val redValue = Color.red(pixel)
+                        val blueValue = Color.blue(pixel)
+                        val greenValue = Color.green(pixel)
+
+                        Log.e(TAG,"redValue     16892    "+redValue)
+                        Log.e(TAG,"blueValue    16892    "+blueValue)
+                        Log.e(TAG,"greenValue   16894    "+greenValue)
 
 
-                        img_image1!!.setImageURI(contentURI)
-                        image1 = getRealPathFromURI(selectedImageUri)
-                        if (image1 != null) {
+//working
+//                            if(strImage.equals("1")) {
+//
+//
+////                                img_image1!!.setImageBitmap(bitmap2)
+////                                image1 = destination!!.absolutePath
+//
+//                                img_image1!!.setImageURI(contentURI)
+//                                image1 = getRealPathFromURI(selectedImageUri)
+//                                if (image1 != null) {
+//                                }
+//                            }
+//                            if(strImage.equals("2")) {
+//
+////                                img_image2!!.setImageBitmap(bitmap2)
+////                                image1 = destination!!.absolutePath
+//
+//                                img_image2!!.setImageURI(contentURI)
+//                                image2 = getRealPathFromURI(selectedImageUri)
+//                                if (image2 != null) {
+//                                }
+//                            }
+
+//
+//                            for (i in 0 until bitmap2.width) {
+//
+//                                for (j in 0 until bitmap2.height) {
+//
+//                                    val p: Int = bitmap2.getPixel(i, j)
+//                                    Log.e(TAG,"p     16895    "+p)
+//                                }
+//
+//                            }
+
+
+
+//                            val w: Int = bitmap2.getWidth()
+//                            val h: Int = bitmap2.getHeight()
+//
+//                            val pixel = bitmap2.getPixel(bitmap2.width, bitmap2.height)
+
+//                            val pixel = bitmap2.getPixel(bitmap2.width, bitmap2.height)
+//                            Log.e(TAG,"pixel   1689    "+pixel)
+                        //  val bytes2 = ByteArrayOutputStream()
+                        val nh = (bitmap2.getHeight() * (512.0 / bitmap2.getWidth()))
+                        val scaled = Bitmap.createScaledBitmap(bitmap2, 512, nh.toInt(), true)
+//                            bitmap2!!.compress(Bitmap.CompressFormat.JPEG, 50, bytes2)
+//
+//
+                        val pixel2 = scaled.getPixel(0, 1)
+                        Log.e(TAG,"pixel2        169332  "+pixel2)
+
+                        destination = File((getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)).toString()+ "/" +
+                                getString(R.string.app_name),
+                            "IMG_" + System.currentTimeMillis() + ".jpg"
+                        )
+                        val fo: FileOutputStream
+
+                        try {
+                            if (!destination!!.getParentFile().exists()) {
+                                destination!!.getParentFile().mkdirs()
+                            }
+                            if (!destination!!.exists()) {
+                                destination!!.createNewFile()
+                            }
+                            fo = FileOutputStream(destination)
+                            scaled.compress(Bitmap.CompressFormat.PNG, 90, fo);
+//                                fo.write(bytes2.toByteArray())
+                            fo.flush()
+                            fo.close()
+                        } catch (e: FileNotFoundException) {
+                            e.printStackTrace()
+                        } catch (e: IOException) {
+                            e.printStackTrace()
                         }
-                    }
-                    if(strImage.equals("2")) {
+
+                        if (strImage.equals("1")) {
+                            image1 = destination!!.getAbsolutePath()
+                            destination = File(image1)
+
+                            val myBitmap = BitmapFactory.decodeFile(destination.toString())
 
 
-                        img_image2!!.setImageURI(contentURI)
-                        image2 = getRealPathFromURI(selectedImageUri)
-                        if (image2 != null) {
+                            if (img_image1 != null) {
+                                img_image1!!.setImageBitmap(myBitmap)
+                            }
+                            else {
+                                img_image1!!.setImageBitmap(myBitmap)
+                            }
+
+                            if (image1 != null) {
+
+                            }
                         }
+
+                        if (strImage.equals("2")) {
+                            image2 = destination!!.getAbsolutePath()
+                            destination = File(image2)
+
+                            val myBitmap = BitmapFactory.decodeFile(destination.toString())
+
+
+                            if (img_image2 != null) {
+                                img_image2!!.setImageBitmap(myBitmap)
+                            }
+                            else {
+                                img_image2!!.setImageBitmap(myBitmap)
+                            }
+
+                            if (image2 != null) {
+
+                            }
+                        }
+
+
+
+//                            WORKING
+////                            data.getData()
+
+                    } catch (e: Exception) {
+                        Log.e(TAG,"Exception   1702    "+e.toString())
+                        e.printStackTrace()
+                        Toast.makeText(this@AddlocationSurety, "Failed!", Toast.LENGTH_SHORT).show()
                     }
-                } catch (e: IOException) {
-                    e.printStackTrace()
-                    Toast.makeText(this@AddlocationSurety, "Failed!", Toast.LENGTH_SHORT).show()
+//                    }
+//                    else{
+//                        Toast.makeText(applicationContext,"Image Size Limit Exceeded",Toast.LENGTH_SHORT).show()
+//                    }
+
+                } else {
+                    Toast.makeText(applicationContext,"File does not exists!",Toast.LENGTH_SHORT).show()
+
                 }
+//                val fileSize = file.length().toInt()
+//                Log.e(TAG,"fileSize   16601    "+fileSize)
+//                val file_size = java.lang.String.valueOf(file.length() / 1024).toInt()
+//                Log.e(TAG,"file_size   16601    "+file_size)
+//                val fileSizeInBytes = file.length()
+//                Log.e(TAG,"fileSizeInBytes   16601    "+fileSizeInBytes)
+//                val fileSizeInKB = fileSizeInBytes / 1024
+//                Log.e(TAG,"fileSizeInKB   16601    "+fileSizeInKB)
+//                val fileSizeInMB = fileSizeInKB / 1024
+//                Log.e(TAG,"fileSizeInMB   16601    "+fileSizeInMB)
+
+
+//             //   Log.e(TAG,"fileSizeInKB   16601    "+lengthbmp)
+//                Log.e(TAG,"fileSizeInKB   16602    "+bitmapss.byteCount/1024)
+//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+//                    Log.e(TAG,"fileSizeInKB   16603    "+bitmapss.allocationByteCount/1024)
+//                }
+//                Log.e(TAG,"fileSizeInKB   16604    "+bitmapss.rowBytes)
+
+
 
             }
 
-        } else if (requestCode == CAMERA) {
+        }
+
+        else if (requestCode == CAMERA) {
             try {
 
                 Log.e(TAG,"1111220  ")
