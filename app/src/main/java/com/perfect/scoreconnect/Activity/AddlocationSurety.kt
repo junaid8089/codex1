@@ -105,6 +105,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     private val GALLERY = 1
     private val CAMERA = 2
     private val  STORAGE_PERMISSION_CODE = 3
+    private val CAMERA_PERMISSION_CODE = 100
     var mobile: String = ""
     var Sec_LocationLandMark1: String = ""
     var Sec_LocationLandMark2: String = ""
@@ -699,7 +700,32 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
         pictureDialog.show()
     }
 
+//    private fun takePhotoFromCamera() {
+//        val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+//        startActivityForResult(photo, CAMERA)
+//    }
+
     private fun takePhotoFromCamera() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), CAMERA_PERMISSION_CODE)
+        } else {
+            openCamera()
+        }
+    }
+
+    // Handle Permission Result
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_PERMISSION_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openCamera()
+            } else {
+                Toast.makeText(this, "Camera permission denied", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun openCamera() {
         val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         startActivityForResult(photo, CAMERA)
     }

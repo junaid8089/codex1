@@ -166,6 +166,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private val GALLERY = 1
     private val CAMERA = 2
     private val  STORAGE_PERMISSION_CODE = 3
+    private val CAMERA_PERMISSION_CODE = 100
     private var image1 = ""
     private var image2 = ""
     private val MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE = 1
@@ -1716,8 +1717,33 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     }
 
+//    private fun takePhotoFromCamera() {
+//      val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+//        startActivityForResult(photo, CAMERA)
+//    }
+
     private fun takePhotoFromCamera() {
-      val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), CAMERA_PERMISSION_CODE)
+        } else {
+            openCamera()
+        }
+    }
+
+    // Handle Permission Result
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_PERMISSION_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openCamera()
+            } else {
+                Toast.makeText(this, "Camera permission denied", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun openCamera() {
+        val photo =  Intent(MediaStore.ACTION_IMAGE_CAPTURE)
         startActivityForResult(photo, CAMERA)
     }
 
