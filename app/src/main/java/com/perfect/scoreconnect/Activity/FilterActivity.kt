@@ -192,6 +192,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_filter)
 
+        Log.e(TAG,"199999999")
+
         checkLocationPermission()
         try {
             setRegViews()

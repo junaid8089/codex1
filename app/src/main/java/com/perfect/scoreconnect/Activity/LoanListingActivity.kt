@@ -347,6 +347,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
 
         setRegViews()
+        Log.e(TAG,"00000000000")
         getList()
         sharedPreferences = getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
 
