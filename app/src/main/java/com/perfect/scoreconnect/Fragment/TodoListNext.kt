@@ -129,6 +129,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
     private var sadapter3: BranchtypeListAdapter? = null
 
     protected var tvTitle: TextView? = null
+    protected var tv_nadata: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,6 +144,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
         hideAdminMode()
+        Log.e(TAG,"12341")
         getNextTodueList(strUserId,strUserName,strBranchTypecode)
         getCalendarId()
         return rootView
@@ -151,6 +153,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         tvReminder = rootView!!.findViewById(R.id.tvReminder) as TextView
         tvAdminMode = rootView!!.findViewById(R.id.tvAdminMode) as TextView
         tvTitle = rootView!!.findViewById(R.id.tvTitle) as TextView
+        tv_nadata = rootView!!.findViewById(R.id.tv_nadata) as TextView
         tvReminder!!.setOnClickListener(this)
         tvAdminMode!!.setOnClickListener(this)
     }
@@ -248,6 +251,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
                         Response<String>
                         ) {
                             try {
+                                tv_nadata!!.visibility =View.GONE
+                                rvOverduelist!!.visibility =View.VISIBLE
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 Log.i("Response Next",jObject.toString())
@@ -262,16 +267,19 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     val adapter = activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                     rvOverduelist!!.adapter = adapter
                                 }else{
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage("No Future Data Found")
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                        rvOverduelist!!.visibility =View.GONE
+                                        tv_nadata!!.visibility =View.VISIBLE
+                                        tv_nadata!!.setText(jobjt.getString("TodueListFutureDataRequestMesssage"))
+//                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+//                                    dialogBuilder.setMessage("No Future Data Found")
+//                                        .setCancelable(false)
+//                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                                dialog, id -> dialog.dismiss()
+//                                        })
+//                                    val alert = dialogBuilder.create()
+//                                    alert.show()
+//                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                    pbutton.setTextColor(Color.RED)
                                 }
 
                                 }

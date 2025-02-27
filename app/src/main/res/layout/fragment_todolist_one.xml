@@ -88,4 +88,18 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="10dp"
                 android:layout_below="@+id/layoutTop" />
+
+        <TextView
+            android:id="@+id/tv_nadata"
+            android:layout_gravity="left"
+            android:gravity="center"
+            android:textColor="@color/redDark"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:text="No Data Found"
+            android:textSize="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
 </LinearLayout>

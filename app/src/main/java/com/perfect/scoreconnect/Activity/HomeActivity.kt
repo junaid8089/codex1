@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import FirebaseUtils.getApiKey
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.ActivityManager
@@ -112,6 +113,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
+
 class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
     View.OnClickListener {
 
@@ -213,7 +215,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             imaccountsearch!!.setImageResource(R.drawable.grid_reminder)
             tvaccountsearch!!.text = "Reminder"
         }
-
+        val apiKey = getApiKey(this)
+        Log.e(TAG,"002211  :  "+apiKey)
         validateAdminMode()
     }
 

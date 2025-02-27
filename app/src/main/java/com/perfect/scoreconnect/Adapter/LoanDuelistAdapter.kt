@@ -35,6 +35,7 @@ import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.ItemClickListener
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
@@ -80,6 +81,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
     var lstChk = ArrayList<String>()
 //   var loanData : LoanListingActivity?=null
     var sharedPreferences: SharedPreferences? =null
+    private var clickListener: ItemClickListener? = null
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -101,8 +103,17 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
             editor.commit()
 
             jsonObject = jsonArray.getJSONObject(position)
-            if (holder is MainViewHolder) {
 
+
+
+
+            if (holder is MainViewHolder) {
+                if (position == 0){
+                    Log.e(TAG,"00000011  :  POS 0  :  "+jsonObject!!.getString("Fk_AccountNo"))
+                }
+                if (position == 1){
+                    Log.e(TAG,"00000022  : POS 1  :  "+jsonObject)
+                }
                 if(strUsername.equals("ALL")) {
                     holder.tvAssignee.text ="Assign To: "+jsonObject!!.getString("AgentName")
                 }else {
@@ -286,14 +297,14 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
                     try {
                         jsonObject = jsonArray.getJSONObject(position)
-                        val i = Intent(context, LoanDetailsActivity::class.java)
-                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
-                        i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
-                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
-                        i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
-                        i.putExtra("Custname",jsonObject!!.getString("Custname") )
-                        context.startActivity(i)
+//                        val i = Intent(context, LoanDetailsActivity::class.java)
+//                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                        i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
+//                        i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
+//                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
+//                        i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
+//                        i.putExtra("Custname",jsonObject!!.getString("Custname") )
+//                        context.startActivity(i)
 
 //                        val i = Intent(context, HomeActivity::class.java)
 //                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -302,6 +313,13 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                     } catch (e: JSONException) {
                         e.printStackTrace()
                     }
+                })
+
+                holder.lnLayout!!.setOnClickListener(View.OnClickListener {
+                    clickListener!!.onClick(
+                        position,
+                        "LoanListClick"
+                    )
                 })
 
                 holder.imgNotification.setOnClickListener(View.OnClickListener {
@@ -317,60 +335,61 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                 {
 
-                    when(ConnectivityUtils.isConnected(context)) {
-                        false -> {
-                            val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
-                            dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
-                                .setCancelable(false)
-                                .setPositiveButton(
-                                    "OK",
-                                    DialogInterface.OnClickListener { dialog, id ->
-                                        dialog.dismiss()
-                                        val fromSP = context.getSharedPreferences(Config.SHARED_PREF14,0)
-                                        val fromEditer = fromSP.edit()
-                                        fromEditer.putString("From", "MPIN")
-                                        fromEditer.commit()
-                                        var intent = Intent(context, OfflineModeActivity::class.java)
-                                        context.startActivity(intent)
-                                        (context as Activity).finish()
-
-
-                                    })
-                                .setNegativeButton(
-                                    "cancel",
-                                    DialogInterface.OnClickListener { dialog, id ->
-                                        dialog.dismiss()
-                                    })
-                            val alert= dialogBuilder.create()
-                            alert.show()
-                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                            pbutton.setTextColor(Color.BLUE)
-                            val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-                            nbutton.setTextColor(Color.BLUE)
-
-                        }
-                        true -> {
-                            try {
-                                jsonObject = jsonArray.getJSONObject(position)
-                                val i = Intent(context, SitevisitRemarkActivity::class.java)
-                                i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
-                                i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
-                                i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
-                                i.putExtra("Custname",jsonObject!!.getString("Custname") )
-                                i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
-                                i.putExtra("ReqTypeMode", "1")
-                                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                context.startActivity(i)
-//                                (context as Activity).finish()
+//                    when(ConnectivityUtils.isConnected(context)) {
+//                        false -> {
+//                            val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+//                            dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
+//                                .setCancelable(false)
+//                                .setPositiveButton(
+//                                    "OK",
+//                                    DialogInterface.OnClickListener { dialog, id ->
+//                                        dialog.dismiss()
+//                                        val fromSP = context.getSharedPreferences(Config.SHARED_PREF14,0)
+//                                        val fromEditer = fromSP.edit()
+//                                        fromEditer.putString("From", "MPIN")
+//                                        fromEditer.commit()
+//                                        var intent = Intent(context, OfflineModeActivity::class.java)
+//                                        context.startActivity(intent)
+//                                        (context as Activity).finish()
 //
-                            } catch (e: JSONException) {
-                                e.printStackTrace()
-                                Log.e(TAG,"JSONException   "+e.toString())
-                            }
-                        }
-                    }
+//
+//                                    })
+//                                .setNegativeButton(
+//                                    "cancel",
+//                                    DialogInterface.OnClickListener { dialog, id ->
+//                                        dialog.dismiss()
+//                                    })
+//                            val alert= dialogBuilder.create()
+//                            alert.show()
+//                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                            pbutton.setTextColor(Color.BLUE)
+//                            val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+//                            nbutton.setTextColor(Color.BLUE)
+//
+//                        }
+//                        true -> {
+//                            try {
+//                                jsonObject = jsonArray.getJSONObject(position)
+//                                val i = Intent(context, SitevisitRemarkActivity::class.java)
+//                                i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
+//                                i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
+//                                i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
+//                                i.putExtra("Custname",jsonObject!!.getString("Custname") )
+//                                i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
+//                                i.putExtra("ReqTypeMode", "1")
+//                                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                                context.startActivity(i)
+////                                (context as Activity).finish()
+////
+//                            } catch (e: JSONException) {
+//                                e.printStackTrace()
+//                                Log.e(TAG,"JSONException   "+e.toString())
+//                            }
+//                        }
+//                    }
 
                 }
+
 
 
 
@@ -396,11 +415,21 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                 )
 
+                holder.llNeedsitevisit!!.setOnClickListener(View.OnClickListener {
+                    clickListener!!.onClick(
+                        position,
+                        "LoanSiteVisitClick"
+                    )
+                })
+
             }
 
 
-        } catch (e: JSONException) {
+
+
+        } catch (e: Exception  ) {
             e.printStackTrace()
+            Log.e(TAG,"001122444  "+e.toString())
         }
 
     }
@@ -949,7 +978,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
     }
 
     override fun getItemViewType(position: Int): Int {
-        return position % 2
+        return position
     }
 
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
@@ -1007,8 +1036,15 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         formatter.applyPattern("#,##,##,##,###")
         return formatter.format(longval)
     }
+    fun setClickListener(itemClickListener: ItemClickListener?) {
+        clickListener = itemClickListener
+    }
+    fun updateData(newJsonArray: JSONArray, pos : Int) {
+        this.jsonArray = newJsonArray
+        notifyItemChanged(pos)
 
-
+        Log.e(TAG,"001112222  "+newJsonArray.getString(pos))
+    }
 
 
 }

@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.ProgressDialog
@@ -9,6 +10,8 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -35,6 +38,7 @@ import com.perfect.scoreconnect.Adapter.UserListViewAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.ItemClickListener
 import com.perfect.scoreconnect.Model.UserDetailsListItem
 import com.perfect.scoreconnect.Model.UserList
 import com.perfect.scoreconnect.R
@@ -74,6 +78,7 @@ import kotlinx.android.synthetic.main.activity_loan_listing.tvpending
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Response
@@ -99,7 +104,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
+class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClickListener {
 
     val TAG: String="LoanListingActivity"
     private var progressDialog: ProgressDialog? = null
@@ -150,8 +155,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     private var mMonth: Int = 0
     private var mDay: Int = 0
     private var modeBack:Int = 0
+    private var selPosition:Int = 0
 
     private var tvTitle: TextView?=null
+    private lateinit var jarray1: JSONArray
+    private lateinit var adapter: LoanDuelistAdapter
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -348,7 +357,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
         setRegViews()
         Log.e(TAG,"00000000000")
-        getList()
+        Log.e(TAG,"112233  Start")
+        getList(0)
         sharedPreferences = getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
 
 
@@ -616,8 +626,10 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                 Toast.LENGTH_SHORT
                         ).show()
                     } else {
+
+                        Log.e(TAG,"112233  Sort")
                         modeBack = 1
-                        getList()
+                        getList(0)
                         alertDialogSort.dismiss()
                     }
 
@@ -683,8 +695,9 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 //                        //Log.e(TAG,"tv_demandphone  if  else else 586   "+tv_demandphone.text.toString()+"   "+strSubModule)
 //                    }
 //                }
+                Log.e(TAG,"112233  Filter")
                 modeBack = 1
-                getList()
+                getList(0)
                 alertDialog.dismiss()
 
             })
@@ -1166,8 +1179,8 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
-    private fun getList() {
-        rvOverduelist.adapter = null
+    private fun getList(value : Int) {
+       // rvOverduelist.adapter = null
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 progressDialog = ProgressDialog(this@LoanListingActivity, R.style.Progress)
@@ -1333,14 +1346,34 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                                     }
 
 
-                                    val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
-                                    tvTitle!!.text= ""+jarray.length().toString()+""
-                                    val lLayout = GridLayoutManager(this@LoanListingActivity, 1)
-                                    rvOverduelist!!.layoutManager =
+//                                    val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
+                                    jarray1 = jobjt.getJSONArray("odMonitoringProcessDataLists")
+                                    tvTitle!!.text= ""+jarray1.length().toString()+""
+
+                                    if (value == 0){
+
+                                        Log.e(TAG,"00112233   ")
+                                        val lLayout = GridLayoutManager(this@LoanListingActivity, 1)
+                                        rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
-                                    rvOverduelist!!.setHasFixedSize(true)
-                                    val adapter = LoanDuelistAdapter(applicationContext, jarray, strUserName!!)
-                                    rvOverduelist!!.adapter = adapter
+                                        rvOverduelist!!.setHasFixedSize(true)
+                                        adapter = LoanDuelistAdapter(applicationContext, jarray1, strUserName!!)
+                                        rvOverduelist!!.adapter = adapter
+                                        adapter!!.setClickListener(this@LoanListingActivity)
+                                    }else{
+                                        jarray1 = jobjt.getJSONArray("odMonitoringProcessDataLists")
+                                        tvTitle!!.text= ""+jarray1.length().toString()+""
+                                        Log.e(TAG,"001122441   ")
+                                        Log.e(TAG,"001122442   "+jarray1.getJSONObject(2))
+                                        Log.e(TAG,"001122443   "+jarray1.getJSONObject(1))
+                                        var jsonObject = jarray1.getJSONObject(selPosition)
+
+                                        jarray1.put(selPosition, jsonObject)
+                                        Log.e(TAG,"00112244400   "+jarray1.getJSONObject(0))
+                                        adapter.updateData(jarray1,selPosition)  // Use updateData() to refresh adapter
+                                    }
+
+
 
 
                                 } else if (jObject.getString("StatusCode") == "1") {
@@ -1435,6 +1468,299 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
                         findViewById(R.id.rl_main),
                         "No Internet Connection!!",
                         Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+
+    }
+
+    private fun getList1() {
+        // rvOverduelist.adapter = null
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                progressDialog = ProgressDialog(this@LoanListingActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1:String=""
+                    try {
+
+
+
+                        Log.e(TAG,"DATA SEARCH    7391    "
+                                +"\n"+"User_ID              : "+strUserId
+                                +"\n"+"SubModule            : "+SubModule
+                                +"\n"+"TypeCode             : "+TypeCode
+                                +"\n"+"ID_Area              : "+areacode
+                                +"\n"+"Mobile               : "+mobile_number
+                                +"\n"+"PendingInst          : "+pending_installment
+                                +"\n"+" CallStatusId        : "+callstatus
+                                +"\n"+"CallDays             : "+last_call
+                                +"\n"+"AccountStatus        : " +AccountStatus
+                                +"\n"+"AccountRiskType      : "+AccountRiskType
+                                +"\n"+"SiteVisitRequest     : "+sitevisit
+                                +"\n"+"PendingInstcriteria  : "+PendingInstcriteria
+                                +"\n"+"MemberNumber         : "+strMemberNo
+                                +"\n"+"CustomerName         : "+strCustname
+                                +"\n"+"DueDate              : "+strduedate
+                                +"\n"+"BranchCode           : "+strBranchTypecode)
+
+
+
+                        //    val strUserId = applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
+//                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
+                        requestObject1.put("User_ID", strUserId)
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                        val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                        val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
+                        val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                        val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF30, 0)
+                        val commonCode = CommonCodepref.getString("commonappcode", null)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1= Token.getString("Token", null)!!
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put(
+                            "FK_OdMonUsers", FK_OdMonUsers.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("SubModule", SubModule)
+                        requestObject1.put("TypeCode", TypeCode)
+                        requestObject1.put("Status", 0)
+                        requestObject1.put("ID_Area", areacode)
+                        requestObject1.put("Mobile", mobile_number)
+                        requestObject1.put("PendingInst", pending_installment)
+                        requestObject1.put("CallStatusId", callstatus)
+                        requestObject1.put("CallDays", last_call)
+                        requestObject1.put("AccountStatus", AccountStatus)
+                        requestObject1.put("AccountRiskType", AccountRiskType)
+                        requestObject1.put("SiteVisitRequest", sitevisit)
+                        requestObject1.put("PendingInstcriteria", PendingInstcriteria)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("MemberNumber", strMemberNo)
+                        requestObject1.put("CustomerName", strCustname)
+                        requestObject1.put("BranchCode", strBranchTypecode)
+                        if(strduedate.equals(""))
+                        {
+                            requestObject1.put("DueDate", "")
+                        }
+                        else
+                        {
+                            requestObject1.put("DueDate", tvduedte.text.toString())
+                        }
+
+                        if(strdueday.equals("")){
+                            requestObject1.put("DueDay", "")
+                        }else{
+                            requestObject1.put("DueDay", strdueday)
+                        }
+
+
+                        requestObject1.put("Mode", strMode)
+                        requestObject1.put("criteria", strCriteria)
+                        requestObject1.put("criteria", strCriteria)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+
+                        Log.e(TAG, "requestObject1  73920 " + token1)
+                        Log.e(TAG, "requestObject1  73921 " + requestObject1)
+
+                    } catch (e: Exception) {
+
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(
+                            findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getList("perfect_url",token1,body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+
+                                Log.e(TAG, "onResponse   759 " + response.body())
+
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                val jobjt = jObject.getJSONObject("OdMonitoringProcessData")
+                                if (jObject.getString("StatusCode") == "0") {
+                                    tvheading.visibility = VISIBLE
+                                    val dateFormat = SimpleDateFormat("dd MMM yyyy")
+                                    //   tvheading.text = "* Data showing as on "+ dateFormat.format(getDaysAgo(1))
+                                    /* tvheading.text =
+                                             //"* Data showing as on " + strduedate
+                                     "* Data showing as on " + dateFormat.format(Date())*/
+                                    /* val date = SimpleDateFormat("dd-MM-yyyy").parse("14-02-2018")
+                                      Log.i("DATE", date.toString());*/
+                                    /* tvheading.text =
+                                              "* Data showing as on " + date
+  */
+                                    //  tvheading.text = "* Data showing as on " + dateFormat.format(Date())
+                                    if (this@LoanListingActivity.strduedate.equals("")){
+                                        tvheading.text = "* Data showing as on " + dateFormat.format(Date())
+                                    }
+                                    else {
+                                        tvheading.text = "* Data showing as on " + this@LoanListingActivity.strduedate
+                                    }
+
+
+
+//                                    val jarray = jobjt.getJSONArray("odMonitoringProcessDataLists")
+
+                                    Handler(Looper.getMainLooper()).postDelayed({
+
+                                        jarray1 = jobjt.getJSONArray("odMonitoringProcessDataLists")
+                                        tvTitle!!.text= ""+jarray1.length().toString()+""
+                                        Log.e(TAG,"001122441   ")
+                                        Log.e(TAG,"001122442   "+jarray1.getJSONObject(2))
+                                        Log.e(TAG,"001122443   "+jarray1.getJSONObject(1))
+                                        var jsonObject = jarray1.getJSONObject(1)
+
+
+
+                                        jarray1.put(0, jsonObject)
+                                        Log.e(TAG,"00112244400   "+jarray1.getJSONObject(0))
+                                        adapter.updateData(jarray1,0)  // Use updateData() to refresh adapter
+
+                                      //  adapter.notifyItemChanged(0)
+                                    }, 1000) // Delay for 1 sec
+
+
+
+
+
+
+
+                                } else if (jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@LoanListingActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+
+                                                if (modeBack == 0){
+                                                    dologoutchanges()
+                                                    startActivity(
+                                                        Intent(
+                                                            this@LoanListingActivity,
+                                                            SplashActivity::class.java
+                                                        )
+                                                    )
+                                                }
+
+
+
+
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                } else {
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@LoanListingActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                                if (modeBack == 0){
+                                                    finish()
+                                                }
+
+                                            })
+                                        .setCancelable(false)
+
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                val mySnackbar = Snackbar.make(
+                                    findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(
+                                findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(
+                        findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!",
+                    Snackbar.LENGTH_SHORT
                 )
                 mySnackbar.show()
             }
@@ -1617,7 +1943,19 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
     override fun onRestart() {
         super.onRestart()
-        recreate()
+        //recreate()
+
+       getList(1)
+//        getList1()
+        Log.e(TAG,"112233  onRestart  :  "+jarray1)
+//        var jsonObject = jarray1.getJSONObject(1)
+//
+//        jarray1.put(0, jsonObject)
+//        Log.e(TAG,"001122444   "+jarray1.getJSONObject(2))
+//        adapter.notifyItemChanged(0)
+
+
+
     }
 
     override fun onResume() {
@@ -1625,4 +1963,85 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener {
 
 
     }
+
+    override fun onClick(position: Int, data: String) {
+       Log.e(TAG,"12121212  "+position+"  :  "+data)
+
+        if (data.equals("LoanListClick")) {
+            selPosition = position
+            var jsonObject = jarray1.getJSONObject(position)
+            val i = Intent(this, LoanDetailsActivity::class.java)
+            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
+            i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
+            i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
+            i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
+            i.putExtra("Custname",jsonObject!!.getString("Custname") )
+            startActivity(i)
+
+        }
+
+        if (data.equals("LoanSiteVisitClick")) {
+            selPosition = position
+            var jsonObject = jarray1.getJSONObject(position)
+            when(ConnectivityUtils.isConnected(this)) {
+                false -> {
+                    val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
+                        .setCancelable(false)
+                        .setPositiveButton(
+                            "OK",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                                val fromSP = this.getSharedPreferences(Config.SHARED_PREF14,0)
+                                val fromEditer = fromSP.edit()
+                                fromEditer.putString("From", "MPIN")
+                                fromEditer.commit()
+                                var intent = Intent(this, OfflineModeActivity::class.java)
+                                startActivity(intent)
+                                finish()
+
+
+                            })
+                        .setNegativeButton(
+                            "cancel",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                            })
+                    val alert= dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.BLUE)
+                    val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+                    nbutton.setTextColor(Color.BLUE)
+
+                }
+                true -> {
+                    try {
+                        jsonObject = jarray1.getJSONObject(position)
+                        val i = Intent(this, SitevisitRemarkActivity::class.java)
+                        i.putExtra("SubModule",jsonObject!!.getString("SubModule") )
+                        i.putExtra("FK_Account",jsonObject!!.getString("Fk_AccountNo") )
+                        i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
+                        i.putExtra("Custname",jsonObject!!.getString("Custname") )
+                        i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
+                        i.putExtra("ReqTypeMode", "1")
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(i)
+//                                (context as Activity).finish()
+//
+                    } catch (e: JSONException) {
+                        e.printStackTrace()
+                        Log.e(TAG,"JSONException   "+e.toString())
+                    }
+                }
+            }
+
+        }
+    }
+
+
+
+
+
 }

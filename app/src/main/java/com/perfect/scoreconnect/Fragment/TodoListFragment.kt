@@ -129,6 +129,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
     private var array_sort3 = java.util.ArrayList<BranchtypeModel>()
     private var searchNamesArrayList3 = java.util.ArrayList<BranchtypeModel>()
     private var sadapter3: BranchtypeListAdapter? = null
+    protected var tv_nadata: TextView? = null
 
     protected var tvTitle: TextView? = null
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -156,6 +157,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         }
         hideAdminMode()
         Log.e(TAG,"onCreateViewFragment")
+        Log.e(TAG,"12341")
         getpreviousList(strUserId,strUserName,strBranchTypecode)
         return rootView
     }
@@ -166,6 +168,7 @@ class TodoListFragment : Fragment(), View.OnClickListener {
         tvReminder = rootView!!.findViewById(R.id.tvReminder) as TextView
         tvAdminMode = rootView!!.findViewById(R.id.tvAdminMode) as TextView
         tvTitle = rootView!!.findViewById(R.id.tvTitle) as TextView
+        tv_nadata = rootView!!.findViewById(R.id.tv_nadata) as TextView
         tvReminder!!.setOnClickListener(this)
         tvAdminMode!!.setOnClickListener(this)
     }
@@ -265,6 +268,8 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                         ) {
                             try {
                                 progressDialog!!.dismiss()
+                                tv_nadata!!.visibility =View.GONE
+                                rvOverduelist!!.visibility =View.VISIBLE
                                 val jObject = JSONObject(response.body())
                                 Log.i("Response previous",jObject.toString())
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
@@ -289,16 +294,19 @@ class TodoListFragment : Fragment(), View.OnClickListener {
                                             activity?.let { ToDueListNextAdapter(it, jarray, strUserName!!) }
                                         rvOverduelist!!.adapter = adapter
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
-                                        dialogBuilder.setMessage("No Previous Data Found")
-                                            .setCancelable(false)
-                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                    dialog, id -> dialog.dismiss()
-                                            })
-                                        val alert = dialogBuilder.create()
-                                        alert.show()
-                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                        pbutton.setTextColor(Color.RED)
+                                        tv_nadata!!.visibility =View.VISIBLE
+                                        rvOverduelist!!.visibility =View.GONE
+                                        tv_nadata!!.setText(jobjt.getString("TodueListPreviousDataRequestMesssage"))
+//                                        val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+//                                        dialogBuilder.setMessage("No Previous Data Found")
+//                                            .setCancelable(false)
+//                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                                    dialog, id -> dialog.dismiss()
+//                                            })
+//                                        val alert = dialogBuilder.create()
+//                                        alert.show()
+//                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                        pbutton.setTextColor(Color.RED)
                                     }
 
                                 }
