@@ -49,7 +49,13 @@ class UserAdapter(internal var mContext: Context, private val arraylist: ArrayLi
 		} else {
 			holder = view.tag as ViewHolder
 		}
-		holder.tvAreaName!!.text = arraylist[position].UserName
+
+		if (arraylist[position].UsrPower.equals("") || arraylist[position].UsrPower == null){
+			holder.tvAreaName!!.text = arraylist[position].UserName
+		}else{
+			holder.tvAreaName!!.text = arraylist[position].UserName +"  -  "+arraylist[position].UsrPower
+		}
+
 		holder.tvBranchName!!.text = arraylist[position].Branch
 		return view
 	}

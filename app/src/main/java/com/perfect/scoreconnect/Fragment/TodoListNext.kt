@@ -1143,7 +1143,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                     jsonObject.getString("User_ID"),
                                                         jsonObject.getString("BranchCode"),
                                                         jsonObject.getString("Branch"),
-                                                    jsonObject.getString("UserName")
+                                                    jsonObject.getString("UserName"),
+                                                        jsonObject.getString("UsrPower")
                                                 )
                                             )
                                             array_sort4.add(
@@ -1151,7 +1152,8 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                     jsonObject.getString("User_ID"),
                                                         jsonObject.getString("BranchCode"),
                                                         jsonObject.getString("Branch"),
-                                                    jsonObject.getString("UserName")
+                                                    jsonObject.getString("UserName"),
+                                                        jsonObject.getString("UsrPower")
                                                 )
                                             )
                                         }
