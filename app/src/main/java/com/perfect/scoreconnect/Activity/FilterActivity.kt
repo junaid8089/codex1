@@ -1445,6 +1445,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
             Log.i("CHECK",strAdminMode+"\n"+strUserId)
+            edt_txt_assignedto!!.setText("ALL")
+            strUserName = "ALL"
+            strUserId = "0"
         }
         else if (Userpref.getString("UserType", null) != null &&
                 !Userpref.getString("UserType", null)!!.isEmpty() &&
@@ -1456,6 +1459,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
             rb_staff!!.visibility=View.VISIBLE
             rb_branch!!.visibility=View.VISIBLE
+            edt_txt_assignedto!!.setText("ALL")
+            edt_txt_assignedto!!.setText("ALL")
+            strUserName = "ALL"
+            strUserId = "0"
         }
         else {
             val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
@@ -1594,11 +1601,11 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
             R.id.edt_txt_branch -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
-                strBranchTypecode = ""
-                strBranchtype = ""
-                strUserId = ""
-                strModule = ""
-                edt_txt_module.setText("")
+//                strBranchTypecode = ""
+//                strBranchtype = ""
+//                strUserId = ""
+//                strModule = ""
+//                edt_txt_module.setText("")
                 getBranchType()
 
             }

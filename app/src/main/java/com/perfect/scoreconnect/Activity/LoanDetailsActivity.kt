@@ -986,8 +986,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         val CusImage = jsonObject.get("CusImage")
                         jsonObject.put("CusImage", "")
                         val CusImage1 = jsonObject.get("CusImage")
-                        Log.e(TAG, "jImage   34221 " + CusImage)
-                        Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
+                        Log.e(TAG, "SubModule       3200001 " + SubModule)
+                        Log.e(TAG, "FK_Account      3200002 " + FK_Account)
+                        Log.e(TAG, "JobjArrayList   3200003 " + JobjArrayList)
+                        Log.e(TAG, "accno           3200004 " + accno)
+                        Log.e(TAG, "customername    3200005 " + customername)
+                        Log.e(TAG, "ID_Customer     3200006 " + ID_Customer)
+                        Log.e(TAG, "ShaNumber       3200007 " + ShaNumber)
+
+
 
                         val intent = Intent(this, AddRemarkActivity::class.java)
                         intent.putExtra("SubModule", SubModule)
