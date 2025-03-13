@@ -208,6 +208,14 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
             } else {
                 AudioFile = "";
             }
+
+            Log.e(TAG, "Accno           212212001 " + Accno)
+            Log.e(TAG, "customername    212212002 " + Custname)
+            Log.e(TAG, "ID_Customer     212212003 " + ID_Customer)
+            Log.e(TAG, "ShaNumber       212212004 " + MemberNo)
+            Log.e(TAG, "AudioFile       212212005 " + AudioFile)
+            Log.e(TAG, "JobjArrayList   212212006 " + list2)
+
         } catch (e: Exception) {
             Log.e(TAG, "Exception   162   " + e.toString())
         }
@@ -2176,7 +2184,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("CuslocLandMark1", "")
                         requestObject1.put("CuslocLandMark2", "")
                         requestObject1.put("OdmdtlAckMenthod", ack)
-                        requestObject1.put("CustomerMessage", "dfzvgdSZGsZG")
+                        requestObject1.put("CustomerMessage", "")
                         requestObject1.put("BankKey", commonCode)
                         requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
