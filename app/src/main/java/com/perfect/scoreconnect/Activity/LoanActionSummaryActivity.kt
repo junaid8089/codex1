@@ -33,6 +33,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
     var MemberNo : String =""
     var ShaNumber : String =""
     var fk_account : String =""
+    var SubModule : String =""
     var count : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {

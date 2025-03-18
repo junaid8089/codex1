@@ -453,7 +453,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                         Log.i("values",DirectLiability+"\n"+ active);
                         requestObject1.put("Active", active)
 //                        requestObject1.put("SubModule",SubModule)
-                        requestObject1.put("SubModule","")
+                        requestObject1.put("SubModule",SubModule)
                         requestObject1.put("LoanNumber",acc1)
                         requestObject1.put("FK_Customer", ID_Customer)
                         requestObject1.put("BankKey",  commonCode)

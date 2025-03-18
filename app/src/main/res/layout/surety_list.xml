@@ -143,7 +143,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="4"
+                android:layout_weight="3.5"
                 android:gravity="bottom"
                 android:layout_gravity="start"
                 android:orientation="vertical">
@@ -166,16 +166,40 @@
                         app:tint="@color/colorPrimary" />
                     />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:padding="2dp"
-                        android:text="Tracker"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="2dp"
+                            android:text="Tracker"
+                            android:textColor="@color/black"
+                            android:textSize="11dp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvtrackercount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="normal"
+                            android:visibility="visible"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="8dp"
+                            android:layout_marginRight="2dp"
+                            android:background="@drawable/svg_circle"
+                            android:gravity="center"
+                            android:text="21" />
+
+
+
+                    </LinearLayout>
+
+
                 </LinearLayout>
 
                 <LinearLayout

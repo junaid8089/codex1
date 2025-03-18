@@ -1,6 +1,7 @@
 package com.perfect.scoreconnect.Service
 
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -10,9 +11,11 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.example.utils.BadgeHelper
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.perfect.scoreconnect.Activity.SplashActivity
+import com.perfect.scoreconnect.Helper.MyApplication
 import com.perfect.scoreconnect.R
 import java.util.Random
 
@@ -44,8 +47,50 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     fun sendNotification(context: Context,remoteMessage : RemoteMessage) {
-        val notificationIntent = Intent(this, SplashActivity::class.java)
-        val pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
+
+        val isAppOpen = MyApplication.lifecycleObserver.isAppInForeground()
+//        val badgeHelper = BadgeHelper(this)
+//        badgeHelper.setBadgeCount(5)  // Set badge count to 5
+        Log.e(TAG,"isAppOpen  :  22222222    "+isAppOpen)
+        //Log.e(TAG,"isAppOpen  :  22222222    "+remoteMessage.data.get("mydata2"))
+
+//        if (MyApplication.isAppInForeground()) {
+//            Log.e("AppStatus", "00221100   App is running in the foreground")
+//            Log.e("AppStatus", "00221100   App is running in the foreground"  +MyApplication.lifecycleObserver.currentActivity)
+//
+//        } else {
+//            Log.e("AppStatus", "00221100   App is in the background")
+//        }
+//        val notificationIntent = Intent(this, SplashActivity::class.java).apply {
+//            putExtra("screen", "0000")
+//            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+//        }
+
+//        val notificationIntent = Intent(this, SplashActivity::class.java)
+//        notificationIntent.putExtra("screen", "0000")
+//        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+       // val pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
+
+        val notificationIntent: Intent = if (MyApplication.isAppInForeground()) {
+
+            Intent(this, MyApplication.lifecycleObserver.getCurrentActivityName()::class.java).apply {
+                putExtra("screen", "001")
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+        } else {
+            Log.e("AppStatus", "00221100 App is in the background")
+
+            Intent(this, SplashActivity::class.java).apply {
+                putExtra("screen", "0000")
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+        }
+
+
+        val pendingIntent = PendingIntent.getActivity(
+            this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+        )
+
         val notificationBuilder = NotificationCompat.Builder(context, getString(R.string.notification_channel_id))
             .setSmallIcon(R.drawable.sclogo_notification)
             .setContentTitle(remoteMessage.data.get("title"))
@@ -76,5 +121,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val random = Random()
         return random.nextInt(9999 - 1000) + 1000
     }
+
 
 }

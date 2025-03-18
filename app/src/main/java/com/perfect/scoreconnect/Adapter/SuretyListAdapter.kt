@@ -118,6 +118,7 @@ class SuretyListAdapter(
                                                     jsonObject!!.getString("Sec_District")
                 holder.tvsuretyphonenumber.text = jsonObject!!.getString("Sec_Mobile")
                 holder.tvsuretyemail.text       = jsonObject!!.getString("Sec_Email")
+                holder.tvtrackercount.text       = jsonObject!!.getString("Sec_TrackerCount")
 
                 holder.tvCall.setTag(position)
                 holder.tvCall.setOnClickListener(View.OnClickListener {
@@ -789,6 +790,7 @@ class SuretyListAdapter(
         internal var tv_CusAddress1           : TextView
         internal var tv_Post            : TextView
         internal var txtv_cusid       : TextView
+        internal var tvtrackercount       : TextView
 
         internal var tvCall            : LinearLayout
         internal var tvmsg            : LinearLayout
@@ -800,6 +802,7 @@ class SuretyListAdapter(
 
 
         init {
+            tvtrackercount        = v.findViewById<View>(R.id.tvtrackercount) as TextView
             txtv_cusid        = v.findViewById<View>(R.id.txtv_cusid) as TextView
             tvsuretyname        = v.findViewById<View>(R.id.tvsuretyname) as TextView
             tvsuretyaddress     = v.findViewById<View>(R.id.tvsuretyaddress) as TextView

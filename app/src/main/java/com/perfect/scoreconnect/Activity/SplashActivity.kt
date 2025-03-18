@@ -50,6 +50,9 @@ class SplashActivity : AppCompatActivity() {
 		TokenEditer1.putString("loginsession", sess2)
 		TokenEditer1.commit()
 */
+
+		handleIntent(intent)
+
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 		var sessi = Loginpref.getString("loginsession", "")
 		System.out.println("Loginsession"+sessi)
@@ -70,6 +73,19 @@ class SplashActivity : AppCompatActivity() {
 
 	}
 
+	override fun onNewIntent(intent: Intent?) {
+		super.onNewIntent(intent)
+		intent?.let { handleIntent(it) } // Handle the new intent if activity was already open
+	}
+
+	private fun handleIntent(intent: Intent) {
+		val screenValue = intent.getStringExtra("screen")
+		Log.e(TAG, "001122   Screen value: $screenValue")
+
+		if (!screenValue.isNullOrEmpty()) {
+			//navigateToScreen(screenValue)
+		}
+	}
 	companion object {
 		private val TAG = "SplashActivity"
 	}

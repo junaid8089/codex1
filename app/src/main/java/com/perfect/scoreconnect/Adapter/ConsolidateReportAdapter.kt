@@ -37,7 +37,8 @@ class ConsolidateReportAdapter(internal var context: Context, internal var jsonA
             if (holder is MainViewHolder) {
                 Log.e(TAG,"onBindViewHolder   1051   ")
 
-                holder.tv_name.text        = jsonObject!!.getString("Name")
+//                holder.tv_name.text        = jsonObject!!.getString("Name")
+                holder.tv_name.text        = jsonObject!!.getString("ModuleName")
                 holder.tv_count.text        = jsonObject!!.getString("TotalCount")
 
                 holder.ll_Consolidate!!.setTag(position)

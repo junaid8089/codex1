@@ -107,6 +107,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     private var etxtsearch:EditText? =null
     private var edt_txt_branch:EditText? =null
     private var edt_txt_cheked:TextView? =null
+    private var tv_name:TextView? =null
+    private var tv_assignee:TextView? =null
     private var admin_info_detail: CardView? =null
     private var edt_txt_branch0:EditText? =null
     private var edt_txt_assignedto:EditText? =null
@@ -208,18 +210,22 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                 val value = adapter.getItem(position)
                 edt_txt_module.setText(value)
                 if (position == 0) {
+                    strModule = "ALL"
+                    strSubModule = "ALL"
+                }
+                if (position == 1) {
                     strModule = "Member Loan"
                     strSubModule = "TLML"
                 }
-                if (position == 1) {
+                if (position == 2) {
                     strModule = "Cash Credit Loan"
                     strSubModule = "TLOD"
                 }
-                if (position == 2) {
+                if (position == 3) {
                     strModule = "Group Deposit Scheme"
                     strSubModule = "ODGD"
                 }
-                if (position == 3) {
+                if (position == 4) {
                     strModule = "Jewel Loan"
                     strSubModule = "SLJL"
                 }
@@ -245,6 +251,8 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
         llUserReport = rootView.findViewById(R.id.llUserReport) as LinearLayout
 
         edt_txt_cheked=rootView.findViewById<TextView>(R.id.edt_txt_cheked)
+        tv_name=rootView.findViewById<TextView>(R.id.tv_name)
+        tv_assignee=rootView.findViewById<TextView>(R.id.tv_assignee)
         admin_info_detail=rootView.findViewById<CardView>(R.id.admin_info_detail)
         edt_txt_branch0=rootView.findViewById<EditText>(R.id.edt_txt_branch0)as EditText
         edt_txt_assignedto=rootView.findViewById<EditText>(R.id.edt_txt_assignedto)as EditText
@@ -370,7 +378,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("CommonAPI", CommonAPI)
 
 
-                        Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
+                        Log.e("TAG  3121000   ", "requestObject1   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -554,7 +562,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("CommonAPI", CommonAPI)
 
 
-                        Log.e("TAG  3121   ", "requestObject1   " + requestObject1)
+                        Log.e("TAG  31210000   ", "requestObject1   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
@@ -577,11 +585,15 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                 val jObject = JSONObject(response.body())
                                 Log.e("Response 476  ",response.body())
                                 if (jObject.getString("StatusCode") == "0") {
+
                                     val jobjt = jObject.getJSONObject("UserWiseConsolidatedRpt")
                                     userWiseConsolidatedArrayList = jobjt.getJSONArray("UserWiseConsolidatedRptDtlsList")
 
                                     if (userWiseConsolidatedArrayList.length()>0){
                                         llUserReport!!.visibility = View.VISIBLE
+                                        tv_name!!.text = "MODULE"
+                                        var jsonObject = userWiseConsolidatedArrayList.getJSONObject(0)
+                                        tv_assignee!!.text = jsonObject.getString("Name")
                                         val lLayout = GridLayoutManager(context, 1)
                                         rvConsolidate!!.layoutManager = lLayout as RecyclerView.LayoutManager?
                                         //            recyCustomer!!.setHasFixedSize(true)
@@ -1932,15 +1944,18 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
     override fun onClick(position: Int, data: String) {
         if (data.equals("ConsolidateReport")){
             val jsonObject = userWiseConsolidatedArrayList.getJSONObject(position)
-            Log.e(TAG,"  1738    "+jsonObject.getString("Name"))
+//            Log.e(TAG,"  1738    "+jsonObject.getString("Name"))
             val ID_OdMonUsers = jsonObject.getString("ID_OdMonUsers")
+            val strSubModule1 = jsonObject.getString("SubModule")
+
 
             val i = Intent(context, ConsolidateReportUserActivity::class.java)
-            i.putExtra("strSubModule",strSubModule )
+            i.putExtra("strSubModule",strSubModule1 )
             i.putExtra("strBranchcode",strBranchTypecode )
             i.putExtra("strfromdate",strFromDate)
             i.putExtra("strtodate",strToDate)
             i.putExtra("struserid",ID_OdMonUsers)
+            i.putExtra("jsonObject",jsonObject.toString())
             startActivity(i)
 
 //            val i = Intent(context, DetailedConsolidatedReportActivity::class.java)
