@@ -889,7 +889,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                                     "OK",
                                                     DialogInterface.OnClickListener { dialog, id ->
                                                         dialog.dismiss()
-                                                        dologoutchanges()
+                                                        Config.dologoutchanges(this@LoanListingActivity)
 
                                             })
                                     val alert = dialogBuilder.create()
@@ -1111,7 +1111,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                                     "OK",
                                                     DialogInterface.OnClickListener { dialog, id ->
                                                         dialog.dismiss()
-                                                        dologoutchanges()
+                                                        Config.dologoutchanges(this@LoanListingActivity)
                                                         // alertDialog1.dismiss()
 
                                                     })
@@ -1392,7 +1392,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                                         dialog.dismiss()
 
                                                         if (modeBack == 0){
-                                                            dologoutchanges()
+                                                            Config.dologoutchanges(this@LoanListingActivity)
                                                             startActivity(
                                                                 Intent(
                                                                     this@LoanListingActivity,
@@ -1685,7 +1685,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                                 dialog.dismiss()
 
                                                 if (modeBack == 0){
-                                                    dologoutchanges()
+                                                    Config.dologoutchanges(this@LoanListingActivity)
                                                     startActivity(
                                                         Intent(
                                                             this@LoanListingActivity,

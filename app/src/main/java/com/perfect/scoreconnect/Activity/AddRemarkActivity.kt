@@ -1732,7 +1732,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkActivity,
@@ -2267,7 +2267,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkActivity,
@@ -2804,7 +2804,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkActivity,
@@ -3049,7 +3049,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkActivity,

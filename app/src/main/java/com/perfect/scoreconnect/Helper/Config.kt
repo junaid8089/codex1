@@ -1,8 +1,10 @@
 package com.perfect.scoreconnect.Helper
 
+import android.app.ActivityManager
 import android.content.Context
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import com.perfect.scoreconnect.Database.DBHandler
 import java.text.DecimalFormat
 
 object Config {
@@ -57,6 +59,8 @@ object Config {
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
+    lateinit var dbHelper : DBHandler
+
     const val SHARED_PREF25 = "personalDet"
     const val SHARED_PREF = "loginsession"
     const val SHARED_PREF1 = "FK_OdMonUsers"
@@ -92,6 +96,8 @@ object Config {
     const val SHARED_PREF32 = "CommonAPIURL"
     const val SHARED_PREF33 = "CommonAPI"
     const val SHARED_PREF34 = "lastupdatedatempin"
+    const val SHARED_PREF35 = "fireBaseToken"  //FireBase User Token
+    const val SHARED_PREF36 = "deviceID"  //FireBase User Token
 
 
     object Utils {
@@ -120,6 +126,121 @@ object Config {
         v.postDelayed({
             v.isEnabled = true
         }, 3000)
+    }
+
+    fun isServiceRunning(context: Context, serviceClass: Class<*>): Boolean {
+        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+
+        for (serviceInfo in activityManager.getRunningServices(Int.MAX_VALUE)) {
+            if (serviceClass.name == serviceInfo.service.className) {
+                // Service is running
+                return true
+            }
+        }
+        // Service is not running
+        return false
+    }
+
+    fun dologoutchanges(applicationContext: Context) {
+
+
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
+        val loginEditer = loginSP.edit()
+        loginEditer.putString("loginsession", "No")
+        loginEditer.commit()
+
+        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+        val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
+        FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
+        FK_OdMonUsersEditer.commit()
+
+        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0)
+        val FK_CustomerEditer = FK_CustomerSP.edit()
+        FK_CustomerEditer.putString("FK_Customer", "")
+        FK_CustomerEditer.commit()
+
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+        val TokenEditer = TokenSP.edit()
+        TokenEditer.putString("Token", "")
+        TokenEditer.commit()
+
+        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
+        val CustomerNameEditer = CustomerNameSP.edit()
+        CustomerNameEditer.putString("CustomerName", "")
+        CustomerNameEditer.commit()
+
+        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
+        val ID_AreaEditer = ID_AreaSP.edit()
+        ID_AreaEditer.putString("ID_Area", "")
+        ID_AreaEditer.commit()
+
+        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
+        val AreaNameEditer = AreaNameSP.edit()
+        AreaNameEditer.putString("AreaName", "")
+        AreaNameEditer.commit()
+
+        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
+        val TypeCodeEditer = TypeCodeSP.edit()
+        TypeCodeEditer.putString("TypeCode", "")
+        TypeCodeEditer.commit()
+
+        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
+        val TypeNameEditer = TypeNameSP.edit()
+        TypeNameEditer.putString("TypeName", "")
+        TypeNameEditer.commit()
+
+        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
+        val SubModuleEditer = SubModuleSP.edit()
+        SubModuleEditer.putString("SubModule", "")
+        SubModuleEditer.commit()
+
+        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0)
+        val BranchEditer = BranchSP.edit()
+        BranchEditer.putString("Branch", "")
+        BranchEditer.commit()
+
+        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0)
+        val DesignationEditer = DesignationEditerSP.edit()
+        DesignationEditer.putString("Designation", "")
+        DesignationEditer.commit()
+
+
+        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
+        val CusImageEditer = CusImageSP.edit()
+        CusImageEditer.putString("CusImage", "")
+        CusImageEditer.commit()
+
+        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
+        val MpinEditer = MpinSP.edit()
+        MpinEditer.putString("Mpin", "")
+        MpinEditer.commit()
+
+        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
+        val FromEditer = FromSP.edit()
+        FromEditer.putString("From", "")
+        FromEditer.commit()
+
+        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
+        val LastSyncEditer = LastSyncSP.edit()
+        LastSyncEditer.putString("LastSync", "")
+        LastSyncEditer.commit()
+
+        val fireBaseTokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF35, 0)
+        val fireBaseTokenEditer = fireBaseTokenSP.edit()
+        fireBaseTokenEditer.putString("fireBaseToken", "")
+        fireBaseTokenEditer.commit()
+
+        val deviceIDSP = applicationContext.getSharedPreferences(Config.SHARED_PREF36, 0)
+        val deviceIDEditer = deviceIDSP.edit()
+        deviceIDEditer.putString("deviceID", "")
+        deviceIDEditer.commit()
+
+        dbHelper = DBHandler(applicationContext)
+        dbHelper.deleteOfflineData()
+        dbHelper.deleteSiteVisitData()
+        dbHelper.deleteArchSiteVisitData()
+
+
     }
 
 }

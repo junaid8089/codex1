@@ -347,7 +347,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@LoanHistoryTrackingActivity)
                                                 startActivity(Intent(this@LoanHistoryTrackingActivity, SplashActivity::class.java))
 
                                             })
@@ -508,7 +508,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@LoanHistoryTrackingActivity)
                                             startActivity(Intent(this@LoanHistoryTrackingActivity, SplashActivity::class.java))
 
                                         })

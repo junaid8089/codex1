@@ -349,7 +349,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@DetailedConsolidatedReportActivity)
                                             startActivity(Intent(this@DetailedConsolidatedReportActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()

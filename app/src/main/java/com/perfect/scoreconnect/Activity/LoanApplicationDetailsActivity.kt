@@ -889,7 +889,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@LoanApplicationDetailsActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@LoanApplicationDetailsActivity,
@@ -1465,7 +1465,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
                                                 "OK",
                                                 DialogInterface.OnClickListener { dialog, id ->
                                                     dialog.dismiss()
-                                                    dologoutchanges()
+                                                    Config.dologoutchanges(this@LoanApplicationDetailsActivity)
                                                     startActivity(
                                                         Intent(
                                                             this@LoanApplicationDetailsActivity,

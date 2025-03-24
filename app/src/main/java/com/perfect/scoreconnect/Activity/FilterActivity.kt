@@ -623,7 +623,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@FilterActivity)
                                                 startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
@@ -785,7 +785,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@FilterActivity)
                                                 startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
@@ -1055,7 +1055,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@FilterActivity)
                                                 startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
@@ -1266,7 +1266,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@FilterActivity)
                                                 startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                             })
                                     val alert = dialogBuilder.create()
@@ -2176,7 +2176,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
                                             dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@FilterActivity)
                                             startActivity(Intent(this@FilterActivity, SplashActivity::class.java))
                                         })
                                 val alert = dialogBuilder.create()
