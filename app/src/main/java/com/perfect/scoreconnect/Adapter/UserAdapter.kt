@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.perfect.scoreconnect.Model.UserModel
 import com.perfect.scoreconnect.Model.UserlistModel
@@ -23,6 +24,10 @@ class UserAdapter(internal var mContext: Context, private val arraylist: ArrayLi
 	inner class ViewHolder {
 		internal var tvAreaName: TextView? = null
 		internal var tvBranchName: TextView? = null
+		internal var tvRole: TextView? = null
+		internal var tv_labelbranch: TextView? = null
+		internal var tv_labeldot: TextView? = null
+		internal var ll_role: LinearLayout? = null
 	}
 
 	override fun getCount(): Int {
@@ -45,6 +50,10 @@ class UserAdapter(internal var mContext: Context, private val arraylist: ArrayLi
 			view = inflater.inflate(R.layout.userlist, null)
 			holder.tvAreaName = view!!.findViewById<View>(R.id.tvAreaName) as TextView
 			holder.tvBranchName = view!!.findViewById<View>(R.id.tvBranchName) as TextView
+			holder.tv_labelbranch = view!!.findViewById<View>(R.id.tv_labelbranch) as TextView
+			holder.tv_labeldot = view!!.findViewById<View>(R.id.tv_labeldot) as TextView
+			holder.tvRole = view!!.findViewById<View>(R.id.tvRole) as TextView
+			holder.ll_role = view!!.findViewById<View>(R.id.ll_role) as LinearLayout
 			view.tag = holder
 		} else {
 			holder = view.tag as ViewHolder
@@ -52,11 +61,18 @@ class UserAdapter(internal var mContext: Context, private val arraylist: ArrayLi
 
 		if (arraylist[position].UsrPower.equals("") || arraylist[position].UsrPower == null){
 			holder.tvAreaName!!.text = arraylist[position].UserName
+			holder.tvRole!!.visibility  = View.GONE
+			holder.tv_labelbranch!!.visibility  = View.GONE
+			holder.tv_labeldot!!.visibility  = View.GONE
+			holder.ll_role!!.visibility  = View.GONE
+			holder.tvBranchName!!.text = arraylist[position].Branch
 		}else{
-			holder.tvAreaName!!.text = arraylist[position].UserName +"  -  "+arraylist[position].UsrPower
+			holder.tvAreaName!!.text = arraylist[position].UserName
+			holder.tvRole!!.text = arraylist[position].UsrPower
+			holder.tvBranchName!!.text =arraylist[position].Branch
 		}
 
-		holder.tvBranchName!!.text = arraylist[position].Branch
+
 		return view
 	}
 
