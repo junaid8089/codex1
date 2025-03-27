@@ -406,7 +406,8 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                Config.dologoutchanges(this@OfflineActionSummaryActivity)                                                startActivity(
+                                                Config.dologoutchanges(this@OfflineActionSummaryActivity)
+                                                startActivity(
                                                     Intent(
                                                         this@OfflineActionSummaryActivity,
                                                         SplashActivity::class.java

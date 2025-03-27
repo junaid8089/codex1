@@ -32,9 +32,9 @@ class LoanActionAgentAdapter (internal var context: Context, internal var jsonAr
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
 
-                Log.e(TAG,"0000000000001100111  "+jsonObject!!.getString("Name"))
-                holder.tv_agentdate.text = jsonObject!!.getString("Date")
-                holder.tv_agentname.text = jsonObject!!.getString("Name")
+                Log.e(TAG,"0000000000001100111  "+jsonObject!!.getString("SiteVisitedCusName"))
+                holder.tv_agentdate.text = jsonObject!!.getString("TransDate")
+                holder.tv_agentname.text = jsonObject!!.getString("SiteVisitedCusName")
 
 
             }

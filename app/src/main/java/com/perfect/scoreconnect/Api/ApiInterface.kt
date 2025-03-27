@@ -174,5 +174,11 @@ interface ApiInterface {
     @POST("User/CommoncodeChecking")
     fun getCommoncode(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
+    @POST("User/OdMonActivityHistory")
+    fun getOdMonActivityHistory(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
+    @POST("User/OdMonDeviceRegister")
+    fun getOdMonDeviceRegister(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
 }
 

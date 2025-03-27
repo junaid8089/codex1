@@ -271,7 +271,9 @@ class SuretyListAdapter(
                     intent.putExtra("ShaNumber", jsonObject!!.getString("Sec_MemberNo"))
                     intent.putExtra("AccountNo", jsonObject!!.getString("Sec_CusNumber"))
                     intent.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
-                    intent.putExtra("fk_account", jsonObject!!.getString("Sec_CustomerId"))
+                    intent.putExtra("fk_account", FK_Account)
+                    intent.putExtra("SubModule", SubModule)
+                    intent.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
                     context.startActivity(intent)
                 })
 

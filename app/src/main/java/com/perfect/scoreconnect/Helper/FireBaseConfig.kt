@@ -80,6 +80,16 @@ object FireBaseConfig {
 
     fun checkUserToken(context: Context, userToken: String, deviceId1: String) {
 
+//        val fireBaseTokenSP = context.getSharedPreferences(Config.SHARED_PREF35, 0)
+//        val fireBaseTokenEditer = fireBaseTokenSP.edit()
+//        fireBaseTokenEditer.putString("fireBaseToken", "")
+//        fireBaseTokenEditer.commit()
+//
+//        val deviceIDSP = context.getSharedPreferences(Config.SHARED_PREF36, 0)
+//        val deviceIDEditer = deviceIDSP.edit()
+//        deviceIDEditer.putString("deviceID", "")
+//        deviceIDEditer.commit()
+
         try {
             val fireBaseTokenSP = context.getSharedPreferences(Config.SHARED_PREF35, 0)
             val fireBaseToken = fireBaseTokenSP.getString("fireBaseToken","")
@@ -150,12 +160,32 @@ object FireBaseConfig {
                         val requestObject1 = JSONObject()
                         var token1:String=""
                         try {
+//
+//                            {
+//                                "Reqmode": "1",
+//                                "FK_OdMonUsers": "2",
+//                                "DeviceId": "anfdfgrfji2334455",
+//                                "DeviceUserToken": "ashjhjasdhj-kjnfjkfnjkfnbnb",
+//                                "Token": "090FB889-D15A-4ABB-8DA0-ACEABCBAF52E",
+//                                "FK_customer": "85578",
+//                                "BankKey": "d.22333",
+//                                "CommonAPIURL": "",
+//                                "CommonAPI": "false"
+//                            }
 
                             val TokenSP = context.applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
                             token1=TokenSP.getString("Token", null)!!
                             val sharedPref: SharedPreferences =  context.getSharedPreferences(Config.SHARED_PREF1, 0)
+
+                            val FK_CustomerSP = context.getSharedPreferences(Config.SHARED_PREF2,0)
+                            var FK_Customer=FK_CustomerSP.getString("FK_Customer", null)
+
+                            requestObject1.put("Reqmode", "1")
                             requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                            requestObject1.put("DeviceId", deviceId1)
+                            requestObject1.put("DeviceUserToken", userToken)
                             requestObject1.put("Token", TokenSP.getString("Token", null))
+                            requestObject1.put("FK_customer", FK_Customer)
                             requestObject1.put("BankKey", commonCode)
                             requestObject1.put("CommonAPIURL",CommonAPIURL)
                             requestObject1.put("CommonAPI", CommonAPI)
@@ -175,23 +205,38 @@ object FireBaseConfig {
                         } catch (e: Exception) {
                             e.printStackTrace()
                         }
-//                        val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
-//                        val call = apiService.getCustomerLocationImages("perfect_url",token1,body)
-//                        call.enqueue(object: retrofit2.Callback<String> {
-//                            override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
-//                                try {
-//
-//
-//
-//                                } catch (e: Exception) {
-//
-//                                    e.printStackTrace()
-//                                }
-//                            }
-//                            override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
-//
-//                            }
-//                        })
+                        val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                        val call = apiService.getOdMonDeviceRegister("perfect_url",token1,body)
+                        call.enqueue(object: retrofit2.Callback<String> {
+                            override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                                try {
+                                    Log.e(TAG,"Response  2051001   "+response.body())
+                                    val jObject = JSONObject(response.body())
+                                    if (jObject.getString("StatusCode")=="0"){
+                                        Log.e(TAG,"Response  2051002   "+response.body())
+
+                                        val fireBaseTokenSP = context.getSharedPreferences(Config.SHARED_PREF35, 0)
+                                        val fireBaseTokenEditer = fireBaseTokenSP.edit()
+                                        fireBaseTokenEditer.putString("fireBaseToken", userToken)
+                                        fireBaseTokenEditer.commit()
+
+                                        val deviceIDSP = context.getSharedPreferences(Config.SHARED_PREF36, 0)
+                                        val deviceIDEditer = deviceIDSP.edit()
+                                        deviceIDEditer.putString("deviceID", deviceId1)
+                                        deviceIDEditer.commit()
+
+                                    }
+
+
+                                } catch (e: Exception) {
+
+                                    e.printStackTrace()
+                                }
+                            }
+                            override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+
+                            }
+                        })
 
                     } catch (e: Exception) {
 

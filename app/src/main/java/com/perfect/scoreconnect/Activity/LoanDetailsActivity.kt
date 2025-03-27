@@ -931,7 +931,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
-                intent.putExtra("fk_account", ID_Customer)
+                intent.putExtra("fk_account", FK_Account)
+                intent.putExtra("ID_Customer", ID_Customer)
                 intent.putExtra("SubModule", SubModule)
                 startActivity(intent)
 
