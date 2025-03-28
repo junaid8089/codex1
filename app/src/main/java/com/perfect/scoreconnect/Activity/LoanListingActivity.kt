@@ -1977,6 +1977,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
             i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
             i.putExtra("AccountNo",jsonObject!!.getString("AccountNo") )
             i.putExtra("Custname",jsonObject!!.getString("Custname") )
+            i.putExtra("ActionType","1" )
             startActivity(i)
 
         }

@@ -171,6 +171,21 @@ interface ApiInterface {
     @POST("User/CommonAppChecking")
     fun getCommomappchecking(@Body body: RequestBody):Call<String>
 
+    @POST("User/OdMonPropertyDetails")
+    fun getOdMonPropertyDetails(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
+    @POST("User/OdMonPropertyLocation")
+    fun getOdMonPropertyLocation(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
+    @POST("User/OdMonPropertyLocationImages")
+    fun getOdMonPropertyLocationImages(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
+    @POST("User/OdMonPropertyLocationLongitudeAndLatitude")
+    fun getOdMonPropertyLocationLongitudeAndLatitude(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
+    @POST("User/OdMonSmsContentTemplate")
+    fun getOdMonSmsContentTemplate(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
     @POST("User/CommoncodeChecking")
     fun getCommoncode(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 

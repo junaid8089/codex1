@@ -66,6 +66,7 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
                             i.putExtra("ID_Customer",jsonObject!!.getString("ID_Customer") )
                         i.putExtra("AccountNo",jsonObject!!.getString("AccountNumber"))
                         i.putExtra("Custname",jsonObject!!.getString("CustomerName"))
+                        i.putExtra("ActionType","")
                         context.startActivity(i)
                     } catch (e: JSONException) {
                         e.printStackTrace()

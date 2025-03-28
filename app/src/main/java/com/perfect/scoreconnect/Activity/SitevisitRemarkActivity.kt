@@ -46,6 +46,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.viewpager.widget.ViewPager
 import com.bumptech.glide.Glide
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
@@ -53,17 +54,22 @@ import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabItem
+import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
 import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
+import com.perfect.scoreconnect.Adapter.DocumentListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.Config.disableClick
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.RoundedImageView
 import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
+import com.perfect.scoreconnect.Model.DocumentModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_add_remark_admin.personal_img
@@ -75,14 +81,19 @@ import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_mob_no
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_name
 import kotlinx.android.synthetic.main.activity_add_remark_admin.tv_number
 import kotlinx.android.synthetic.main.activity_addremark.btnSubmit
+import kotlinx.android.synthetic.main.activity_addremark.edt_txt_Docs
 import kotlinx.android.synthetic.main.activity_addremark.edt_txt_risktype
 import kotlinx.android.synthetic.main.activity_addremark.etxt_lat
+import kotlinx.android.synthetic.main.activity_addremark.etxt_lat_property
 import kotlinx.android.synthetic.main.activity_addremark.etxt_long
+import kotlinx.android.synthetic.main.activity_addremark.etxt_long_property
 import kotlinx.android.synthetic.main.activity_addremark.imHome
 import kotlinx.android.synthetic.main.activity_addremark.imback
 import kotlinx.android.synthetic.main.activity_addremark.llReset
 import kotlinx.android.synthetic.main.activity_addremark.ll_loc
+import kotlinx.android.synthetic.main.activity_addremark.ll_loc_property
 import kotlinx.android.synthetic.main.activity_addremark.ll_location
+import kotlinx.android.synthetic.main.activity_addremark.ll_location_Property
 import kotlinx.android.synthetic.main.activity_addremark.tv_agentnote
 import kotlinx.android.synthetic.main.activity_addremark.tv_custamt
 import kotlinx.android.synthetic.main.activity_addremark.tv_custdate
@@ -93,6 +104,7 @@ import kotlinx.android.synthetic.main.activity_addremark.tvaccno
 import kotlinx.android.synthetic.main.activity_addremark.tvamt
 import kotlinx.android.synthetic.main.activity_addremark.tvcustdate
 import kotlinx.android.synthetic.main.activity_addremark.tvcustname
+import kotlinx.android.synthetic.main.activity_filter.edt_txt_accType
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -137,6 +149,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var mLocation: Location? = null
     private var mLocationManager: LocationManager? = null
     private var destination: File? = null
+    private var destination_property: File? = null
     private var mLocationRequest: LocationRequest? = null
     private val UPDATE_INTERVAL = (2 * 1000).toLong()  /* 10 secs */
     private val FASTEST_INTERVAL: Long = 2000 /* 2 sec */
@@ -220,6 +233,39 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private var til_custnote: TextInputLayout?=null
     private var ll_custnote: LinearLayout?=null
 
+    private var ll_Loanee_detail: LinearLayout?=null
+    private var ll_Property_detail: LinearLayout?=null
+//    private var edt_txt_Docs: TextInputEditText?=null
+    private var tv_location_Property: TextView?=null
+//    private var im_img_property: TextView?=null
+    private var tv_popuptitle: TextView?=null
+    private var img_image1_property:ImageView?=null
+    private var img_image2_property:ImageView?=null
+    private var imgv_fileupload_property:ImageView?=null
+    private var imgv_fileupload2_property:ImageView?=null
+    private var tab_loanee:TabItem?=null
+    private var tab_Property:TabItem?=null
+    private var viewPager: ViewPager? = null
+    private lateinit var tabLayout: TabLayout
+    private var documentjarray: JSONArray? = null
+    private var strSecNumber:String?=""
+    private var ID_Security: String?= ""
+    private var Documentadapter: DocumentListAdapter? = null
+    private var array_sort2 =ArrayList<DocumentModel>()
+    private var documentArrayList2 = ArrayList<DocumentModel>()
+    private var etsearch_docs:EditText? =null
+    private var strImage_property: String? = null
+    private var proprty_image1 = ""
+    private var proprty_image2 = ""
+
+    private var Property_encode1 = ""
+    private var Property_encode2 = ""
+    private var property_click = "0"
+    private var location_property = ""
+    private var lat_property = ""
+    private var long_property = ""
+
+
     private var etxtsearch:EditText? =null
     private var list_view: ListView?=null
     private var array_sort =ArrayList<AgentNoteModel>()
@@ -236,6 +282,14 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_addremark)
         setRegViews()
+
+
+        val tvLoanee = findViewById<TextView>(R.id.tvLoanee)
+        val tvProperty = findViewById<TextView>(R.id.tvProperty)
+        val indicatorView = findViewById<View>(R.id.indicatorView)
+        ll_Property_detail          = findViewById(R.id.ll_Property_detail)
+        ll_Loanee_detail          = findViewById(R.id.ll_Loanee_detail)
+
 
         if (checkCamera()){} else{
             requestPermission()
@@ -270,6 +324,31 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         }
         if (getIntent().hasExtra("ID_Customer")) {
             ID_Customer = intent.getStringExtra("ID_Customer")
+        }
+
+        tvLoanee.post {
+            setIndicatorPosition(tvLoanee, indicatorView) // Set initial position
+        }
+
+        tvLoanee.setOnClickListener {
+            setIndicatorPosition(tvLoanee, indicatorView)
+            tvLoanee.setTextColor(Color.WHITE)
+            tvProperty.setTextColor(Color.BLACK)
+            ll_Property_detail!!.visibility = View.GONE
+            ll_Loanee_detail!!.visibility = View.VISIBLE
+
+            property_click  = "0"
+        }
+
+        tvProperty.setOnClickListener {
+            setIndicatorPosition(tvProperty, indicatorView)
+            tvProperty.setTextColor(Color.WHITE)
+            tvLoanee.setTextColor(Color.BLACK)
+            ll_Property_detail!!.visibility = View.VISIBLE
+            ll_Loanee_detail!!.visibility = View.GONE
+
+            property_click = "1"
+//            getDocument()
         }
 
 
@@ -445,26 +524,63 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     }
 
+    private fun setIndicatorPosition(selectedTextView: TextView, indicator: View) {
+        indicator.animate()
+            .x(selectedTextView.x) // Move indicator under the selected tab
+            .setDuration(200)
+            .start()
+
+        // Manually update the width
+        val params = indicator.layoutParams
+        params.width = selectedTextView.width
+        indicator.layoutParams = params
+    }
+
     private fun setRegViews() {
         tv_custdate.setOnClickListener(this)
         tv_date.keyListener=null
         tv_time.keyListener=null
         tv_custdate.keyListener=null
         edt_txt_risktype.keyListener=null
+        edt_txt_Docs.keyListener=null
         etxt_lat.keyListener           = null
         etxt_long.keyListener          = null
+        etxt_lat_property.keyListener           = null
+        etxt_long_property.keyListener          = null
         imgv_fileupload     = findViewById(R.id.imgv_fileupload)
         imgv_fileupload2     = findViewById(R.id.imgv_fileupload2)
 
+//            ...................*******.........................
+//        tabLayout                   = findViewById(R.id.tabLayout)
+//        viewPager                   = findViewById(R.id.viewpager) as ViewPager
+//        ll_Loanee_detail            = findViewById(R.id.ll_Loanee_detail)
+//        edt_txt_Docs                = findViewById(R.id.edt_txt_Docs)
+        tv_location_Property        = findViewById(R.id.tv_location_Property)
+//        im_img_property             = findViewById(R.id.im_img_property)
+        img_image1_property         = findViewById(R.id.img_image1_property) as RoundedImageView
+        img_image2_property         = findViewById(R.id.img_image2_property) as RoundedImageView
+        imgv_fileupload_property    = findViewById(R.id.imgv_fileupload_property)
+        imgv_fileupload2_property   = findViewById(R.id.imgv_fileupload2_property)
+
+
+
+//            ..................*******..........................
 
         edt_txt_risktype.setOnClickListener(this)
         imgv_fileupload!!.setOnClickListener(this)
         imgv_fileupload2!!.setOnClickListener(this)
+        imgv_fileupload_property!!.setOnClickListener(this)
+        imgv_fileupload2_property!!.setOnClickListener(this)
+        edt_txt_Docs!!.setOnClickListener(this)
         ll_location!!.setOnClickListener(this)
         btnSubmit.setOnClickListener(this)
         llReset.setOnClickListener(this)
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+        ll_location_Property.setOnClickListener(this)
+//        tabLayout.getTabAt(0)?.select()
+//        tabLayout.getTabAt(1)?.select()
+
 
          img_image1 = findViewById(R.id.img_image1) as RoundedImageView
 
@@ -585,12 +701,31 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         val latitude: Double = lat.toDouble()//here lat is string
         val longitude: Double = longi.toDouble()//here long is string
 
-            Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
-        addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
-        val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
-        val city = addresses.get(0).getLocality()
-       location = address + "." + city
-            Log.i("Location",location);
+//            Log.i("Location", (latitude.toDouble()+longitude.toDouble()).toString());
+//        addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
+//        val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+//        val city = addresses.get(0).getLocality()
+            if (property_click.equals("1")){
+
+                addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
+                val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+                val city = addresses.get(0).getLocality()
+
+                location_property = ""
+                location_property = address + "." + city
+                Log.e("4467....",location_property);
+                Log.e("location_property : ",property_click);
+
+            }else{
+
+                addresses = geocoder.getFromLocation(latitude, longitude, 1)!!
+                val address = addresses.get(0).getAddressLine(0) // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
+                val city = addresses.get(0).getLocality()
+                location = ""
+                location = address + "." + city
+                Log.e("oc.....second",location);
+                Log.e("location_property : ",property_click);
+            }
         }
 
         catch (e: Exception){
@@ -608,6 +743,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     override fun onClick(v: View) {
         when(v.id) {
             R.id.ll_location -> {
+                property_click = "0"
                if ( checkGPSStatus1()){
                    Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
                    checkLocationPermission()
@@ -665,6 +801,68 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                }
 
             }
+            R.id.ll_location_Property -> {
+                Log.e(TAG,"2222221133  ..in")
+                property_click = "1"
+                if ( checkGPSStatus1()){
+                    Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
+                    checkLocationPermission()
+                    if(lat!=null && longi !=null)
+                    {
+                        ll_loc_property.visibility=View.VISIBLE
+                        etxt_lat_property.text = Editable.Factory.getInstance().newEditable(lat)
+                        etxt_long_property.text = Editable.Factory.getInstance().newEditable(longi)
+                        lat_property = etxt_lat_property.text.toString()
+                        long_property = etxt_long_property.text.toString()
+
+                        Log.e(TAG,"2222221133  ..ccc" + lat_property +" "+long_property)
+                    }
+
+                    if(lat.equals("0")&& longi .equals("0")){
+                        ll_loc_property.visibility=View.GONE
+                        try {
+                            val dialog1 = Dialog(this)
+                            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                            dialog1 .setCancelable(false)
+                            dialog1 .setContentView(R.layout.popup_loc)
+                            val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                            val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                            btn_No.setOnClickListener {
+                                dialog1 .dismiss()
+                            }
+                            btn_Yes.setOnClickListener {
+                                dialog1.dismiss()
+
+                            }
+                            dialog1.show()
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    }
+                    if(lat.equals("")&& longi .equals("")){
+                        ll_loc.visibility=View.GONE
+                        try {
+                            val dialog1 = Dialog(this)
+                            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+                            dialog1 .setCancelable(false)
+                            dialog1 .setContentView(R.layout.popup_loc)
+                            val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
+                            val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
+                            btn_No.setOnClickListener {
+                                dialog1 .dismiss()
+                            }
+                            btn_Yes.setOnClickListener {
+                                dialog1.dismiss()
+
+                            }
+                            dialog1.show()
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    }
+                }
+
+            }
             R.id.imgv_fileupload -> {
                 try
                 {
@@ -693,6 +891,37 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     }
                 }
             }
+
+            R.id.imgv_fileupload_property -> {
+                try
+                {
+                    Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
+                    strImage_property="1"
+                    showPictureDialog()
+                }
+                catch(e:java.lang.Exception)
+                {
+                    if (checkCamera()){} else{
+                        requestPermission()
+                    }
+                }
+            }
+
+            R.id.imgv_fileupload2_property -> {
+                try
+                {
+                    Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
+                    strImage_property="2"
+                    showPictureDialog()
+                }
+                catch(e:java.lang.Exception)
+                {
+                    if (checkCamera()){} else{
+                        requestPermission()
+                    }
+                }
+            }
+
             R.id.tv_custdate -> {
                 Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
                 dateSelector1()
@@ -701,9 +930,23 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
                 getRisk()
             }
+            R.id.edt_txt_Docs -> {
+                Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
+//                getDocumentlist()
+                getDocument()
+                disableClick(v)
+            }
             R.id.btnSubmit -> {
                 Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
-                validation()
+                if (property_click.equals("1")){
+
+                    Log.e(TAG,"nbnbnbkldkdk  "+property_click)
+                    validation_property()
+
+                }else{
+                    validation()
+                }
+
             }
             R.id.llReset -> {
                 Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity,v)
@@ -858,6 +1101,82 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             }
 
         }
+    }
+
+    private fun validation_property() {
+
+
+        Log.e(TAG,"saveeee........ in12"+proprty_image1)
+        Log.e(TAG,"saveeee........ in13"+proprty_image2)
+
+        if(proprty_image1.equals("")) {
+
+            Property_encode1 = ""
+
+        } else {
+
+            val bitmap = BitmapFactory.decodeFile(proprty_image1)
+            val stream =  ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Property_encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+            } else {
+                Property_encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+            }
+        }
+
+
+        if(proprty_image2.equals("")) {
+
+            Property_encode2 = ""
+
+        } else {
+            val bitmap = BitmapFactory.decodeFile(proprty_image2)
+            val stream =  ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Property_encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
+            } else {
+                Property_encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+            }
+        }
+
+        Log.e(TAG,"saveeee........ in")
+        Log.e(TAG,"saveeee........ 1"+lat_property)
+        Log.e(TAG,"saveeee........ 2"+long_property)
+
+        Log.e(TAG,"saveeee........ 3"+Property_encode1)
+        Log.e(TAG,"saveeee........ 4"+Property_encode2)
+        Log.e(TAG,"saveeee........ 5"+ID_Security)
+
+
+        if (ID_Security.equals("")){
+
+            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "Please Select Document", Snackbar.LENGTH_SHORT)
+            mySnackbar.show()
+
+        }else if (lat_property.equals("") && (long_property.equals("")) && Property_encode1!!.equals("") && Property_encode2!!.equals("")) {
+
+            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "Please select either a location or upload an image.", Snackbar.LENGTH_SHORT)
+            mySnackbar.show()
+
+        } else {
+
+            getPropertySave()
+            Log.e(TAG,"saveeee........ ")
+        }
+
+//        if (edt_txt_Docs.equals("") && etxt_lat_property.equals("") && (etxt_long_property.equals("")) || img_image1_property!!.equals("") || img_image2_property!!.equals("")){
+//
+//            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "Details not available", Snackbar.LENGTH_SHORT)
+//            mySnackbar.show()
+//            Log.e(TAG,"saveeee........ second")
+//
+//        }else{
+//
+//            getPropertySave()
+//            Log.e(TAG,"saveeee........ ")
+//        }
     }
 
 
@@ -1611,6 +1930,516 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
         }
     }
 
+    private fun getDocument() {
+
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
+
+                val FK_Customer: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF2, 0)
+                val FK_CustomerSP = FK_Customer.getString("FK_Customer", null)
+
+//                val SubModule: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF9, 0)
+//                val SubModuleSP = SubModule.getString("SubModule", null)
+
+                progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val sharedPref: SharedPreferences =
+                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                    var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1:String=""
+                    try {
+
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", "27")
+                        requestObject1.put("FK_OdMonUsers", odmonuser)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("FK_Account", fkaccount)
+                        requestObject1.put("SubModule", submodule)
+
+
+
+                        Log.e(TAG, "requestObject1  001121     " + requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getOdMonPropertyDetails("perfect_url",token1,body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        @SuppressLint("NewApi")
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                Log.e(TAG, "BODY   61612  " + response.body())
+                                progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+
+                                val jobj = jObject.getJSONObject("OdMonPropertyDetails")
+
+                                if (jObject.getInt("StatusCode").equals(0)) {
+                                    if (jobj.getString("PropertyDetails") == "null") {
+//                                        edt_txt_Docs.setOnClickListener(this@SitevisitRemarkActivity)
+                                    } else {
+                                        documentjarray = jobj.getJSONArray("PropertyDetails")
+                                        Log.e(TAG, "documentjarray   628  " + documentjarray!!.length())
+                                        if (documentjarray!!.length() > 0) {
+
+                                            getDocumentlist()
+//                                            for (k in 0 until documentjarray!!.length()) {
+//                                                val jsonObject = documentjarray!!.getJSONObject(k)
+//
+//                                                ID_Security = jsonObject.getString("ID_Security")
+//                                                strSecNumber = jsonObject.getString("SecNumber")
+//
+//                                            }
+
+                                        } else {
+
+                                        }
+
+                                    }
+
+                                } else if (jObject.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@SitevisitRemarkActivity, SplashActivity::class.java))
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                } else {
+//                                    edt_txt_Docs.setOnClickListener(this@SitevisitRemarkActivity)
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+
+
+                            } catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+//                            progressDialog!!.dismiss()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
+        }
+    }
+
+
+
+    private fun getDocumentlist() {
+        try {
+            Log.e(TAG,"wwwwwewwewewewc  IN..")
+            val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+            val inflater1 =
+                this@SitevisitRemarkActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.documentselectpopup, null)
+            list_view = layout.findViewById(R.id.list_view_docs11)
+            etxtsearch  = layout.findViewById(R.id.etsearch_docs)
+
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            getDocumentList(alertDialog, documentjarray)
+            alertDialog.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private fun getDocumentList(dialog: android.app.AlertDialog, jarray: JSONArray?) {
+        array_sort2 = java.util.ArrayList<DocumentModel>()
+        array_sort2 = ArrayList<DocumentModel>()
+        documentArrayList2 = ArrayList<DocumentModel>()
+        for (k in 0 until jarray!!.length()) {
+            val jsonObject = jarray!!.getJSONObject(k)
+
+            documentArrayList2.add(
+                DocumentModel(
+                    jsonObject.getString("ID_Security"),
+                    jsonObject.getString("SecNumber")
+                )
+            )
+            array_sort2.add(
+                DocumentModel(
+                    jsonObject.getString("ID_Security"),
+                    jsonObject.getString("SecNumber")
+                )
+            )
+        }
+        Documentadapter = DocumentListAdapter(this@SitevisitRemarkActivity, array_sort2)
+        list_view!!.setAdapter(Documentadapter)
+        list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+
+            Config.Utils.hideSoftKeyBoard(this@SitevisitRemarkActivity, view)
+            array_sort2.get(position).SecNumber
+            edt_txt_Docs.setText(array_sort2[position].SecNumber)
+            strSecNumber = array_sort2[position].SecNumber
+            ID_Security = array_sort2[position].ID_Security
+//            edt_txt_accType.text = null
+            dialog.dismiss()
+        })
+    }
+
+    private fun getPropertySave() {
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
+
+                val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
+                var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
+
+                progressDialog = ProgressDialog(this@SitevisitRemarkActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                //progressDialog!!.setMessage("Loading please wait..")
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+                try {
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    //image
+//                    if(proprty_image1.equals("")) {
+//
+//                        Property_encode1 = ""
+//
+//                    } else {
+//
+//                        val bitmap = BitmapFactory.decodeFile(proprty_image1)
+//                        val stream =  ByteArrayOutputStream()
+//                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//                            Property_encode1 = Base64.getEncoder().encodeToString(stream.toByteArray());
+//                        } else {
+//                            Property_encode1 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+//                        }
+//                    }
+//
+//
+//                    if(proprty_image2.equals("")) {
+//
+//                        Property_encode2 = ""
+//
+//                    } else {
+//                        val bitmap = BitmapFactory.decodeFile(proprty_image2)
+//                        val stream =  ByteArrayOutputStream()
+//                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//                            Property_encode2 = Base64.getEncoder().encodeToString(stream.toByteArray())
+//                        } else {
+//                            Property_encode2 = android.util.Base64.encodeToString(stream.toByteArray(), android.util.Base64.DEFAULT)
+//                        }
+//                    }
+
+                    if(tv_date.text.toString().isEmpty()){
+                        transDate=""
+                    }else {
+                        val parser = SimpleDateFormat("dd-MM-yyyy")
+                        val formatter = SimpleDateFormat("yyyy-MM-dd")
+                        transDate=formatter.format(parser.parse(tv_date.text.toString()))
+                    }
+//                    if(tv_custdate.text.toString().isEmpty()){
+//                        nxtDate=""
+//                    }else {
+//                        val parser = SimpleDateFormat("dd-MM-yyyy")
+//                        val formatter = SimpleDateFormat("yyyy-MM-dd")
+//                        nxtDate= formatter.format(parser.parse(tv_custdate.text.toString()))
+//                    }
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1:String=""
+
+                    val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                    token1=TokenSP.getString("Token", null)!!
+
+                    try {
+
+
+                        requestObject1.put("FK_OdMonUsers", odmonuser)
+                        requestObject1.put("FK_customer", ID_Customer)
+                        requestObject1.put("TransDate", transDate )
+                        requestObject1.put("SubModule", submodule)
+                        requestObject1.put("FK_Account", fkaccount)
+                        requestObject1.put("ID_SecDocument", ID_Security)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        requestObject1.put("PptlocLongitude", long_property)
+                        requestObject1.put("PptlocLatitude", lat_property)
+                        requestObject1.put("PptlocLocName", location_property)
+                        requestObject1.put("PptlocLandMark1", Property_encode1)
+                        requestObject1.put("PptlocLandMark2", Property_encode2)
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("ReqTypeMode", ReqTypeMode)
+
+
+                        Log.e(TAG,"requestObject1  Propertysave    "+requestObject1)
+                        Log.e(TAG,"requestObject1  12261    "+requestObject1)
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+
+
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Some technical issues.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                    dialog.dismiss()
+                            })
+
+
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+
+
+                    }
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getOdMonPropertyLocation("perfect_url",token1,body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                            try {
+                                Log.e(TAG,"response  12262    "+response.body())
+                                progressDialog!!.dismiss()
+                                val jObject1 = JSONObject(response.body())
+                                val jobjt1 = jObject1.getJSONObject("OdMonPropertyLocation")
+                                if (jObject1.getString("StatusCode") == "0"){
+                                    progressDialog!!.dismiss()
+
+
+                                    val dialogBuilder1 = android.app.AlertDialog.Builder(
+                                        this@SitevisitRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
+
+                                    dialogBuilder1.setMessage(jobjt1.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+//                                                val callInfo = applicationContext.getSharedPreferences(Config.SHARED_PREF24, 0)
+//                                                val pCallInfo = callInfo.edit()
+//                                                pCallInfo.putString("callInfod", "0")
+//                                                pCallInfo.commit()
+                                                onBackPressed()
+                                                finish()
+
+
+                                            })
+                                    val alert1 = dialogBuilder1.create()
+                                    alert1.show()
+                                    val pbutton = alert1.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+
+                                else if(jObject1.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@SitevisitRemarkActivity, SplashActivity::class.java))
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+
+                                else{
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@SitevisitRemarkActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage("Failed to add Site visit Property details.")
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            }catch (e: Exception) {
+                                progressDialog!!.dismiss()
+
+                                val dialogBuilder = android.app.AlertDialog.Builder(
+                                    this@SitevisitRemarkActivity,
+                                    R.style.MyDialogTheme
+                                )
+                                dialogBuilder.setMessage("Some technical issues.")
+                                    .setCancelable(false)
+                                    .setPositiveButton(
+                                        "OK",
+                                        DialogInterface.OnClickListener { dialog, id ->
+                                            dialog.dismiss()
+                                        })
+                                val alert = dialogBuilder.create()
+                                alert.show()
+                                val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                pbutton.setTextColor(Color.RED)
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+
+                            val dialogBuilder = android.app.AlertDialog.Builder(
+                                this@SitevisitRemarkActivity,
+                                R.style.MyDialogTheme
+                            )
+                            dialogBuilder.setMessage("Some technical issues.")
+                                .setCancelable(false)
+                                .setPositiveButton(
+                                    "OK",
+                                    DialogInterface.OnClickListener { dialog, id ->
+                                        dialog.dismiss()
+                                    })
+                            val alert = dialogBuilder.create()
+                            alert.show()
+                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                            pbutton.setTextColor(Color.RED)
+                        }
+                    })
+                } catch (e: Exception) {
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+
+                    val dialogBuilder = android.app.AlertDialog.Builder(
+                        this@SitevisitRemarkActivity,
+                        R.style.MyDialogTheme
+                    )
+                    dialogBuilder.setMessage("Some technical issues.")
+                        .setCancelable(false)
+                        .setPositiveButton(
+                            "OK",
+                            DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                            })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                    pbutton.setTextColor(Color.RED)
+                }
+            }
+            false -> {
+
+                val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+                builder.setMessage("") //                                builder.setMessage("No data found.")
+                    .setPositiveButton("No Internet Connection!!") { dialog, which -> dialog.dismiss() }
+                val alert = builder.create()
+                alert.show()
+            }
+        }
+    }
+
+
     private fun dologoutchanges() {
 
         val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
@@ -1918,6 +2747,34 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 e.printStackTrace()
                             }
 
+//                       ...............................******...................................
+
+                            destination_property = File((getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)).toString()+ "/" +
+                                    getString(R.string.app_name),
+                                "IMG_" + System.currentTimeMillis() + ".jpg"
+                            )
+                            val fot: FileOutputStream
+
+                            try {
+                                if (!destination_property!!.getParentFile().exists()) {
+                                    destination_property!!.getParentFile().mkdirs()
+                                }
+                                if (!destination_property!!.exists()) {
+                                    destination_property!!.createNewFile()
+                                }
+                                fot = FileOutputStream(destination_property)
+                                scaled.compress(Bitmap.CompressFormat.PNG, 90, fot);
+//                                fo.write(bytes2.toByteArray())
+                                fot.flush()
+                                fot.close()
+                            } catch (e: FileNotFoundException) {
+                                e.printStackTrace()
+                            } catch (e: IOException) {
+                                e.printStackTrace()
+                            }
+
+//                         .............................******...................................
+
                             if (strImage.equals("1")) {
                                 image1 = destination!!.getAbsolutePath()
                                 destination = File(image1)
@@ -1955,7 +2812,49 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                                 }
                             }
+//                       ...............................*******.....................................
 
+                            if (strImage_property.equals("1")) {
+                                Log.e("Imagee","innnn 1" )
+                                proprty_image1 = destination_property!!.getAbsolutePath()
+                                destination_property = File(proprty_image1)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination_property.toString())
+
+
+                                if (img_image1_property != null) {
+                                    img_image1_property!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image1_property!!.setImageBitmap(myBitmap)
+                                }
+
+                                if (proprty_image1 != null) {
+
+                                }
+                            }
+
+
+                            if (strImage_property.equals("2")) {
+                                Log.e("Imagee","innnn 2" )
+                                proprty_image2 = destination_property!!.getAbsolutePath()
+                                destination_property = File(proprty_image2)
+
+                                val myBitmap = BitmapFactory.decodeFile(destination_property.toString())
+
+
+                                if (img_image2_property != null) {
+                                    img_image2_property!!.setImageBitmap(myBitmap)
+                                }
+                                else {
+                                    img_image2_property!!.setImageBitmap(myBitmap)
+                                }
+
+                                if (proprty_image2 != null) {
+
+                                }
+                            }
+//                      ................................*******....................................
 
 
 //                            WORKING
@@ -2058,6 +2957,35 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         Log.e(TAG,"0011222   :  "+e)
                         e.printStackTrace()
                     }
+//                  ...............................******...................................
+
+                destination_property = File(
+                    getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                    "IMG_" + System.currentTimeMillis() + ".jpg"
+                )
+                val fot: FileOutputStream
+
+                try {
+                    if (!destination_property!!.getParentFile().exists()) {
+                        destination_property!!.getParentFile().mkdirs()
+                    }
+                    if (!destination_property!!.exists()) {
+                        destination_property!!.createNewFile()
+                    }
+                    fot = FileOutputStream(destination_property)
+                    fot.write(bytes.toByteArray())
+                    fot.close()
+                } catch (e: FileNotFoundException) {
+                    e.printStackTrace()
+                    Log.e(TAG,"0011221   :  "+e)
+                } catch (e: IOException) {
+                    Log.e(TAG,"0011222   :  "+e)
+                    e.printStackTrace()
+                }
+
+//              .............................******.......................................
+
+
                 if (strImage.equals("1")) {
                     image1 = destination!!.getAbsolutePath()
                     destination = File(image1)
@@ -2104,6 +3032,48 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         finish()
                         startActivity(getIntent())
                     }*/
+
+//                ...............................******.........................................
+
+
+                if (strImage_property.equals("1")) {
+                    proprty_image1 = destination_property!!.getAbsolutePath()
+                    destination_property = File(proprty_image1)
+
+                    val myBitmap = BitmapFactory.decodeFile(destination_property.toString())
+
+
+                    if (img_image1_property != null) {
+                        img_image1_property!!.setImageBitmap(myBitmap)
+                    }
+                    else {
+                        img_image1_property!!.setImageBitmap(myBitmap)
+                    }
+
+                    if (proprty_image1 != null) {
+
+                    }
+                }
+
+                if (strImage_property.equals("2")) {
+                    proprty_image2 = destination_property!!.getAbsolutePath()
+                    destination_property = File(proprty_image2)
+
+                    val myBitmap = BitmapFactory.decodeFile(destination_property.toString())
+
+
+                    if (img_image2_property != null) {
+                        img_image2_property!!.setImageBitmap(myBitmap)
+                    }
+                    else {
+                        img_image2_property!!.setImageBitmap(myBitmap)
+                    }
+
+                    if (proprty_image2 != null) {
+
+                    }
+                }
+//                ...............................******.........................................
 
 
              //   }
@@ -2438,20 +3408,40 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     }
 
     private fun resetAll() {
-        edt_txt_risktype.text   = null
-        strRisktype             = ""
-        tv_agentnote.text       = null
-        tv_custnote.text        = null
-        tv_custdate.text        = null
-        tv_custamt.text         = null
-        ll_loc.visibility       = View.GONE
-        etxt_lat.text           = null
-        etxt_long.text          = null
-        location                = ""
-        encode1                 = ""
-        encode2                 = ""
-        img_image1!!.setImageResource(R.drawable.placeholderimage)
-        img_image2!!.setImageResource(R.drawable.placeholderimage)
+
+        if (property_click.equals("0")){
+            edt_txt_risktype.text   = null
+            strRisktype             = ""
+            tv_agentnote.text       = null
+            tv_custnote.text        = null
+            tv_custdate.text        = null
+            tv_custamt.text         = null
+            ll_loc.visibility       = View.GONE
+            etxt_lat.text           = null
+            etxt_long.text          = null
+            location                = ""
+            encode1                 = ""
+            encode2                 = ""
+            img_image1!!.setImageResource(R.drawable.placeholderimage)
+            img_image2!!.setImageResource(R.drawable.placeholderimage)
+        }else{
+
+            edt_txt_Docs.text       = null
+            ID_Security             = ""
+            Property_encode1        = ""
+            Property_encode2        = ""
+            etxt_long_property.text = null
+            etxt_lat_property.text  = null
+            long_property           = ""
+            lat_property            = ""
+            proprty_image1          = ""
+            proprty_image2          = ""
+            img_image1_property!!.setImageResource(R.drawable.placeholderimage)
+            img_image2_property!!.setImageResource(R.drawable.placeholderimage)
+            ll_loc_property.visibility       = View.GONE
+        }
+
+
     }
 
 

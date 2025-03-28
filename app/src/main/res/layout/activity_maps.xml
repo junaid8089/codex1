@@ -76,7 +76,7 @@
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:padding="10dp"
-                    android:text="Latitude : "
+                    android:text="Address : "
                     android:layout_gravity="center"
                     android:textColor="@color/black"
                     android:layout_width="match_parent"

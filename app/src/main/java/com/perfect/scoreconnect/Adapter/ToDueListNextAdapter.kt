@@ -198,6 +198,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                         i.putExtra("ID_Customer", jsonObject!!.getString("ID_Customer"))
                         i.putExtra("AccountNo", jsonObject!!.getString("AccountNo"))
                         i.putExtra("Custname", jsonObject!!.getString("Custname"))
+                        i.putExtra("ActionType", "1")
                         context.startActivity(i)
                         //    (context as Activity).finish()
                     } catch (e: JSONException) {

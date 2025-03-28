@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Helper
 import android.content.Context
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import com.perfect.scoreconnect.Adapter.SuretyListAdapter
 import java.text.DecimalFormat
 
 object Config {

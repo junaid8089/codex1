@@ -138,6 +138,7 @@ class DemandListAdapter(
                 i.putExtra("ID_Customer",iD_Customer)
                 i.putExtra("AccountNo",accountNo)
                 i.putExtra("Custname",custmrname)
+                i.putExtra("ActionType","2")
                 mContext.startActivity(i)
                 //(context as Activity).finish()
             } catch (e: JSONException) {

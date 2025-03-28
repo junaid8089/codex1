@@ -617,6 +617,7 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
         val intent = Intent(this, MapsActivity::class.java)
         intent.putExtra("lat", lat)
         intent.putExtra("long", long)
+        intent.putExtra("reqmode", "")
         startActivity(intent)
     }
 
@@ -624,6 +625,8 @@ class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener
 
         val intent = Intent(this, LandmarkImageActivity::class.java)
         intent.putExtra("ReqMode", reqmode)
+        intent.putExtra("selectedID", "0")
+        intent.putExtra("Submode", "")
         intent.putExtra("ID_Customer", ID_Customer)
         intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
         startActivity(intent)
