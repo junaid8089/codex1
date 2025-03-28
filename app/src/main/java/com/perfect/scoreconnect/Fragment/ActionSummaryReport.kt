@@ -168,7 +168,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
             val listView  = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
             val alertDialog = builder.create()
-            val listItem = resources.getStringArray(R.array.modulereport)
+            val listItem = resources.getStringArray(R.array.modulereport1)
             val adapter = ArrayAdapter(context!!,R.layout.spinner_item, android.R.id.text1, listItem )
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->

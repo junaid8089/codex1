@@ -175,7 +175,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@NotificationStatusActivity)
                                             startActivity(Intent(  this@NotificationStatusActivity, SplashActivity::class.java))
 
 
@@ -344,7 +344,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@NotificationStatusActivity)
                                             startActivity(Intent(  this@NotificationStatusActivity, SplashActivity::class.java))
 
 

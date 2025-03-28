@@ -39,7 +39,7 @@
 
 
     <application
-        android:name="androidx.multidex.MultiDexApplication"
+        android:name=".Helper.MyApplication"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/logomain"

@@ -390,8 +390,9 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
 
+                                                dialog, id -> dialog.dismiss()
+                                            Config.dologoutchanges(this@DashBoardActivity)
 
                                         })
                                     val alert = dialogBuilder.create()

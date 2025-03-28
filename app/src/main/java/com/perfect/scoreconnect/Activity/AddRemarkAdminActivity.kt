@@ -1157,7 +1157,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AddRemarkAdminActivity)
                                             startActivity(Intent(this@AddRemarkAdminActivity, SplashActivity::class.java))
 
                                         })
@@ -1445,7 +1445,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AddRemarkAdminActivity)
                                             startActivity(Intent(this@AddRemarkAdminActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
@@ -1848,7 +1848,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkAdminActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkAdminActivity,
@@ -2092,7 +2092,7 @@ class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@AddRemarkAdminActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@AddRemarkAdminActivity,

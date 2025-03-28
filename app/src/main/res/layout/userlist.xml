@@ -33,19 +33,104 @@
                 android:layout_centerVertical="true"
                 android:id="@+id/tvAreaName" />
 
-            <TextView
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="10dp"
+            <LinearLayout
+                android:id="@+id/ll_role"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:textSize="12dp"
-                android:maxLines="2"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:layout_centerVertical="true"
-                android:id="@+id/tvBranchName" />
+                android:orientation="horizontal">
+
+
+                <TextView
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="2"
+                    android:layout_weight="2.5"
+                    android:textColor="@color/black"
+                    android:layout_centerVertical="true"
+                    android:text="Role"/>
+
+                <TextView
+
+                    android:layout_width="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="1"
+                    android:textColor="@color/black"
+                    android:layout_centerVertical="true"
+                    android:text="  :  "/>
+
+                <TextView
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="2"
+                    android:layout_weight="1"
+                    android:textColor="@color/black"
+                    android:layout_centerVertical="true"
+                    android:id="@+id/tvRole"
+                    android:text=""/>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp"
+                android:orientation="horizontal">
+
+
+                <TextView
+                    android:id="@+id/tv_labelbranch"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="1"
+                    android:layout_weight="2.5"
+                    android:textColor="@color/black"
+                    android:layout_centerVertical="true"
+                    android:text="Branch"/>
+
+                <TextView
+                    android:id="@+id/tv_labeldot"
+                    android:layout_width="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="1"
+                    android:textColor="@color/black"
+                    android:text="  :  "/>
+
+
+                <TextView
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textSize="12dp"
+                    android:maxLines="1"
+                    android:layout_weight="1"
+                    android:textColor="@color/black"
+                    android:layout_centerVertical="true"
+                    android:id="@+id/tvBranchName" />
+
+
+            </LinearLayout>
+
+
+
         </LinearLayout>
             <ImageView
                 android:id="@+id/imCart"

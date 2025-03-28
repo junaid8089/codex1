@@ -541,7 +541,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AccountSearchActivity)
                                             startActivity(Intent(this@AccountSearchActivity, SplashActivity::class.java))
 
                                         })
@@ -839,7 +839,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AccountSearchActivity)
                                             startActivity(Intent(this@AccountSearchActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()

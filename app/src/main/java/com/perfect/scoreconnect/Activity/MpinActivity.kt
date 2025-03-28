@@ -644,7 +644,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
             }
             btn_Yes.setOnClickListener {
                 dialog1.dismiss()
-                dologoutchanges()
+                Config.dologoutchanges(this@MpinActivity)
                 startActivity(Intent(this@MpinActivity, SplashActivity::class.java))
             }
 
@@ -846,7 +846,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@MpinActivity)
                                             startActivity(Intent(this@MpinActivity, SplashActivity::class.java))
 
                                         })

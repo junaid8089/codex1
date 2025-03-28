@@ -184,7 +184,7 @@ class ContactUsActivity : AppCompatActivity(),View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@ContactUsActivity)
                                             startActivity(Intent(this@ContactUsActivity, SplashActivity::class.java))
 
 

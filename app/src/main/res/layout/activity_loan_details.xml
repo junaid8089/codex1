@@ -265,7 +265,7 @@
                                 android:paddingTop="10dp"
                                 android:paddingBottom="10dp"
                                 android:background="@color/greylight"
-                                android:drawableLeft="@drawable/ic_directions"
+                                android:drawableLeft="@drawable/svg_tracker"
                                 android:gravity="center"
                                 android:textSize="12dp"
                                 android:text="Tracker" />

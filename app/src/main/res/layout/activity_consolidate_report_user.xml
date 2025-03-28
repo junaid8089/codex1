@@ -509,7 +509,7 @@
                                     android:layout_height="wrap_content"
                                     android:textStyle="normal"
                                     android:textSize="14dp"
-                                    android:text="Social Media"
+                                    android:text="whatsapp"
                                     android:gravity="left"
                                     android:padding="10dp"
                                     android:textAllCaps="true"
@@ -566,7 +566,7 @@
                             android:layout_height="wrap_content"
                             android:textStyle="normal"
                             android:textSize="16dp"
-                            android:text="No ACTION"
+                            android:text="REMAINING"
                             android:gravity="left"
                             android:padding="10dp"
                             android:textAllCaps="true"
@@ -613,7 +613,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="5dp"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
                         <TextView
                             android:layout_width="match_parent"

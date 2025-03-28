@@ -517,47 +517,82 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:background="#1c4985">
 
-                    <TextView
-                        android:id="@+id/tv_name"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:textSize="16dp"
-                        android:text="NAME"
-                        android:textAllCaps="true"
-                        android:gravity="left"
-                        android:padding="10dp"
-                        android:textColor="@color/White"
-                        android:layout_weight="1"/>
+                        android:background="#143C73"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tv_count"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:textSize="16dp"
-                        android:padding="10dp"
-                        android:text="pending"
-                        android:textAllCaps="true"
-                        android:gravity="center"
-                        android:paddingRight="10dp"
-                        android:textColor="@color/White"
-                        android:layout_weight="2"/>
+                        <TextView
+                            android:id="@+id/tv_assignee"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textSize="16dp"
+                            android:text="Ranjith"
+                            android:textAllCaps="true"
+                            android:gravity="left"
+                            android:drawableLeft="@drawable/svg_user"
+                            android:drawablePadding="10dp"
+                            android:padding="5dp"
+                            android:textColor="@color/White"
+                            android:layout_weight="1"/>
 
-                    <TextView
+
+                    </LinearLayout>
+
+
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        android:textSize="22dp"
-                        android:padding="10dp"
-                        android:text=""
-                        android:gravity="center"
-                        android:paddingRight="10dp"
-                        android:drawableTint="@color/greydark"
-                        android:layout_weight="2.5"/>
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textSize="14dp"
+                            android:text="NAME"
+                            android:textAllCaps="true"
+                            android:gravity="left"
+                            android:padding="5dp"
+                            android:textColor="@color/White"
+                            android:layout_weight="1"/>
+
+                        <TextView
+                            android:id="@+id/tv_count"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textSize="14dp"
+                            android:padding="5dp"
+                            android:text="pending"
+                            android:textAllCaps="true"
+                            android:gravity="center"
+                            android:paddingRight="10dp"
+                            android:textColor="@color/White"
+                            android:layout_weight="2"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:textSize="20dp"
+                            android:padding="5dp"
+                            android:text=""
+                            android:gravity="center"
+                            android:paddingRight="10dp"
+                            android:drawableTint="@color/greydark"
+                            android:layout_weight="2.5"/>
+
+
+                    </LinearLayout>
+
 
                 </LinearLayout>
 

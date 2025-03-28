@@ -607,6 +607,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
                                             //dologoutchanges()
+                                            Config.dologoutchanges(this@AddlocationSurety)
                                             startActivity(Intent(this@AddlocationSurety, SplashActivity::class.java))
 
                                         })

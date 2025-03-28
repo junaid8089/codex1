@@ -959,7 +959,9 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 intent.putExtra("AccountNo", accno)
                 intent.putExtra("Custname", Custname)
                 intent.putExtra("ShaNumber", ShaNumber)
-                intent.putExtra("fk_account", ID_Customer)
+                intent.putExtra("fk_account", FK_Account)
+                intent.putExtra("ID_Customer", ID_Customer)
+                intent.putExtra("SubModule", SubModule)
                 startActivity(intent)
 
 
@@ -2276,7 +2278,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("ReqTypeMode", "1")
                         //  requestObject1.put("LoanNumber", LoanNumber)
 
-                        Log.e(TAG, "requestObject loanindividual   " + requestObject1)
+                        Log.e(TAG, "requestObject loanindividual0000   " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()

@@ -59,6 +59,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.DotsIndicatorDecoration
+import com.perfect.scoreconnect.Helper.FireBaseConfig
 import com.perfect.scoreconnect.Helper.PicassoTrustAll
 import com.perfect.scoreconnect.Helper.RcyPerformClick
 import com.perfect.scoreconnect.Model.SiteVisitModel
@@ -180,8 +181,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         profile_image = findViewById<CircleImageView>(R.id.profile_image)
         setRegViews()
 
-        ServiceStart(this)
-        requestFCMToken()
+//        ServiceStart(this)
+//        requestFCMToken()
         if (checkcalenderpermission()) {
 
         } else {
@@ -201,6 +202,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         offlineActions()
         getPerformerList()
         getBankdetails()
+        FireBaseConfig.ServiceStart(this)
+        FireBaseConfig.getToken(this)
         // todo akn notification badge
         getNotifListcount()
         val navMenus: Menu = nav_view.getMenu()
@@ -1235,7 +1238,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
             btn_Yes.setOnClickListener {
                 dialog1.dismiss()
-                dologoutchanges()
+                Config.dologoutchanges(this@HomeActivity)
                 startActivity(Intent(this@HomeActivity, SplashActivity::class.java))
             }
             dialog1.show()
@@ -1327,6 +1330,16 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         val LastSyncEditer = LastSyncSP.edit()
         LastSyncEditer.putString("LastSync", "")
         LastSyncEditer.commit()
+
+        val fireBaseTokenSP = getSharedPreferences(Config.SHARED_PREF35, 0)
+        val fireBaseTokenEditer = fireBaseTokenSP.edit()
+        fireBaseTokenEditer.putString("fireBaseToken", "")
+        fireBaseTokenEditer.commit()
+
+        val deviceIDSP = getSharedPreferences(Config.SHARED_PREF36, 0)
+        val deviceIDEditer = deviceIDSP.edit()
+        deviceIDEditer.putString("deviceID", "")
+        deviceIDEditer.commit()
 
         dbHelper = DBHandler(this)
         dbHelper.deleteOfflineData()
@@ -1532,7 +1545,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@HomeActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@HomeActivity,
@@ -2264,7 +2277,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@HomeActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@HomeActivity,

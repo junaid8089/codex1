@@ -371,7 +371,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AdminHomeActivity)
                                             startActivity(Intent(this@AdminHomeActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()
@@ -580,7 +580,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                 dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
+                                            Config.dologoutchanges(this@AdminHomeActivity)
                                             startActivity(Intent(this@AdminHomeActivity, SplashActivity::class.java))
                                         })
                                     val alert = dialogBuilder.create()

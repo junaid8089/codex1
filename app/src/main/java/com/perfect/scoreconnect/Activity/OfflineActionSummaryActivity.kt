@@ -406,7 +406,7 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
-                                                dologoutchanges()
+                                                Config.dologoutchanges(this@OfflineActionSummaryActivity)
                                                 startActivity(
                                                     Intent(
                                                         this@OfflineActionSummaryActivity,
