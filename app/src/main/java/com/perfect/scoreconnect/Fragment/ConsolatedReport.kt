@@ -562,7 +562,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                         requestObject1.put("CommonAPI", CommonAPI)
 
 
-                        Log.e("TAG  31210000   ", "requestObject1   " + requestObject1)
+                        Log.e("TAG  31210000   ", "requestObject12121   " + requestObject1)
 
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()

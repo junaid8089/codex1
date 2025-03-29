@@ -634,13 +634,15 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                 searchNamesArrayList2.add(
                     ModuleModel(
                         jsonObject.getString("SubModule"),
-                        jsonObject.getString("Name")
+                        jsonObject.getString("Name"),
+                        jsonObject.getString("ModuleWiseItemCount")
                     )
                 )
                 array_sort2.add(
                     ModuleModel(
                         jsonObject.getString("SubModule"),
-                        jsonObject.getString("Name")
+                        jsonObject.getString("Name"),
+                        jsonObject.getString("ModuleWiseItemCount")
                     )
                 )
             }
@@ -905,13 +907,15 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         searchNamesArrayList2.add(
                             ModuleModel(
                                 jsonObject.getString("SubModule"),
-                                jsonObject.getString("Name")
+                                jsonObject.getString("Name"),
+                                jsonObject.getString("ModuleWiseItemCount")
                             )
                         )
                         array_sort2.add(
                             ModuleModel(
                                 jsonObject.getString("SubModule"),
-                                jsonObject.getString("Name")
+                                jsonObject.getString("Name"),
+                                jsonObject.getString("ModuleWiseItemCount")
                             )
                         )
                     }

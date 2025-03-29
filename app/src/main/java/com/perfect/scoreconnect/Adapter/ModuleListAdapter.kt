@@ -23,6 +23,7 @@ class ModuleListAdapter(internal var mContext: Context, private val arraylist: A
 
 	inner class ViewHolder {
 		internal var tvAreaName: TextView? = null
+		internal var tvCount: TextView? = null
 	}
 
 	override fun getCount(): Int {
@@ -44,11 +45,13 @@ class ModuleListAdapter(internal var mContext: Context, private val arraylist: A
 			holder = ViewHolder()
 			view = inflater.inflate(R.layout.arealist, null)
 			holder.tvAreaName = view!!.findViewById<View>(R.id.tvAreaName) as TextView
+			holder.tvCount = view!!.findViewById<View>(R.id.tvCount) as TextView
 			view.tag = holder
 		} else {
 			holder = view.tag as ViewHolder
 		}
 		holder.tvAreaName!!.text = arraylist[position].Name
+		holder.tvCount!!.text = arraylist[position].ModuleWiseItemCount
 		return view
 	}
 
