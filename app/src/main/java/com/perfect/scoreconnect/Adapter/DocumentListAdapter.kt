@@ -21,6 +21,7 @@ class DocumentListAdapter (internal var mContext: Context, private val arraylist
 
     inner class ViewHolder {
         internal var tvAreaName: TextView? = null
+        internal var tvCount: TextView? = null
     }
 
     override fun getCount(): Int {
@@ -42,6 +43,8 @@ class DocumentListAdapter (internal var mContext: Context, private val arraylist
             holder = ViewHolder()
             view = inflater.inflate(R.layout.arealist, null)
             holder.tvAreaName = view!!.findViewById<View>(R.id.tvAreaName) as TextView
+            holder.tvCount = view!!.findViewById<View>(R.id.tvCount) as TextView
+            holder.tvCount!!.visibility = View.GONE
             view.tag = holder
         } else {
             holder = view.tag as ViewHolder

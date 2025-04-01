@@ -36,6 +36,7 @@
                 android:textColor="@color/black"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp"
+                android:visibility="gone"
                 android:text="0"
                 android:background="@drawable/tv_countbg"
                 android:gravity="center_vertical" />

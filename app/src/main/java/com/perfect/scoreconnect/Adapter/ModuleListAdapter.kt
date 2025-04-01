@@ -46,6 +46,7 @@ class ModuleListAdapter(internal var mContext: Context, private val arraylist: A
 			view = inflater.inflate(R.layout.arealist, null)
 			holder.tvAreaName = view!!.findViewById<View>(R.id.tvAreaName) as TextView
 			holder.tvCount = view!!.findViewById<View>(R.id.tvCount) as TextView
+			holder.tvCount!!.visibility = View.VISIBLE
 			view.tag = holder
 		} else {
 			holder = view.tag as ViewHolder
