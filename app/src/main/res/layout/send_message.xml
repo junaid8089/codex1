@@ -152,6 +152,7 @@
                     android:textColor="@color/greydark"
                     android:text="Message"
                     android:textSize="14dp"
+                    android:visibility="visible"
                     android:layout_weight="1"/>
 
             </LinearLayout>

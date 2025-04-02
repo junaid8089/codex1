@@ -597,6 +597,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 toEmail = tv_Email.text.toString()
                 toEmail = toEmail.replace("Email Id : ", "")
                 //  sendMessage(toNumber, toEmail)
+                Log.e("email...","tomail...."+toEmail)
+                Log.e("email...","tomail1223...."+toNumber)
                 Mode = "0"
                 getMessage()
             }
@@ -2313,13 +2315,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         Date()
                                     )
 
-                                    personalJobjArrayList =
-                                        jobjt.getJSONArray("personalDetailsList")
+                                    personalJobjArrayList = jobjt.getJSONArray("personalDetailsList")
 
-                                    lat = personalJobjArrayList.getJSONObject(0)
-                                        .getString("LocationLatitude")
-                                    long = personalJobjArrayList.getJSONObject(0)
-                                        .getString("LocationLongitude")
+                                    lat = personalJobjArrayList.getJSONObject(0).getString("LocationLatitude")
+                                    long = personalJobjArrayList.getJSONObject(0).getString("LocationLongitude")
 
                                     /*   if(!lat.equals("") && !long.equals(""))
                                     {
@@ -2330,85 +2329,42 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
-                                    Custname =
-                                        personalJobjArrayList.getJSONObject(0).getString("CusName")
-                                    CusNumber = personalJobjArrayList.getJSONObject(0)
-                                        .getString("CusNumber")
+                                    Custname = personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    CusNumber = personalJobjArrayList.getJSONObject(0).getString("CusNumber")
 
-                                    address = personalJobjArrayList.getJSONObject(0)
-                                        .getString("ParentName")
-                                    cusAddress1 = personalJobjArrayList.getJSONObject(0)
-                                        .getString("CusAddress1")
-                                    Place =
-                                        personalJobjArrayList.getJSONObject(0).getString("Place")
+                                    address = personalJobjArrayList.getJSONObject(0).getString("ParentName")
+                                    cusAddress1 = personalJobjArrayList.getJSONObject(0).getString("CusAddress1")
+                                    Place = personalJobjArrayList.getJSONObject(0).getString("Place")
                                     Post = personalJobjArrayList.getJSONObject(0).getString("Post")
-                                    District =
-                                        personalJobjArrayList.getJSONObject(0).getString("District")
-                                    CusMobile = personalJobjArrayList.getJSONObject(0)
-                                        .getString("CusMobile")
-                                    Email =
-                                        personalJobjArrayList.getJSONObject(0).getString("Email")
-                                    ShaNumber = personalJobjArrayList.getJSONObject(0)
-                                        .getString("ShaNumber")
+                                    District = personalJobjArrayList.getJSONObject(0).getString("District")
+                                    CusMobile = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                    Email = personalJobjArrayList.getJSONObject(0).getString("Email")
+                                    ShaNumber = personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
 
                                     txtv_custno!!.text = CusNumber
 
 
 
-                                    tv_name.text = personalJobjArrayList.getJSONObject(0).getString(
-                                        "CusName"
-                                    )
-                                    tv_number.text = "Member No : " +
-                                            personalJobjArrayList.getJSONObject(0).getString(
-                                                "ShaNumber"
-                                            )
-                                    tv_address.text =
-                                        personalJobjArrayList.getJSONObject(0).getString(
-                                            "ParentName"
-                                        )
-                                    tv_CusAddress1.text =
-                                        personalJobjArrayList.getJSONObject(0).getString(
-                                            "CusAddress1"
-                                        ) + ", " + personalJobjArrayList.getJSONObject(0)
-                                            .getString("Place")
-                                    tv_Post.text = personalJobjArrayList.getJSONObject(0).getString(
-                                        "Post"
-                                    ) + ", " + personalJobjArrayList.getJSONObject(0)
-                                        .getString("District")
-                                    if (!personalJobjArrayList.getJSONObject(0)
-                                            .getString("CusMobile").isEmpty()
-                                    ) {
+                                    tv_name.text = personalJobjArrayList.getJSONObject(0).getString("CusName")
+                                    tv_number.text = "Member No : " + personalJobjArrayList.getJSONObject(0).getString("ShaNumber")
+                                    tv_address.text = personalJobjArrayList.getJSONObject(0).getString("ParentName")
+                                    tv_CusAddress1.text = personalJobjArrayList.getJSONObject(0).getString("CusAddress1") + ", " + personalJobjArrayList.getJSONObject(0).getString("Place")
+                                    tv_Post.text = personalJobjArrayList.getJSONObject(0).getString("Post") + ", " + personalJobjArrayList.getJSONObject(0).getString("District")
+                                    if (!personalJobjArrayList.getJSONObject(0).getString("CusMobile").isEmpty()) {
                                         //  tv_mob_no.text = "Mobile No : " + "8075283549"
-                                        tv_mob_no.text =
-                                            "Mobile No : " + personalJobjArrayList.getJSONObject(0)
-                                                .getString("CusMobile")
-                                        mobileno = personalJobjArrayList.getJSONObject(0)
-                                            .getString("CusMobile")
+                                        tv_mob_no.text = "Mobile No : " + personalJobjArrayList.getJSONObject(0).getString("CusMobile")
+                                        mobileno = personalJobjArrayList.getJSONObject(0).getString("CusMobile")
                                         // mobileno = "8075283549"
                                         //  mobileno = "7034992220"
                                     }
-                                    if (!personalJobjArrayList.getJSONObject(0).getString("Email")
-                                            .isEmpty()
-                                    ) {
-                                        tv_Email.text =
-                                            "Email Id : " + personalJobjArrayList.getJSONObject(
-                                                0
-                                            ).getString("Email")
-                                        emailid = personalJobjArrayList.getJSONObject(0)
-                                            .getString("Email")
+                                    if (!personalJobjArrayList.getJSONObject(0).getString("Email").isEmpty()) {
+                                        tv_Email.text = "Email Id : " + personalJobjArrayList.getJSONObject(0).getString("Email")
+                                        emailid = personalJobjArrayList.getJSONObject(0).getString("Email")
                                     }
 
-                                    val CusImage = personalJobjArrayList.getJSONObject(0).getString(
-                                        "CusImage"
-                                    )
+                                    val CusImage = personalJobjArrayList.getJSONObject(0).getString("CusImage")
 
-                                    Log.e(
-                                        TAG,
-                                        "     1511      " + personalJobjArrayList.getJSONObject(0)
-                                            .getString(
-                                                "CusImage"
-                                            ).length
-                                    )
+                                    Log.e(TAG, "     1511      " + personalJobjArrayList.getJSONObject(0).getString("CusImage").length)
 
                                     Log.i("Image", CusImage)
                                     if (!CusImage!!.isEmpty()) {
@@ -3092,7 +3048,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         val pm = packageManager
         try {
 
-            val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+            val isWhatsappInstalled = whatsappInstalledOrNot(this)
             if (isWhatsappInstalled) {
 
                 var toNumber = Mobile
@@ -3124,16 +3080,26 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
-    private fun whatsappInstalledOrNot(uri: String): Boolean {
-        val pm = packageManager
-        var app_installed = false
-        try {
-            pm.getPackageInfo(uri, PackageManager.GET_ACTIVITIES)
-            app_installed = true
+//    private fun whatsappInstalledOrNot(uri: String): Boolean {
+//        val pm = packageManager
+//        var app_installed = false
+//        try {
+//            pm.getPackageInfo(uri, PackageManager.GET_ACTIVITIES)
+//            app_installed = true
+//        } catch (e: PackageManager.NameNotFoundException) {
+//            app_installed = false
+//        }
+//        return app_installed
+//    }
+
+    fun whatsappInstalledOrNot(context: Context): Boolean {
+        val packageManager = context.packageManager
+        return try {
+            packageManager.getPackageInfo("com.whatsapp", PackageManager.GET_ACTIVITIES)
+            true
         } catch (e: PackageManager.NameNotFoundException) {
-            app_installed = false
+            false
         }
-        return app_installed
     }
 
     private fun sendMsg(Mobile: String) {
@@ -4268,6 +4234,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
     private fun sendMessageValidation(Mobile: String, Mailid: String) {
+
+        Log.e(TAG,"maillll....."+Mailid)
         chk_whats = "fasle"
         chk_email = "fasle"
         chk_text = "fasle"
@@ -4296,12 +4264,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //            Cust_name = jsonObject.getString("CusName")
             txtMsg.isEnabled = false
             txtMsg.setText(SmsIntimationContent)
+            cb_message.visibility = View.VISIBLE
 //            txtMsg.setText("Dear $Cust_name, your payment of ₹$due_amount for $AccountNo is due.Kindly make the payment by $DueDate to avoid any penalties")
 
             rbIntimation.setOnClickListener {
                 subjectStr = "Intimation"
                 txtMsg.isEnabled = false
                 txtMsg.setText(SmsIntimationContent)
+                cb_message.visibility = View.VISIBLE
 //                txtMsg.setText("Dear $Cust_name, your payment of ₹$due_amount for $AccountNo is due.Kindly make the payment by $DueDate to avoid any penalties")
             }
             val rbReminder = layout.findViewById(R.id.rbReminder) as RadioButton
@@ -4309,6 +4279,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 subjectStr = "Reminder"
                 txtMsg.isEnabled = false
                 txtMsg.setText(SmsReminderContent)
+                cb_message.visibility = View.VISIBLE
 //                txtMsg.setText("Dear $Cust_name, this is a friendly reminder that your payment of ₹$due_amount is due. Kindly make the payment by $DueDate to avoid any penalties.")
             }
             val rbOthers = layout.findViewById(R.id.rbOthers) as RadioButton
@@ -4316,6 +4287,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 subjectStr = "Others"
                 txtMsg.isEnabled = true
                 txtMsg.setText("")
+                cb_message.visibility = View.GONE
             }
 
             cb_whatsapp.setOnClickListener {
@@ -4387,50 +4359,24 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     Log.e(TAG, "NOT CHECKED")
                 }
                 else {
-                    //  sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
-                    Log.e(TAG, "CHECKED")
-                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
-                    if (isWhatsappInstalled) {
-                        alertDialog.dismiss()
-                        Log.e(
-                            TAG,
-                            "SEND MESSAGE   16691  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
-                        )
+                    if (cb_whatsapp.isChecked()){
 
-                        sendData1(
-                            Mobile,
-                            Mailid,
-                            subjectStr,
-                            txtMsg.text.toString(),
-                            chk_whats,
-                            chk_email,
-                            chk_text
-                        )
+                        val isWhatsappInstalled = whatsappInstalledOrNot(this)
 
-                    } else {
-
-                        if (cb_whatsapp.isChecked()) {
-                            val dialogBuilder = android.app.AlertDialog.Builder(
-                                this@LoanDetailsActivity,
-                                R.style.MyDialogTheme
-                            )
-                            dialogBuilder.setMessage("WhatsApp not Installed")
-                                .setCancelable(false)
-                                .setPositiveButton(
-                                    "OK",
-                                    DialogInterface.OnClickListener { dialog, id ->
-                                        dialog.dismiss()
-                                    })
-                            val alert = dialogBuilder.create()
-                            alert.show()
-                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                            pbutton.setTextColor(Color.RED)
-                        } else {
+                        Log.d(TAG, "Is WhatsApp Installed: $isWhatsappInstalled")
+                        if (isWhatsappInstalled) {
+                            Log.e(TAG, "WhatsApp is installed.")
+//                            // Open WhatsApp with a message (Optional)
+//                            try {
+//                                val intent = Intent(Intent.ACTION_VIEW)
+//                                intent.data = Uri.parse("https://api.whatsapp.com/send?phone=$Mobile&text=${Uri.encode(txtMsg.text.toString())}")
+//                                intent.setPackage("com.whatsapp")
+//                                startActivity(intent)
+//                            } catch (e: Exception) {
+//                                Log.e(TAG, "Error opening WhatsApp: ${e.message}")
+//                            }
                             alertDialog.dismiss()
-                            Log.e(
-                                TAG,
-                                "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
-                            )
+
                             sendData1(
                                 Mobile,
                                 Mailid,
@@ -4440,10 +4386,126 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 chk_email,
                                 chk_text
                             )
+                        } else {
+                            Log.e(TAG, "WhatsApp is not installed.")
 
+                            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                            dialogBuilder.setMessage("WhatsApp not Installed")
+                                .setCancelable(false)
+                                .setPositiveButton("OK") { dialog, _ ->
+                                    dialog.dismiss()
+                                }
+
+                            val alert = dialogBuilder.create()
+                            alert.show()
+
+                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                            pbutton.setTextColor(Color.RED)
                         }
 
+                    }else if (cb_mail.isChecked() && Email.equals("")){
+
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Mail not Registered")
+                            .setCancelable(false)
+                            .setPositiveButton("OK") { dialog, _ ->
+                                dialog.dismiss()
+                            }
+
+                        val alert = dialogBuilder.create()
+                        alert.show()
+
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+
+                    }else if (cb_message.isChecked() && Mobile.equals("")){
+
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Mobile Number not Registered")
+                            .setCancelable(false)
+                            .setPositiveButton("OK") { dialog, _ ->
+                                dialog.dismiss()
+                            }
+
+                        val alert = dialogBuilder.create()
+                        alert.show()
+
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+
+                    }else{
+
+                        alertDialog.dismiss()
+                            Log.e(TAG, "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text)
+                            sendData1(
+                                Mobile,
+                                Mailid,
+                                subjectStr,
+                                txtMsg.text.toString(),
+                                chk_whats,
+                                chk_email,
+                                chk_text
+                            )
                     }
+
+//                      sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
+//                    Log.e(TAG, "CHECKED")
+//                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+//                    if (isWhatsappInstalled) {
+//                        alertDialog.dismiss()
+//                        Log.e(
+//                            TAG,
+//                            "SEND MESSAGE   16691  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
+//                        )
+//
+//                        sendData1(
+//                            Mobile,
+//                            Mailid,
+//                            subjectStr,
+//                            txtMsg.text.toString(),
+//                            chk_whats,
+//                            chk_email,
+//                            chk_text
+//                        )
+//
+//                    } else {
+//
+//                        if (cb_whatsapp.isChecked()) {
+//                            val dialogBuilder = android.app.AlertDialog.Builder(
+//                                this@LoanDetailsActivity,
+//                                R.style.MyDialogTheme
+//                            )
+//                            dialogBuilder.setMessage("WhatsApp not Installed")
+//                                .setCancelable(false)
+//                                .setPositiveButton(
+//                                    "OK",
+//                                    DialogInterface.OnClickListener { dialog, id ->
+//                                        dialog.dismiss()
+//                                    })
+//                            val alert = dialogBuilder.create()
+//                            alert.show()
+//                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                            pbutton.setTextColor(Color.RED)
+//                        }
+//                        else {
+//                            alertDialog.dismiss()
+//                            Log.e(
+//                                TAG,
+//                                "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
+//                            )
+//                            sendData1(
+//                                Mobile,
+//                                Mailid,
+//                                subjectStr,
+//                                txtMsg.text.toString(),
+//                                chk_whats,
+//                                chk_email,
+//                                chk_text
+//                            )
+//
+//                        }
+//
+//                    }
 
                 }
             }
@@ -4629,6 +4691,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         chkEmail: String,
         chkText: String
     ) {
+        Log.e(TAG,"checckckckck........."+mailid)
+        Log.e(TAG,"checckckckck........."+mobile)
 
         Log.e(
             TAG,
@@ -4731,7 +4795,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             DialogInterface.OnClickListener { dialog, id ->
                                                 dialog.dismiss()
                                                 if (chkWhats.equals("true")) {
-                                                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+                                                    val isWhatsappInstalled = whatsappInstalledOrNot(this@LoanDetailsActivity)
                                                     if (isWhatsappInstalled) {
                                                         val sendIntent = Intent("android.intent.action.MAIN")
                                                         sendIntent.putExtra("", "$mobile@s.whatsapp.net")
