@@ -150,6 +150,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.net.URLEncoder
 import java.security.KeyManagementException
 import java.security.KeyStore
 import java.security.KeyStoreException
@@ -4325,58 +4326,23 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             ll_send.setOnClickListener {
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, it)
-                if (txtMsg.text.toString().trim().length <= 0) {
-                    val dialogBuilder = android.app.AlertDialog.Builder(
-                        this@LoanDetailsActivity,
-                        R.style.MyDialogTheme
-                    )
-                    dialogBuilder.setMessage("Please Enter Message to Send.")
-                        .setCancelable(false)
-                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
-                            dialog.dismiss()
+                val isWhatsappInstalled = whatsappInstalledOrNot(this)
 
+                   if (cb_whatsapp.isChecked() && cb_mail.isChecked() && cb_message.isChecked()){
 
-                        })
-                    val alert = dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.RED)
-                } else if (!cb_whatsapp.isChecked() && !cb_mail.isChecked() && !cb_message.isChecked()) {
+                        if (!isWhatsappInstalled) {
+                            alertCommen("WhatsApp is not installed")
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(
-                        this@LoanDetailsActivity,
-                        R.style.MyDialogTheme
-                    )
-                    dialogBuilder.setMessage("Please select sending option")
-                        .setCancelable(false)
-                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
-                            dialog.dismiss()
-                        })
-                    val alert = dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.RED)
-                    Log.e(TAG, "NOT CHECKED")
-                }
-                else {
-                    if (cb_whatsapp.isChecked()){
+                        }else if (Email.equals("")){
 
-                        val isWhatsappInstalled = whatsappInstalledOrNot(this)
+                            alertCommen("Mail not registered")
 
-                        Log.d(TAG, "Is WhatsApp Installed: $isWhatsappInstalled")
-                        if (isWhatsappInstalled) {
-                            Log.e(TAG, "WhatsApp is installed.")
-//                            // Open WhatsApp with a message (Optional)
-//                            try {
-//                                val intent = Intent(Intent.ACTION_VIEW)
-//                                intent.data = Uri.parse("https://api.whatsapp.com/send?phone=$Mobile&text=${Uri.encode(txtMsg.text.toString())}")
-//                                intent.setPackage("com.whatsapp")
-//                                startActivity(intent)
-//                            } catch (e: Exception) {
-//                                Log.e(TAG, "Error opening WhatsApp: ${e.message}")
-//                            }
+                        }else if (Mobile.equals("")){
+
+                            alertCommen("Mobile number not registered")
+                        }else{
+
                             alertDialog.dismiss()
-
                             sendData1(
                                 Mobile,
                                 Mailid,
@@ -4386,113 +4352,206 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 chk_email,
                                 chk_text
                             )
-                        } else {
-                            Log.e(TAG, "WhatsApp is not installed.")
-
-                            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                            dialogBuilder.setMessage("WhatsApp not Installed")
-                                .setCancelable(false)
-                                .setPositiveButton("OK") { dialog, _ ->
-                                    dialog.dismiss()
-                                }
-
-                            val alert = dialogBuilder.create()
-                            alert.show()
-
-                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                            pbutton.setTextColor(Color.RED)
                         }
 
-                    }else if (cb_mail.isChecked() && Email.equals("")){
+                   } else if  (cb_whatsapp.isChecked() && cb_mail.isChecked()){
 
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                        dialogBuilder.setMessage("Mail not Registered")
-                            .setCancelable(false)
-                            .setPositiveButton("OK") { dialog, _ ->
-                                dialog.dismiss()
-                            }
+                       if (!isWhatsappInstalled) {
+                           alertCommen("WhatsApp is not installed")
 
-                        val alert = dialogBuilder.create()
-                        alert.show()
+                       }else if (Email.equals("")){
 
-                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                        pbutton.setTextColor(Color.RED)
+                           alertCommen("Mail not registered")
 
-                    }else if (cb_message.isChecked() && Mobile.equals("")){
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
 
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                        dialogBuilder.setMessage("Mobile Number not Registered")
-                            .setCancelable(false)
-                            .setPositiveButton("OK") { dialog, _ ->
-                                dialog.dismiss()
-                            }
-
-                        val alert = dialogBuilder.create()
-                        alert.show()
-
-                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                        pbutton.setTextColor(Color.RED)
-
-                    }else{
-
-                        alertDialog.dismiss()
-                            Log.e(TAG, "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text)
-                            sendData1(
-                                Mobile,
-                                Mailid,
-                                subjectStr,
-                                txtMsg.text.toString(),
-                                chk_whats,
-                                chk_email,
-                                chk_text
-                            )
                     }
+                   else if  (cb_whatsapp.isChecked() && cb_message.isChecked()){
 
-//                      sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
-//                    Log.e(TAG, "CHECKED")
-//                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
-//                    if (isWhatsappInstalled) {
-//                        alertDialog.dismiss()
-//                        Log.e(
-//                            TAG,
-//                            "SEND MESSAGE   16691  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
-//                        )
+                       if (!isWhatsappInstalled) {
+                           alertCommen("WhatsApp is not installed")
+
+                       }else if (Mobile.equals("")){
+
+                           alertCommen("Mobile not registered")
+
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
+
+
+                   }
+                   else if  (cb_mail.isChecked() && cb_message.isChecked()){
+
+                       if (Email.equals("")) {
+                           alertCommen("Mail not registered")
+
+                       }else if (Mobile.equals("")){
+
+                           alertCommen("Mobile not registered")
+
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
+
+
+                   }
+                   else if(cb_whatsapp.isChecked()){
+
+                       if (!isWhatsappInstalled) {
+                           alertCommen("WhatsApp is not installed")
+
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
+
+                   }
+                   else if(cb_mail.isChecked()){
+                       if (Email.equals("")) {
+                           alertCommen("Mail not registered")
+
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
+                   }
+                   else if(cb_message.isChecked()){
+
+                       if (Mobile.equals("")) {
+                           alertCommen("Mail not registered")
+
+                       }else{
+                           alertDialog.dismiss()
+                           sendData1(
+                               Mobile,
+                               Mailid,
+                               subjectStr,
+                               txtMsg.text.toString(),
+                               chk_whats,
+                               chk_email,
+                               chk_text
+                           )
+                       }
+
+                   }
+                   else{
+                       alertCommen("Please select sending option")
+//                    Toast.makeText(applicationContext,"not selected", Toast.LENGTH_SHORT).show()
+                }
+
+
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////***********************/////////////////////////////////////////////
+
+
+//                if (txtMsg.text.toString().trim().length <= 0) {
+//                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                        this@LoanDetailsActivity,
+//                        R.style.MyDialogTheme
+//                    )
+//                    dialogBuilder.setMessage("Please Enter Message to Send.")
+//                        .setCancelable(false)
+//                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+//                            dialog.dismiss()
 //
-//                        sendData1(
-//                            Mobile,
-//                            Mailid,
-//                            subjectStr,
-//                            txtMsg.text.toString(),
-//                            chk_whats,
-//                            chk_email,
-//                            chk_text
-//                        )
 //
-//                    } else {
+//                        })
+//                    val alert = dialogBuilder.create()
+//                    alert.show()
+//                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                    pbutton.setTextColor(Color.RED)
+//                } else if (!cb_whatsapp.isChecked() && !cb_mail.isChecked() && !cb_message.isChecked()) {
 //
-//                        if (cb_whatsapp.isChecked()) {
-//                            val dialogBuilder = android.app.AlertDialog.Builder(
-//                                this@LoanDetailsActivity,
-//                                R.style.MyDialogTheme
-//                            )
-//                            dialogBuilder.setMessage("WhatsApp not Installed")
-//                                .setCancelable(false)
-//                                .setPositiveButton(
-//                                    "OK",
-//                                    DialogInterface.OnClickListener { dialog, id ->
-//                                        dialog.dismiss()
-//                                    })
-//                            val alert = dialogBuilder.create()
-//                            alert.show()
-//                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                            pbutton.setTextColor(Color.RED)
-//                        }
-//                        else {
+//                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                        this@LoanDetailsActivity,
+//                        R.style.MyDialogTheme
+//                    )
+//                    dialogBuilder.setMessage("Please select sending option")
+//                        .setCancelable(false)
+//                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+//                            dialog.dismiss()
+//                        })
+//                    val alert = dialogBuilder.create()
+//                    alert.show()
+//                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                    pbutton.setTextColor(Color.RED)
+//                    Log.e(TAG, "NOT CHECKED")
+//                }
+//                else {
+//                    if (cb_whatsapp.isChecked()){
+//
+//                        val isWhatsappInstalled = whatsappInstalledOrNot(this)
+//
+//                        Log.d(TAG, "Is WhatsApp Installed: $isWhatsappInstalled")
+//                        if (isWhatsappInstalled) {
+//                            Log.e(TAG, "WhatsApp is installed.")
+////                            // Open WhatsApp with a message (Optional)
+////                            try {
+////                                val intent = Intent(Intent.ACTION_VIEW)
+////                                intent.data = Uri.parse("https://api.whatsapp.com/send?phone=$Mobile&text=${Uri.encode(txtMsg.text.toString())}")
+////                                intent.setPackage("com.whatsapp")
+////                                startActivity(intent)
+////                            } catch (e: Exception) {
+////                                Log.e(TAG, "Error opening WhatsApp: ${e.message}")
+////                            }
 //                            alertDialog.dismiss()
-//                            Log.e(
-//                                TAG,
-//                                "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
-//                            )
+//
 //                            sendData1(
 //                                Mobile,
 //                                Mailid,
@@ -4502,12 +4561,128 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                                chk_email,
 //                                chk_text
 //                            )
+//                        } else {
+//                            Log.e(TAG, "WhatsApp is not installed.")
 //
+//                            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                            dialogBuilder.setMessage("WhatsApp not Installed")
+//                                .setCancelable(false)
+//                                .setPositiveButton("OK") { dialog, _ ->
+//                                    dialog.dismiss()
+//                                }
+//
+//                            val alert = dialogBuilder.create()
+//                            alert.show()
+//
+//                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                            pbutton.setTextColor(Color.RED)
 //                        }
 //
+//                    }else if (cb_mail.isChecked() && Email.equals("")){
+//
+//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                        dialogBuilder.setMessage("Mail not Registered")
+//                            .setCancelable(false)
+//                            .setPositiveButton("OK") { dialog, _ ->
+//                                dialog.dismiss()
+//                            }
+//
+//                        val alert = dialogBuilder.create()
+//                        alert.show()
+//
+//                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                        pbutton.setTextColor(Color.RED)
+//
+//                    }else if (cb_message.isChecked() && Mobile.equals("")){
+//
+//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                        dialogBuilder.setMessage("Mobile Number not Registered")
+//                            .setCancelable(false)
+//                            .setPositiveButton("OK") { dialog, _ ->
+//                                dialog.dismiss()
+//                            }
+//
+//                        val alert = dialogBuilder.create()
+//                        alert.show()
+//
+//                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                        pbutton.setTextColor(Color.RED)
+//
+//                    }else{
+//
+//                        alertDialog.dismiss()
+//                            Log.e(TAG, "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text)
+//                            sendData1(
+//                                Mobile,
+//                                Mailid,
+//                                subjectStr,
+//                                txtMsg.text.toString(),
+//                                chk_whats,
+//                                chk_email,
+//                                chk_text
+//                            )
 //                    }
-
-                }
+//
+////                      sendData(4,Mailid,subjectStr,Msg.text.toString(),"")
+////                    Log.e(TAG, "CHECKED")
+////                    val isWhatsappInstalled = whatsappInstalledOrNot("com.whatsapp")
+////                    if (isWhatsappInstalled) {
+////                        alertDialog.dismiss()
+////                        Log.e(
+////                            TAG,
+////                            "SEND MESSAGE   16691  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
+////                        )
+////
+////                        sendData1(
+////                            Mobile,
+////                            Mailid,
+////                            subjectStr,
+////                            txtMsg.text.toString(),
+////                            chk_whats,
+////                            chk_email,
+////                            chk_text
+////                        )
+////
+////                    } else {
+////
+////                        if (cb_whatsapp.isChecked()) {
+////                            val dialogBuilder = android.app.AlertDialog.Builder(
+////                                this@LoanDetailsActivity,
+////                                R.style.MyDialogTheme
+////                            )
+////                            dialogBuilder.setMessage("WhatsApp not Installed")
+////                                .setCancelable(false)
+////                                .setPositiveButton(
+////                                    "OK",
+////                                    DialogInterface.OnClickListener { dialog, id ->
+////                                        dialog.dismiss()
+////                                    })
+////                            val alert = dialogBuilder.create()
+////                            alert.show()
+////                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+////                            pbutton.setTextColor(Color.RED)
+////                        }
+////                        else {
+////                            alertDialog.dismiss()
+////                            Log.e(
+////                                TAG,
+////                                "SEND MESSAGE   16692  " + Mobile + "  " + Mailid + "  " + subjectStr + "  " + txtMsg.text.toString() + "  " + chk_whats + "  " + chk_email + "  " + chk_text
+////                            )
+////                            sendData1(
+////                                Mobile,
+////                                Mailid,
+////                                subjectStr,
+////                                txtMsg.text.toString(),
+////                                chk_whats,
+////                                chk_email,
+////                                chk_text
+////                            )
+////
+////                        }
+////
+////                    }
+//
+//                }
             }
 
             ll_cancel.setOnClickListener {
@@ -4519,6 +4694,22 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             e.printStackTrace()
         }
 
+    }
+
+    private fun alertCommen(content: String){
+
+        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+        dialogBuilder.setMessage(content)
+            .setCancelable(false)
+            .setPositiveButton("OK") { dialog, _ ->
+                dialog.dismiss()
+            }
+
+        val alert = dialogBuilder.create()
+        alert.show()
+
+        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+        pbutton.setTextColor(Color.RED)
     }
 
     private fun getMessage() {
@@ -4784,79 +4975,91 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("CustomerSendMessage")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@LoanDetailsActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
+//                                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                                        this@LoanDetailsActivity,
+//                                        R.style.MyDialogTheme
+//                                    )
+//                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+//                                        .setCancelable(false)
+//                                        .setPositiveButton(
+//                                            "OK",
+//                                            DialogInterface.OnClickListener { dialog, id ->
+//                                                dialog.dismiss()
                                                 if (chkWhats.equals("true")) {
                                                     val isWhatsappInstalled = whatsappInstalledOrNot(this@LoanDetailsActivity)
                                                     if (isWhatsappInstalled) {
-                                                        val sendIntent = Intent("android.intent.action.MAIN")
-                                                        sendIntent.putExtra("", "$mobile@s.whatsapp.net")
-                                                        sendIntent.putExtra(Intent.EXTRA_TEXT, message)
-                                                        sendIntent.action = Intent.ACTION_SEND
-                                                        sendIntent.setPackage("com.whatsapp")
-                                                        sendIntent.type = "text/plain"
-                                                        startActivity(sendIntent)
+//                                                        val sendIntent = Intent("android.intent.action.MAIN")
+//                                                        sendIntent.putExtra("", "$mobile@s.whatsapp.net")
+//                                                        sendIntent.putExtra(Intent.EXTRA_TEXT, message)
+//                                                        sendIntent.action = Intent.ACTION_SEND
+//                                                        sendIntent.setPackage("com.whatsapp")
+//                                                        sendIntent.type = "text/plain"
+//                                                        startActivity(sendIntent)
+                                                        val url = "https://wa.me/$mobile?text=${URLEncoder.encode(message, "UTF-8")}"
+                                                        val intent = Intent(Intent.ACTION_VIEW)
+                                                        intent.setPackage("com.whatsapp")
+                                                        intent.data = Uri.parse(url)
+                                                        startActivity(intent)
                                                     }
                                                 }
 
                                                 getPersonalDetail()
                                                 gettrackerListcount()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+//                                            })
+//                                    val alert = dialogBuilder.create()
+//                                    alert.show()
+//                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+//                                    pbutton.setTextColor(Color.RED)
                                 }
                                 if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@LoanDetailsActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                                dologoutchanges()
-                                                startActivity(
-                                                    Intent(
-                                                        this@LoanDetailsActivity,
-                                                        SplashActivity::class.java
+                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                            this@LoanDetailsActivity,
+                                            R.style.MyDialogTheme
+                                        )
+                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                "OK",
+                                                DialogInterface.OnClickListener { dialog, id ->
+                                                    dialog.dismiss()
+                                                    dologoutchanges()
+                                                    startActivity(
+                                                        Intent(
+                                                            this@LoanDetailsActivity,
+                                                            SplashActivity::class.java
+                                                        )
                                                     )
-                                                )
 
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                                })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
-                                        this@LoanDetailsActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+
+                                    if (chkWhats.equals("true")) {
+                                        Log.e(TAG,"checkkckckckck.......")
+                                    }else{
+                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                            this@LoanDetailsActivity,
+                                            R.style.MyDialogTheme
+                                        )
+                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton(
+                                                "OK",
+                                                DialogInterface.OnClickListener { dialog, id ->
+                                                    dialog.dismiss()
+                                                })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+                                    }
+
                                 }
 
                             } catch (e: Exception) {
