@@ -113,7 +113,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     val TAG: String = "FilterActivity"
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
-    private var modulejarray: JSONArray? = null
+    private var modulejarray: JSONArray? = JSONArray()
     private var accountjarray: JSONArray? = null
     private var areajarray: JSONArray? = null
     private var strSiteVisit:String?=""
@@ -677,7 +677,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
     }
 
     private fun getModuleList() {
-
+        modulejarray = JSONArray()
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
@@ -730,6 +730,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("BranchCode", strBranchTypecode)
 
 
                         Log.e(TAG, "requestObject1  594     " + requestObject1.toString())
