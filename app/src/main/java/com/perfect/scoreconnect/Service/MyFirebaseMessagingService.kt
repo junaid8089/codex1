@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.utils.BadgeHelper
@@ -101,6 +102,43 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val notificationManager = NotificationManagerCompat.from(context)
         notificationManager.notify(generateRandom(), notificationBuilder.build())
     }
+
+//    fun sendNotification(context: Context, remoteMessage: RemoteMessage) {
+//        createNotificationChannel(context)
+//
+//        val notificationIntent: Intent = if (MyApplication.isAppInForeground()) {
+//            Intent(this, MyApplication.lifecycleObserver.getCurrentActivityName()::class.java).apply {
+//                putExtra("screen", "001")
+//                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+//            }
+//        } else {
+//            Intent(this, SplashActivity::class.java).apply {
+//                putExtra("screen", "0000")
+//                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+//            }
+//        }
+//
+//        val pendingIntent = PendingIntent.getActivity(
+//            this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+//        )
+//
+//        val customView = RemoteViews(packageName, R.layout.custom_notification).apply {
+//            setTextViewText(R.id.title, remoteMessage.data["title"] ?: "Default Title")
+//            setTextViewText(R.id.body, remoteMessage.data["body"] ?: "Default Body")
+//            setImageViewResource(R.id.image, R.drawable.sclogo_notification)
+//        }
+//
+//        val notification = NotificationCompat.Builder(context, getString(R.string.notification_channel_id))
+//            .setSmallIcon(R.drawable.sclogo_notification)
+//            .setCustomContentView(customView)
+//            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+//            .setContentIntent(pendingIntent)
+//            .setAutoCancel(true)
+//            .build()
+//
+//        NotificationManagerCompat.from(context).notify(generateRandom(), notification)
+//    }
+
 
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
