@@ -36,6 +36,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             createNotificationChannel(this)
             sendNotification(this, remoteMessage)
 
+//            showNotification(this, remoteMessage)
+//            showCustomNotification(this, remoteMessage)
+
         }
 
         // Check if message contains a notification payload.
@@ -92,16 +95,109 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         )
 
+        val title = remoteMessage.data["title"]
+            ?: remoteMessage.notification?.title
+            ?: "Default Title"
+
+        val body = remoteMessage.data["body"]
+            ?: remoteMessage.notification?.body
+            ?: "Default Body"
+
+
         val notificationBuilder = NotificationCompat.Builder(context, getString(R.string.notification_channel_id))
             .setSmallIcon(R.drawable.sclogo_notification)
-            .setContentTitle(remoteMessage.data.get("title"))
-            .setContentText(remoteMessage.data.get("body"))
+            .setContentTitle(title)
+            .setContentText(body)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
 
         val notificationManager = NotificationManagerCompat.from(context)
         notificationManager.notify(generateRandom(), notificationBuilder.build())
     }
+
+
+    private fun showNotification(context: Context,remoteMessage : RemoteMessage) {
+        val channelId = "your_channel_id"
+        val channelName = "Your App Notifications"
+
+        val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        // Handle Android 8+ with notification channels
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId,
+                channelName,
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "All your app notifications"
+                enableLights(true)
+                enableVibration(true)
+            }
+            notificationManager.createNotificationChannel(channel)
+        }
+
+        Log.e(TAG,"00000022222000000000"  +remoteMessage.data.get("title"))
+        Log.e(TAG,"00000022222000000000"  +remoteMessage.data.get("body"))
+
+
+        val builder = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.mipmap.ic_applogo) // Always show this icon
+            .setContentTitle(remoteMessage.data.get("title"))
+            .setContentText(remoteMessage.data.get("body"))
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+
+        notificationManager.notify(System.currentTimeMillis().toInt(), builder.build())
+    }
+
+    private fun showCustomNotification(context: Context, remoteMessage: RemoteMessage) {
+        val channelId = "your_channel_id"
+        val channelName = "Your App Notifications"
+
+        val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId,
+                channelName,
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "All your app notifications"
+                enableLights(true)
+                enableVibration(true)
+            }
+            notificationManager.createNotificationChannel(channel)
+        }
+
+        Log.e(TAG,"00000022222000000000"  +remoteMessage.data.get("title"))
+        Log.e(TAG,"00000022222000000000"  +remoteMessage.data.get("body"))
+
+        val title = remoteMessage.data["title"]
+            ?: remoteMessage.notification?.title
+            ?: "Default Title"
+
+        val body = remoteMessage.data["body"]
+            ?: remoteMessage.notification?.body
+            ?: "Default Body"
+
+
+        val customView = RemoteViews(packageName, R.layout.custom_notification).apply {
+            setTextViewText(R.id.title, title)
+            setTextViewText(R.id.body, body)
+            setImageViewResource(R.id.image, R.mipmap.ic_applogo)
+        }
+
+        val builder = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.mipmap.ic_applogo) // Must be present
+            .setCustomContentView(customView)
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+
+        notificationManager.notify(System.currentTimeMillis().toInt(), builder.build())
+    }
+
+
 
 //    fun sendNotification(context: Context, remoteMessage: RemoteMessage) {
 //        createNotificationChannel(context)

@@ -1,26 +1,14 @@
 package com.perfect.scoreconnect.Helper
 
-import android.app.ActivityManager
-import android.app.ProgressDialog
 import android.content.Context
-import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Color
-import android.util.Base64
 import android.util.Log
-import com.bumptech.glide.Glide
 import com.google.android.gms.tasks.Task
-import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
-import com.perfect.scoreconnect.Activity.SplashActivity
-import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.MyFirebaseMessagingService
-import kotlinx.android.synthetic.main.activity_landmark_image.imLandmark
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONObject
@@ -28,7 +16,6 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.security.KeyStore
 import java.security.cert.CertificateException
@@ -57,7 +44,6 @@ object FireBaseConfig {
                     Log.e(TAG,"002211003     :  uniqueId   "+ deviceId)
                     checkUserToken(context,task.result!!,deviceId)
                     Log.e(TAG,"002211004     :  uniqueId    "+ deviceId)
-
 
                     //   fetchFcmServerKey()
 

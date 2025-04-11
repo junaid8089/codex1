@@ -1,12 +1,19 @@
 package com.perfect.scoreconnect.Activity
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.AlertDialog
 import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.Window
 import android.view.WindowManager
@@ -14,6 +21,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -39,6 +48,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 class SplashActivity : AppCompatActivity() {
+	private val NOTIFICATION_PERMISSION_REQUEST_CODE = 2001
 	private var progressDialog: ProgressDialog? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -53,6 +63,83 @@ class SplashActivity : AppCompatActivity() {
 
 		handleIntent(intent)
 
+	//	checkAndRequestNotificationPermission(this)
+
+		gotoChecking()
+
+	}
+
+
+//	fun checkAndRequestNotificationPermission(activity: Activity) {
+//		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+//			if (ContextCompat.checkSelfPermission(
+//					activity,
+//					Manifest.permission.POST_NOTIFICATIONS
+//				) != PackageManager.PERMISSION_GRANTED
+//			) {
+//				ActivityCompat.requestPermissions(
+//					activity,
+//					arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+//					NOTIFICATION_PERMISSION_REQUEST_CODE
+//				)
+//			} else {
+//				Log.e("NotificationPermission", "Permission already granted.")
+//				// Permission granted, proceed
+//				gotoChecking()
+//			}
+//		} else {
+//			Log.e("NotificationPermission", "Permission not required below Android 13.")
+//			// No need to request permission on Android < 13
+//			gotoChecking()
+//		}
+//	}
+
+	fun checkAndRequestNotificationPermission(activity: Activity) {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			if (ContextCompat.checkSelfPermission(
+					activity,
+					Manifest.permission.POST_NOTIFICATIONS
+				) != PackageManager.PERMISSION_GRANTED
+			) {
+				// Step 1: Show dialog
+				AlertDialog.Builder(activity)
+					.setTitle("Permission Needed")
+					.setMessage("This app needs notification permission to send you alerts.")
+					.setPositiveButton("Allow") { _, _ ->
+						// Step 2: Ask for permission
+						ActivityCompat.requestPermissions(
+							activity,
+							arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+							NOTIFICATION_PERMISSION_REQUEST_CODE
+						)
+					}
+					.setNegativeButton("Cancel") { dialog, _ ->
+
+						Log.e(TAG,"000222000220001   ")
+						val i = Intent(this@SplashActivity, LoginActivity::class.java)
+						startActivity(i)
+						finish()
+					}
+					.show()
+			} else {
+				Log.e("NotificationPermission", "Permission already granted.")
+//				gotoChecking()
+				Log.e(TAG,"000222000220002   ")
+				val i = Intent(this@SplashActivity, LoginActivity::class.java)
+				startActivity(i)
+				finish()
+			}
+		} else {
+			Log.e("NotificationPermission", "Permission not required below Android 13.")
+			//gotoChecking()
+			Log.e(TAG,"000222000220003   ")
+			val i = Intent(this@SplashActivity, LoginActivity::class.java)
+			startActivity(i)
+			finish()
+		}
+	}
+
+	private fun gotoChecking() {
 		val Loginpref = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
 		var sessi = Loginpref.getString("loginsession", "")
 		System.out.println("Loginsession"+sessi)
@@ -67,11 +154,66 @@ class SplashActivity : AppCompatActivity() {
 			}
 
 		}
-        else {
-                  getThread()
+		else {
+			getThread()
+		}
+	}
+
+	override fun onRequestPermissionsResult(
+		requestCode: Int,
+		permissions: Array<out String>,
+		grantResults: IntArray
+	) {
+		super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+		if (requestCode == NOTIFICATION_PERMISSION_REQUEST_CODE) {
+			if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+				Log.d("NotificationPermission", "Notification permission granted.")
+				// You can now show notifications
+			} else {
+				val shouldShow = ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)
+				if (!shouldShow) {
+					// User has permanently denied the permission
+					showSettingsDialog()
+				} else {
+					//Toast.makeText(this, "Notification permission denied.", Toast.LENGTH_SHORT).show()
+					showSettingsDialog()
+				}
+			}
 		}
 
+		if (requestCode == NOTIFICATION_PERMISSION_REQUEST_CODE) {
+			if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+				Log.e("NotificationPermission", "Permission granted by user.")
+			//	gotoChecking()
+				Log.e(TAG,"000222000220004   ")
+				val i = Intent(this@SplashActivity, LoginActivity::class.java)
+				startActivity(i)
+				finish()
+
+			} else {
+				Log.e("NotificationPermission", "Permission denied by user.")
+				checkAndRequestNotificationPermission(this)
+			}
+		}
 	}
+
+	private fun showSettingsDialog() {
+		AlertDialog.Builder(this)
+			.setTitle("Notification Permission Required")
+			.setMessage("Please enable notification permission in settings to receive important alerts.")
+			.setPositiveButton("Go to Settings") { _, _ ->
+				val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+					data = Uri.fromParts("package", packageName, null)
+				}
+				startActivity(intent)
+			}
+			.setNegativeButton("Cancel") { _, _ ->
+				finishAffinity() // Optional: exit app if needed
+			}
+			.show()
+	}
+
 
 	override fun onNewIntent(intent: Intent?) {
 		super.onNewIntent(intent)
@@ -182,9 +324,11 @@ class SplashActivity : AppCompatActivity() {
 											commonapiSPEditer.putString("CommonAPI", "false")
 											commonapiSPEditer.commit()
 
-											val i = Intent(this@SplashActivity, LoginActivity::class.java)
-											startActivity(i)
-											finish()
+											Log.e(TAG,"000222000220005   ")
+											checkAndRequestNotificationPermission(this@SplashActivity)
+//											val i = Intent(this@SplashActivity, LoginActivity::class.java)
+//											startActivity(i)
+//											finish()
 										}
 
 									}
@@ -195,6 +339,7 @@ class SplashActivity : AppCompatActivity() {
 											.setCancelable(false)
 											.setPositiveButton("OK", DialogInterface.OnClickListener {
 													dialog, id -> dialog.dismiss()
+												Log.e(TAG,"000222000220006   ")
 												val i = Intent(this@SplashActivity, LoginActivity::class.java)
 												startActivity(i)
 												finish()
@@ -437,6 +582,7 @@ class SplashActivity : AppCompatActivity() {
 					var sess = Loginpref.getString("loginsession", "")
 					System.out.println("Loginsession"+sess)
 					if (Loginpref.getString("loginsession", "").equals("")) {
+						Log.e(TAG,"000222000220007   ")
 						val i = Intent(this@SplashActivity, LoginActivity::class.java)
 						startActivity(i)
 						finish()
@@ -460,9 +606,11 @@ class SplashActivity : AppCompatActivity() {
 						)!!.isEmpty() && Loginpref.getString("loginsession", null) == "No"
 					) {
 						//getcommonappheck()
-						val i = Intent(this@SplashActivity, LoginActivity::class.java)
-						startActivity(i)
-						finish()
+
+						checkAndRequestNotificationPermission(this@SplashActivity)
+//						val i = Intent(this@SplashActivity, LoginActivity::class.java)
+//						startActivity(i)
+//						finish()
 
 					}
 					else if (Loginpref.getString(
@@ -545,5 +693,10 @@ class SplashActivity : AppCompatActivity() {
 
 			}
 		})
+	}
+
+	override fun onRestart() {
+		super.onRestart()
+	  //	checkAndRequestNotificationPermission(this)
 	}
 }
