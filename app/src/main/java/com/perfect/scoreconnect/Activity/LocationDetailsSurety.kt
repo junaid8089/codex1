@@ -213,7 +213,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                         }
                                         else{
                                             val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
-                                            dialogBuilder.setMessage("No Data Found.")
+                                            dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                         dialog, id -> dialog.dismiss()
@@ -240,7 +240,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                         }
                                         else{
                                             val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
-                                            dialogBuilder.setMessage("No Data Found.")
+                                            dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
                                                         dialog, id -> dialog.dismiss()
@@ -376,6 +376,18 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)*/
                                 } else {
+
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            finish()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
                                     /*  progressDialog!!.dismiss()
 
                                       val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)

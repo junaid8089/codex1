@@ -150,7 +150,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="2dp"
                     android:textColor="@color/greydark"
-                    android:text="Message"
+                    android:text="SMS"
                     android:textSize="14dp"
                     android:visibility="visible"
                     android:layout_weight="1"/>
