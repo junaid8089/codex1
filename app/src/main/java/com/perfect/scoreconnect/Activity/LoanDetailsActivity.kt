@@ -4464,7 +4464,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                    else if(cb_message.isChecked()){
 
                        if (Mobile.equals("")) {
-                           alertCommen("Mail not registered")
+                           alertCommen("Mobile not registered")
 
                        }else{
                            alertDialog.dismiss()
