@@ -4125,59 +4125,40 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun downloadLocation(filePath: String) {
         try {
-//            val dialog1 = Dialog(this)
-//            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-//            dialog1 .setCancelable(false)
-//            dialog1 .setContentView(R.layout.statement_location)
-//            dialog1.setCancelable(false)
-//            val btn_Yes = dialog1 .findViewById(R.id.btn_Yes) as Button
-//            val tv_location = dialog1 .findViewById(R.id.tv_location) as TextView
-//
-//            tv_location.text = filePath
-//            btn_Yes.setOnClickListener {
-//                dialog1.dismiss()
-//              //  finish()
-//
-//            }
-//            dialog1.show()
-
             val builder = AlertDialog.Builder(this)
-            //set title for alert dialog
-            builder.setTitle("Download successfully")
-            //set message for alert dialog
-            builder.setMessage("" + filePath)
-            // builder.setIcon(android.R.drawable.ic_dialog_alert)
+            builder.setTitle("Download Successful")
+            builder.setMessage(filePath)
 
-
-            //performing positive action
-            builder.setPositiveButton("OK") { dialogInterface, which ->
-                //  Toast.makeText(applicationContext,"clicked yes",Toast.LENGTH_LONG).show()
-
+            builder.setPositiveButton("View Document") { dialogInterface, _ ->
                 dialogInterface.dismiss()
 
-//                val pdfFile = File(filePath, "")
-//                val uri = Uri.fromFile(pdfFile)
-//                val intent = Intent(Intent.ACTION_GET_CONTENT)
-//              //  val uri = Uri.parse(Environment.getExternalStorageDirectory().path + File.separator + "myFolder" + File.separator)
-//               // intent.setDataAndType(uri, "text/csv")
-//                intent.putExtra(Intent.EXTRA_STREAM, uri)
-//                intent.type = "application/pdf"
-//                startActivity(Intent.createChooser(intent, "Open folder"))
+                // Open the downloaded document (assumed PDF)
+                try {
+                    val file = File(filePath)
+                    val uri: Uri = FileProvider.getUriForFile(
+                        this,
+                        applicationContext.packageName + ".provider", // Ensure this matches your manifest
+                        file
+                    )
 
+                    val intent = Intent(Intent.ACTION_VIEW)
+                    intent.setDataAndType(uri, "application/pdf")
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_GRANT_READ_URI_PERMISSION
+
+                    startActivity(Intent.createChooser(intent, "Open with"))
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Log.e("DDDDDDDDDSSSSS ","popoppopoopopp "+e)
+                    Toast.makeText(this, "Unable to open document", Toast.LENGTH_SHORT).show()
+                }
             }
-            //performing cancel action
-//            builder.setNeutralButton("Cancel"){dialogInterface , which ->
-//               // Toast.makeText(applicationContext,"clicked cancel\n operation cancel",Toast.LENGTH_LONG).show()
-//
-//            }
-//            //performing negative action
-//            builder.setNegativeButton("No"){dialogInterface, which ->
-//                Toast.makeText(applicationContext,"clicked No",Toast.LENGTH_LONG).show()
-//            }
-//            // Create the AlertDialog
+
+            builder.setNegativeButton("Cancel") { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
 
             val alertDialog: AlertDialog = builder.create()
-            // Set other dialog properties
             alertDialog.setCancelable(false)
             alertDialog.show()
 
@@ -4185,6 +4166,69 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             e.printStackTrace()
         }
     }
+
+//    private fun downloadLocation(filePath: String) {
+//        try {
+////            val dialog1 = Dialog(this)
+////            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
+////            dialog1 .setCancelable(false)
+////            dialog1 .setContentView(R.layout.statement_location)
+////            dialog1.setCancelable(false)
+////            val btn_Yes = dialog1 .findViewById(R.id.btn_Yes) as Button
+////            val tv_location = dialog1 .findViewById(R.id.tv_location) as TextView
+////
+////            tv_location.text = filePath
+////            btn_Yes.setOnClickListener {
+////                dialog1.dismiss()
+////              //  finish()
+////
+////            }
+////            dialog1.show()
+//
+//            val builder = AlertDialog.Builder(this)
+//            //set title for alert dialog
+//            builder.setTitle("Download successfully")
+//            //set message for alert dialog
+//            builder.setMessage("" + filePath)
+//            // builder.setIcon(android.R.drawable.ic_dialog_alert)
+//
+//
+//            //performing positive action
+//            builder.setPositiveButton("OK") { dialogInterface, which ->
+//                //  Toast.makeText(applicationContext,"clicked yes",Toast.LENGTH_LONG).show()
+//
+//                dialogInterface.dismiss()
+//
+////                val pdfFile = File(filePath, "")
+////                val uri = Uri.fromFile(pdfFile)
+////                val intent = Intent(Intent.ACTION_GET_CONTENT)
+////              //  val uri = Uri.parse(Environment.getExternalStorageDirectory().path + File.separator + "myFolder" + File.separator)
+////               // intent.setDataAndType(uri, "text/csv")
+////                intent.putExtra(Intent.EXTRA_STREAM, uri)
+////                intent.type = "application/pdf"
+////                startActivity(Intent.createChooser(intent, "Open folder"))
+//
+//            }
+//            //performing cancel action
+////            builder.setNeutralButton("Cancel"){dialogInterface , which ->
+////               // Toast.makeText(applicationContext,"clicked cancel\n operation cancel",Toast.LENGTH_LONG).show()
+////
+////            }
+////            //performing negative action
+////            builder.setNegativeButton("No"){dialogInterface, which ->
+////                Toast.makeText(applicationContext,"clicked No",Toast.LENGTH_LONG).show()
+////            }
+////            // Create the AlertDialog
+//
+//            val alertDialog: AlertDialog = builder.create()
+//            // Set other dialog properties
+//            alertDialog.setCancelable(false)
+//            alertDialog.show()
+//
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//        }
+//    }
 
     private fun shareStatement(filePath: String) {
 
