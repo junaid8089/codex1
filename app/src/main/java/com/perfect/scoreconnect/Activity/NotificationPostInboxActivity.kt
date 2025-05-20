@@ -141,6 +141,8 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
 
+                        Log.e("111  ","21326525  "+requestObject1)
+
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()
                     }
@@ -161,8 +163,8 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                         rcyNotif.layoutManager = lLayout as RecyclerView.LayoutManager?
                                        // rcyNotif.addItemDecoration(SimpleDividerDecoration(this@NotificationPostInboxActivity))
                                         rcyNotif.setHasFixedSize(true)
-                                        val adapter = NotificationPostInboxAdapter(this@NotificationPostInboxActivity,jsArray)
-                                        rcyNotif.adapter = adapter
+//                                        val adapter = NotificationPostInboxAdapter(this@NotificationPostInboxActivity,jsArray)
+//                                        rcyNotif.adapter = adapter
 
                                     }else{
                                         val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)

@@ -195,5 +195,8 @@ interface ApiInterface {
     @POST("User/OdMonDeviceRegister")
     fun getOdMonDeviceRegister(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
+    @POST("User/OdMonLocationDelete")
+    fun ApiLocationDelete(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
 }
 

@@ -1,72 +1,320 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:id="@+id/rl_main"
+    android:background="@color/White"
     tools:context=".Activity.NotificationStatusActivity">
+
     <LinearLayout
-        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:orientation="horizontal"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/headertoolbar" >
-        <ImageView
-            android:id="@+id/imback"
-            android:src="@drawable/backarrow"
-            android:layout_weight="3"
-            android:layout_gravity="left|center_vertical"
-            android:layout_margin="10dp"
-            android:layout_alignParentLeft="true"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:id="@+id/header"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:background="@drawable/headertoolbar">
+
+            <ImageView
+                android:id="@+id/imback"
+                android:src="@drawable/backarrow"
+                android:layout_weight="3"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/txtTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notification"
+                    android:textSize="18dp"
+                    android:textStyle="bold"
+                    android:padding="5dp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:textColor="@color/colorWhite" />
+
+                <TextView
+                    android:id="@+id/txtHeader"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:textSize="12dp"
+                    android:textStyle="bold"
+                    android:padding="1dp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:background="@drawable/ic_circle"
+                    android:textColor="@color/redDark"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imHome"
+                android:src="@drawable/ic_menu_home"
+                android:layout_margin="10dp"
+                android:layout_gravity="right|center_vertical"
+                android:layout_width="match_parent"
+                android:layout_weight="3"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:orientation="horizontal"
+            android:layout_height="45dp"
+            android:background="@color/greydark"
+            android:layout_margin="5dp"
+            android:padding="1dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/ll_inbox"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:background="@color/colorWhite"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_inbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inbox"
+                    android:textStyle="bold"
+                    android:padding="5dp"
+                    android:textColor="@color/black"
+                    android:layout_gravity="center"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/txt_inbox"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:textSize="12dp"
+                    android:textStyle="bold"
+                    android:padding="1dp"
+                    android:text="0"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:background="@drawable/ic_circle_count"
+                    android:textColor="@color/White" />
+
+            </LinearLayout>
+
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/colorWhite"/>
+
+            <LinearLayout
+                android:id="@+id/ll_sent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_sent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_margin="1dp"
+                    android:gravity="center"
+                    android:padding="5dp"
+                    android:text="Outbox"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_sent"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:textSize="12dp"
+                    android:textStyle="bold"
+                    android:padding="1dp"
+                    android:text="0"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:background="@drawable/ic_circle_count"
+                    android:textColor="@color/White" />
+
+            </LinearLayout>
+
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="0dp"
+            android:orientation="vertical"
             android:layout_weight="1">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Notification Sent"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center|right"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"/>
-            <TextView
-                android:id="@+id/txtHeader"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:textSize="12dp"
-                android:textStyle="bold"
-                android:padding="1dp"
-                android:layout_gravity="center|left"
-                android:gravity="center"
-                android:background="@drawable/ic_circle"
-                android:textColor="@color/redDark"/>
+            <LinearLayout
+                android:id="@+id/ll_sub_inbox"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:visibility="gone">
+
+                <!-- RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyListNotif"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_sub_sent"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+
+<!--                    <com.google.android.material.textfield.TextInputLayout-->
+<!--                        style="@style/TextInputLayoutStyle"-->
+<!--                        android:layout_weight="1"-->
+<!--                        android:layout_marginLeft="5dp"-->
+<!--                        android:layout_marginRight="5dp"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content">-->
+
+<!--                        <com.google.android.material.textfield.TextInputEditText-->
+<!--                            android:id="@+id/tv_from_date"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:background="@drawable/custom_edt_txt_account_border"-->
+<!--                            android:drawableRight="@drawable/ic_date"-->
+<!--                            android:hint="From Date"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:inputType="textPersonName"-->
+<!--                            android:padding="10dp"-->
+<!--                            android:textColorHint="@color/colorPrimaryDark" />-->
+<!--                    </com.google.android.material.textfield.TextInputLayout>-->
+<!--                    <com.google.android.material.textfield.TextInputLayout-->
+<!--                        style="@style/TextInputLayoutStyle"-->
+<!--                        android:layout_weight="1"-->
+<!--                        android:layout_marginLeft="20dp"-->
+<!--                        android:layout_marginRight="5dp"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content">-->
+
+<!--                        <com.google.android.material.textfield.TextInputEditText-->
+<!--                            android:id="@+id/tv_to_date"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:background="@drawable/custom_edt_txt_account_border"-->
+<!--                            android:drawableRight="@drawable/ic_date"-->
+<!--                            android:hint="To Date"-->
+<!--                            android:layout_weight="1"-->
+<!--                            android:inputType="textPersonName"-->
+<!--                            android:padding="10dp"-->
+<!--                            android:textColorHint="@color/colorPrimaryDark" />-->
+<!--                    </com.google.android.material.textfield.TextInputLayout>-->
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txt_date_range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Showing data as on [06-05-2025]"
+                    android:textStyle="bold"
+                    android:padding="5dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/IndianRed"
+                    android:drawablePadding="5dp"
+                    android:drawableRight="@drawable/icon_calendar"
+                    android:drawableTint="@color/IndianRed"
+                    android:layout_gravity="center"
+                    android:gravity="center"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rcyNotif"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/White"/>
+
+
+            </LinearLayout>
+
+
         </LinearLayout>
-        <ImageView
-            android:id="@+id/imHome"
-            android:src="@drawable/ic_menu_home"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"/>
+
+
+
+
+
+
     </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rcyListNotif"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
 
-</LinearLayout>
+    <!-- FAB Section -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMain"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:contentDescription="Main FAB"
+        android:src="@drawable/icon_add"
+        app:fabCustomSize="50dp"
+        app:maxImageSize="50dp"
+        app:backgroundTint="@color/White"
+        app:fabSize="normal"/>
+
+    <!-- Mini FAB 1: Post Notification -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabPostNotification"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="140dp"
+        android:layout_marginEnd="24dp"
+        android:visibility="gone"
+        android:contentDescription="Post Notification"
+        android:src="@drawable/icon_add"
+        app:backgroundTint="@color/colorAccent" />
+
+    <!-- Mini FAB 2: Sent Notifications -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabSentNotifications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="80dp"
+        android:layout_marginEnd="24dp"
+        android:visibility="gone"
+        android:contentDescription="Sent Notifications"
+        android:src="@drawable/icon_add"
+        app:backgroundTint="@color/colorAccent" />
+
+</FrameLayout>

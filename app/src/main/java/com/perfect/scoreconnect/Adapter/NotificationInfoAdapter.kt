@@ -39,39 +39,48 @@ class NotificationInfoAdapter(internal val mContext:Context, internal val jsInfo
             jsonObject = jsInfo.getJSONObject(position)
             if (holder is MainViewHolder) {
                 val isRead = jsonObject!!.getString("readStatus")
-                val message = jsonObject!!.getString("NotificationMessage")
+                var message = jsonObject!!.getString("NotificationMessage")
+//                val message = "ou have a scheduled event: 'Marketing Review Meeting' at 3:00 PM today in Conference Room B. Please bring your monthly report and presentation deck. Add a reminder or mark as done."
                 val date = jsonObject!!.getString("NoticeDate")
+                val SenderName = jsonObject!!.getString("SenderName")
                 val od_mon_user = jsonObject!!.getString("ID_OdMonNotificationDetails")
+
+
                 if(isRead.equals("0")){
 
-                    holder.lnLayout!!.setBackgroundColor(mContext.getResources().getColor(R.color.colorWhite))
+                //    holder.lnLayout!!.setBackgroundColor(mContext.getResources().getColor(R.color.colorWhite))
                     holder.tvnew!!.setVisibility(View.VISIBLE)
 
                 }else{
 
-                    holder.lnLayout!!.setBackgroundColor(
-                        mContext.getResources().getColor(R.color.greylight)
-                    )
+//                    holder.lnLayout!!.setBackgroundColor(
+//                        mContext.getResources().getColor(R.color.greylight)
+//                    )
                     holder.tvnew!!.setVisibility(
-                        View.INVISIBLE
+                        View.GONE
                     )
 
                 }
+
                 holder.tvHeader!!.setText(message)
                 holder.tvDate!!.setText(date)
+                holder.tvName!!.setText(SenderName)
                 holder.lnLayout!!.setOnClickListener(){
-                    if(isRead.equals("1")){
-                        val dialogBuilder = android.app.AlertDialog.Builder(mContext, R.style.MyDialogTheme)
-                        dialogBuilder.setMessage("Message alredy verifyed")
-                            .setCancelable(false)
-                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                    dialog, id -> dialog.dismiss()
-                            })
-                        val alert = dialogBuilder.create()
-                        alert.show()
-                    }else{
-                        clickItem.onItemClick(od_mon_user)
-                    }
+
+                    clickItem.onItemClick(od_mon_user,position)
+
+//                    if(isRead.equals("1")){
+//                        val dialogBuilder = android.app.AlertDialog.Builder(mContext, R.style.MyDialogTheme)
+//                        dialogBuilder.setMessage("Message alredy verifyed")
+//                            .setCancelable(false)
+//                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+//                                    dialog, id -> dialog.dismiss()
+//                            })
+//                        val alert = dialogBuilder.create()
+//                        alert.show()
+//                    }else{
+//                        clickItem.onItemClick(od_mon_user,position)
+//                    }
 
 
                 }
@@ -91,11 +100,13 @@ class NotificationInfoAdapter(internal val mContext:Context, internal val jsInfo
         var tvHeader: TextView? = null
         var tvnew:TextView? = null
         var tvDate:TextView? = null
+        var tvName:TextView? = null
         init  {
             lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
             tvHeader = v.findViewById<View>(R.id.tvHeader) as TextView
             tvnew = v.findViewById<View>(R.id.tvnew) as TextView
             tvDate = v.findViewById<View>(R.id.tvDate) as TextView
+            tvName = v.findViewById<View>(R.id.tvName) as TextView
         }
     }
 

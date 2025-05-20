@@ -218,6 +218,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                         requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG,"jsArray   193   "+jsArray);
+                        Log.e(TAG,"jsArray   1935555   "+requestObject1);
 
                     }catch (e:java.lang.Exception){
                         e.printStackTrace()
@@ -484,8 +485,10 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                 startActivity(intent)
             }
             R.id.tvNotificationlist -> {
-                intent = Intent(applicationContext, NotificationStatusActivity::class.java)
-                startActivity(intent)
+//                intent = Intent(applicationContext, NotificationStatusActivity::class.java)
+//                startActivity(intent)
+
+                CheckValidation()
             }
             R.id.tvSendNotification -> {
                 intent = Intent(applicationContext, NotificationPostInboxActivity::class.java)

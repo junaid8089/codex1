@@ -136,12 +136,36 @@
                 </LinearLayout>
 
             </androidx.cardview.widget.CardView>
-            <ImageView
-                android:id="@+id/imLandmark"
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_margin="20dp"
-                android:scaleType="fitXY"/>
+                android:layout_margin="20dp">
+
+
+
+                <ImageView
+                    android:id="@+id/imLandmark"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY" />
+
+                <ImageView
+                    android:id="@+id/imDelete"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/icon_delete_white"
+                    android:layout_alignParentRight="true"
+                    android:layout_margin="10dp"
+                    android:visibility="visible"/>
+
+            </RelativeLayout>
+<!--            <ImageView-->
+<!--                android:id="@+id/imLandmark"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_margin="20dp"-->
+<!--                android:scaleType="fitXY"/>-->
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

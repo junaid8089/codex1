@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/greylight"
+    android:background="@color/White"
     tools:context=".Activity.NotificationActivity">
     <LinearLayout
         android:id="@+id/header"
@@ -64,19 +64,21 @@
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewpager"
         android:layout_width="match_parent"
-        android:layout_height="300dp"
+        android:layout_height="match_parent"
         android:layout_below="@+id/tab_layout"
         android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:layout_marginBottom="10dp" />
+
+
     <LinearLayout
         android:id="@+id/lnrNote"
-        android:layout_above="@+id/btnSubmit"
-        android:layout_below="@+id/viewpager"
+        android:layout_above="@+id/lnrBottomBtn"
         android:orientation="vertical"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
+        android:layout_marginBottom="25dp"
         android:gravity="center_vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -94,8 +96,8 @@
                 android:hint="Agent Note *"
                 android:inputType="text|textMultiLine"
                 android:padding="10dp"
-                android:maxLines="4"
-                android:lines="4"
+                android:maxLines="5"
+                android:lines="5"
                 android:maxLength="2000"
                 android:textColorHint="@color/colorPrimaryDark" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -116,7 +118,8 @@
         android:textColor="@color/colorWhite"
         android:layout_centerHorizontal="true"
         android:layout_gravity="center|center_horizontal"
-        android:gravity="center|center_horizontal"/>
+        android:gravity="center|center_horizontal"
+        android:visibility="gone"/>
 
     <LinearLayout
         android:id="@+id/lnrBottomBtn"
@@ -139,7 +142,7 @@
             android:paddingRight="2dp"
             android:background="@color/colorPrimaryDark"
             android:gravity="center"
-            android:text="Send Notifications" />
+            android:text="RESET" />
         <TextView
             android:id="@+id/tvNotificationlist"
             android:layout_width="match_parent"
@@ -153,7 +156,7 @@
             android:paddingRight="2dp"
             android:background="@color/colorPrimaryDark"
             android:gravity="center"
-            android:text="Notification Inbox" />
+            android:text="SUBMIT" />
 
     </LinearLayout>
 

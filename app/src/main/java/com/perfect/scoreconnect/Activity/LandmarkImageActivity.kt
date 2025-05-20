@@ -1,5 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
+import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -11,7 +13,12 @@ import android.os.Bundle
 import android.util.Base64
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.google.android.material.snackbar.Snackbar
@@ -58,12 +65,17 @@ import javax.net.ssl.X509TrustManager
 
 class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
+    val TAG: String = "LandmarkImageActivity";
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     lateinit var personalJobjArrayList : JSONArray
-    var ReqMode: String? = ""
+    var ReqModeDeletion: String? = ""
     var selectedID: String? = ""
+    var Submode: String? = ""
+    var ID_Customer: String? = ""
+    private var imDelete: ImageView? = null
 
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 /*        setContentView(R.layout.activity_landmark_image)
@@ -71,7 +83,13 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_landmark_image)
 
-            selectedID  = intent.getStringExtra("selectedID")
+        setRegViews()
+
+        selectedID  = intent.getStringExtra("selectedID")
+        Submode  = intent.getStringExtra("Submode")
+        ID_Customer  = intent.getStringExtra("ID_Customer")
+
+
 
         if (intent.getStringExtra("selectedID").equals("0")){
 
@@ -81,21 +99,23 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
             else{
                 landmark_header.text = "LANDMARK TWO"
             }
+            ReqModeDeletion = intent.getStringExtra("ReqMode")
             setImage(intent.getStringExtra("ReqMode")!!, intent.getStringExtra("ID_Customer")!!)
 
         }else if (intent.getStringExtra("Submode").equals("3")){
-
+            ReqModeDeletion = intent.getStringExtra("Submode")
             landmark_header.text = "LANDMARK ONE"
             Showimageloc(intent.getStringExtra("Submode")!!, intent.getStringExtra("ID_Customer")!!,intent.getStringExtra("selectedID")!!)
 
         }else if(intent.getStringExtra("Submode").equals("4")){
-
+            ReqModeDeletion = intent.getStringExtra("Submode")
             landmark_header.text = "LANDMARK TWO"
             Showimageloc(intent.getStringExtra("Submode")!!, intent.getStringExtra("ID_Customer")!!,intent.getStringExtra("selectedID")!!)
         }
 
+        Log.e(TAG,"222220003   ID DOCS  :  "+selectedID+"  ReqMode  :  "+ReqModeDeletion+"  SubMode  :  "+Submode+"  ID_Customer  :  "+ID_Customer)
 //        setImage(intent.getStringExtra("ReqMode")!!, intent.getStringExtra("ID_Customer")!!)
-        setRegViews()
+
 
         personalJobjArrayList = JSONArray(intent.getStringExtra("personalJobjArrayList"))
 
@@ -118,6 +138,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun setImage(ReqMode:String,fkId:String) {
         try {
+            imDelete!!.visibility = View.GONE
 
             val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
                 .getSharedPreferences(Config.SHARED_PREF32, 0)
@@ -195,6 +216,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         val CusImage=jobjt.getString("LocationLandMark")
                                         if (!CusImage!!.isEmpty()) {
                                             try {
+                                                imDelete!!.visibility = View.VISIBLE
                                                 val decodedString = Base64.decode(CusImage, Base64.DEFAULT)
                                                 ByteArrayToBitmap(decodedString)
                                                 val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
@@ -294,6 +316,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
+                imDelete!!.visibility = View.GONE
                 val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
                 val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
 
@@ -379,6 +402,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                     val CusImage = jobjt1.getString("LocationLandMark")
                                     if (!CusImage!!.isEmpty()) {
                                         try {
+                                            imDelete!!.visibility = View.VISIBLE
                                             val decodedString = Base64.decode(CusImage, Base64.DEFAULT)
                                             ByteArrayToBitmap(decodedString)
                                             val decodedByte = BitmapFactory.decodeByteArray(decodedString,0, decodedString.size)
@@ -642,8 +666,13 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun setRegViews() {
+
+
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
+
+        imDelete = findViewById(R.id.imDelete)
+        imDelete!!.setOnClickListener(this@LandmarkImageActivity)
     }
     override fun onClick(v: View?) {
         when (v?.id) {
@@ -655,6 +684,219 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
+
+            R.id.imDelete->{
+
+                showDeleteDialog()
+
+            }
         }
     }
+
+    private fun showDeleteDialog() {
+        CustomDialogUtil.showRoundedDialog(
+            context = this,
+            title = "Delete File?",
+            message = "Are you sure, Do you want to delete this file?",
+            imageResId = R.drawable.icon_warning,
+            onOkClick = {
+                // OK clicked
+                deleteFile()
+            },
+            onCancelClick = {
+                // Cancel clicked
+            }
+        )
+    }
+
+    private fun deleteFile() {
+
+        when(ConnectivityUtils.isConnected(this)) {
+            true -> {
+
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
+
+
+                progressDialog = ProgressDialog(this@LandmarkImageActivity, R.style.Progress)
+                progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                progressDialog!!.setCancelable(false)
+                progressDialog!!.setIndeterminate(true)
+                progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                progressDialog!!.show()
+
+                try {
+
+
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val sharedPref: SharedPreferences =
+                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                    var odmonuser = sharedPref.getString("FK_OdMonUsers", null)
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1:String=""
+                    try {
+
+//                        {"FK_OdMonUsers":"2","Token":"92F13494-8B88-435C-91B4-EC4671258E9D","Reqmode":"3","FK_customer":"5155","BankKey":"d.22333",
+//                            "CommonAPIURL":"","CommonAPI":"false","ID_SecDocument":"1"}
+//                        {
+//                            "OdMonLocationDelete": {
+//                            "ResponseCode": "0",
+//                            "ResponseMessage": "Successfully Removed"
+//                        },
+//                            "StatusCode": 0,
+//                            "EXMessage": null
+//                        }
+
+                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1=TokenSP.getString("Token", null)!!
+
+                        requestObject1.put("FK_OdMonUsers", odmonuser)
+                        requestObject1.put("Token", TokenSP.getString("Token", null))
+                        requestObject1.put("Reqmode", ReqModeDeletion)
+                        requestObject1.put("FK_customer", ID_Customer)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        requestObject1.put("ID_SecDocument", selectedID)
+
+
+                        Log.e(TAG,"222220001  Delete "+requestObject1)
+                    } catch (e: Exception) {
+
+                        progressDialog!!.dismiss()
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT)
+                        mySnackbar.show()
+
+                    }
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.ApiLocationDelete("perfect_url",token1,body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(call: retrofit2.Call<String>, response:
+                        Response<String>
+                        ) {
+                            try {
+                                Log.e(TAG,"222220002  Response  "+response.body())
+                                progressDialog!!.dismiss()
+                                val jObject1 = JSONObject(response.body())
+                                val jobjt1 = jObject1.getJSONObject("OdMonLocationDelete")
+                                if (jObject1.getString("StatusCode") == "0"){
+                                    progressDialog!!.dismiss()
+
+                                    imDelete!!.visibility = View.GONE
+                                    imLandmark.setImageResource(0)
+                                  //  Toast.makeText(applicationContext,"Deleted "+jobjt1.getString("ResponseMessage"),Toast.LENGTH_SHORT).show()
+
+                                    CustomDialogUtil.showSuccessDialog(
+                                        context = this@LandmarkImageActivity,
+                                        message = ""+jobjt1.getString("ResponseMessage"),
+                                        imageResId = R.drawable.icon_warning,
+                                        onOkClick = {
+                                            // OK clicked
+                                            onBackPressed()
+                                        },
+
+                                    )
+
+                                }
+
+                                else if(jObject1.getString("StatusCode") == "1") {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                            dologoutchanges()
+                                            startActivity(Intent(this@LandmarkImageActivity, SplashActivity::class.java))
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+
+                                else{
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                        this@LandmarkImageActivity,
+                                        R.style.MyDialogTheme
+                                    )
+                                    dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton(
+                                            "OK",
+                                            DialogInterface.OnClickListener { dialog, id ->
+                                                dialog.dismiss()
+                                            })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                            }catch (e: Exception) {
+                                progressDialog!!.dismiss()
+                                Log.e(TAG,"11000003   "+e.message)
+                                val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                dialogBuilder.setMessage("Some technical issues.")
+                                    .setCancelable(false)
+                                    .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                        dialog.dismiss()
+                                    })
+                                val alert = dialogBuilder.create()
+                                alert.show()
+                                val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                pbutton.setTextColor(Color.RED)
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            progressDialog!!.dismiss()
+                            Log.e(TAG,"11000001   "+t.message)
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    Log.e(TAG,"11000002   "+e.message)
+                    progressDialog!!.dismiss()
+                    e.printStackTrace()
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                    )
+                    mySnackbar.show()
+                }
+            }
+            false -> {
+                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                mySnackbar.show()
+            }
+        }
+    }
+
+
 }

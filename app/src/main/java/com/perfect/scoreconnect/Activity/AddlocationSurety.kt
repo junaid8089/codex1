@@ -732,9 +732,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     }
 
     private fun requestStoragePermission() {
-        Log.e(TAG,"hasStoragePermission()11  :   ")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Log.e(TAG,"hasStoragePermission()112  :   ")
             // Android 13+ request READ_MEDIA_IMAGES
             ActivityCompat.requestPermissions(
                 this,
@@ -1086,29 +1084,29 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             try {
 
                 Log.e(TAG,"1111220  ")
-                if (ContextCompat.checkSelfPermission(
-                        this,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE
-                    ) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    if (ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE
-                        )
-                    ) {
-                        // Show an explanation to the user *asynchronously* -- don't block
-                        // this thread waiting for the user's response! After the user
-                        // sees the explanation, try again to request the permission.
-
-                    } else {
-                        // No explanation needed; request the permission
-                        ActivityCompat.requestPermissions(
-                            this,
-                            arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-                            MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE
-                        )
-                    }
-                } else {
+//                if (ContextCompat.checkSelfPermission(
+//                        this,
+//                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+//                    ) != PackageManager.PERMISSION_GRANTED
+//                ) {
+//                    if (ActivityCompat.shouldShowRequestPermissionRationale(
+//                            this,
+//                            Manifest.permission.WRITE_EXTERNAL_STORAGE
+//                        )
+//                    ) {
+//                        // Show an explanation to the user *asynchronously* -- don't block
+//                        // this thread waiting for the user's response! After the user
+//                        // sees the explanation, try again to request the permission.
+//
+//                    } else {
+//                        // No explanation needed; request the permission
+//                        ActivityCompat.requestPermissions(
+//                            this,
+//                            arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+//                            MY_PERMISSIONS_WRITE_EXTERNAL_STORAGE
+//                        )
+//                    }
+//                } else {
                     Log.e(TAG,"1111221  ")
 //                    val thumbnail = data!!.getExtras()!!.get("data") as Bitmap
 //                    val bytes = ByteArrayOutputStream()
@@ -1203,7 +1201,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                         }
                     }
 
-                }
+               // }
             }
             catch (e: IOException) {
                 e.printStackTrace()

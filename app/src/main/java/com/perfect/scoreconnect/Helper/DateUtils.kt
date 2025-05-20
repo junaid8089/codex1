@@ -13,5 +13,20 @@ class DateUtils {
             val dateFormatter = SimpleDateFormat(mode.format, Locale.getDefault())
             return dateFormatter.format(currentDate)
         }
+
+        fun convertDateFormat(dateStr: String, fromFormat: DateFormatMode): String? {
+            val toFormat = if (fromFormat == DateFormatMode.FORMAT_1) DateFormatMode.FORMAT_2 else DateFormatMode.FORMAT_1
+
+            return try {
+                val parser = SimpleDateFormat(fromFormat.format, Locale.getDefault())
+                val formatter = SimpleDateFormat(toFormat.format, Locale.getDefault())
+                val date = parser.parse(dateStr)
+                date?.let { formatter.format(it) }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                null
+            }
+        }
     }
+
 }

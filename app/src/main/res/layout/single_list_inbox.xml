@@ -2,104 +2,104 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:id="@+id/lnLayout"
+    android:background="@color/White"
     android:gravity="center">
 
     <androidx.cardview.widget.CardView
         app:cardCornerRadius="4dp"
         app:cardElevation="4dp"
-        android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="4dp"
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="5dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginBottom="1dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:ignore="MissingConstraints">
+        android:background="@color/White"
+        android:layout_height="wrap_content">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="5dp">
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:layout_marginLeft="5dp"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="left"
-                    android:gravity="center_vertical"
-                    android:drawableLeft="@drawable/messages_24"
-                    android:textSize="13dp"
-                    android:textColor="@color/greydark" />
+                <de.hdodenhof.circleimageview.CircleImageView
+                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/profile_image"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/icon_message"
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#5D5C5C" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:gravity="center"
+                    android:padding="5dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentLeft="true"
+                            android:gravity="center_vertical"
+                            android:layout_weight="1"
+                            android:paddingLeft="5dp"
+                            android:paddingRight="5dp"
+                            android:text="Order Packed"
+                            android:textSize="11dp"
+                            android:textStyle="normal"
+                            android:ellipsize="end"
+                            android:justificationMode="none"
+                            android:maxLines="2"
+                            android:textColor="@color/black" />
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_gravity="right|center"
+                android:layout_marginBottom="3dp"
+                android:orientation="horizontal">
 
-                <LinearLayout
+
+
+                <TextView
+                    android:id="@+id/tvDate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight=".5"
-                    android:padding="5dp"
-                    android:visibility="gone"
-                    android:layout_gravity="left|center"
-                    android:orientation="vertical">
-
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight=".5"
-                    android:layout_gravity="left|center"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/tvDate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="left"
-                        android:gravity="center_vertical"
-                        android:layout_marginTop="5dp"
-                        android:text="21/06/2019"
-                        android:textSize="13dp"
-                        android:textColor="@color/greydark" />
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvHeader"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:text="Order Packed"
-                        android:textSize="12dp"
-                        android:textStyle="bold"
-                        android:layout_weight="1"
-                        android:layout_marginBottom="10dp"
-                        android:textColor="@color/black" />
-
-
-                </LinearLayout>
-
-
+                    android:layout_gravity="right"
+                    android:gravity="right"
+                    android:paddingRight="10dp"
+                    android:text="21/06/2019"
+                    android:textSize="12dp"
+                    android:textColor="@color/greydark" />
 
             </LinearLayout>
-
         </LinearLayout>
-
 
 
     </androidx.cardview.widget.CardView>
@@ -109,3 +109,5 @@
 
 
 </LinearLayout>
+
+

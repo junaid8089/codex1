@@ -1037,7 +1037,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
 
             R.id.llnotification -> {
-                val intent = Intent(this, NotificationActivity::class.java)
+//                val intent = Intent(this, NotificationActivity::class.java)
+//                startActivity(intent)
+                val intent = Intent(this, NotificationStatusActivity::class.java)
                 startActivity(intent)
             }
 

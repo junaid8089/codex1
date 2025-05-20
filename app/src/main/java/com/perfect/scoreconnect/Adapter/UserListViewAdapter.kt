@@ -34,6 +34,7 @@ public class UserListViewAdapter( val mContext:Context,val userList:JSONArray,va
         try {
             jsonObject = userList.getJSONObject(position)
             holder.textViewName.text = jsonObject!!.getString("UserName")
+            holder.txtUserPower.text = jsonObject!!.getString("UsrPower")
             holder.checkboxUser.setTag(position)
             holder.checkboxUser.setOnCheckedChangeListener{ buttonView, isChecked ->
                 Log.e("HHHHHHHHHH","Cloick")
@@ -69,6 +70,7 @@ public class UserListViewAdapter( val mContext:Context,val userList:JSONArray,va
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         internal  var textViewName:TextView = itemView.findViewById(R.id.txtUser)
         internal var checkboxUser:CheckBox = itemView.findViewById(R.id.chUser)
+        internal var txtUserPower:TextView = itemView.findViewById(R.id.txtUserPower)
        // internal var cardItem: CardView = itemView.findViewById(R.id.crdItem)
 
 

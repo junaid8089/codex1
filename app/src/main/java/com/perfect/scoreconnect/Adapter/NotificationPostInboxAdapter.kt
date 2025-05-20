@@ -1,19 +1,19 @@
 package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
-import android.content.DialogInterface
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.perfect.scoreconnect.Helper.onItemClickListener
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
-class NotificationPostInboxAdapter (internal val mContext: Context, internal val jsInfo: JSONArray):
+class NotificationPostInboxAdapter (internal val mContext: Context, internal val jsInfo: JSONArray, internal val clickItem: onItemClickListener):
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     internal var jsonObject: JSONObject? = null
     override fun onCreateViewHolder(parent: ViewGroup, position: Int): RecyclerView.ViewHolder {
@@ -42,7 +42,11 @@ class NotificationPostInboxAdapter (internal val mContext: Context, internal val
                 holder.tvHeader!!.setText(message)
                 holder.tvDate!!.setText(date)
 
+                holder.lnLayout!!.setOnClickListener(){
 
+                    clickItem.onItemClick("",position)
+
+                }
 
 
             }
