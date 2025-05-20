@@ -1016,7 +1016,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
             R.id.txt_date_range -> {
                 val bottomSheet = DateFilterBottomSheet { startDate, endDate, selectedMode ->
                     // This block is called when the user hits "Submit"
-                    Toast.makeText(this, "Selected: From $startDate to $endDate", Toast.LENGTH_SHORT).show()
+               //     Toast.makeText(this, "Selected: From $startDate to $endDate", Toast.LENGTH_SHORT).show()
 
                     strFromdate = startDate
                     strTodate   = endDate
