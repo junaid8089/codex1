@@ -77,6 +77,7 @@ class DateFilterBottomSheet(
                 currentDate.get(Calendar.MONTH),
                 currentDate.get(Calendar.DAY_OF_MONTH)
             )
+            datePickerDialog.datePicker.maxDate = currentDate.timeInMillis
             datePickerDialog.show()
         }
 
@@ -96,6 +97,7 @@ class DateFilterBottomSheet(
                 currentDate.get(Calendar.MONTH),
                 currentDate.get(Calendar.DAY_OF_MONTH)
             )
+            datePickerDialog.datePicker.maxDate = currentDate.timeInMillis
             datePickerDialog.show()
         }
 
