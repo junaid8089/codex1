@@ -7,15 +7,16 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.RadioButton
 import android.widget.TextView
-import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.perfect.scoreconnect.R
 import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
+import java.util.*
+
 class DateFilterBottomSheet(
-    private val onDatesSelected: (startDate: String, endDate: String, mode: Int) -> Unit
+    private val onDatesSelected: (startDate: String, endDate: String, mode: Int) -> Unit,
+    private val initialMode: Int? = null,
+    private val initialStartDate: String? = null,
+    private val initialEndDate: String? = null
 ) : BottomSheetDialogFragment() {
 
     private lateinit var radioCurrentMonth: RadioButton
@@ -27,7 +28,8 @@ class DateFilterBottomSheet(
     private lateinit var tvError: TextView
     private lateinit var btnSubmit: Button
     private lateinit var btnCancel: Button
-    private var selectMode: Int?= 0
+
+    private var selectMode: Int? = 0
     private var customStartDate: Long? = null
     private var customEndDate: Long? = null
 
@@ -49,21 +51,16 @@ class DateFilterBottomSheet(
         btnSubmit = view.findViewById(R.id.btnSubmit)
         btnCancel = view.findViewById(R.id.btnCancel)
 
-
-
         radioCustomDate.setOnCheckedChangeListener { _, isChecked ->
             selectMode = 3
             val visibility = if (isChecked) View.VISIBLE else View.GONE
             tvFromDate.visibility = visibility
             tvToDate.visibility = visibility
-
             hideError()
         }
 
-
         tvFromDate.setOnClickListener {
             hideError()
-            // Show the DatePickerDialog for From Date
             val currentDate = Calendar.getInstance()
             val datePickerDialog = DatePickerDialog(
                 requireContext(),
@@ -83,7 +80,6 @@ class DateFilterBottomSheet(
 
         tvToDate.setOnClickListener {
             hideError()
-            // Show the DatePickerDialog for To Date
             val currentDate = Calendar.getInstance()
             val datePickerDialog = DatePickerDialog(
                 requireContext(),
@@ -121,38 +117,55 @@ class DateFilterBottomSheet(
                     val start = now.clone() as Calendar
                     start.add(Calendar.MONTH, -1)
                     start.set(Calendar.DAY_OF_MONTH, 1)
-
                     val end = start.clone() as Calendar
                     end.set(Calendar.DAY_OF_MONTH, end.getActualMaximum(Calendar.DAY_OF_MONTH))
-
                     val startDate = formatDate(start.timeInMillis)
                     val endDate = formatDate(end.timeInMillis)
-                    onDatesSelected(startDate, endDate,selectMode!!)
+                    onDatesSelected(startDate, endDate, selectMode!!)
                     dismiss()
                 }
 
                 radioCustomDate.isChecked && customStartDate != null && customEndDate != null -> {
                     if (customStartDate!! > customEndDate!!) {
                         setError("Start date must be before end date")
-                        //Toast.makeText(requireContext(), "Start date must be before end date", Toast.LENGTH_SHORT).show()
                         return@setOnClickListener
                     }
-
                     val startDate = formatDate(customStartDate!!)
                     val endDate = formatDate(customEndDate!!)
-                    onDatesSelected(startDate, endDate,selectMode!!)
+                    onDatesSelected(startDate, endDate, selectMode!!)
                     dismiss()
                 }
 
                 else -> {
                     setError("Please select a date range")
-                   // Toast.makeText(requireContext(), "Please select a date range", Toast.LENGTH_SHORT).show()
                 }
             }
         }
 
         btnCancel.setOnClickListener {
-            dismiss() // Dismisses the bottom sheet
+            dismiss()
+        }
+
+        // Handle restoration
+        if (initialMode != null) {
+            selectMode = initialMode
+            when (initialMode) {
+                1 -> radioCurrentMonth.isChecked = true
+                2 -> radioLastMonth.isChecked = true
+                3 -> {
+                    radioCustomDate.isChecked = true
+                    tvFromDate.visibility = View.VISIBLE
+                    tvToDate.visibility = View.VISIBLE
+                    if (!initialStartDate.isNullOrEmpty()) {
+                        tvFromDate.text = initialStartDate
+                        customStartDate = parseDate(initialStartDate)
+                    }
+                    if (!initialEndDate.isNullOrEmpty()) {
+                        tvToDate.text = initialEndDate
+                        customEndDate = parseDate(initialEndDate)
+                    }
+                }
+            }
         }
     }
 
@@ -169,6 +182,11 @@ class DateFilterBottomSheet(
     private fun formatDate(millis: Long): String {
         val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         return sdf.format(Date(millis))
+    }
+
+    private fun parseDate(dateStr: String): Long {
+        val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        return sdf.parse(dateStr)?.time ?: System.currentTimeMillis()
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {

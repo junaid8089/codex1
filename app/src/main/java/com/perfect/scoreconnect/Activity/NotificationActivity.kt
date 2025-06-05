@@ -126,6 +126,8 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
     private fun CheckValidation() {
         val jsUserList  = this.getSharedPreferences(Config.SHARED_PREF22,0)
         val jsData = jsUserList.getString("jsData",null)
+
+        Log.e(TAG,"jsData  112200  "+jsData)
         if(tv_agentnote.text.toString().isEmpty()){
             tv_agentnote.setError("Please Enter notification note")
         }else if(jsData==null){
@@ -157,8 +159,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
     }*/
 
     private fun getNotificationResult(jsData: String?) {
-        val userListData = this.getSharedPreferences(Config.SHARED_PREF22, 0)
-        userListData.edit().clear().apply()
+
         when(ConnectivityUtils.isConnected(this@NotificationActivity)) {
             true -> {
                 try {
@@ -243,11 +244,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                                         .setPositiveButton(
                                             "OK",
                                             DialogInterface.OnClickListener { dialog, id ->
-                                                // finish()
-                                                dialog.dismiss()
-                                                val intent =
-                                                    Intent(this@NotificationActivity, HomeActivity::class.java)
-                                                startActivity(intent)
+                                                onBackPressed()
 
                                             })
                                     val alert= dialogBuilder.create()
@@ -491,8 +488,9 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                 CheckValidation()
             }
             R.id.tvSendNotification -> {
-                intent = Intent(applicationContext, NotificationPostInboxActivity::class.java)
-                startActivity(intent)
+
+                resetData()
+
 
             }
             R.id.imback -> {
@@ -505,6 +503,31 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
 
 
         }
+    }
+
+    private fun resetData() {
+
+        when(ConnectivityUtils.isConnected(this@NotificationActivity)) {
+            true -> {
+                tv_agentnote.setText("")
+                getTabData()
+                val userListData = this.getSharedPreferences(Config.SHARED_PREF22, 0)
+                userListData.edit().clear().apply()
+            }
+            false -> {
+                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                dialogBuilder.setMessage("No Internet Connection, Please try later.")
+                    .setCancelable(false)
+                    .setPositiveButton("OK", DialogInterface.OnClickListener {
+                            dialog, id -> dialog.dismiss()
+                    })
+                val alert = dialogBuilder.create()
+                alert.show()
+                val nbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                nbutton.setTextColor(Color.MAGENTA)
+            }
+        }
+
     }
 
     class PageAdapter(fm: FragmentManager?, var context: Context) : FragmentPagerAdapter(fm!!) {

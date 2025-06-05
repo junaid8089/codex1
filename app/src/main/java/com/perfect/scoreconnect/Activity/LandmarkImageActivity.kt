@@ -376,7 +376,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("ID_SecDocument", ID_SecDocument)
 
 
-                        Log.e("TAG","requestObject1.........:- "+requestObject1)
+                        Log.e("TAG","requestObject12.........:- "+requestObject1)
                     } catch (e: Exception) {
 
                         progressDialog!!.dismiss()
@@ -445,21 +445,17 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else{
                                     progressDialog!!.dismiss()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(
-//                                        this@LoanDetailsActivity,
-//                                        R.style.MyDialogTheme
-//                                    )
-//                                    dialogBuilder.setMessage("Failed to add Site visit Property details.")
-//                                        .setCancelable(false)
-//                                        .setPositiveButton(
-//                                            "OK",
-//                                            DialogInterface.OnClickListener { dialog, id ->
-//                                                dialog.dismiss()
-//                                            })
-//                                    val alert = dialogBuilder.create()
-//                                    alert.show()
-//                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                                    pbutton.setTextColor(Color.RED)
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
                                 }
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()

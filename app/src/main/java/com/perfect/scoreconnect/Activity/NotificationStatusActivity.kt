@@ -94,6 +94,10 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
     private lateinit var adapterSent: NotificationPostInboxAdapter
     private lateinit var adapterInbox: NotificationInfoAdapter
 
+    private var lastSelectedMode: Int? = null
+    private var lastStartDate: String? = null
+    private var lastEndDate: String? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -1015,35 +1019,64 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
             }
             R.id.txt_date_range -> {
                 //
-                val bottomSheet = DateFilterBottomSheet { startDate, endDate, selectedMode ->
-                    // This block is called when the user hits "Submit"
-               //     Toast.makeText(this, "Selected: From $startDate to $endDate", Toast.LENGTH_SHORT).show()
+//                val bottomSheet = DateFilterBottomSheet { startDate, endDate, selectedMode ->
+//                    // This block is called when the user hits "Submit"
+//               //     Toast.makeText(this, "Selected: From $startDate to $endDate", Toast.LENGTH_SHORT).show()
+//
+//                    strFromdate = startDate
+//                    strTodate   = endDate
+//                    Log.e("TAG","121212121212   "+selectedMode)
+//                    if (selectedMode == 0) {
+//                        txt_date_range!!.text = "Showing data as on ["+strFromdate+"]"
+//                    }
+//                    else if (selectedMode == 1){
+//                        txt_date_range!!.text = "Showing data for the current month \n[from "+strFromdate+" to "+strTodate+"]"
+//                    }
+//                    else if (selectedMode == 2){
+//                        txt_date_range!!.text = "Showing data for the last month \n[from "+strFromdate+" to "+strTodate+"]"
+//                    }
+//                    else if (selectedMode == 3){
+//                        txt_date_range!!.text = "Showing data between "+strFromdate+" and "+strTodate
+//                    }
+//
+//                    getNotificationList()
+//                    // You can use the dates for filtering your data here
+//                }
+//
+//                bottomSheet.show(supportFragmentManager, "DateFilterBottomSheet")
 
-                    strFromdate = startDate
-                    strTodate   = endDate
-                    Log.e("TAG","121212121212   "+selectedMode)
-                    if (selectedMode == 0) {
-                        txt_date_range!!.text = "Showing data as on ["+strFromdate+"]"
-                    }
-                    else if (selectedMode == 1){
-                        txt_date_range!!.text = "Showing data for the current month \n[from "+strFromdate+" to "+strTodate+"]"
-                    }
-                    else if (selectedMode == 2){
-                        txt_date_range!!.text = "Showing data for the last month \n[from "+strFromdate+" to "+strTodate+"]"
-                    }
-                    else if (selectedMode == 3){
-                        txt_date_range!!.text = "Showing data between "+strFromdate+" and "+strTodate
-                    }
-
-                    getNotificationList()
-                    // You can use the dates for filtering your data here
-                }
-
-                bottomSheet.show(supportFragmentManager, "DateFilterBottomSheet")
+                showDateBottomSheet()
             }
 
 
         }
+    }
+
+    private fun showDateBottomSheet() {
+        val bottomSheet = DateFilterBottomSheet(
+            onDatesSelected = { startDate, endDate, selectedMode ->
+                strFromdate = startDate
+                strTodate = endDate
+
+                lastSelectedMode = selectedMode
+                lastStartDate = startDate
+                lastEndDate = endDate
+
+                when (selectedMode) {
+                    0 -> txt_date_range!!.text = "Showing data as on [$strFromdate]"
+                    1 -> txt_date_range!!.text = "Showing data for the current month \n[from $strFromdate to $strTodate]"
+                    2 -> txt_date_range!!.text = "Showing data for the last month \n[from $strFromdate to $strTodate]"
+                    3 -> txt_date_range!!.text = "Showing data between $strFromdate and $strTodate"
+                }
+
+                getNotificationList()
+            },
+            initialMode = lastSelectedMode,
+            initialStartDate = lastStartDate,
+            initialEndDate = lastEndDate
+        )
+
+        bottomSheet.show(supportFragmentManager, "DateFilterBottomSheet")
     }
 
     override fun onResume() {

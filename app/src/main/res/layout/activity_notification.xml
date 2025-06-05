@@ -94,6 +94,7 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/custom_edt_txt_account_border"
                 android:hint="Agent Note *"
+                android:gravity="top|start"
                 android:inputType="text|textMultiLine"
                 android:padding="10dp"
                 android:maxLines="5"
