@@ -1,6 +1,8 @@
 package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,7 +46,13 @@ class NotificationPostInboxAdapter (internal val mContext: Context, internal val
 
                 holder.lnLayout!!.setOnClickListener(){
 
+                    holder.lnLayout!!.isEnabled = false
                     clickItem.onItemClick("",position)
+
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        holder.lnLayout!!.isEnabled = true
+                    }, 3000)
+
 
                 }
 

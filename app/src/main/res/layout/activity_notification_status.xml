@@ -194,51 +194,51 @@
                 android:visibility="visible">
 
                 <LinearLayout
-                    android:orientation="horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:orientation="horizontal"
                     android:visibility="gone">
 
-<!--                    <com.google.android.material.textfield.TextInputLayout-->
-<!--                        style="@style/TextInputLayoutStyle"-->
-<!--                        android:layout_weight="1"-->
-<!--                        android:layout_marginLeft="5dp"-->
-<!--                        android:layout_marginRight="5dp"-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="wrap_content">-->
+                    <!--                    <com.google.android.material.textfield.TextInputLayout-->
+                    <!--                        style="@style/TextInputLayoutStyle"-->
+                    <!--                        android:layout_weight="1"-->
+                    <!--                        android:layout_marginLeft="5dp"-->
+                    <!--                        android:layout_marginRight="5dp"-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content">-->
 
-<!--                        <com.google.android.material.textfield.TextInputEditText-->
-<!--                            android:id="@+id/tv_from_date"-->
-<!--                            android:layout_width="match_parent"-->
-<!--                            android:layout_height="match_parent"-->
-<!--                            android:background="@drawable/custom_edt_txt_account_border"-->
-<!--                            android:drawableRight="@drawable/ic_date"-->
-<!--                            android:hint="From Date"-->
-<!--                            android:layout_weight="1"-->
-<!--                            android:inputType="textPersonName"-->
-<!--                            android:padding="10dp"-->
-<!--                            android:textColorHint="@color/colorPrimaryDark" />-->
-<!--                    </com.google.android.material.textfield.TextInputLayout>-->
-<!--                    <com.google.android.material.textfield.TextInputLayout-->
-<!--                        style="@style/TextInputLayoutStyle"-->
-<!--                        android:layout_weight="1"-->
-<!--                        android:layout_marginLeft="20dp"-->
-<!--                        android:layout_marginRight="5dp"-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="wrap_content">-->
+                    <!--                        <com.google.android.material.textfield.TextInputEditText-->
+                    <!--                            android:id="@+id/tv_from_date"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="match_parent"-->
+                    <!--                            android:background="@drawable/custom_edt_txt_account_border"-->
+                    <!--                            android:drawableRight="@drawable/ic_date"-->
+                    <!--                            android:hint="From Date"-->
+                    <!--                            android:layout_weight="1"-->
+                    <!--                            android:inputType="textPersonName"-->
+                    <!--                            android:padding="10dp"-->
+                    <!--                            android:textColorHint="@color/colorPrimaryDark" />-->
+                    <!--                    </com.google.android.material.textfield.TextInputLayout>-->
+                    <!--                    <com.google.android.material.textfield.TextInputLayout-->
+                    <!--                        style="@style/TextInputLayoutStyle"-->
+                    <!--                        android:layout_weight="1"-->
+                    <!--                        android:layout_marginLeft="20dp"-->
+                    <!--                        android:layout_marginRight="5dp"-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content">-->
 
-<!--                        <com.google.android.material.textfield.TextInputEditText-->
-<!--                            android:id="@+id/tv_to_date"-->
-<!--                            android:layout_width="match_parent"-->
-<!--                            android:layout_height="match_parent"-->
-<!--                            android:background="@drawable/custom_edt_txt_account_border"-->
-<!--                            android:drawableRight="@drawable/ic_date"-->
-<!--                            android:hint="To Date"-->
-<!--                            android:layout_weight="1"-->
-<!--                            android:inputType="textPersonName"-->
-<!--                            android:padding="10dp"-->
-<!--                            android:textColorHint="@color/colorPrimaryDark" />-->
-<!--                    </com.google.android.material.textfield.TextInputLayout>-->
+                    <!--                        <com.google.android.material.textfield.TextInputEditText-->
+                    <!--                            android:id="@+id/tv_to_date"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="match_parent"-->
+                    <!--                            android:background="@drawable/custom_edt_txt_account_border"-->
+                    <!--                            android:drawableRight="@drawable/ic_date"-->
+                    <!--                            android:hint="To Date"-->
+                    <!--                            android:layout_weight="1"-->
+                    <!--                            android:inputType="textPersonName"-->
+                    <!--                            android:padding="10dp"-->
+                    <!--                            android:textColorHint="@color/colorPrimaryDark" />-->
+                    <!--                    </com.google.android.material.textfield.TextInputLayout>-->
 
                 </LinearLayout>
 
@@ -246,22 +246,22 @@
                     android:id="@+id/txt_date_range"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Showing data as on [06-05-2025]"
-                    android:textStyle="bold"
-                    android:padding="5dp"
-                    android:textSize="13sp"
-                    android:textColor="@color/IndianRed"
-                    android:drawablePadding="5dp"
-                    android:drawableRight="@drawable/icon_calendar"
-                    android:drawableTint="@color/IndianRed"
                     android:layout_gravity="center"
-                    android:gravity="center"/>
+                    android:drawableRight="@drawable/icon_calendar"
+                    android:drawablePadding="5dp"
+                    android:drawableTint="@color/IndianRed"
+                    android:gravity="center"
+                    android:padding="5dp"
+                    android:text="Showing data as on [06-05-2025]"
+                    android:textColor="@color/IndianRed"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rcyNotif"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/White"/>
+                    android:background="@color/White" />
 
 
             </LinearLayout>

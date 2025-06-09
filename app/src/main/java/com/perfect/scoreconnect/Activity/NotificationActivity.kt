@@ -96,6 +96,8 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
     }
 
     private fun getTabData() {
+        val userListData = this.getSharedPreferences(Config.SHARED_PREF22, 0)
+        userListData.edit().clear().apply()
         val pagerAdapter = PageAdapter(supportFragmentManager,this@NotificationActivity)
         viewpager.adapter=pagerAdapter
         tab_layout.setupWithViewPager(viewpager)

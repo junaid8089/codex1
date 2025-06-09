@@ -3,6 +3,8 @@ package com.perfect.scoreconnect.Adapter
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -67,20 +69,12 @@ class NotificationInfoAdapter(internal val mContext:Context, internal val jsInfo
                 holder.tvName!!.setText(SenderName)
                 holder.lnLayout!!.setOnClickListener(){
 
-                    clickItem.onItemClick(od_mon_user,position)
+                    holder.lnLayout!!.isEnabled = false
+                    clickItem.onItemClick(od_mon_user, position)
 
-//                    if(isRead.equals("1")){
-//                        val dialogBuilder = android.app.AlertDialog.Builder(mContext, R.style.MyDialogTheme)
-//                        dialogBuilder.setMessage("Message alredy verifyed")
-//                            .setCancelable(false)
-//                            .setPositiveButton("OK", DialogInterface.OnClickListener {
-//                                    dialog, id -> dialog.dismiss()
-//                            })
-//                        val alert = dialogBuilder.create()
-//                        alert.show()
-//                    }else{
-//                        clickItem.onItemClick(od_mon_user,position)
-//                    }
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        holder.lnLayout!!.isEnabled = true
+                    }, 3000)
 
 
                 }
