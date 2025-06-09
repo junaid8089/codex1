@@ -198,5 +198,8 @@ interface ApiInterface {
     @POST("User/OdMonLocationDelete")
     fun ApiLocationDelete(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
+    @POST("User/MaintenanceMessage")
+    fun getMaintenanceMessage(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
 }
 

@@ -8,6 +8,7 @@ import android.app.Dialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
@@ -20,6 +21,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -29,9 +31,13 @@ import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import okhttp3.MediaType
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
+import org.json.JSONException
 import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -65,8 +71,122 @@ class SplashActivity : AppCompatActivity() {
 
 	//	checkAndRequestNotificationPermission(this)
 
-		gotoChecking()
+//		gotoChecking()
+		getMaintenanceMessage()
 
+	}
+
+	private fun getMaintenanceMessage() {
+
+		val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
+		val commonCode = CommonCodepref.getString("commonappcode", null)
+		try {
+			val client = OkHttpClient.Builder()
+				.sslSocketFactory(getSSLSocketFactory())
+				.hostnameVerifier(getHostnameVerifier())
+				.build()
+			val gson = GsonBuilder().setLenient().create()
+			val retrofit: Retrofit = Retrofit.Builder()
+				.baseUrl(Config.BASE_URL)
+				.addConverterFactory(ScalarsConverterFactory.create())
+				.addConverterFactory(GsonConverterFactory.create(gson))
+				.client(client)
+				.build()
+			val apiService = retrofit.create(ApiInterface::class.java)
+
+			val requestObject1 = JSONObject()
+			var token1:String=""
+			try {
+				val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+				token1=TokenSP.getString("Token", null)!!
+
+				requestObject1.put("ReqMode", ("29"))
+				requestObject1.put("UtlProjectType", ("1"))
+				requestObject1.put("BankKey",(resources.getString(R.string.BankKey)))
+				Log.e("TAG", "BASE_URL   Maintenance $requestObject1")
+			} catch (e: java.lang.Exception) {
+				e.printStackTrace()
+			}
+
+			val body = RequestBody.create(MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+			val call = apiService.getMaintenanceMessage("perfect_url",token1,body)
+			call!!.enqueue(object : Callback<String?> {
+				override fun onResponse(call: Call<String?>, response: Response<String?>) {
+					try {
+//						Log.i("Imagedetails", response.body())
+						val jObject = JSONObject(response.body())
+						val statuscode = jObject.getString("StatusCode")
+						if (statuscode == "0") {
+							val jobjt = jObject.getJSONObject("MaintenanceMessage")
+							val maintenancejobjt = jobjt.getJSONArray("MaintenanceMessageList")
+							val MaintenanceMessageList = maintenancejobjt.getJSONObject(0)
+							val type = MaintenanceMessageList.getString("Type")
+							var message = ""
+
+							for (i in 0 until maintenancejobjt.length()) {
+								val MaintenanceMessageL = maintenancejobjt.getJSONObject(i)
+								message += MaintenanceMessageL.getString("Description") + "\n"
+							}
+
+							when (type) {
+								"-1" -> {
+//									startApp()
+									gotoChecking()
+								}
+								"0" -> {
+									val builder = AlertDialog.Builder(this@SplashActivity)
+									builder.setMessage(message.trim())
+										.setCancelable(false)
+										.setPositiveButton("Proceed") { dialog, _ ->
+											dialog.dismiss()
+//											startApp()
+											gotoChecking()
+										}
+										.setNegativeButton("Cancel") { dialog, _ ->
+											dialog.dismiss()
+											finishAffinity() // Closes the app
+										}
+									builder.create().show()
+								}
+								"1" -> {
+									val builder = AlertDialog.Builder(this@SplashActivity)
+									builder.setMessage(message.trim())
+										.setCancelable(false)
+										.setPositiveButton("Ok") { dialog, _ ->
+											dialog.dismiss()
+											finishAffinity() // Closes the app
+										}
+									builder.create().show()
+								}
+							}
+						} else {
+							try {
+								val jobjt = jObject.getJSONObject("MaintenanceMessage")
+								val ResponseMessage = jobjt.getString("ResponseMessage")
+								val builder = AlertDialog.Builder(this@SplashActivity)
+								builder.setMessage(ResponseMessage)
+									.setPositiveButton("Ok") { dialog, _ -> dialog.dismiss() }
+								builder.create().show()
+							} catch (e: JSONException) {
+								val EXMessage = jObject.getString("EXMessage")
+								val builder = AlertDialog.Builder(this@SplashActivity)
+								builder.setMessage(EXMessage)
+									.setPositiveButton("Ok") { dialog, _ -> dialog.dismiss() }
+								builder.create().show()
+							}
+						}
+					} catch (e: java.lang.Exception) {
+						e.printStackTrace()
+					}
+				}
+
+				override fun onFailure(call: Call<String?>, t: Throwable) {
+					Log.i("Imagedetails", "Something went wrong")
+				}
+			})
+		} catch (e: java.lang.Exception) {
+			e.printStackTrace()
+		}
 	}
 
 
