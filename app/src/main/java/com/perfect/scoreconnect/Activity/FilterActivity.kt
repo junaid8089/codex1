@@ -1400,7 +1400,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         if(nomoduleData.equals("no")){
             edt_txt_module.setOnClickListener(this)
         }
-        //edt_txt_area.setOnClickListener(this)
+        edt_txt_area.setOnClickListener(this)
         edt_txt_area.keyListener=null
         edt_txt_accType.setOnClickListener(this)
         edt_txt_accType.keyListener=null
