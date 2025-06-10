@@ -1957,7 +1957,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         Log.i("Uri", bmpUri.toString())
                         val contentUri = FileProvider.getUriForFile(
                             this@LoanDetailsActivity,
-                            "com.perfect.scoreconnect.fileprovider",
+                            applicationContext.packageName + ".provider",
                             file
                         )
                         val shareIntent = Intent(Intent.ACTION_SEND)
@@ -1968,6 +1968,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         // Verify that the intent will resolve to an activity
                         if (shareIntent.resolveActivity(packageManager) != null) {
+                            alertDialog.dismiss()
                             // Start the activity
                             startActivity(Intent.createChooser(shareIntent, "Share File"))
                         } else {
