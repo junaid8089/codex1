@@ -593,6 +593,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.tvMsg -> {
+                Config.disableClick1(v)
                 toNumber = tv_mob_no.text.toString()
                 toNumber = toNumber.replace("Mobile No : ", "")
                 toEmail = tv_Email.text.toString()
@@ -1065,6 +1066,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.tvLoc -> {
+                Config.disableClick1(v)
                 /*   val intent = Intent(this, MapsActivity::class.java)
             intent.putExtra("lat",lat)
             intent.putExtra("long",long)
@@ -1118,11 +1120,13 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.llstatement -> {
+                Config.disableClick1(v)
                 Log.e(TAG, "llstatement  ")
                 StatementPopup()
             }
 
             R.id.llacountshare -> {
+                Config.disableClick1(v)
                 Log.e(TAG, "llacountshare  ")
                 //  AccountShare()
 //                val i = Intent(this@LoanDetailsActivity, AccountShareActivity::class.java)
@@ -1135,6 +1139,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.llduedates -> {
                 //   DueDetails()
+                Config.disableClick1(v)
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, v)
                 dateSelector()
             }
@@ -1939,8 +1944,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                 }
             })
-            ll_share!!.setOnClickListener(object : View.OnClickListener {
+            /*ll_share!!.setOnClickListener(object : View.OnClickListener {
                 override fun onClick(v: View?) {
+                    if (v != null) {
+                        Config.disableClick(v)
+                    }
                     val bitmap = Bitmap.createBitmap(
                         lnr_success.width,
                         lnr_success.height, Bitmap.Config.ARGB_8888
@@ -1981,41 +1989,109 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                 }
-            })
+            })*/
+
+            ll_share!!.setOnClickListener {
+                Config.disableClick(it)
+
+                val bitmap = Bitmap.createBitmap(
+                    lnr_success.width,
+                    lnr_success.height,
+                    Bitmap.Config.ARGB_8888
+                )
+                val canvas = Canvas(bitmap)
+                canvas.drawColor(Color.WHITE)
+                lnr_success.draw(canvas)
+
+                try {
+                    val file = saveBitmap(
+                        bitmap,
+                        "Deposit_${System.currentTimeMillis()}.png"
+                    )
+
+                    file?.let {
+                        val contentUri: Uri = FileProvider.getUriForFile(
+                            this@LoanDetailsActivity,
+                            "$packageName.provider",
+                            it
+                        )
+
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "image/png"
+                            putExtra(Intent.EXTRA_STREAM, contentUri)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+
+                        if (shareIntent.resolveActivity(packageManager) != null) {
+                            alertDialog.dismiss()
+                            startActivity(Intent.createChooser(shareIntent, "Share File"))
+                        } else {
+
+                            Log.e("ShareError", "No app available to share image ")
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Log.e("ShareError", "Error: ${e.message}")
+                }
+            }
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun saveBitmap(bm: Bitmap, fileName: String): File? {
+    private fun saveBitmap(bitmap: Bitmap, fileName: String): File? {
+        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val scoreDir = File(downloadsDir, "Score Connect")
 
-        //deprecated issue solved -changes in manifest(legacy)
-        val docsFolder =
-            File(Environment.getExternalStorageDirectory().toString() + "/Download" + "/")
+        if (!scoreDir.exists()) {
+            scoreDir.mkdirs()
+        }
 
-        Log.e("photoURI", "StatementDownloadViewActivity   5682   ")
-        if (!docsFolder.exists()) {
-            // isPresent = docsFolder.mkdir();
-            docsFolder.mkdir()
-            Log.e("photoURI", "StatementDownloadViewActivity   5683   ")
-        }
-        val file = File(docsFolder, fileName)
-        Log.i("Filess", file.toString())
-        if (file.exists()) {
-            file.delete()
-        }
-        try {
-            val fOut = FileOutputStream(file)
-            bm.setHasAlpha(true)
-            bm.compress(Bitmap.CompressFormat.PNG, 100, fOut)
-            fOut.flush()
-            fOut.close()
-        } catch (e: java.lang.Exception) {
+        val file = File(scoreDir, fileName)
+
+        return try {
+            val outputStream = FileOutputStream(file)
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
+            outputStream.flush()
+            outputStream.close()
+            file
+        } catch (e: Exception) {
             e.printStackTrace()
+            null
         }
-        return file
     }
+
+
+    /*    private fun saveBitmap(bm: Bitmap, fileName: String): File? {
+
+            //deprecated issue solved -changes in manifest(legacy)
+            val docsFolder =
+                File(Environment.getExternalStorageDirectory().toString() + "/Download" + "/")
+
+            Log.e("photoURI", "StatementDownloadViewActivity   5682   ")
+            if (!docsFolder.exists()) {
+                // isPresent = docsFolder.mkdir();
+                docsFolder.mkdir()
+                Log.e("photoURI", "StatementDownloadViewActivity   5683   ")
+            }
+            val file = File(docsFolder, fileName)
+            Log.i("Filess", file.toString())
+            if (file.exists()) {
+                file.delete()
+            }
+            try {
+                val fOut = FileOutputStream(file)
+                bm.setHasAlpha(true)
+                bm.compress(Bitmap.CompressFormat.PNG, 100, fOut)
+                fOut.flush()
+                fOut.close()
+            } catch (e: java.lang.Exception) {
+                e.printStackTrace()
+            }
+            return file
+        }*/
 
     private fun fromDatePicker() {
         val c = Calendar.getInstance()
@@ -3545,7 +3621,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         val datePickerDialog = DatePickerDialog(
             this@LoanDetailsActivity,
             DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-
+                Config.disableClick1(view)
                 var days = dayOfMonth.toString()
                 var months = (monthOfYear + 1).toString()
                 if (dayOfMonth.toString().length == 1) {

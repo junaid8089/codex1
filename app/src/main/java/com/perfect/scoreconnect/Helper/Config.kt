@@ -24,7 +24,7 @@ object Config {
 //    val IMAGE_URL = "https://112.133.227.123:14013/scoreconnect/"
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
-    // QA 23-01-2025
+ //    QA 23-01-2025
 //    val CERT_NAME = "scoreco_qa.pem"
 //    val BASE_URL = "https://112.133.227.123:14422/SCORECONNECT/api/"
 //    val STATEMENT_URL = "https://112.133.227.123:14422/SCORECONNECT/"
@@ -126,6 +126,12 @@ object Config {
         v.postDelayed({
             v.isEnabled = true
         }, 3000)
+    }
+    fun disableClick1(v: View) {
+        v.isEnabled = false
+        v.postDelayed({
+            v.isEnabled = true
+        }, 1000)
     }
 
     fun isServiceRunning(context: Context, serviceClass: Class<*>): Boolean {

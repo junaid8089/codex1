@@ -395,10 +395,12 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                 startActivity(intent)
             }
             R.id.imSort -> {
+                Config.disableClick1(v)
                 SortData()
             }
 
             R.id.imFilter ->{
+                Config.disableClick1(v)
                 FilterData()
             }
 
