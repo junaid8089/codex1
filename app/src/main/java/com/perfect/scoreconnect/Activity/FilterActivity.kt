@@ -1779,7 +1779,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             val builder = AlertDialog.Builder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.due_date_popup, null)
-            builder.setCancelable(false)
+            builder.setCancelable(true)
             val daySpinner = layout.findViewById<Spinner>(R.id.daySpinner)
             val txtv_txtv_date1 = layout.findViewById<TextView>(R.id.txtv_txtv_date1)
             val txtv_txtv_date2 = layout.findViewById<TextView>(R.id.txtv_txtv_date2)
@@ -1838,8 +1838,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             txtv_txtv_date4.text = yesterday4
 
             builder.setView(layout)
-            val alertDialog = builder.create()
 
+            val alertDialog = builder.create()
+            alertDialog.setCanceledOnTouchOutside(true)
             txtv_txtv_date1.setOnClickListener {
                 DueDateMode = "0"
                 etxt_duedate.setText(yesterday1)
