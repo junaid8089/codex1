@@ -731,6 +731,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
                         requestObject1.put("BranchCode", strBranchTypecode)
+                        requestObject1.put("IsDemandCount", "0")
 
 
                         Log.e(TAG, "requestObject1  594     " + requestObject1.toString())
@@ -1517,6 +1518,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 }
 
                 Log.e(TAG, "MEMBER_NOS  " + strMemberNo)
+                Log.e(TAG, "strModule 45654654 " + strModule)
 
                 if (!strModule!!.isEmpty()) {
                     if (!edt_txt_mobile.text.toString().isEmpty()) {
@@ -1524,7 +1526,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             edt_txt_mobile.setError("Please Enter Mobile Number")
                         } else if (edt_txt_mobile!!.text.toString().isNotEmpty() && edt_txt_mobile!!.text.toString().length != 10) {
                             edt_txt_mobile.setError("Please Enter Valid Mobile Number")
-                        } else {
+                        }
+                        else {
 
                             intent = Intent(applicationContext, LoanListingActivity::class.java)
                             intent.putExtra("strUserId", strUserId)
@@ -1556,7 +1559,9 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                             startActivity(intent)
                             // resetAll()
                         }
-                    } else {
+                    }
+                    else
+                    {
                         intent = Intent(applicationContext, LoanListingActivity::class.java)
                         intent.putExtra("strUserId", strUserId)
                         intent.putExtra("strUserName", strUserName)
@@ -2375,19 +2380,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
 
                                             val AssigneduserSP = applicationContext.getSharedPreferences(Config.SHARED_PREF18, 0)
-//                                            val AssigneduserEditer = AssigneduserSP.edit()
-//                                            AssigneduserEditer.putString("strUserName", strUserName)
-//                                            AssigneduserEditer.commit()
-//
-//                                            val AssigneduseridSP = applicationContext.getSharedPreferences(Config.SHARED_PREF19,0)
-//                                            val AssigneduseridEditer = AssigneduseridSP.edit()
-//                                            AssigneduseridEditer.putString("strUserId", strUserId)
-//                                            AssigneduseridEditer.commit()
-//
-//                                            val FK_OdMonAssignmentUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF21,0)
-//                                            val FK_OdMonAssignmentUsersEditer = FK_OdMonAssignmentUsersSP.edit()
-//                                            FK_OdMonAssignmentUsersEditer.putString("FK_OdMonAssignmentUsers", strUserId)
-//                                            FK_OdMonAssignmentUsersEditer.commit()
+
 
                                             dialog.dismiss()
 
@@ -2426,19 +2419,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                     val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                             "" + jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
-//                                    progressDialog!!.dismiss()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
-//                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-//                                        .setCancelable(false)
-//                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-//                                                dialog, id -> dialog.dismiss()
-//                                            dologoutchanges()
-//                                            startActivity(Intent(this@FilterActivity, LoginActivity::class.java))
-//                                        })
-//                                    val alert = dialogBuilder.create()
-//                                    alert.show()
-//                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                                    pbutton.setTextColor(Color.RED)
+
                                 } else {
 
                                     progressDialog!!.dismiss()
@@ -2446,16 +2427,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                             "" + jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
-//                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
-//                                        .setCancelable(false)
-//                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-//                                                dialog, id -> dialog.dismiss()
-//                                        })
-//                                    val alert = dialogBuilder.create()
-//                                    alert.show()
-//                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                                    pbutton.setTextColor(Color.RED)
+
                                 }
 
                             } catch (e: Exception) {
@@ -2490,40 +2462,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
     }
 
-    private fun setValues() {
-        val CustomerName = applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0)
-        CustomerName.getString("CustomerName", null)
-        val TypeCode = applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0)
-        val TypeName = applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0)
-        val ID_Area = applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0)
-        val AreaName = applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0)
-        val SubModule = applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0)
-        strAccounttype= TypeName.getString("TypeName", null)
-        strTypecode=TypeCode.getString("TypeCode", null)
-        if(!strAccounttype.equals("null")) {
-            edt_txt_accType.setText(strAccounttype)
-        }
-        strAreaName= AreaName.getString("AreaName", null)
-        strArea=ID_Area.getString("ID_Area", null)
-        if(!strAreaName.equals("null")) {
-            edt_txt_area.setText(strAreaName)
-        }
-        strSubModule= SubModule.getString("SubModule", null)
-        if(!strSubModule.equals("null")) {
-            if (strSubModule.equals("TLML")) {
-                strModule = "Member Loan"
-                edt_txt_module.setText(strModule)
-            }
-            if (strSubModule.equals("TLOD")) {
-                strModule = "Cash Credit Loan"
-                edt_txt_module.setText(strModule)
-            }
-            if (strSubModule.equals("ODGD")) {
-                strModule = "Group Deposit Scheme"
-                edt_txt_module.setText(strModule)
-            }
-        }
-    }
+
 
     private fun resetAll() {
         edt_txt_callstatus.text=null
@@ -2569,19 +2508,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strSubModule=""
         }
 
-        //   Log.e(TAG,""+accountjarray!!.length()+"  "+areajarray!!.length())
 
-
-//        if(accountjarray!!.length()!=1) {
-//            edt_txt_accType.text=null
-//            strTypecode=""
-//            strAccounttype=""
-//        }
-//        if(areajarray!!.length()!=1) {
-//            edt_txt_area.text=null
-//            strArea=""
-//            strAreaName=""
-//        }
 
         edt_txt_accType.text=null
         strTypecode=""
