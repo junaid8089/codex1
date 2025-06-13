@@ -1400,6 +1400,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 //                        val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
 //                        requestObject1.put("User_ID", strUserId.getString("strUserId", null))
                         requestObject1.put("User_ID", strUserId)
+                        requestObject1.put("IsDemandCount", "0")
 
 
                         Log.e("TAG","requestObject1  594     "+requestObject1.toString())

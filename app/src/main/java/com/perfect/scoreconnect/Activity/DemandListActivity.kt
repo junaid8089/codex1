@@ -68,6 +68,8 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 class DemandListActivity: AppCompatActivity(), View.OnClickListener {
+
+    private var branchCode:String?=""
     val TAG : String ="DemandListActivity";
     private var progressDialog: ProgressDialog? = null
     private var progressDialogm: ProgressDialog? = null
@@ -117,6 +119,9 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         tv_demandmodules.setOnClickListener(this)
         tv_demandmodules.keyListener=null
         imgSearch.setOnClickListener(this)
+
+        val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
+        branchCode = CustBranchCode.getString("BranchCode", null)
     }
 
     private fun getDemandList(strMobiles : String, strSubModules: String?, strDemandDates: String?) {
@@ -411,6 +416,11 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("CommonAPI", CommonAPI)
                         val strUserId =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
                         requestObject1.put("User_ID", strUserId.getString("strUserId", null))
+                        requestObject1.put("BranchCode", branchCode)
+                        requestObject1.put("IsDemandCount", "1")
+
+
+                        Log.e(TAG,"requestObject1 Module list == ="+requestObject1)
 
 
                     } catch (e: Exception) {
