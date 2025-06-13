@@ -19,6 +19,7 @@ import android.provider.CallLog
 import android.provider.CallLog.Calls.LIMIT_PARAM_KEY
 import android.text.Editable
 import android.text.TextWatcher
+import android.text.method.KeyListener
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -176,7 +177,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
     private var tv_adminReview: TextInputEditText? = null
     var adminReview: String? = "0"
 
-
+    private var callDurationKeyListener: KeyListener? = null
     var RemarksTypeParty: String = "2"
     var RemarksTypeUser: String = "2"
     var SaveNoteParty: String = "false"
@@ -191,6 +192,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_add_remark)
+        callDurationKeyListener = tv_CallDuration.keyListener
         Log.v("sdfsdfdsfd", "in")
         try {
             Accno = intent.getStringExtra("AccountNo")!!
@@ -2033,13 +2035,18 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                     val value = adapter.getItem(position)
                     tv_callStatus.setText(value)
                     if (position == 0) {
+                        tv_CallDuration.keyListener = callDurationKeyListener
                         strCallStatus = "1"
                     }
                     if (position == 1) {
+                        tv_CallDuration.keyListener = null
                         strCallStatus = "2"
+                        tv_CallDuration.setText("0")
                     }
                     if (position == 2) {
+                        tv_CallDuration.keyListener = null
                         strCallStatus = "3"
+                        tv_CallDuration.setText("0")
                     }
                     alertDialog.dismiss()
                 }

@@ -25,6 +25,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.StrictMode
+import android.telephony.TelephonyManager
 import android.util.Base64
 import android.util.Log
 import android.view.LayoutInflater
@@ -57,6 +58,7 @@ import com.coolerfall.download.Priority
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import com.google.gson.GsonBuilder
+import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
 import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
@@ -5532,3 +5534,181 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 }
+
+fun openWhatsAppChooser(context: Context, phoneNumber: String, message: String) {
+    val pm = context.packageManager
+    val isWhatsAppInstalled = isAppInstalled(pm, "com.whatsapp")
+    val isWhatsAppBusinessInstalled = isAppInstalled(pm, "com.whatsapp.w4b")
+
+    // WhatsApp link format: wa.me/<number>?text=<msg>
+    val encodedMsg = Uri.encode(message)
+    val url = "https://wa.me/$phoneNumber?text=$encodedMsg"
+
+    val targetedIntents = ArrayList<Intent>()
+
+    if (isWhatsAppInstalled) {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setPackage("com.whatsapp")
+            data = Uri.parse(url)
+        }
+        targetedIntents.add(intent)
+    }else{
+        Log.e("bhjhjhjhjhj","1")
+    }
+
+    if (isWhatsAppBusinessInstalled) {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setPackage("com.whatsapp.w4b")
+            data = Uri.parse(url)
+        }
+        targetedIntents.add(intent)
+    }else{
+        Log.e("bhjhjhjhjhj","2")
+    }
+
+    if (targetedIntents.isNotEmpty()) {
+        val chooser = Intent.createChooser(targetedIntents.removeAt(0), "Send via WhatsApp")
+        chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, targetedIntents.toTypedArray())
+        context.startActivity(chooser)
+    } else {
+        Toast.makeText(context, "WhatsApp is not installed", Toast.LENGTH_SHORT).show()
+    }
+}
+
+// Utility function
+fun isAppInstalled(pm: PackageManager, packageName: String): Boolean {
+    return try {
+        pm.getPackageInfo(packageName, 0)
+        true
+    } catch (e: PackageManager.NameNotFoundException) {
+        false
+    }
+}
+
+fun formatMobileNumber(mobile: String,context: Context): String? {
+    // Remove all non-digit characters first
+    val digitsOnly = mobile.replace("\\D".toRegex(), "")
+
+    // Step 1: Validate mobile number has at least 10 digits
+    if (digitsOnly.length < 10) {
+        println("Invalid mobile number: Less than 10 digits")
+        return null
+    }
+
+    // Step 2: Check if it already contains country code (e.g., starts with + or has more than 10 digits)
+    return if (mobile.startsWith("+")) {
+        // Already has a country code
+        mobile
+    } else {
+        // Add country code based on device locale
+        val countryCode = getDialingCode(context)
+        "+$countryCode$digitsOnly"
+    }
+}
+
+fun getDialingCode(context: Context): String {
+    val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+    var regionCode = tm.networkCountryIso.uppercase(Locale.getDefault())
+
+    if (regionCode.isEmpty()) {
+        regionCode = Locale.getDefault().country
+    }
+
+    val phoneUtil = PhoneNumberUtil.getInstance()
+    val countryCode = phoneUtil.getCountryCodeForRegion(regionCode)
+
+    return "+$countryCode"
+}
+
+//fun openWhatsAppChooser(context: Context, phoneNumber: String, msg: String) {
+//    val pm = context.packageManager
+//    val isWhatsAppInstalled = isAppInstalled(pm, "com.whatsapp")
+//    val isWhatsAppBusinessInstalled = isAppInstalled(pm, "com.whatsapp.w4b")
+//
+//    if (!isWhatsAppInstalled && !isWhatsAppBusinessInstalled) {
+//        Toast.makeText(context, "Neither WhatsApp nor WhatsApp Business is installed", Toast.LENGTH_LONG).show()
+//        return
+//    }
+//
+//    if (isWhatsAppInstalled && isWhatsAppBusinessInstalled) {
+//        val options = arrayOf("WhatsApp", "WhatsApp Business (if logged in)")
+//        AlertDialog.Builder(context)
+//            .setTitle("Choose WhatsApp")
+//            .setItems(options) { _, which ->
+//                val packageName = if (which == 0) "com.whatsapp" else "com.whatsapp.w4b"
+//                openWhatsApp(context, packageName, phoneNumber, msg)
+//            }
+//            .show()
+//    } else {
+//        val packageName = if (isWhatsAppInstalled) "com.whatsapp" else "com.whatsapp.w4b"
+//        openWhatsApp(context, packageName, phoneNumber, msg)
+//    }
+//}
+//
+//fun isAppInstalled(pm: PackageManager, packageName: String): Boolean {
+//    return try {
+//        pm.getPackageInfo(packageName, 0)
+//        true
+//    } catch (e: PackageManager.NameNotFoundException) {
+//        false
+//    }
+//}
+//
+//fun openWhatsApp(context: Context, packageName: String, phoneNumber: String, message: String) {
+//    try {
+//        val encodedMessage = URLEncoder.encode(message, "UTF-8")
+//        val url = "https://wa.me/$phoneNumber?text=$encodedMessage"
+//
+//        val intent = Intent(Intent.ACTION_VIEW)
+//        intent.data = Uri.parse(url)
+//        intent.setPackage(packageName)
+//
+//        context.startActivity(intent)
+//    } catch (e: Exception) {
+//        Toast.makeText(context, "Failed to open WhatsApp", Toast.LENGTH_SHORT).show()
+//    }
+//}
+
+//fun openWhatsAppOrBusiness(context: Context, phoneNumberWithCountryCode: String, message: String?) {
+//    val pm = context.packageManager
+//
+//    val isWhatsAppInstalled: Boolean = isAppInstalled(pm, "com.whatsapp")
+//    val isWhatsAppBusinessInstalled: Boolean = isAppInstalled(pm, "com.whatsapp.w4b")
+//
+//    // URL encode the message to avoid special characters breaking the URL
+//    val encodedMessage = Uri.encode(message)
+//    val url = "https://wa.me/$phoneNumberWithCountryCode?text=$encodedMessage"
+//
+//    val intent = Intent(Intent.ACTION_VIEW)
+//    intent.setData(Uri.parse(url))
+//
+//    if (isWhatsAppBusinessInstalled) {
+//        intent.setPackage("com.whatsapp.w4b")
+//    } else if (isWhatsAppInstalled) {
+//        intent.setPackage("com.whatsapp")
+//    } else {
+//        Toast.makeText(context, "Neither WhatsApp nor WhatsApp Business is installed", Toast.LENGTH_LONG).show()
+//        return
+//    }
+//
+//    if (intent.resolveActivity(pm) != null) {
+//        context.startActivity(intent)
+//    } else {
+//        Toast.makeText(context, "Unable to open WhatsApp", Toast.LENGTH_LONG).show()
+//    }
+//}
+//
+//private fun isAppInstalled(pm: PackageManager, packageName: String): Boolean {
+//    return try {
+//        pm.getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
+//        true
+//    } catch (e: PackageManager.NameNotFoundException) {
+//        false
+//    }
+//
+////    openWhatsAppOrBusiness(
+////        context = this,
+////        phoneNumberWithCountryCode = "919876543210",  // 👈 include country code, no +
+////        message = "Hi there! This is a message from my Kotlin app."
+////    )
+//}
