@@ -895,26 +895,27 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         })
     }
 
-    private fun getArea() {
-        try {
-            val builder = AlertDialog.Builder(this@FilterActivity)
-            val inflater1 =
-                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searcharea_popup, null)
-            list_view = layout.findViewById(R.id.list_view)
-            etxtsearch  = layout.findViewById(R.id.etsearch)
-            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            tv_popuptitle.setText("Choose Area")
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            getAreaList(alertDialog)
-            alertDialog.show()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
+//    private fun getArea() {
+//        try {
+//            val builder = AlertDialog.Builder(this@FilterActivity)
+//            val inflater1 =
+//                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+//            val layout = inflater1.inflate(R.layout.searcharea_popup, null)
+//            list_view = layout.findViewById(R.id.list_view)
+//            etxtsearch  = layout.findViewById(R.id.etsearch)
+//            val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
+//            tv_popuptitle.setText("Choose Area")
+//            builder.setView(layout)
+//
+//            val alertDialog = builder.create()
+////            getAreaList(alertDialog)
+//            alertDialog.show()
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//        }
+//    }
 
-    private fun getAreaList(dialog: AlertDialog) {
+    private fun getAreaList() {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
@@ -991,68 +992,88 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                                 Log.e(TAG,"response   8802   "+response.body())
                                 val jobj = jObject.getJSONObject("AreaDetails")
 
-                                if (jObject.getInt("StatusCode").equals(0)) {
-                                    if (jobj.getString("AreaDetailsList") == "null") {
-                                    } else {
+//                                if (jObject.getInt("StatusCode").equals(0)) {
+//                                    if (jobj.getString("AreaDetailsList") == "null") {
+//                                    } else {
+//                                        val jarray = jobj.getJSONArray("AreaDetailsList")
+//                                        //  array_sort = java.util.ArrayList<AreaModel>()
+//                                        array_sort = ArrayList<AreaModel>()
+//                                        searchNamesArrayList = ArrayList<AreaModel>()
+//                                        for (k in 0 until jarray.length()) {
+//                                            val jsonObject = jarray.getJSONObject(k)
+//
+//                                            searchNamesArrayList.add(
+//                                                    AreaModel(
+//                                                            jsonObject.getString("ID_Area"),
+//                                                            jsonObject.getString("AreaName")
+//                                                    )
+//                                            )
+//                                            array_sort.add(
+//                                                    AreaModel(
+//                                                            jsonObject.getString("ID_Area"),
+//                                                            jsonObject.getString("AreaName")
+//                                                    )
+//                                            )
+//                                        }
+//                                        sadapter = AreaListAdapter(this@FilterActivity, array_sort)
+//                                        list_view!!.setAdapter(sadapter)
+//                                        list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
+//
+//                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+//                                            array_sort.get(position).areaName
+//                                            edt_txt_area.setText(array_sort[position].areaName)
+//                                            strAreaName = array_sort[position].areaName
+//                                            strArea = array_sort[position].iD_Area
+////                                            dialog.dismiss()
+//                                        })
+//
+//                                    }
+//                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
+//                                        override fun afterTextChanged(p0: Editable?) {
+//                                        }
+//
+//                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+//                                        }
+//
+//                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+//
+//                                            list_view!!.setVisibility(View.VISIBLE)
+//                                            textlength = etxtsearch!!.text.length
+//                                            array_sort.clear()
+//                                            for (i in searchNamesArrayList.indices) {
+//                                                if (textlength <= searchNamesArrayList[i].areaName!!.length) {
+//                                                    if (searchNamesArrayList[i].areaName!!.toLowerCase().trim().contains(
+//                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
+//                                                    ) {
+//                                                        array_sort.add(searchNamesArrayList[i])
+//                                                    }
+//                                                }
+//                                            }
+//                                            sadapter = AreaListAdapter(this@FilterActivity, array_sort)
+//                                            list_view!!.adapter = sadapter
+//                                        }
+//                                    })
+//                                }
+                                if (jObject.getInt("StatusCode") == 0) {
+                                    if (jobj.getString("AreaDetailsList") != "null" || jobj.getString("AreaDetailsList") != "") {
                                         val jarray = jobj.getJSONArray("AreaDetailsList")
-                                        //  array_sort = java.util.ArrayList<AreaModel>()
-                                        array_sort = ArrayList<AreaModel>()
-                                        searchNamesArrayList = ArrayList<AreaModel>()
+                                        array_sort = ArrayList()
+                                        searchNamesArrayList = ArrayList()
+
                                         for (k in 0 until jarray.length()) {
                                             val jsonObject = jarray.getJSONObject(k)
-
-                                            searchNamesArrayList.add(
-                                                    AreaModel(
-                                                            jsonObject.getString("ID_Area"),
-                                                            jsonObject.getString("AreaName")
-                                                    )
+                                            val areaModel = AreaModel(
+                                                jsonObject.getString("ID_Area"),
+                                                jsonObject.getString("AreaName")
                                             )
-                                            array_sort.add(
-                                                    AreaModel(
-                                                            jsonObject.getString("ID_Area"),
-                                                            jsonObject.getString("AreaName")
-                                                    )
-                                            )
+                                            array_sort.add(areaModel)
+                                            searchNamesArrayList.add(areaModel)
                                         }
-                                        sadapter = AreaListAdapter(this@FilterActivity, array_sort)
-                                        list_view!!.setAdapter(sadapter)
-                                        list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
-                                            Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
-                                            array_sort.get(position).areaName
-                                            edt_txt_area.setText(array_sort[position].areaName)
-                                            strAreaName = array_sort[position].areaName
-                                            strArea = array_sort[position].iD_Area
-                                            dialog.dismiss()
-                                        })
-
+                                        showAreaPopup() // <- call separate method to show popup
                                     }
-                                    etxtsearch!!.addTextChangedListener(object : TextWatcher {
-                                        override fun afterTextChanged(p0: Editable?) {
-                                        }
-
-                                        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-                                        }
-
-                                        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-                                            list_view!!.setVisibility(View.VISIBLE)
-                                            textlength = etxtsearch!!.text.length
-                                            array_sort.clear()
-                                            for (i in searchNamesArrayList.indices) {
-                                                if (textlength <= searchNamesArrayList[i].areaName!!.length) {
-                                                    if (searchNamesArrayList[i].areaName!!.toLowerCase().trim().contains(
-                                                                    etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
-                                                    ) {
-                                                        array_sort.add(searchNamesArrayList[i])
-                                                    }
-                                                }
-                                            }
-                                            sadapter = AreaListAdapter(this@FilterActivity, array_sort)
-                                            list_view!!.adapter = sadapter
-                                        }
-                                    })
-                                } else if (jObject.getString("StatusCode") == "1") {
+                                }
+                                else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
@@ -1110,6 +1131,55 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
         }
     }
+
+    private fun showAreaPopup() {
+        try {
+            val builder = AlertDialog.Builder(this@FilterActivity)
+            val inflater = this@FilterActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater.inflate(R.layout.searcharea_popup, null)
+
+            list_view = layout.findViewById(R.id.list_view)
+            etxtsearch = layout.findViewById(R.id.etsearch)
+            val tv_popuptitle = layout.findViewById<TextView>(R.id.tv_popuptitle)
+            tv_popuptitle.text = "Choose Area"
+
+            sadapter = AreaListAdapter(this@FilterActivity, array_sort)
+            list_view!!.adapter = sadapter
+
+            val alertDialog = builder.setView(layout).create()
+            alertDialog.show()
+
+            list_view!!.setOnItemClickListener { _, view, position, _ ->
+                Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+                edt_txt_area.setText(array_sort[position].areaName)
+                strAreaName = array_sort[position].areaName
+                strArea = array_sort[position].iD_Area
+                alertDialog.dismiss()
+            }
+
+            etxtsearch!!.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) {}
+
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    val query = etxtsearch!!.text.toString().trim().lowercase()
+                    array_sort.clear()
+                    for (item in searchNamesArrayList) {
+                        if (item.areaName!!.lowercase().contains(query)) {
+                            array_sort.add(item)
+                        }
+                    }
+                    sadapter = AreaListAdapter(this@FilterActivity, array_sort)
+                    list_view!!.adapter = sadapter
+                }
+            })
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
 
     private fun getAccountType() {
         Log.e(TAG, "getAccountType  967")
@@ -1681,7 +1751,8 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             R.id.edt_txt_area -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 if (applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
-                    getArea()
+//                    getArea()
+                    getAreaList()
                 }
             }
             R.id.edt_txt_accType -> {
