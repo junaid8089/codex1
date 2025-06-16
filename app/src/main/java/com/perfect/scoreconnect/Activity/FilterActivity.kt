@@ -1752,7 +1752,20 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
                 if (applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
 //                    getArea()
-                    getAreaList()
+                    if (!strModule!!.isEmpty()) {
+                        getAreaList()
+                    } else {
+                        val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("Please Select Module.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
+                                dialog.dismiss()
+                            })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                        pbutton.setTextColor(Color.RED)
+                    }
                 }
             }
             R.id.edt_txt_accType -> {
