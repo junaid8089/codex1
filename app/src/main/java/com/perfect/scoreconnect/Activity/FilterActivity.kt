@@ -45,6 +45,7 @@ import com.perfect.scoreconnect.Adapter.ModuleListAdapter
 import com.perfect.scoreconnect.Adapter.UserAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.Config.disableClick
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.AccounttypeModel
 import com.perfect.scoreconnect.Model.AreaModel
@@ -1754,6 +1755,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                    getArea()
                     if (!strModule!!.isEmpty()) {
                         getAreaList()
+                        disableClick(v)
                     } else {
                         val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Select Module.")

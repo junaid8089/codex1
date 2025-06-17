@@ -4451,18 +4451,28 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, it)
                 val isWhatsappInstalled = whatsappInstalledOrNot(this)
 
+                val emailPattern = "[a-zA-Z0-9._-]+@[a-z]+\\.+[a-z]+".toRegex()
+                val isMobileValid = Mobile.length == 10 && Mobile.all { it.isDigit() }
+                val isEmailValid = Mailid.matches(emailPattern)
+
                    if (cb_whatsapp.isChecked() && cb_mail.isChecked() && cb_message.isChecked()){
 
                         if (!isWhatsappInstalled) {
                             alertCommen("WhatsApp is not installed")
 
-                        }else if (Email.equals("")){
+                        }else if (Mailid.equals("")){
 
                             alertCommen("Mail not registered")
+                            Log.e(TAG,"sffdgsdfgbdbnku....  1")
 
+                        }else if (!isEmailValid) {
+
+                            alertCommen("Enter a valid email address")
                         }else if (Mobile.equals("")){
 
                             alertCommen("Mobile number not registered")
+                        }else if (!isMobileValid) {
+                            alertCommen("Enter a valid 10-digit mobile number")
                         }else{
 
                             alertDialog.dismiss()
@@ -4482,10 +4492,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                        if (!isWhatsappInstalled) {
                            alertCommen("WhatsApp is not installed")
 
-                       }else if (Email.equals("")){
+                       }else if (Mailid.equals("")){
 
                            alertCommen("Mail not registered")
+                           Log.e(TAG,"sffdgsdfgbdbnku....  2")
 
+                       }else if (!isEmailValid) {
+
+                           alertCommen("Enter a valid email address")
                        }else{
                            alertDialog.dismiss()
                            sendData1(
@@ -4509,6 +4523,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                            alertCommen("Mobile not registered")
 
+                       } else if (!isMobileValid) {
+
+                           alertCommen("Enter a valid 10-digit mobile number")
+
                        }else{
                            alertDialog.dismiss()
                            sendData1(
@@ -4526,14 +4544,21 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                    }
                    else if  (cb_mail.isChecked() && cb_message.isChecked()){
 
-                       if (Email.equals("")) {
+                       if (Mailid.equals("")) {
                            alertCommen("Mail not registered")
+                           Log.e(TAG,"sffdgsdfgbdbnku....  3")
 
-                       }else if (Mobile.equals("")){
+                       }else if (!isEmailValid) {
+
+                           alertCommen("Enter a valid email address")
+                       } else if (Mobile.equals("")){
 
                            alertCommen("Mobile not registered")
 
-                       }else{
+                       }else if (!isMobileValid) {
+                           alertCommen("Enter a valid 10-digit mobile number")
+                       }
+                       else{
                            alertDialog.dismiss()
                            sendData1(
                                Mobile,
@@ -4568,10 +4593,15 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                    }
                    else if(cb_mail.isChecked()){
-                       if (Email.equals("")) {
+                       if (Mailid.equals("")) {
                            alertCommen("Mail not registered")
+                           Log.e(TAG,"sffdgsdfgbdbnku....  1")
 
-                       }else{
+                       }else if (!isEmailValid) {
+
+                           alertCommen("Enter a valid email address")
+                       }
+                       else{
                            alertDialog.dismiss()
                            sendData1(
                                Mobile,
@@ -4589,7 +4619,11 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                        if (Mobile.equals("")) {
                            alertCommen("Mobile not registered")
 
-                       }else{
+                       }else if (!isMobileValid) {
+
+                           alertCommen("Enter a valid 10-digit mobile number")
+                       }
+                       else{
                            alertDialog.dismiss()
                            sendData1(
                                Mobile,
@@ -4607,16 +4641,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                        alertCommen("Please select sending option")
 //                    Toast.makeText(applicationContext,"not selected", Toast.LENGTH_SHORT).show()
                 }
-
-
-
-
-
-
-
-
-
-
 
 
 
