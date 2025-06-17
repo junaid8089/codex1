@@ -892,6 +892,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strModule = array_sort2[position].Name
             strSubModule = array_sort2[position].SubModule
             edt_txt_accType.text = null
+            edt_txt_area.text = null
             dialog.dismiss()
         })
     }
