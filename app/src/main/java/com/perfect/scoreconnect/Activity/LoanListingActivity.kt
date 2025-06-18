@@ -1297,7 +1297,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                         requestObject1.put("CommonAPI", CommonAPI)
 
                         Log.e(TAG, "requestObject1  73920 " + token1)
-                        Log.e(TAG, "requestObject1  73921 " + requestObject1)
+                        Log.e(TAG, "requestObject1  739210 " + requestObject1)
 
                     } catch (e: Exception) {
 

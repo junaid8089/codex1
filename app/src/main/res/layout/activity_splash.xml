@@ -27,6 +27,17 @@
                     android:foregroundGravity="right"
                     android:src="@drawable/logo" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Scoreconnect_v2.0.4_3.0.1"
+                android:textColor="@color/colorPrimaryDark"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"/>
         </RelativeLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
