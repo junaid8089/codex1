@@ -1448,10 +1448,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             strAdminMode ="ADMIN"
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
-            Log.i("CHECK",strAdminMode+"\n"+strUserId)
-            edt_txt_assignedto!!.setText("ALL")
-            strUserName = "ALL"
-            strUserId = "0"
+            Log.i("CHECK 12312 ==",strAdminMode+"\n"+strUserId)
+//            edt_txt_assignedto!!.setText("ALL")
+//            strUserName = "ALL"
+//            strUserId = "0"
         }
         else if (Userpref.getString("UserType", null) != null &&
                 !Userpref.getString("UserType", null)!!.isEmpty() &&
@@ -1463,10 +1463,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 
             rb_staff!!.visibility=View.VISIBLE
             rb_branch!!.visibility=View.VISIBLE
-            edt_txt_assignedto!!.setText("ALL")
-            edt_txt_assignedto!!.setText("ALL")
-            strUserName = "ALL"
-            strUserId = "0"
+
+//            edt_txt_assignedto!!.setText("ALL")
+//            strUserName = "ALL"
+//            strUserId = "0"
         }
         else {
             val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
@@ -1499,6 +1499,10 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
         val strUserIds =applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
      //   edt_txt_assignedto.setText("" + strdata)
+        Log.i("CHECK 123123 ==",strAdminMode+"\n"+strUserId)
+        edt_txt_assignedto!!.setText("ALL")
+        strUserName = "ALL"
+        strUserId = "0"
 
         Log.e(TAG, "Branch  13562  " + strBranchTypecode + "  User   " + strUserId)
         getModuleList()
@@ -2311,7 +2315,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
 //                        requestObject1.put("BranchCode", BranchCodesp.getString("BranchCode", null)) // Hide
 
                         Log.e(TAG, "BRANCH_CODE  " + BranchCodesp.getString("BranchCode", null))
-                        Log.e(TAG, "USER   " + requestObject1)
+                        Log.e(TAG, "USER 4565754754675  = " + requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
