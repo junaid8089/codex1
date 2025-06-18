@@ -4357,6 +4357,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
 
+    @SuppressLint("SuspiciousIndentation")
     private fun sendMessageValidation(Mobile: String, Mailid: String) {
 
         Log.e(TAG,"maillll....."+Mailid)

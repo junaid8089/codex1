@@ -1752,7 +1752,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
             }
             R.id.edt_txt_area -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
-                if (applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
+//                if (applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).getString("AreaName", null).equals("null")) {
 //                    getArea()
                     if (!strModule!!.isEmpty()) {
                         getAreaList()
@@ -1769,7 +1769,7 @@ class FilterActivity : AppCompatActivity() , View.OnClickListener {
                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                         pbutton.setTextColor(Color.RED)
                     }
-                }
+//                }
             }
             R.id.edt_txt_accType -> {
                 Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
