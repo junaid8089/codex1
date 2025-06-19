@@ -356,6 +356,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         intent = Intent(applicationContext, OtpActivity::class.java)
                                         intent.putExtra("FK_OdMonUsers", jobjt.getString("FK_OdMonUsers"))
                                         intent.putExtra("FK_Customer", jobjt.getString("FK_Customer"))
+                                        intent.putExtra("Mobileno", etMobileno!!.text.toString())
+                                        intent.putExtra("strIMEI", strIMEI)
                                         startActivity(intent)
                                         finish()
                                     } else if(jObject.getString("StatusCode") == "-8") {
