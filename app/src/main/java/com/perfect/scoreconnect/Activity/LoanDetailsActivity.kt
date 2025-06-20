@@ -5579,17 +5579,32 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         builder.setView(layout)
                                         val alertDialog = builder.create()
                                         tv_cancel.setOnClickListener { alertDialog.dismiss() }
+//                                        tv_share.setOnClickListener {
+//                                            val sendIntent = Intent()
+//                                            sendIntent.action = Intent.ACTION_SEND
+//                                            sendIntent.putExtra(
+//                                                Intent.EXTRA_TEXT,
+//                                                "${tv_msg.text}" + "\n${tv_acc.text}"
+//                                            )
+//                                            sendIntent.type = "text/plain"
+//                                            startActivity(sendIntent)
+//                                            alertDialog.dismiss()
+//                                        }
                                         tv_share.setOnClickListener {
-                                            val sendIntent = Intent()
-                                            sendIntent.action = Intent.ACTION_SEND
-                                            sendIntent.putExtra(
-                                                Intent.EXTRA_TEXT,
-                                                "${tv_msg.text}" + "\n${tv_acc.text}"
-                                            )
-                                            sendIntent.type = "text/plain"
-                                            startActivity(sendIntent)
+                                            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                                putExtra(Intent.EXTRA_TEXT, "${tv_msg.text}\n${tv_acc.text}")
+                                                type = "text/plain"
+
+                                            }
+
+                                            val chooser = Intent.createChooser(shareIntent, "Share via")
+                                            if (shareIntent.resolveActivity(packageManager) != null) {
+                                                startActivity(chooser)
+                                            }
+
                                             alertDialog.dismiss()
                                         }
+
                                         alertDialog.show()
                                     }
                                 } else {
