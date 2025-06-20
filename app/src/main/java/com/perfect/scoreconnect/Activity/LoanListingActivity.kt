@@ -370,7 +370,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
         etxt_custname = findViewById<EditText>(R.id.etxt_custname)
         imSort= findViewById<ImageView>(R.id.imSort)
         imFilter= findViewById<ImageView>(R.id.imFilter)
-
+        tvTitle!!.text= "0"
         imSort!!.setOnClickListener(this)
         imFilter!!.setOnClickListener(this)
         imback.setOnClickListener(this)

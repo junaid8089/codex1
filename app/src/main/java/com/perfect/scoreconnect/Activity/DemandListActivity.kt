@@ -119,7 +119,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         tv_demandmodules.setOnClickListener(this)
         tv_demandmodules.keyListener=null
         imgSearch.setOnClickListener(this)
-
+        tvTitle!!.text= "0"
         val CustBranchCode = applicationContext.getSharedPreferences(Config.SHARED_PREF17, 0)
         branchCode = CustBranchCode.getString("BranchCode", null)
     }
@@ -223,9 +223,12 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
                                     var jobj = jObject.getJSONObject("DemandListDetails")
                                     var jsonArray = jobj.getJSONArray("DemandList")
-                                    tvTitle!!.text= ""+jsonArray.length().toString()+""
+                                    tvTitle!!.text= "0"
+//                                    tvTitle!!.text= ""+jsonArray.length().toString()+""
 
                                     if (jsonArray.length() != 0) {
+                                        tvTitle!!.text= "0"
+                                        tvTitle!!.text= ""+jsonArray.length().toString()+""
                                         for (i in 0 until jsonArray.length()) {
                                             val jsonObject = jsonArray.getJSONObject(i)
                                            Log.e(TAG,"PendingInstalments  "+i+"   "+ jsonObject.getString("PendingInstalments"))
@@ -296,7 +299,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                       pbutton.setTextColor(Color.RED)*/
                                 }
                                 else if(jObject.getString("StatusCode") == "-3") {
-
+                                    tvTitle!!.text= "0"
                                       progressDialog!!.dismiss()
                                     var jobject = jObject.getJSONObject("DemandListDetails")
                                      val dialogBuilder = android.app.AlertDialog.Builder(this@DemandListActivity, R.style.MyDialogTheme)
@@ -316,6 +319,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 //                                    mySnackbar.show()
                                 }
                                 else {
+                                    tvTitle!!.text= "0"
                                     var jobj = jObject.getJSONObject("DemandListDetails")
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@DemandListActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
