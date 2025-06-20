@@ -173,7 +173,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="30dp"
-            android:visibility="gone"
+            android:visibility="visible"
             android:orientation="horizontal"
             android:weightSum="5">
 
@@ -184,6 +184,7 @@
                 android:layout_weight="3"
                 android:gravity="center"
                 android:paddingLeft="30dp"
+                android:visibility="gone"
                 android:text="Still waiting for the OTP?"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="13sp" />
@@ -192,17 +193,18 @@
                 android:id="@+id/tv_resend"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="2.1"
+                android:layout_weight="5"
                 android:gravity="center"
-                android:text="RESEND"
-                android:textColor="#fff"
+                android:textStyle="bold"
+                android:text="RESEND OTP"
+                android:textColor="@color/blue_500"
                 android:textSize="13sp" />
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="5dp"
             android:gravity="center"
             android:text="Re-enter your mobile number once again??"
             android:textColor="@color/colorPrimaryDark"

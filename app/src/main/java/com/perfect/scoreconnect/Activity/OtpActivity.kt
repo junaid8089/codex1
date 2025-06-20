@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -13,6 +14,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -20,6 +22,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import kotlinx.android.synthetic.main.activity_login.etMobileno
 import kotlinx.android.synthetic.main.activity_otp.et_otp1
 import kotlinx.android.synthetic.main.activity_otp.et_otp2
 import kotlinx.android.synthetic.main.activity_otp.et_otp3
@@ -56,6 +59,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
     private var progressDialog: ProgressDialog? = null
     var FK_OdMonUsers: String=""
     var FK_Customer: String=""
+    var Mobileno: String=""
+    var strIMEI: String=""
     private var varOtp:String=""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,9 +71,14 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
 
          FK_OdMonUsers =intent.getStringExtra("FK_OdMonUsers")!!
          FK_Customer =intent.getStringExtra("FK_Customer")!!
+         Mobileno =intent.getStringExtra("Mobileno")!!
+         strIMEI =intent.getStringExtra("strIMEI")!!
+
+        Log.e("ssswweeqqaa","vvvvbbbnnmm "+Mobileno +strIMEI)
 
         et_otp1.requestFocus()
         delFocus()
+        disableResendButtonTemporarily()
     }
 
 
@@ -220,6 +230,8 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
             R.id.tv_resend->{
                /* val intent= Intent(this, HomeActivity::class.java)
                 startActivity(intent)*/
+                Resend_otp()
+                disableResendButtonTemporarily()
             }
             R.id.tv_back->{
                 val intent= Intent(this, SplashActivity::class.java)
@@ -228,6 +240,172 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    private fun Resend_otp() {
+        try {
+
+            when(ConnectivityUtils.isConnected(this)) {
+                true -> {
+                    progressDialog = ProgressDialog(this@OtpActivity, R.style.Progress)
+                    progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
+                    progressDialog!!.setCancelable(false)
+                    progressDialog!!.setIndeterminate(true)
+                    progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
+                    progressDialog!!.show()
+                    val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                        .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
+                    try{
+                        val client = OkHttpClient.Builder()
+                            .sslSocketFactory(getSSLSocketFactory())
+                            .hostnameVerifier(getHostnameVerifier())
+                            .build()
+                        val gson = GsonBuilder()
+                            .setLenient()
+                            .create()
+                        val retrofit = Retrofit.Builder()
+                            .baseUrl(Config.BASE_URL)
+                            .addConverterFactory(ScalarsConverterFactory.create())
+                            .addConverterFactory(GsonConverterFactory.create(gson))
+                            .client(client)
+                            .build()
+
+                        val apiService = retrofit.create(ApiInterface::class.java!!)
+                        val requestObject1 = JSONObject()
+                        try {
+                            requestObject1.put("Reqmode", "1")
+                            requestObject1.put("User_MobileNumber", Mobileno)
+                            requestObject1.put("IMEI", strIMEI)
+                            requestObject1.put("BankKey",  commonCode)
+                            requestObject1.put("CommonAPIURL",CommonAPIURL)
+                            requestObject1.put("CommonAPI", CommonAPI)
+
+                            Log.e("TAG","requestObject1   251  "+requestObject1)
+
+                        } catch (e: Exception) {
+                            progressDialog!!.dismiss()
+                            e.printStackTrace()
+                            val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                " Some technical issues.", Snackbar.LENGTH_SHORT
+                            )
+                            mySnackbar.show()
+                        }
+
+                        val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                        Log.e("TAG","BODY_LOGIN 263    "+body.toString())
+                        val call = apiService.getLogin("perfect_url","",body)
+                        call.enqueue(object: retrofit2.Callback<String> {
+                            override fun onResponse(call: retrofit2.Call<String>, response:
+                            Response<String>
+                            ) {
+
+                                Log.e("TAG","RESPONSE  270     "+response.body())
+                                try {
+                                    progressDialog!!.dismiss()
+                                    val jObject = JSONObject(response.body())
+                                    if (jObject.getString("StatusCode") == "0") {
+
+                                        val jobjt = jObject.getJSONObject("UserLoginInfodet")
+                                        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
+                                        val TokenEditer = TokenSP.edit()
+                                        TokenEditer.putString("Token", jobjt.getString("Token"))
+                                        TokenEditer.commit()
+
+                                        val sslcrtfcte = Config.CERT_NAME
+                                        val CrtfcteSP = applicationContext.getSharedPreferences(Config.SHARED_PREF26,0)
+                                        val CrtfcteSPEditer = CrtfcteSP.edit()
+                                        CrtfcteSPEditer.putString("sslcertificate",sslcrtfcte)
+                                        CrtfcteSPEditer.commit()
+
+                                    } else if(jObject.getString("StatusCode") == "-8") {
+                                        val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                        dialogBuilder.setMessage("Please Update License.")
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                    dialog, id -> dialog.dismiss()
+                                            })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+                                    } else {
+                                        val jobjt = jObject.getJSONObject("UserLoginInfodet")
+                                        val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                        dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
+                                            .setCancelable(false)
+                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                    dialog, id -> dialog.dismiss()
+                                            })
+                                        val alert = dialogBuilder.create()
+                                        alert.show()
+                                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                        pbutton.setTextColor(Color.RED)
+                                    }
+                                } catch (e: Exception) {
+                                    Log.e("TAG","3341     "+e.toString())
+                                    progressDialog!!.dismiss()
+                                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                        " Some technical issues.", Snackbar.LENGTH_SHORT
+                                    )
+                                    mySnackbar.show()
+                                    e.printStackTrace()
+                                }
+                            }
+                            override fun onFailure(call: retrofit2.Call<String>, t:Throwable) {
+                                progressDialog!!.dismiss()
+                                Log.e("TAG","3342     "+t.message)
+                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                                    " Some technical issues.", Snackbar.LENGTH_SHORT
+                                )
+                                mySnackbar.show()
+                            }
+                        })
+
+                    } catch (e: Exception) {
+                        progressDialog!!.dismiss()
+                        Log.e("TAG","3343    "+e.toString())
+                        e.printStackTrace()
+                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
+                            " Some technical issues.", Snackbar.LENGTH_SHORT
+                        )
+                        mySnackbar.show()
+                    }
+                }
+                false -> {
+                    val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
+                    mySnackbar.show()
+                }
+            }
+        }catch (e:java.lang.Exception)
+        {
+            e.printStackTrace()
+        }
+
+
+    }
+
+    private fun disableResendButtonTemporarily() {
+        tv_resend.isEnabled = false
+        tv_resend.setTextColor(Color.GRAY) // change text color to gray
+
+        object : CountDownTimer(60000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val secondsRemaining = millisUntilFinished / 1000
+                tv_resend.text = "Resend in ${secondsRemaining}s"
+            }
+
+            override fun onFinish() {
+                tv_resend.isEnabled = true
+                tv_resend.setTextColor(ContextCompat.getColor(this@OtpActivity, R.color.blue_500)) // Replace with original color
+                tv_resend.text = "Resend OTP"
+            }
+        }.start()
+    }
 
     private fun OtpVerification(varOtp: String) {
         Log.i("otp2",varOtp)
