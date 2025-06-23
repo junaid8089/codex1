@@ -89,7 +89,7 @@ import java.util.*
 import java.util.Base64.getEncoder
 import javax.net.ssl.*
 
-class AddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener {
+class AddRemarkAdminActivity : BaseActivity() , View.OnClickListener {
 
     val TAG: String="AddRemarkAdminActivity"
     lateinit var dbHelper : DBHandler

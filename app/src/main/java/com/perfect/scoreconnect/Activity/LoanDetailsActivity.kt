@@ -178,7 +178,7 @@ import javax.net.ssl.X509TrustManager
 
 
 
-class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
+class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LoanDetailsActivity";
     var bitmapt: Bitmap? = null

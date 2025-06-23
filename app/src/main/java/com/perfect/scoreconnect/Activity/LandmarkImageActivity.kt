@@ -63,7 +63,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
+class LandmarkImageActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LandmarkImageActivity";
     lateinit var dbHelper : DBHandler

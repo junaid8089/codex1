@@ -113,7 +113,7 @@ import kotlin.arrayOf
 import kotlin.plus
 import kotlin.toString
 
-class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
+class AddRemarkActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "AddRemarkActivity"
     lateinit var dbHelper: DBHandler

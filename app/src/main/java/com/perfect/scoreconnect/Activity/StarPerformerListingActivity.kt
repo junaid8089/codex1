@@ -49,7 +49,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class StarPerformerListingActivity : AppCompatActivity(), View.OnClickListener {
+class StarPerformerListingActivity : BaseActivity(), View.OnClickListener {
 
     private var progressDialog: ProgressDialog? = null
     var module : String = ""

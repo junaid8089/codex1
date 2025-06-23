@@ -140,7 +140,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
+class SitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
 
     var TAG : String = "SitevisitRemarkActivity"
     lateinit var dbHelper : DBHandler

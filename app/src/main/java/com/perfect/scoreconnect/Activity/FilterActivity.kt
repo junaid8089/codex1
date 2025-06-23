@@ -109,7 +109,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class FilterActivity : AppCompatActivity() , View.OnClickListener {
+class FilterActivity : BaseActivity() , View.OnClickListener {
 
     val TAG: String = "FilterActivity"
     lateinit var dbHelper : DBHandler

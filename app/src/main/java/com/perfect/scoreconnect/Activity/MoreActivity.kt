@@ -22,7 +22,7 @@ import kotlinx.android.synthetic.main.activity_more.tv_rate_us
 import kotlinx.android.synthetic.main.activity_more.tv_version
 
 
-class MoreActivity : AppCompatActivity(), View.OnClickListener {
+class MoreActivity : BaseActivity(), View.OnClickListener {
 
     var mailSubject = "Complaints"
 

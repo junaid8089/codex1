@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.activity_todo_list.imHome
 import kotlinx.android.synthetic.main.activity_todo_list.imback
 import java.util.*
 
-class TodoListActivity : AppCompatActivity()  , View.OnClickListener {
+class TodoListActivity : BaseActivity()  , View.OnClickListener {
     val TAG: String="TodoListActivity"
     private var tabLayout: TabLayout? = null
     private var viewPager: ViewPager? = null

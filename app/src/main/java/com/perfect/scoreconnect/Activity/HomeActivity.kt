@@ -115,7 +115,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
+class HomeActivity : BaseActivity() , NavigationView.OnNavigationItemSelectedListener,
     View.OnClickListener {
 
     val TAG: String = "HomeActivity"

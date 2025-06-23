@@ -34,7 +34,7 @@ import kotlinx.android.synthetic.main.activity_offline_loan_listing.llOverdue
 import org.json.JSONArray
 
 
-class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
+class OfflineLoanListingActivity : BaseActivity()  , View.OnClickListener {
 
     lateinit var dbHelper : DBHandler
     internal var transactionlist = ArrayList<AccountModel>()

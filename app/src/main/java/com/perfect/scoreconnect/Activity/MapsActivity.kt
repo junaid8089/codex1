@@ -58,7 +58,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListener  {
+class MapsActivity : BaseActivity(), OnMapReadyCallback, View.OnClickListener  {
 
     private lateinit var mMap: GoogleMap
     internal var mCurrLocationMarker: Marker? = null

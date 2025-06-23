@@ -18,6 +18,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
+import com.perfect.scoreconnect.Helper.AppSessionHelper
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
@@ -754,7 +755,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                                         finish()
                                     }
 */
-
+                                    AppSessionHelper.resetSessionTime(applicationContext)
                                     intent = Intent(applicationContext, HomeActivity::class.java)
                                     startActivity(intent)
                                     finish()

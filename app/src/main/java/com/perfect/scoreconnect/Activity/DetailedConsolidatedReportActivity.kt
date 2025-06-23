@@ -47,7 +47,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListener {
+class DetailedConsolidatedReportActivity : BaseActivity(),View.OnClickListener {
 
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null

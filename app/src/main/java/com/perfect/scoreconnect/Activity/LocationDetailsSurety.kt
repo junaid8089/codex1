@@ -54,7 +54,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
+class LocationDetailsSurety: BaseActivity() , View.OnClickListener {
     val TAG: String = "LocationDetailsSurety";
     private var progressDialog: ProgressDialog? = null
     var Custid: String = ""

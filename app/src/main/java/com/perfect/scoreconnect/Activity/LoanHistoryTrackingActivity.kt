@@ -64,7 +64,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
+class LoanHistoryTrackingActivity : BaseActivity(), View.OnClickListener{
 
     private var progressDialog: ProgressDialog? = null
     var TAG : String="LoanHistoryTrackingActivity";

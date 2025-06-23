@@ -56,7 +56,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks,
+class OfflineSitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallbacks,
     GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
 
     private var progressDialog      : ProgressDialog?        = null

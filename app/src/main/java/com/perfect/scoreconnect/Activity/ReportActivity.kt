@@ -15,7 +15,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_todo_list.*
 import java.util.ArrayList
 
-class ReportActivity : AppCompatActivity()  , View.OnClickListener {
+class ReportActivity : BaseActivity()  , View.OnClickListener {
     private var tabLayout: TabLayout? = null
     private var viewPager: ViewPager? = null
     override fun onCreate(savedInstanceState: Bundle?) {

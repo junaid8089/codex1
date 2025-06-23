@@ -48,7 +48,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
+class StatementViewActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "StatementViewActivity";
     var SubModule : String = ""

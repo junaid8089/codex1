@@ -69,7 +69,7 @@ import kotlin.String
 import kotlin.toString
 
 
-class OfflineCallRemarkActivity : AppCompatActivity() , View.OnClickListener  {
+class OfflineCallRemarkActivity : BaseActivity() , View.OnClickListener  {
 
     lateinit var dbHelper : DBHandler
     private var strCallStatus:String?=""

@@ -26,6 +26,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
+import com.perfect.scoreconnect.Helper.AppSessionHelper
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
@@ -816,6 +817,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 Log.e("RESPONSE  ",""+response.toString())
                                 val jobjt = jObject.getJSONObject("MPINInfodet")
                                 if (jObject.getString("StatusCode") == "0") {
+                                    AppSessionHelper.resetSessionTime(applicationContext)
                                     intent = Intent(applicationContext, HomeActivity::class.java)
                                     startActivity(intent)
                                     finish()

@@ -74,7 +74,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
+class AccountSearchActivity : BaseActivity() , View.OnClickListener {
 
     val TAG : String = "AccountSearchActivity"
     lateinit var dbHelper : DBHandler

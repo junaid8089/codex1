@@ -100,7 +100,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanApplicationDetailsActivity : AppCompatActivity(), View.OnClickListener {
+class LoanApplicationDetailsActivity : BaseActivity(), View.OnClickListener {
     private var tvtrackercount: TextView? = null
 
     lateinit var dbHelper: DBHandler

@@ -55,7 +55,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineModeActivity : BaseActivity(), View.OnClickListener {
 
     public var TAG : String = "OfflineModeActivity"
     private var progressDialog: ProgressDialog? = null

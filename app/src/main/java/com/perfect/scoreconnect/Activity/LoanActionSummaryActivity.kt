@@ -60,7 +60,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
+class LoanActionSummaryActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LoanActionSummaryActivity";
     private var tvcustname: TextView?=null

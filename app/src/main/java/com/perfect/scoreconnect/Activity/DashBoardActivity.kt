@@ -69,7 +69,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
+class DashBoardActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "DashBoardActivity"
     var text: TextView?=null

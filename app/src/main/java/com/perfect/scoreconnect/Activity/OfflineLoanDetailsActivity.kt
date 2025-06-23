@@ -54,7 +54,7 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.Locale
 
-class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineLoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
     val TAG :String ="OfflineLoanDetailsActivity"
     var jsonObjectString : String = ""

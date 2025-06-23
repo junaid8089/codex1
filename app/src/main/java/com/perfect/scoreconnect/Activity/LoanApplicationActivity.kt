@@ -48,7 +48,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
+class LoanApplicationActivity: BaseActivity(),View.OnClickListener{
     private var progressDialog: ProgressDialog? = null
     private var transDate: String? = null
     var adapter: LoanAppAdapter? = null

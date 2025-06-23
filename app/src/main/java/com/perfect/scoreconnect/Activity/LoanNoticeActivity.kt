@@ -17,7 +17,7 @@ import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_notice.rvNoticelist
 import org.json.JSONArray
 
-class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
+class LoanNoticeActivity : BaseActivity() , View.OnClickListener {
 
     private var tvcustname: TextView?=null
     private var tvaccno: TextView?=null

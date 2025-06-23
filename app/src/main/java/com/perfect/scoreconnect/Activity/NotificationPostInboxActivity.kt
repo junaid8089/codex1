@@ -57,7 +57,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener {
+class NotificationPostInboxActivity : BaseActivity(), View.OnClickListener {
 
     private var progressDialog: ProgressDialog? = null
     lateinit var dbHelper : DBHandler

@@ -59,7 +59,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
+class AdminHomeActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "AdminHomeActivity"
     private var strBranchTypecode:String?=""

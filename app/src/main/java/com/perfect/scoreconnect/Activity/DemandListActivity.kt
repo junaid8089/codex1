@@ -67,7 +67,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class DemandListActivity: AppCompatActivity(), View.OnClickListener {
+class DemandListActivity: BaseActivity(), View.OnClickListener {
 
     private var branchCode:String?=""
     val TAG : String ="DemandListActivity";

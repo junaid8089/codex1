@@ -53,7 +53,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineActionSummaryActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String? = "OfflineActionSummaryActivity"
     lateinit var dbHelper: DBHandler

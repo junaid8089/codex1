@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import org.json.JSONArray
 
-class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
+class ActionSummaryReportActivity : BaseActivity() , View.OnClickListener {
 
     val TAG : String? ="ActionSummaryReportActivity";
 

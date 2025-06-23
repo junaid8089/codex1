@@ -57,7 +57,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 
-class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener{
+class OfflineAddRemarkAdminActivity : BaseActivity() , View.OnClickListener{
 
     public val TAG:String ="OfflineAddRemarkAdminActivity"
     private var progressDialog      : ProgressDialog?        = null

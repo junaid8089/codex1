@@ -44,7 +44,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
+class LoanDetailsSuretyActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "LoanDetailsSuretyActivity"
     var SubModule : String = ""

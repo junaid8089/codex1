@@ -18,7 +18,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_dash_board_details.imHome
 import kotlinx.android.synthetic.main.activity_dash_board_details.imback
 
-class DashBoardDetailsActivity : AppCompatActivity(), View.OnClickListener  {
+class DashBoardDetailsActivity : BaseActivity(), View.OnClickListener  {
 
     val TAG: String ="DashBoardDetailsActivity"
     private var tabLayout: TabLayout? = null

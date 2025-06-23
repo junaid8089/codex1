@@ -104,7 +104,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClickListener {
+class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     val TAG: String="LoanListingActivity"
     private var progressDialog: ProgressDialog? = null

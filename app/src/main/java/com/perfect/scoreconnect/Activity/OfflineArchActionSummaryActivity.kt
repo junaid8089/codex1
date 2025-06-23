@@ -20,7 +20,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_offlineactionsummary.*
 import org.json.JSONArray
 
-class OfflineArchActionSummaryActivity: AppCompatActivity() , View.OnClickListener  {
+class OfflineArchActionSummaryActivity: BaseActivity() , View.OnClickListener  {
     lateinit var dbHelper : DBHandler
     internal var sitevisitlist = ArrayList<SiteVisitModel>()
     private var result:Boolean? = null
