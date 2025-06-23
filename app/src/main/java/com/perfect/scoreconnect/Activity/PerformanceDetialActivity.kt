@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_filter.*
 
-class PerformanceDetialActivity : AppCompatActivity(), View.OnClickListener {
+class PerformanceDetialActivity : BaseActivity(), View.OnClickListener {
 
     var OdMonPerformance : String = ""
     var FK_OdMonUsers : String = ""
