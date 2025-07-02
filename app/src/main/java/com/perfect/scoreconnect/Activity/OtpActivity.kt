@@ -231,6 +231,13 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                /* val intent= Intent(this, HomeActivity::class.java)
                 startActivity(intent)*/
                 Resend_otp()
+
+                et_otp1.text.clear()
+                et_otp2.text.clear()
+                et_otp3.text.clear()
+                et_otp4.text.clear()
+                et_otp5.text.clear()
+                et_otp6.text.clear()
                 disableResendButtonTemporarily()
             }
             R.id.tv_back->{
