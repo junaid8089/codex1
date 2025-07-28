@@ -216,7 +216,7 @@
                                     android:layout_height="match_parent"
                                     android:padding="10dp"
                                     android:maxLength="12"
-                                    android:hint="Acconut No"
+                                     android:hint="Account No"
                                     android:background="@drawable/custom_edt_txt_account_border"
                                     android:inputType="number"/>
                         </com.google.android.material.textfield.TextInputLayout>
