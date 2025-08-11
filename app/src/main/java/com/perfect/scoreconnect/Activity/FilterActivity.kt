@@ -1280,6 +1280,10 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                                 if (jObject.getInt("StatusCode").equals(0)) {
                                     if (jobj.getString("ModuleTypeDetailsList") == "null") {
                                     } else {
+
+                                        searchNamesArrayList1.clear()
+                                        array_sort1.clear()
+
                                         val jarray = jobj.getJSONArray("ModuleTypeDetailsList")
                                         array_sort1 = java.util.ArrayList<AccounttypeModel>()
                                         for (k in 0 until jarray.length()) {
@@ -1321,12 +1325,12 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
                                             list_view!!.setVisibility(View.VISIBLE)
                                             textlength = etxtsearch!!.text.length
-                                            array_sort1.clear()
                                             for (i in searchNamesArrayList1.indices) {
                                                 if (textlength <= searchNamesArrayList1[i].TypeName!!.length) {
                                                     if (searchNamesArrayList1[i].TypeName!!.toLowerCase().trim().contains(
                                                                     etxtsearch!!.text.toString().toLowerCase().trim { it <= ' ' })
                                                     ) {
+                                                        array_sort1.clear()
                                                         array_sort1.add(searchNamesArrayList1[i])
                                                     }
                                                 }

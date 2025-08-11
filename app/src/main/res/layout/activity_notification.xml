@@ -64,24 +64,24 @@
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewpager"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:layout_below="@+id/tab_layout"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp" />
+        android:layout_above="@+id/lnrNote"
+        android:layout_margin="10dp"
+        android:layout_weight="1"/>
 
 
     <LinearLayout
         android:id="@+id/lnrNote"
-        android:layout_above="@+id/lnrBottomBtn"
-        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btnSubmit"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginBottom="25dp"
-        android:gravity="center_vertical"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_marginBottom="10dp"
+        android:orientation="vertical"
+        android:background="@color/White"
+        android:gravity="center_vertical">
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/TextInputLayoutStyle"
