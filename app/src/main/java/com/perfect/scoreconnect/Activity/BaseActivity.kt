@@ -1,368 +1,220 @@
-
-
-//................. last
-
 package com.perfect.scoreconnect.Activity
 
-
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
-import android.net.ConnectivityManager
 import android.os.*
-import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
 import android.view.Window
-import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Lifecycle
 import com.perfect.scoreconnect.Helper.AppSessionHelper
-import com.perfect.scoreconnect.Helper.IdleUtil
-
 import com.perfect.scoreconnect.R
 import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-
-
+import java.util.*
 
 open class BaseActivity : AppCompatActivity() {
 
     private var handler: Handler? = null
     private var runnable: Runnable? = null
- //   private val sessionTimeout = 60 * 1000L // 10 seconds for testing
-    private val sessionTimeout = 10 * 60 * 1000L // 10 minute
-    private val TAG = "BaseActivity"
+
+    private val sessionTimeout = 20000L   // 10 minutes
+    // private val sessionTimeout = 20000L  // For testing
 
     private var sessionDialog: AlertDialog? = null
 
     companion object {
-        // This flag indicates that the session has officially timed out.
         var hasSessionTimedOut = false
-    }
-
-    // Screen On/Off receiver remains useful for that specific scenario
-    private val screenReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            // No need to handle screen on/off separately if onResume/onPause logic is solid.
-            // However, if you need specific logic for screen off, you can keep it.
-            // For now, we rely on the robust onPause/onResume.
-        }
+        private const val TAG = "BaseActivity"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // You can still register the receiver if you have specific needs for it.
-        // registerReceiver(screenReceiver, ...)
+        Log.i(TAG, "BaseActivity initialized")
         initializeSessionTimer()
+        installGlobalTouchHook()
     }
 
-    // ----------------------------------------------------------------------------------
-    //  CORE SESSION LOGIC
-    // ----------------------------------------------------------------------------------
+    @SuppressLint("PrivateApi")
+    private fun installGlobalTouchHook() {
 
-    /**
-     * Called when the activity is no longer in the foreground.
-     * This is the perfect place to stop the in-app timer and record the time.
-     */
+        try {
+            val windowCallback = window.callback
+
+            window.callback = object : Window.Callback by windowCallback {
+                override fun dispatchTouchEvent(event: MotionEvent?): Boolean {
+                    restartSessionTimer()
+                    Log.d(TAG, "Touch anywhere (including dialogs) → Timer restarted")
+                    return windowCallback.dispatchTouchEvent(event)
+                }
+            }
+
+            Log.i(TAG, "Global touch hook installed successfully")
+
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to install global touch hook", e)
+        }
+    }
+
+
     override fun onPause() {
         super.onPause()
-        Log.d(TAG, "onPause(): App is going to background or another activity.")
-        // Stop the in-app inactivity timer.
-        handler?.removeCallbacks(runnable ?: return)
-        // Save the exact time we went into the background.
+        handler?.removeCallbacks(runnable!!)
         AppSessionHelper.saveLastActiveTime(this)
+        Log.d(TAG, "App moved to background → Timer paused & last active time stored")
     }
 
-    /**
-     * Called when the activity is coming to the foreground.
-     * This is where we check if a timeout occurred while the app was in the background.
-     */
     override fun onResume() {
         super.onResume()
-        Log.d(TAG, "onResume(): App is coming to foreground.")
 
-        // If the session has already timed out, just show the dialog and do nothing else.
+        Log.d(TAG, "App returned to foreground → Validating timeout...")
+
         if (hasSessionTimedOut) {
+            Log.w(TAG, "Session already expired before resume → Showing popup")
             showSessionTimeoutPopup()
             return
         }
 
-        // Calculate how long the app was in the background.
         val lastActiveTime = AppSessionHelper.getLastActiveTime(this)
         val elapsed = System.currentTimeMillis() - lastActiveTime
 
-        Log.d(TAG, "Time elapsed since last active: ${elapsed / 1000} seconds")
+        Log.d(TAG, "Time inactive: ${elapsed / 1000}s (Timeout set: ${sessionTimeout / 1000}s)")
 
         if (elapsed >= sessionTimeout) {
-            // Timeout occurred while in the background.
-            Log.d(TAG, "Session has timed out while in the background.")
+            Log.e(TAG, "Timeout detected while app was in background")
             triggerSessionTimeout()
         } else {
-            // Came back in time, so restart the in-app inactivity timer.
-            Log.d(TAG, "Session is still valid. Restarting in-app timer.")
-            resetUserSessionTimer()
+            Log.d(TAG, "Session still valid → Restarting timer")
+            Log.e(TAG, "Session still valid → Restarting timer")
+            restartSessionTimer()
         }
+
+
     }
 
-    /**
-     * Any user interaction should reset the in-app inactivity timer.
-     */
     override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
-        if (!hasSessionTimedOut) {
-            resetUserSessionTimer()
-        }
+        restartSessionTimer()
+        Log.v(TAG, "User interaction detected → Timer refreshed")
+        Log.e(TAG, "User interaction detected → Timer refreshed")
         return super.dispatchTouchEvent(ev)
     }
 
-    // ----------------------------------------------------------------------------------
-    //  HELPER METHODS
-    // ----------------------------------------------------------------------------------
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        restartSessionTimer()
+        Log.v(TAG, "UserInteraction callback triggered → Timer refreshed")
+        Log.e(TAG, "UserInteraction callback triggered → Timer refreshed")
+    }
 
-    /**
-     * Sets up the handler and runnable for the first time.
-     */
     private fun initializeSessionTimer() {
         handler = Handler(Looper.getMainLooper())
         runnable = Runnable {
-            Log.d(TAG, "In-app inactivity timer fired.")
+            Log.e(TAG, "No interaction detected within timeout limit → Triggering session timeout")
             triggerSessionTimeout()
         }
+        Log.i(TAG, "Session timer system initialized")
     }
 
-    /**
-     * Resets the in-app inactivity timer. This should be called on user interaction.
-     * Note: This does NOT save the last active time.
-     */
-    fun resetUserSessionTimer() {
-        handler?.removeCallbacks(runnable ?: return)
+    fun restartSessionTimer() {
+        if (hasSessionTimedOut) return
+
+        handler?.removeCallbacks(runnable!!)
         handler?.postDelayed(runnable!!, sessionTimeout)
+
+        Log.d(TAG, "⟳ Session timer restarted (New expiry at: ${futureTimeStamp(sessionTimeout)})")
     }
 
-    /**
-     * This is the single function to call when a timeout is detected.
-     * It sets the flag and shows the popup.
-     */
     private fun triggerSessionTimeout() {
-        // Prevent this from running multiple times or if the activity is finishing.
-        if (hasSessionTimedOut || isFinishing || isDestroyed) {
+        if (isFinishing || isDestroyed || hasSessionTimedOut) return
+
+        hasSessionTimedOut = true
+        handler?.removeCallbacks(runnable!!)
+
+        Log.e(TAG, "🚨 SESSION EXPIRED at ${getCurrentTimeStamp()}")
+
+        runOnUiThread { showSessionTimeoutPopup() }
+    }
+
+    @SuppressLint("InflateParams")
+    private fun showSessionTimeoutPopup() {
+        if (sessionDialog?.isShowing == true) {
+            Log.w(TAG, "Popup already visible — ignoring request")
             return
         }
 
-        Log.e(TAG, "SESSION TIMEOUT! at ${getCurrentTimeStamp()}")
-        hasSessionTimedOut = true
+        val view = LayoutInflater.from(this).inflate(R.layout.session_timeout, null)
 
-        // Stop any pending timers.
-        handler?.removeCallbacks(runnable ?: return)
-
-        // Show the dialog on the main thread.
-        runOnUiThread {
-            showSessionTimeoutPopup()
-        }
-    }
-
-    @SuppressLint("MissingInflatedId")
-    private fun showSessionTimeoutPopup() {
-        if (sessionDialog?.isShowing == true || isFinishing) {
-            return // Don't show if another dialog is already up or activity is gone.
-        }
-
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.session_timeout, null)
-        val dialogBuilder = AlertDialog.Builder(this)
-            .setView(dialogView)
+        sessionDialog = AlertDialog.Builder(this)
+            .setView(view)
             .setCancelable(false)
+            .create()
 
-        sessionDialog = dialogBuilder.create()
         sessionDialog?.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        dialogView.findViewById<TextView>(R.id.submit).setOnClickListener {
+        view.findViewById<TextView>(R.id.submit).setOnClickListener {
             sessionDialog?.dismiss()
             sessionDialog = null
-
-            // Reset the state and restart the app
             hasSessionTimedOut = false
-            val intent = Intent(this, SplashActivity::class.java) // Assuming you have a SplashActivity
+
+            Log.i(TAG, "User acknowledged timeout → Restarting app")
+
+            val intent = Intent(this, SplashActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
         }
 
         sessionDialog?.show()
-        Log.d(TAG, "Session timeout dialog shown.")
+        Log.w(TAG, "🚨 Session timeout popup displayed")
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        handler?.removeCallbacks(runnable ?: return)
+        handler?.removeCallbacks(runnable!!)
         sessionDialog?.dismiss()
-        // unregisterReceiver(screenReceiver)
+        Log.i(TAG, "BaseActivity destroyed → Timer cleared and dialog closed")
     }
 
-    private fun getCurrentTimeStamp(): String {
-        return SimpleDateFormat("HH:mm:ss a", Locale.getDefault()).format(Date())
-    }
+
+    private fun getCurrentTimeStamp(): String =
+        SimpleDateFormat("HH:mm:ss a", Locale.getDefault()).format(Date())
+
+    private fun futureTimeStamp(delay: Long): String =
+        SimpleDateFormat("HH:mm:ss a", Locale.getDefault()).format(Date(System.currentTimeMillis() + delay))
 }
 
 
+fun AlertDialog.trackUserInteraction(activity: BaseActivity) {
+    this.setOnShowListener {
+        val root = window?.decorView ?: return@setOnShowListener
+        attachTouchListenerRecursive(root, activity)
+    }
+}
 
-//........................................
-//........................................
-//
-//open class BaseActivity : AppCompatActivity() {
-//
-//    private var handler: Handler? = null
-//    private var countdownRunnable: Runnable? = null
-//    private var remainingSeconds = 0L
-//
-//    private val sessionTimeout = 60 * 1000L // 10 seconds for testing
-//    private val TAG = "BaseActivity"
-//
-//    private var sessionDialog: AlertDialog? = null
-//
-//    companion object {
-//        var hasSessionTimedOut = false
-//    }
-//
-//    private val screenReceiver = object : BroadcastReceiver() {
-//        override fun onReceive(context: Context?, intent: Intent?) {}
-//    }
-//
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        initializeSessionTimer()
-//    }
-//
-//    // ----------------------------------------------------------------------------------
-//    //  CORE SESSION LOGIC
-//    // ----------------------------------------------------------------------------------
-//
-//    override fun onPause() {
-//        super.onPause()
-//        Log.d(TAG, "onPause(): App is going to background or another activity.")
-//        handler?.removeCallbacks(countdownRunnable ?: return)
-//        AppSessionHelper.saveLastActiveTime(this)
-//    }
-//
-//    override fun onResume() {
-//        super.onResume()
-//        Log.d(TAG, "onResume(): App is coming to foreground.")
-//
-//        if (hasSessionTimedOut) {
-//            showSessionTimeoutPopup()
-//            return
-//        }
-//
-//        val lastActiveTime = AppSessionHelper.getLastActiveTime(this)
-//        val elapsed = System.currentTimeMillis() - lastActiveTime
-//
-//        Log.d(TAG, "Time elapsed since last active: ${elapsed / 1000} seconds")
-//
-//        if (elapsed >= sessionTimeout) {
-//            Log.d(TAG, "Session has timed out while in the background.")
-//            triggerSessionTimeout()
-//        } else {
-//            Log.d(TAG, "Session is still valid. Restarting in-app timer.")
-//            resetUserSessionTimer()
-//        }
-//    }
-//
-//    override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
-//        if (!hasSessionTimedOut) {
-//            resetUserSessionTimer()
-//        }
-//        return super.dispatchTouchEvent(ev)
-//    }
-//
-//    // ----------------------------------------------------------------------------------
-//    //  HELPER METHODS
-//    // ----------------------------------------------------------------------------------
-//
-//    /**
-//     * --- CORRECTED: Sets up the handler and the new countdown runnable. ---
-//     */
-//    private fun initializeSessionTimer() {
-//        handler = Handler(Looper.getMainLooper())
-//        // Using an object expression so 'this' correctly refers to the Runnable
-//        countdownRunnable = object : Runnable {
-//            override fun run() {
-//                if (isFinishing || isDestroyed || hasSessionTimedOut) return
-//
-//                if (remainingSeconds > 0) {
-//                    Log.e(TAG, "Session will expire in: ${remainingSeconds}s")
-//                    remainingSeconds--
-//                    // CORRECTED: 'this' now refers to the Runnable, not the Activity
-//                    handler?.postDelayed(this, 1000L)
-//                } else {
-//                    Log.e(TAG, "Session will expire in: 0s")
-//                    Log.d(TAG, "In-app inactivity timer fired.")
-//                    triggerSessionTimeout()
-//                }
-//            }
-//        }
-//    }
-//
-//    /**
-//     * Resets and starts the new countdown timer.
-//     */
-//     fun resetUserSessionTimer() {
-//        handler?.removeCallbacks(countdownRunnable ?: return)
-//        remainingSeconds = sessionTimeout / 1000
-//        handler?.post(countdownRunnable!!)
-//    }
-//
-//    private fun triggerSessionTimeout() {
-//        if (hasSessionTimedOut || isFinishing || isDestroyed) {
-//            return
-//        }
-//        Log.e(TAG, "SESSION TIMEOUT! at ${getCurrentTimeStamp()}")
-//        hasSessionTimedOut = true
-//        handler?.removeCallbacks(countdownRunnable ?: return)
-//        runOnUiThread {
-//            showSessionTimeoutPopup()
-//        }
-//    }
-//
-//    @SuppressLint("MissingInflatedId")
-//    private fun showSessionTimeoutPopup() {
-//        if (sessionDialog?.isShowing == true || isFinishing) {
-//            return
-//        }
-//        val dialogView = LayoutInflater.from(this).inflate(R.layout.session_timeout, null)
-//        val dialogBuilder = AlertDialog.Builder(this)
-//            .setView(dialogView)
-//            .setCancelable(false)
-//        sessionDialog = dialogBuilder.create()
-//        sessionDialog?.window?.setBackgroundDrawableResource(android.R.color.transparent)
-//        dialogView.findViewById<TextView>(R.id.submit).setOnClickListener {
-//            sessionDialog?.dismiss()
-//            sessionDialog = null
-//            hasSessionTimedOut = false
-//            // Restart the app
-//            val intent = Intent(this, SplashActivity::class.java)
-//            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-//            startActivity(intent)
-//            finish()
-//        }
-//        sessionDialog?.show()
-//        Log.d(TAG, "Session timeout dialog shown.")
-//    }
-//
-//    override fun onDestroy() {
-//        super.onDestroy()
-//        handler?.removeCallbacks(countdownRunnable ?: return)
-//        sessionDialog?.dismiss()
-//    }
-//
-//    private fun getCurrentTimeStamp(): String {
-//        return SimpleDateFormat("HH:mm:ss a", Locale.getDefault()).format(Date())
-//    }
-//}
+private fun attachTouchListenerRecursive(view: View, activity: BaseActivity) {
+    // Detect touch
+    view.setOnTouchListener { _, _ ->
+        activity.restartSessionTimer()
+        Log.d("BaseActivity", "Touch inside dialog → Timer refreshed")
+        false
+    }
+
+    // Detect focus change (for EditText)
+    view.setOnFocusChangeListener { _, hasFocus ->
+        if (hasFocus) {
+            Log.d("BaseActivity", "EditText or view focused → Timer refreshed")
+            activity.restartSessionTimer()
+        }
+    }
+
+    // Apply recursively to child views
+    if (view is ViewGroup) {
+        for (i in 0 until view.childCount) {
+            attachTouchListenerRecursive(view.getChildAt(i), activity)
+        }
+    }
+}
