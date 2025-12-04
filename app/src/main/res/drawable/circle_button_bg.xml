@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Optional fixed size; remove if you want it to match the View's size -->
+    <size
+        android:width="48dp"
+        android:height="48dp" />
+
+    <!-- Fill color -->
+    <solid android:color="@color/black" />
+
+    <!-- White border -->
+    <stroke
+        android:width="2dp"
+        android:color="#FFFFFF" />
+</shape>

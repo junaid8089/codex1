@@ -23,6 +23,7 @@ class MyApplication : MultiDexApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        PreferenceHelper.init(this)
         lifecycleObserver = AppLifecycleObserver()
         registerActivityLifecycleCallbacks(lifecycleObserver)
     }

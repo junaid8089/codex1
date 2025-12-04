@@ -3,6 +3,7 @@ package com.perfect.scoreconnect.Activity
 import FirebaseUtils.getApiKey
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.AlertDialog
 import android.app.DatePickerDialog
@@ -22,10 +23,13 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.CalendarContract
 import android.text.method.PasswordTransformationMethod
 import android.util.Base64
 import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -33,12 +37,15 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.INVISIBLE
 import android.view.View.VISIBLE
+import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -53,23 +60,31 @@ import com.google.android.material.navigation.NavigationView
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.GsonBuilder
+import com.google.zxing.integration.android.IntentIntegrator
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.BannerAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.CryptoHelper
+import com.perfect.scoreconnect.Helper.CustomAlertDialog
+import com.perfect.scoreconnect.Helper.DialogType
 import com.perfect.scoreconnect.Helper.DotsIndicatorDecoration
 import com.perfect.scoreconnect.Helper.FireBaseConfig
 import com.perfect.scoreconnect.Helper.PicassoTrustAll
+import com.perfect.scoreconnect.Helper.PreferenceHelper
 import com.perfect.scoreconnect.Helper.RcyPerformClick
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.MyFirebaseMessagingService
+import com.perfect.scoreconnect.utils.AppMessages
+import com.perfect.scoreconnect.utils.ValidationUtils
 import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_main.drawer_layout
 import kotlinx.android.synthetic.main.activity_main.nav_view
 import kotlinx.android.synthetic.main.activity_main.tv_version
 import kotlinx.android.synthetic.main.content_main.btn_menu
+import kotlinx.android.synthetic.main.content_main.btn_scan
 import kotlinx.android.synthetic.main.content_main.imgBanner
 import kotlinx.android.synthetic.main.content_main.llDemandlist
 import kotlinx.android.synthetic.main.content_main.llLoanapplication
@@ -160,6 +175,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvaccountsearch: TextView? = null
     internal var imaccountsearch: ImageView? = null
     private val REQUEST_READ_PHONE_STATE = 123
+    private val QR_SCAN_REQUEST_CODE = 101
+    private var qrDialog: AlertDialog? = null
+
+
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -1009,6 +1030,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         imaccountsearch = findViewById(R.id.imaccountsearch)
 
         btn_menu.setOnClickListener(this)
+        btn_scan.setOnClickListener(this)
         lltodolist.setOnClickListener(this)
         lldefaulters.setOnClickListener(this)
         llsearch.setOnClickListener(this)
@@ -1029,6 +1051,11 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 } else {
                     drawer_layout.openDrawer(GravityCompat.START)
                 }
+            }
+
+            R.id.btn_scan -> {
+                startQRScanner()
+
             }
 
             R.id.llreport -> {
@@ -1121,6 +1148,46 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             }
         }
     }
+
+    private fun startQRScanner() {
+        val intent = Intent(this, QRScannerActivity::class.java)
+        startActivityForResult(intent, QR_SCAN_REQUEST_CODE)
+
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == QR_SCAN_REQUEST_CODE) {
+            when (resultCode) {
+                Activity.RESULT_OK -> {
+
+                    try {
+                        Log.d(TAG,"0002220000010     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+                        val result = IntentIntegrator.parseActivityResult(resultCode, data)
+                        Log.d(TAG,"000222000009     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+                        result?.contents?.let {
+                            Log.d(TAG,"000222000008     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+                            PreferenceHelper.putString(Config.SHARED_PREF37, it)
+//                            pendingReference = it
+                            Log.d(TAG,"000222000007     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+                        }
+                    }catch (e : Exception){
+
+                    }
+
+                }
+                Activity.RESULT_CANCELED -> {
+                    Toast.makeText(this, "Scan cancelled", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+
+
+
+
 
     override fun onBackPressed() {
         if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
@@ -1226,6 +1293,77 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             e.printStackTrace()
         }
     }
+
+
+
+
+    private fun showQRCodeDialog(value: String) {
+
+        if (isFinishing || isDestroyed) return
+
+        runOnUiThread {
+
+            if (!isFinishing && !isDestroyed) {
+                try {
+
+                    val crypto = CryptoHelper(this)
+                    val decrypted = crypto.decrypt(value)
+                    Log.d(TAG,"00022200000311  "+decrypted)
+
+
+                    val isValid = ValidationUtils.checkThreePartFormat(decrypted) // custom expected count
+                    Log.d(TAG,"00022200000311 isValid "+isValid)
+                    if (isValid){
+                        val date = decrypted.split("|")[1]
+                        val number = decrypted.split("|")[2]
+                        val dateOnly = DateUtils.extractDateFromDateTime(date)
+                        val todayDate = DateUtils.getCurrentDate(DateUtils.Companion.DateFormatMode.FORMAT_2)
+                        val result = DateUtils.isSameDate(dateOnly,todayDate)
+
+                        if (result){
+                            Log.d(TAG,"00022200000311  "+number)
+                            CustomAlertDialog.show(
+                                context = this,
+                                type = DialogType.NORMAL,
+                                title = number,
+                                message = AppMessages.DUAL_AUTH_VERIFICATION
+                            )
+                        }else{
+                            CustomAlertDialog.show(
+                                context = this,
+                                type = DialogType.WARNING,
+                                iconRes = R.drawable.icon_warning,
+                                message = AppMessages.INVALID_DATE
+                            )
+                        }
+
+
+
+                    }else{
+                        CustomAlertDialog.show(
+                            context = this,
+                            type = DialogType.WARNING,
+                            iconRes = R.drawable.icon_warning,
+                            message = AppMessages.INVALID_FORMAT
+                        )
+                    }
+
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Log.e(TAG,"0002220000021   Exception  : "+e)
+                    CustomAlertDialog.show(
+                        context = this,
+                        type = DialogType.WARNING,
+                        iconRes = R.drawable.icon_warning,
+                        message = AppMessages.INVALID_USERCODE+" / "+AppMessages.INVALID_DATE
+                    )
+                }
+            }
+        }
+    }
+
+
 
     private fun doLogout() {
         try {
@@ -2387,5 +2525,35 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         )
 
     }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG,"000222000003     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+        val pendingReference = PreferenceHelper.getString(Config.SHARED_PREF37)
+
+        pendingReference?.let { value ->
+            Log.d(TAG,"SHOWING DIALOG value = $value")
+            Log.d(TAG,"000222000002     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+            showQRCodeDialog(value)
+//            showReferenceNumber(value)
+            Log.d(TAG,"000222000001     "+PreferenceHelper.getString(Config.SHARED_PREF37))
+            PreferenceHelper.remove(Config.SHARED_PREF37)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        PreferenceHelper.remove(Config.SHARED_PREF37)
+        qrDialog?.dismiss()
+        Log.d(TAG, "Data cleared in onPause()")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        PreferenceHelper.remove(Config.SHARED_PREF37)
+        Log.d(TAG, "Data cleared in onStop()")
+    }
+
+
 
 }
