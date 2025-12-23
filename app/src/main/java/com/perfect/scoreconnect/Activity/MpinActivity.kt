@@ -2,12 +2,10 @@ package com.perfect.scoreconnect.Activity
 
 import android.app.Dialog
 import android.app.ProgressDialog
-import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
-import android.hardware.biometrics.BiometricPrompt
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -22,6 +20,9 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.biometric.BiometricPrompt.PromptInfo
+import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -29,6 +30,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.R
+import com.perfect.scoreconnect.utils.AlertClass
 import kotlinx.android.synthetic.main.activity_mpin.eight
 import kotlinx.android.synthetic.main.activity_mpin.et_1
 import kotlinx.android.synthetic.main.activity_mpin.et_2
@@ -36,10 +38,9 @@ import kotlinx.android.synthetic.main.activity_mpin.et_3
 import kotlinx.android.synthetic.main.activity_mpin.et_4
 import kotlinx.android.synthetic.main.activity_mpin.et_5
 import kotlinx.android.synthetic.main.activity_mpin.et_6
-import kotlinx.android.synthetic.main.activity_mpin.finger_print
 import kotlinx.android.synthetic.main.activity_mpin.five
 import kotlinx.android.synthetic.main.activity_mpin.four
-import kotlinx.android.synthetic.main.activity_mpin.lin_finger_print
+import kotlinx.android.synthetic.main.activity_mpin.img_fingerprint
 import kotlinx.android.synthetic.main.activity_mpin.nine
 import kotlinx.android.synthetic.main.activity_mpin.one
 import kotlinx.android.synthetic.main.activity_mpin.seven
@@ -79,7 +80,8 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
     var show : Boolean = false
     private var progressDialog: ProgressDialog? = null
     private var cancellationSignal: CancellationSignal? = null
-
+    private var biometricPrompt: BiometricPrompt? = null
+    private var promptInfo: PromptInfo? = null
     lateinit var dbHelper: DBHandler
     @RequiresApi(Build.VERSION_CODES.P)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,25 +91,99 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.activity_mpin)
 
         setRegViews()
-//        biometricImplementation()
+
+        initializeFingerprintAuth()
     }
 
-    @RequiresApi(Build.VERSION_CODES.P)
-    private fun biometricImplementation() {
-        lin_finger_print.visibility=View.VISIBLE
-        if(checkBiometricFeatureAvailability(this@MpinActivity))
-        {
-            lin_finger_print.visibility=View.VISIBLE
-            authenticateUser()
-        }
-        else
-        {
-            lin_finger_print.visibility=View.GONE
-        }
+    private fun initializeFingerprintAuth() {
+        //img_fingerprint = findViewById<ImageView?>(R.id.img_fingerprint)
+
+        // Create executor for biometric operations
+        val executor = ContextCompat.getMainExecutor(this)
+
+        // Create biometric prompt callback
+        biometricPrompt = BiometricPrompt(
+            this, executor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    super.onAuthenticationError(errorCode, errString)
+                    // Only show error if it's not a user cancellation
+                    if (errorCode != BiometricPrompt.ERROR_USER_CANCELED &&
+                        errorCode != BiometricPrompt.ERROR_NEGATIVE_BUTTON
+                    ) {
+                        AlertClass().alertMessage1(
+                            "Authentication Error",
+                            errString.toString(), 0, this@MpinActivity, this@MpinActivity
+                        )
+                    }
+                    // If user cancels, do nothing - just close the dialog
+                }
+
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    super.onAuthenticationSucceeded(result)
+                    MpinVerification("", true)
+
+                }
+
+                override fun onAuthenticationFailed() {
+                    super.onAuthenticationFailed()
+                    // Authentication failed
+                    AlertClass().alertMessage1(
+                        "Authentication Failed",
+                        "Fingerprint not recognized. Please try again.",
+                        0, this@MpinActivity, this@MpinActivity
+                    )
+                }
+            })
+
+        // Build the biometric prompt info - ONLY BIOMETRIC, NO PATTERN/PIN
+        promptInfo = PromptInfo.Builder()
+            .setTitle("Fingerprint Authentication")
+            .setSubtitle("Place your finger on the sensor to login")
+            .setNegativeButtonText("Cancel") // This adds a cancel button
+            .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+            .build()
+
+        // Set click listener on fingerprint icon
+        img_fingerprint.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                // Check if biometric authentication is available
+                val biometricManager =
+                    BiometricManager.from(this@MpinActivity)
+
+                when (biometricManager.canAuthenticate(
+                    BiometricManager.Authenticators.BIOMETRIC_STRONG
+                )) {
+                    BiometricManager.BIOMETRIC_SUCCESS ->                         // Biometric authentication is available, show prompt
+                        biometricPrompt!!.authenticate(promptInfo!!)
+
+                    BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> AlertClass().alertMessage1(
+                        "Fingerprint Not Available",
+                        "This device does not support fingerprint authentication.",
+                        0, this@MpinActivity, this@MpinActivity
+                    )
+
+                    BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> AlertClass().alertMessage1(
+                        "Fingerprint Unavailable",
+                        "Fingerprint sensor is currently unavailable.",
+                        0, this@MpinActivity, this@MpinActivity
+                    )
+
+                    BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> AlertClass().alertMessage1(
+                        "No Fingerprint Enrolled",
+                        "Please enroll at least one fingerprint in device settings.",
+                        0, this@MpinActivity, this@MpinActivity
+                    )
+                }
+            }
+        })
+
     }
+
+
 
     private fun setRegViews() {
-        finger_print.setOnClickListener(this)
+        //img_fingerprint.setOnClickListener(this)
         tvLogout.setOnClickListener(this)
         one.setOnClickListener(this)
         two.setOnClickListener(this)
@@ -130,47 +206,6 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         et_6.isEnabled = false
     }
 
-    @RequiresApi(Build.VERSION_CODES.P)
-    fun authenticateUser() {
-        val biometricPrompt = BiometricPrompt.Builder(this)
-            .setTitle("Unlock Score Connect")
-            .setSubtitle("Unlock using fingerprint or MPIN")
-            .setNegativeButton("Use MPIN", this.mainExecutor, DialogInterface.OnClickListener { dialog, which ->
-//                notifyUser("Cancellerd")
-            }).build()
-
-        biometricPrompt.authenticate(getCancellationSignal(), mainExecutor,
-            authenticationCallback)
-    }
-
-    fun checkBiometricFeatureAvailability(context: Context): Boolean {
-        val biometricManager = BiometricManager.from(context)
-
-        when (biometricManager.canAuthenticate()) {
-            BiometricManager.BIOMETRIC_SUCCESS -> {
-                return true
-                Log.v("Biometric Status ","success")
-            }
-            BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> {
-                // No biometric features available on this device
-                Log.v("Biometric Status ","No biometric features available on this device")
-                return false
-            }
-            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> {
-                // Biometric features are currently unavailable
-                Log.v("Biometric Status ","Biometric features are currently unavailable")
-                return false
-            }
-            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
-                // No biometric features enrolled on this device
-                Log.v("Biometric Status ","No biometric features enrolled on this device")
-                notifyUser("No biometric features enrolled on this device")
-                return false
-            }
-        }
-        return false
-    }
-
     private fun notifyUser(message: String) {
         Toast.makeText(this,
             message,
@@ -187,63 +222,24 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         return cancellationSignal as CancellationSignal
     }
 
-    private val authenticationCallback: BiometricPrompt.AuthenticationCallback
-        get() = @RequiresApi(Build.VERSION_CODES.P)
-        object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationError(errorCode: Int,
-                                               errString: CharSequence) {
-                super.onAuthenticationError(errorCode, errString)
-//                notifyUser("Authentication error: $errString")
-            }
 
-            override fun onAuthenticationHelp(helpCode: Int,
-                                              helpString: CharSequence) {
-                super.onAuthenticationHelp(helpCode, helpString)
-            }
-
-            override fun onAuthenticationFailed() {
-                super.onAuthenticationFailed()
-//                notifyUser("Authentication Failed")
-            }
-
-            override fun onAuthenticationSucceeded(result:
-                                                   BiometricPrompt.AuthenticationResult) {
-                super.onAuthenticationSucceeded(result)
-                val mpinSP     = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
-                val MPIN=mpinSP.getString("Mpin", null)
-                Log.v("sfsdfdsddd","mpin "+MPIN)
-                MpinVerification(MPIN!!)
-//                notifyUser("Authentication Succeeded")
-
-            }
-        }
 
     @RequiresApi(Build.VERSION_CODES.P)
     override fun onClick(v: View) {
         when(v.id){
-            R.id.finger_print->{
-                authenticateUser()
-            }
+
+        /*    R.id.img_fingerprint->{
+                try {
+
+
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }*/
             R.id.tvLogout->{
                 try {
                     doLogout()
-            /*        val dialog1 = Dialog(this)
-                    dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-                    dialog1 .setCancelable(false)
-                    dialog1 .setContentView(R.layout.logout_popup)
-                    val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-                    val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-
-                    btn_No.setOnClickListener {
-                        dialog1 .dismiss()
-                    }
-
-                    btn_Yes.setOnClickListener {
-                        dialog1.dismiss()
-
-                    }
-
-                    dialog1.show()*/
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -262,7 +258,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("1")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
                                 }
                                 else {
                                     et_5.setText("1")
@@ -293,7 +289,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("2")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
                                 }
                                 else {
@@ -324,7 +320,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("3")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
                                 }
                                 else {
@@ -355,7 +351,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("4")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
                                 }
                                 else {
                                     et_5.setText("4")
@@ -385,7 +381,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("5")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
                                 }
                                 else {
@@ -416,7 +412,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("6")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
 
                                 }
@@ -448,7 +444,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("7")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
 
                                 }
@@ -480,7 +476,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("8")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
 
                                 }
@@ -512,7 +508,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("9")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
 
 
                                 }
@@ -544,7 +540,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 if (et_5.length() == 1) {
                                     et_6.setText("0")
                                     MpinVerification(et_1.getText().toString()+et_2.getText().toString()+et_3.getText().toString() +
-                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString())
+                                            et_4.getText().toString()+et_5.getText().toString()+et_6.getText().toString(), false)
                                 }
                                 else {
                                     et_5.setText("0")
@@ -745,7 +741,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         dbHelper.deleteArchSiteVisitData()
     }
 
-    private fun MpinVerification(Mpin:String) {
+    private fun MpinVerification(Mpin:String, EnableBiometric: Boolean) {
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
                 val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
@@ -794,6 +790,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                         requestObject1.put("BankKey", commonCode)
                         requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
+                        requestObject1.put("EnableBiometric", EnableBiometric)
 
                         Log.e("TAG","requestObject1  650   "+requestObject1)
                     }

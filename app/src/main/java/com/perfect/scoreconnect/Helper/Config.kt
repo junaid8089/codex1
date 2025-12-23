@@ -8,8 +8,7 @@ import com.perfect.scoreconnect.Database.DBHandler
 import java.text.DecimalFormat
 
 object Config {
-//
-//
+
 
     // DEVELOPMENTS 23-01-2025
     val CERT_NAME = "static-vm.pem"

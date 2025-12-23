@@ -1,3 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 package com.perfect.scoreconnect.Adapter
 import android.Manifest
 import android.annotation.SuppressLint
