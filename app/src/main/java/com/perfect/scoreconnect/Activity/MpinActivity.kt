@@ -50,6 +50,16 @@ import kotlinx.android.synthetic.main.activity_mpin.tvLogout
 import kotlinx.android.synthetic.main.activity_mpin.two
 import kotlinx.android.synthetic.main.activity_mpin.txt_policy1
 import kotlinx.android.synthetic.main.activity_mpin.zero
+
+import kotlinx.android.synthetic.main.activity_mpin.layout_auth_toggle
+import kotlinx.android.synthetic.main.activity_mpin.layout_mpin_input
+import kotlinx.android.synthetic.main.activity_mpin.layout_fingerprint_mode
+import kotlinx.android.synthetic.main.activity_mpin.tv_mpin_toggle
+import kotlinx.android.synthetic.main.activity_mpin.tv_fingerprint_toggle
+import kotlinx.android.synthetic.main.activity_mpin.tv_auth_title
+import kotlinx.android.synthetic.main.activity_mpin.img_fingerprint
+
+
 import kotlinx.android.synthetic.main.activity_setmpin.clear
 import kotlinx.android.synthetic.main.activity_setmpin.imgShowPin
 import kotlinx.android.synthetic.main.activity_setmpin.showPin
@@ -83,6 +93,9 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
     private var biometricPrompt: BiometricPrompt? = null
     private var promptInfo: PromptInfo? = null
     lateinit var dbHelper: DBHandler
+
+    private var isFingerprintMode = false
+
     @RequiresApi(Build.VERSION_CODES.P)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -93,6 +106,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         setRegViews()
 
         initializeFingerprintAuth()
+        checkAndConfigureAuthModes()
     }
 
     private fun initializeFingerprintAuth() {
@@ -183,6 +197,12 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
 
     private fun setRegViews() {
+
+
+        tv_mpin_toggle.setOnClickListener { switchToMpin() }
+        tv_fingerprint_toggle.setOnClickListener { switchToFingerprint() }
+        img_fingerprint.setOnClickListener { triggerFingerprintAuth() }
+
         //img_fingerprint.setOnClickListener(this)
         tvLogout.setOnClickListener(this)
         one.setOnClickListener(this)
@@ -1027,6 +1047,59 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
     override fun onBackPressed() {
        // super.onBackPressed()
         finishAffinity()
+    }
+
+
+
+    private fun switchToMpin() {
+        if (isFingerprintMode) {
+            isFingerprintMode = false
+            tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_selected)
+            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
+            tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_unselected)
+            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
+
+            tv_auth_title.visibility = View.VISIBLE
+            layout_mpin_input.visibility = View.VISIBLE
+            layout_fingerprint_mode.visibility = View.GONE
+        }
+    }
+
+    private fun switchToFingerprint() {
+        if (!isFingerprintMode) {
+            isFingerprintMode = true
+            tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_unselected)
+            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
+            tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_selected)
+            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
+
+            tv_auth_title.visibility = View.GONE
+            layout_mpin_input.visibility = View.GONE
+            layout_fingerprint_mode.visibility = View.VISIBLE
+        }
+    }
+
+    private fun checkAndConfigureAuthModes() {
+        val biometricManager = BiometricManager.from(this)
+        val canAuthenticate = biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+                BiometricManager.BIOMETRIC_SUCCESS
+
+        val hasStoredMpin = getSharedPreferences(Config.SHARED_PREF13, 0)
+            .getString("Mpin", null)?.isNotEmpty() == true
+
+        if (canAuthenticate && hasStoredMpin) {
+            layout_auth_toggle.visibility = View.VISIBLE
+            switchToMpin() // default to MPIN
+        } else {
+            layout_auth_toggle.visibility = View.GONE
+            layout_fingerprint_mode.visibility = View.GONE
+            layout_mpin_input.visibility = View.VISIBLE
+            tv_auth_title.visibility = View.VISIBLE
+        }
+    }
+
+    private fun triggerFingerprintAuth() {
+        biometricPrompt?.authenticate(promptInfo!!)
     }
 }
 
