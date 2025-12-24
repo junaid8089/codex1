@@ -670,67 +670,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.call_lonee -> {
-                /* if(mobileno.isEmpty()){
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                    dialogBuilder.setMessage("No Mobile number registered in this account.")
-                        .setCancelable(false)
-                        .setPositiveButton(
-                            "OK",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                            })
-                    val alert= dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.BLUE)
-                }
-                else {
-                    if (ContextCompat.checkSelfPermission(
-                            this@LoanDetailsActivity,
-                            Manifest.permission.CALL_PHONE
-                        ) != PackageManager.PERMISSION_GRANTED
-                    ) {
-                        if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                this@LoanDetailsActivity,
-                                Manifest.permission.CALL_PHONE
-                            )
-                        ) {
-                        } else {
-                            // No explanation needed, we can request the permission.
-                            ActivityCompat.requestPermissions(
-                                this@LoanDetailsActivity,
-                                arrayOf(Manifest.permission.CALL_PHONE), 1
-                            )
-                        }
-                    } else {
-                        if (ContextCompat.checkSelfPermission(
-                                this@LoanDetailsActivity,
-                                Manifest.permission.READ_CALL_LOG
-                            ) != PackageManager.PERMISSION_GRANTED
-                        ) {
-                            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                    this@LoanDetailsActivity,
-                                    Manifest.permission.READ_CALL_LOG
-                                )
-                            ) {
-                            } else {
-                                // No explanation needed, we can request the permission.
-                                ActivityCompat.requestPermissions(
-                                    this@LoanDetailsActivity,
-                                    arrayOf(Manifest.permission.READ_CALL_LOG), 1
-                                )
-                            }
-                        } else {
-                            intent =
-                                Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-                            startActivity(intent)
-                        }
-                    }
-                }*/
-
-
                 Log.e(TAG, "  MOBILE_NO  " + mobileno);
-
                 if (mobileno.isEmpty()) {
                     val dialogBuilder = android.app.AlertDialog.Builder(
                         this@LoanDetailsActivity,
@@ -747,7 +687,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                     pbutton.setTextColor(Color.BLUE)
-                } else {
+                }
+                else {
                     Log.e(TAG, "  MOBILE_NO 282 " + mobileno);
                     val ALL_PERMISSIONS = 101
 
@@ -770,15 +711,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     ) {
                         ActivityCompat.requestPermissions(this, permissions, ALL_PERMISSIONS)
                     } else {
-                        // mobileno="8075479827" // Anusree
-                        // mobileno="9895305794" // Sreedev
-                        // mobileno="7012215831" // AKHI anand
-//                           mobileno="8075283549" // Ranjith
-//                        mobileno="8593005805" // Aswathy
-//                        mobileno="9744799045" // Ranjith
-
                         Log.e(TAG, "personalJobjArrayList  336   " + personalJobjArrayList);
-
                         if (swtrecCall.isChecked) {
                             val recCall = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF23,
@@ -786,43 +719,34 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             val CallRec = recCall.edit()
                             CallRec.putString("SCall", "ScCall")
-
                             CallRec.putString("Record", "Yes")
                             CallRec.commit()
-
                             var JobjArrayList: JSONArray
                             JobjArrayList = personalJobjArrayList;
-                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
-
                             val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
                             val CusImage = jsonObject.get("CusImage")
                             jsonObject.put("CusImage", "")
                             val CusImage1 = jsonObject.get("CusImage")
-
                             Log.e(TAG, "jImage   34221 " + CusImage)
                             Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-
                             val personalJob = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF25,
                                 0
                             )
-
                             val repersonalJob = personalJob.edit()
-                            //  repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
                             repersonalJob.putString(
                                 "personalJobjArrayList",
                                 JobjArrayList.toString()
                             )
                             repersonalJob.commit()
-
                             Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
                             intent = Intent(
                                 Intent.ACTION_CALL,
                                 Uri.parse("tel:" + "+91" + mobileno)
                             )
                             startActivity(intent)
-
-                        } else {
+                        }
+                        else {
                             val recCall = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF23,
                                 0
@@ -831,25 +755,19 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             CallRec.putString("SCall", "ScCall")
                             CallRec.putString("Record", "")
                             CallRec.commit()
-
                             var JobjArrayList: JSONArray
                             JobjArrayList = personalJobjArrayList;
-                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
-
                             val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
                             val CusImage = jsonObject.get("CusImage")
                             jsonObject.put("CusImage", "")
                             val CusImage1 = jsonObject.get("CusImage")
-
                             Log.e(TAG, "jImage   34221 " + CusImage)
                             Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-
                             val personalJob = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF25,
                                 0
                             )
                             val repersonalJob = personalJob.edit()
-//                            repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
                             repersonalJob.putString(
                                 "personalJobjArrayList",
                                 JobjArrayList.toString()
@@ -863,83 +781,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             startActivity(intent)
                         }
-
-//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-//                        dialogBuilder.setMessage("Record Call")
-//                            .setCancelable(false)
-//                            .setPositiveButton("Yes", DialogInterface.OnClickListener {
-//                                    dialog, id -> dialog.dismiss()
-//
-//
-//                                val recCall = applicationContext.getSharedPreferences(Config.SHARED_PREF23,0)
-//                                val CallRec = recCall.edit()
-//                                CallRec.putString("SCall", "ScCall")
-//                                CallRec.putString("Record", "Yes")
-//                                CallRec.commit()
-//
-////                                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-////                                i.putExtra("SubModule",SubModule)
-////                                i.putExtra("FK_Account",FK_Account)
-////                                i.putExtra("AccountNo",accno)
-////                                i.putExtra("Custname",customername)
-////                                i.putExtra("SCall","ScCall")
-////                                i.putExtra("Record","Yes")
-////                                startService(i)
-//
-//
-//
-//                                Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                                intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                                startActivity(intent)
-//                            })
-//                            .setNegativeButton("No", DialogInterface.OnClickListener {
-//                                    dialog, id -> dialog.dismiss()
-//
-//                                val recCall = applicationContext.getSharedPreferences(Config.SHARED_PREF23,0)
-//                                val CallRec = recCall.edit()
-//                                CallRec.putString("SCall", "ScCall")
-//                                CallRec.putString("Record", "")
-//                                CallRec.commit()
-//
-////                                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-////                                i.putExtra("SubModule",SubModule)
-////                                i.putExtra("FK_Account",FK_Account)
-////                                i.putExtra("AccountNo",accno)
-////                                i.putExtra("Custname",customername)
-////                                i.putExtra("SCall","ScCall")
-////                                i.putExtra("Record","")
-////                                startService(i)
-//
-//                                Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                                intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                                startActivity(intent)
-//                            })
-//
-//                        val alert = dialogBuilder.create()
-//                        alert.show()
-//                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                        val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-//                        pbutton.setTextColor(Color.RED)
-//                        nbutton.setTextColor(Color.RED)
-
-//                        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-//                        i.putExtra("SubModule",SubModule)
-//                        i.putExtra("FK_Account",FK_Account)
-//                        i.putExtra("AccountNo",accno)
-//                        i.putExtra("Custname",customername)
-//                        i.putExtra("SCall","ScCall")
-//                        i.putExtra("Record","Yes")
-//                        startService(i)
-//
-//                        Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                        intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                        startActivity(intent)
-
                     }
-
                 }
-
-
             }
 
             R.id.tvMsg -> {

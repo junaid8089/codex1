@@ -177,7 +177,7 @@ class SuretyListAdapter(
                 holder.tvtrackercount.text       = jsonObject!!.getString("Sec_TrackerCount")
 
                 holder.tvCall.setTag(position)
-                holder.tvCall.setOnClickListener(View.OnClickListener {
+                holder.tvCall.setOnClickListener { view ->
 
                     Log.e(TAG, "SubModule     2122120001 " + SubModule)
                     Log.e(TAG, "FK_Account    2122120002 " + FK_Account)
@@ -187,127 +187,95 @@ class SuretyListAdapter(
                     Log.e(TAG, "ShaNumber     2122120005 " + jsonObject!!.getString("Sec_MemberNo"))
                     Log.e(TAG, "personalJobjArrayList   212212006 " + personalJobjArrayList.toString())
 
-//                    Log.e(TAG, "Accno           212212001 " + Accno)
-//                    Log.e(TAG, "customername    212212002 " + Custname)
-//                    Log.e(TAG, "ID_Customer     212212003 " + ID_Customer)
-//                    Log.e(TAG, "ShaNumber       212212004 " + MemberNo)
-//                    Log.e(TAG, "AudioFile       212212005 " + AudioFile)
-//                    Log.e(TAG, "JobjArrayList   212212006 " + list2)
-
-
-//                    intent.putExtra("SubModule", SubModule)
-//                    intent.putExtra("FK_Account", FK_Account)
-//                    intent.putExtra("personalJobjArrayList", personalJobjArrayList.toString())
-//                    intent.putExtra("Request", true)
-//                    intent.putExtra("AccountNo", accountNo)
-//                    intent.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
-//                    intent.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
-//                    intent.putExtra("CallType", "2")
-//                    intent.putExtra("ReqTypeMode", "1")
-//                    intent.putExtra("ShaNumber", jsonObject!!.getString("Sec_MemberNo"))
-//                    startActivity(intent)
-//
-//                    i.putExtra("SubModule", SubModule)
-//                    i.putExtra("FK_Account", FK_Account)
-//                    i.putExtra("AccountNo", accountNo)
-//                    i.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
-//                    i.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
-//                    i.putExtra("type", "loanee")
-//                    context.startService(i)
-
                     try {
-                        jsonObject = jsonArray.getJSONObject(position)
-//                        val i = Intent(context, LoanDetailsActivity::class.java)
-//                        i.putExtra("Sec_Mobile",jsonObject!!.getString("Sec_Mobile") )
-//                        context.startActivity(i)
-//                        (context as Activity).finish()
+                        val currentJsonObject = jsonArray.getJSONObject(position)
+                        val mobileno = currentJsonObject.getString("Sec_Mobile").trim()
 
-                        val mobileno=jsonObject!!.getString("Sec_Mobile")
-                        if(mobileno.isEmpty()){
-                            val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                        Log.e(TAG, "  MOBILE_NO  " + mobileno)
+
+                        if (mobileno.isEmpty()) {
+                            val dialogBuilder = AlertDialog.Builder(context, R.style.MyDialogTheme)
                             dialogBuilder.setMessage("No Mobile number registered in this account.")
                                 .setCancelable(false)
-                                .setPositiveButton(
-                                    "OK",
-                                    DialogInterface.OnClickListener { dialog, id ->
-                                        dialog.dismiss()
-                                    })
-                            val alert= dialogBuilder.create()
+                                .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+
+                            val alert = dialogBuilder.create()
                             alert.show()
-                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                            pbutton.setTextColor(Color.BLUE)
-                        }
-                        else {
-                            if (ContextCompat.checkSelfPermission(
-                                    context,
-                                    Manifest.permission.CALL_PHONE
-                                ) != PackageManager.PERMISSION_GRANTED
-                            ) {
-                                if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                        Activity(),
-                                        Manifest.permission.CALL_PHONE
-                                    )
-                                ) {
-                                } else {
-                                    // No explanation needed, we can request the permission.
-                                    ActivityCompat.requestPermissions(
-                                        Activity(),
-                                        arrayOf(Manifest.permission.CALL_PHONE), 1
-                                    )
-                                }
+                            alert.getButton(DialogInterface.BUTTON_POSITIVE)?.setTextColor(Color.BLUE)
+                        } else {
+                            val ALL_PERMISSIONS = 101
+                            val permissions = arrayOf(
+                                Manifest.permission.CALL_PHONE,
+                                Manifest.permission.READ_CALL_LOG,
+                                Manifest.permission.RECORD_AUDIO
+                            )
+
+                            // Check if any of the three permissions is missing
+                            val callGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE)
+                            val logGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG)
+                            val audioGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
+
+                            if (callGranted + logGranted + audioGranted != PackageManager.PERMISSION_GRANTED) {
+                                // Request all three permissions from the hosting Activity
+                                ActivityCompat.requestPermissions(
+                                    context as Activity,
+                                    permissions,
+                                    ALL_PERMISSIONS
+                                )
                             } else {
-                                if (ContextCompat.checkSelfPermission(
-                                        context,
-                                        Manifest.permission.READ_CALL_LOG
-                                    ) != PackageManager.PERMISSION_GRANTED
-                                ) {
-                                    if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                            Activity(),
-                                            Manifest.permission.READ_CALL_LOG
-                                        )
-                                    ) {
-                                    } else {
-                                        // No explanation needed, we can request the permission.
-                                        ActivityCompat.requestPermissions(
-                                            Activity(),
-                                            arrayOf(Manifest.permission.READ_CALL_LOG), 1
-                                        )
-                                    }
-                                } else {
-                                    Log.e(TAG, "JobjArrayList   212212006 " + personalJobjArrayList.toString())
-                                    val i = Intent(context, PhoneCallStatesService::class.java)
-                                    i.putExtra("SubModule", SubModule)
-                                    i.putExtra("FK_Account", FK_Account)
-                                    i.putExtra("AccountNo", accountNo)
-                                    i.putExtra("Custname", jsonObject!!.getString("Sec_CusName"))
-                                    i.putExtra("ID_Customer", jsonObject!!.getString("Sec_CustomerId"))
-                                    i.putExtra("type", "loanee")
-                                    context.startService(i)
+                                // All permissions granted → proceed with call logic
 
-                                    val recCall = context.getSharedPreferences(
-                                        Config.SHARED_PREF23,
-                                        0
-                                    )
-                                    val CallRec = recCall.edit()
-                                    CallRec.putString("SCall", "ScCall")
-
-                                    // CallRec.putString("Record", "Yes")
-                                    CallRec.commit()
-                                   val intent =
-                                        Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-                                    context.startActivity(intent)
+                                // Start the monitoring service
+                                val serviceIntent = Intent(context, PhoneCallStatesService::class.java).apply {
+                                    putExtra("SubModule", SubModule)
+                                    putExtra("FK_Account", FK_Account)
+                                    putExtra("AccountNo", accountNo)
+                                    putExtra("Custname", currentJsonObject.getString("Sec_CusName"))
+                                    putExtra("ID_Customer", currentJsonObject.getString("Sec_CustomerId"))
+                                    putExtra("type", "loanee")
                                 }
+                                context.startService(serviceIntent)
+
+                                // Save call flag
+                                val recCall = context.getSharedPreferences(Config.SHARED_PREF23, Context.MODE_PRIVATE)
+                                val editor = recCall.edit()
+                                editor.putString("SCall", "ScCall")
+
+                                // Check recording toggle (assuming swtrecCall is accessible here, e.g., passed to adapter or global)
+                              /*  if (swtrecCall.isChecked) {
+                                    editor.putString("Record", "Yes")
+                                } else {
+                                    editor.putString("Record", "")
+                                }*/
+                                editor.apply()
+
+                                // Clear CusImage from personalJobjArrayList and save back
+                                if (personalJobjArrayList.length() > 0) {
+                                    val jsonObjectToModify = personalJobjArrayList.getJSONObject(0)
+                                    val oldImage = jsonObjectToModify.optString("CusImage", "")
+                                    jsonObjectToModify.put("CusImage", "")
+
+                                    Log.e(TAG, "jImage   34221 " + oldImage)
+                                    Log.e(TAG, "JobjArrayList   34222 " + personalJobjArrayList.toString())
+
+                                    val personalJob = context.getSharedPreferences(Config.SHARED_PREF25, Context.MODE_PRIVATE)
+                                    personalJob.edit()
+                                        .putString("personalJobjArrayList", personalJobjArrayList.toString())
+                                        .apply()
+                                }
+
+                                Log.e(TAG, "  MOBILE_NO 302 " + mobileno)
+
+                                // Finally make the call
+                                val callIntent = Intent(Intent.ACTION_CALL, Uri.parse("tel:+91$mobileno"))
+                                context.startActivity(callIntent)
                             }
                         }
-
-
-
-
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        Log.e(TAG,"Exception   1731   "+e.toString())
+                        Log.e(TAG, "Exception   1731   " + e.toString())
                     }
-                })
+                }
 
                 holder.tvmsg.setTag(position)
                 holder.tvmsg.setOnClickListener(View.OnClickListener {
