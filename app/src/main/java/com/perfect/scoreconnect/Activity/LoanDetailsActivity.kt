@@ -8,6 +8,8 @@ import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.ProgressDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -35,6 +37,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.TextView
@@ -81,6 +84,7 @@ import kotlinx.android.synthetic.main.activity_loan_details.llIntPeriod
 import kotlinx.android.synthetic.main.activity_loan_details.llLastTransDetail
 import kotlinx.android.synthetic.main.activity_loan_details.llROI
 import kotlinx.android.synthetic.main.activity_loan_details.llacountshare
+import kotlinx.android.synthetic.main.activity_loan_details.llqrshare
 import kotlinx.android.synthetic.main.activity_loan_details.llstatement
 import kotlinx.android.synthetic.main.activity_loan_details.ln_info
 import kotlinx.android.synthetic.main.activity_loan_details.more_info
@@ -177,7 +181,6 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-
 class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     val TAG: String = "LoanDetailsActivity";
@@ -212,6 +215,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     var txtv_slctperd: TextView? = null
     var rv_split_details: RecyclerView? = null
     var card_acountshare: CardView? = null
+    var card_qrshare: CardView? = null
 
     var Custname: String = ""
     var CusNumber: String = ""
@@ -293,6 +297,10 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     private var ID_Security: String?= ""
     private var ActionType: String?= ""
     private var Mode: String?= ""
+
+    private var shareqrCode: String?= ""
+    private var shareupid: String?= ""
+    private var enableshareqr: String?= ""
 
     private lateinit var tabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
@@ -378,7 +386,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
-
+        getqrShare()
         getPersonalDetail()
         gettrackerListcount()
         if (SubModule.equals("PDDD")) {
@@ -473,12 +481,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         swtrecCall.setOnClickListener(this)
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
+        llqrshare.setOnClickListener(this)
         tvtrackercount = findViewById(R.id.tvtrackercount)
         llduedates = findViewById(R.id.llduedates)
         llgdsdetls = findViewById(R.id.llgdsdetls)
         llmsgcalldetail = findViewById(R.id.llmsgcalldetail)
         llbottom = findViewById(R.id.llbottom)
         card_acountshare = findViewById(R.id.card_acountshare)
+        card_qrshare = findViewById(R.id.card_qrshare)
 
         txtv_custno = findViewById(R.id.txtv_custno)
         txtv_noofinst = findViewById(R.id.txtv_noofinst)
@@ -660,67 +670,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.call_lonee -> {
-                /* if(mobileno.isEmpty()){
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-                    dialogBuilder.setMessage("No Mobile number registered in this account.")
-                        .setCancelable(false)
-                        .setPositiveButton(
-                            "OK",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                            })
-                    val alert= dialogBuilder.create()
-                    alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.BLUE)
-                }
-                else {
-                    if (ContextCompat.checkSelfPermission(
-                            this@LoanDetailsActivity,
-                            Manifest.permission.CALL_PHONE
-                        ) != PackageManager.PERMISSION_GRANTED
-                    ) {
-                        if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                this@LoanDetailsActivity,
-                                Manifest.permission.CALL_PHONE
-                            )
-                        ) {
-                        } else {
-                            // No explanation needed, we can request the permission.
-                            ActivityCompat.requestPermissions(
-                                this@LoanDetailsActivity,
-                                arrayOf(Manifest.permission.CALL_PHONE), 1
-                            )
-                        }
-                    } else {
-                        if (ContextCompat.checkSelfPermission(
-                                this@LoanDetailsActivity,
-                                Manifest.permission.READ_CALL_LOG
-                            ) != PackageManager.PERMISSION_GRANTED
-                        ) {
-                            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                                    this@LoanDetailsActivity,
-                                    Manifest.permission.READ_CALL_LOG
-                                )
-                            ) {
-                            } else {
-                                // No explanation needed, we can request the permission.
-                                ActivityCompat.requestPermissions(
-                                    this@LoanDetailsActivity,
-                                    arrayOf(Manifest.permission.READ_CALL_LOG), 1
-                                )
-                            }
-                        } else {
-                            intent =
-                                Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-                            startActivity(intent)
-                        }
-                    }
-                }*/
-
-
                 Log.e(TAG, "  MOBILE_NO  " + mobileno);
-
                 if (mobileno.isEmpty()) {
                     val dialogBuilder = android.app.AlertDialog.Builder(
                         this@LoanDetailsActivity,
@@ -737,7 +687,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     alert.show()
                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                     pbutton.setTextColor(Color.BLUE)
-                } else {
+                }
+                else {
                     Log.e(TAG, "  MOBILE_NO 282 " + mobileno);
                     val ALL_PERMISSIONS = 101
 
@@ -760,15 +711,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     ) {
                         ActivityCompat.requestPermissions(this, permissions, ALL_PERMISSIONS)
                     } else {
-                        // mobileno="8075479827" // Anusree
-                        // mobileno="9895305794" // Sreedev
-                        // mobileno="7012215831" // AKHI anand
-//                           mobileno="8075283549" // Ranjith
-//                        mobileno="8593005805" // Aswathy
-//                        mobileno="9744799045" // Ranjith
-
                         Log.e(TAG, "personalJobjArrayList  336   " + personalJobjArrayList);
-
                         if (swtrecCall.isChecked) {
                             val recCall = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF23,
@@ -776,43 +719,34 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             val CallRec = recCall.edit()
                             CallRec.putString("SCall", "ScCall")
-
                             CallRec.putString("Record", "Yes")
                             CallRec.commit()
-
                             var JobjArrayList: JSONArray
                             JobjArrayList = personalJobjArrayList;
-                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
-
                             val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
                             val CusImage = jsonObject.get("CusImage")
                             jsonObject.put("CusImage", "")
                             val CusImage1 = jsonObject.get("CusImage")
-
                             Log.e(TAG, "jImage   34221 " + CusImage)
                             Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-
                             val personalJob = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF25,
                                 0
                             )
-
                             val repersonalJob = personalJob.edit()
-                            //  repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
                             repersonalJob.putString(
                                 "personalJobjArrayList",
                                 JobjArrayList.toString()
                             )
                             repersonalJob.commit()
-
                             Log.e(TAG, "  MOBILE_NO 302 " + mobileno);
                             intent = Intent(
                                 Intent.ACTION_CALL,
                                 Uri.parse("tel:" + "+91" + mobileno)
                             )
                             startActivity(intent)
-
-                        } else {
+                        }
+                        else {
                             val recCall = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF23,
                                 0
@@ -821,25 +755,19 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             CallRec.putString("SCall", "ScCall")
                             CallRec.putString("Record", "")
                             CallRec.commit()
-
                             var JobjArrayList: JSONArray
                             JobjArrayList = personalJobjArrayList;
-                            //  Log.e(TAG,"JobjArrayList    342    "+JobjArrayList)
-
                             val jsonObject: JSONObject = JobjArrayList.getJSONObject(0)
                             val CusImage = jsonObject.get("CusImage")
                             jsonObject.put("CusImage", "")
                             val CusImage1 = jsonObject.get("CusImage")
-
                             Log.e(TAG, "jImage   34221 " + CusImage)
                             Log.e(TAG, "JobjArrayList   34222 " + JobjArrayList)
-
                             val personalJob = applicationContext.getSharedPreferences(
                                 Config.SHARED_PREF25,
                                 0
                             )
                             val repersonalJob = personalJob.edit()
-//                            repersonalJob.putString("personalJobjArrayList", personalJobjArrayList.toString())
                             repersonalJob.putString(
                                 "personalJobjArrayList",
                                 JobjArrayList.toString()
@@ -853,83 +781,8 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                             )
                             startActivity(intent)
                         }
-
-//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
-//                        dialogBuilder.setMessage("Record Call")
-//                            .setCancelable(false)
-//                            .setPositiveButton("Yes", DialogInterface.OnClickListener {
-//                                    dialog, id -> dialog.dismiss()
-//
-//
-//                                val recCall = applicationContext.getSharedPreferences(Config.SHARED_PREF23,0)
-//                                val CallRec = recCall.edit()
-//                                CallRec.putString("SCall", "ScCall")
-//                                CallRec.putString("Record", "Yes")
-//                                CallRec.commit()
-//
-////                                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-////                                i.putExtra("SubModule",SubModule)
-////                                i.putExtra("FK_Account",FK_Account)
-////                                i.putExtra("AccountNo",accno)
-////                                i.putExtra("Custname",customername)
-////                                i.putExtra("SCall","ScCall")
-////                                i.putExtra("Record","Yes")
-////                                startService(i)
-//
-//
-//
-//                                Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                                intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                                startActivity(intent)
-//                            })
-//                            .setNegativeButton("No", DialogInterface.OnClickListener {
-//                                    dialog, id -> dialog.dismiss()
-//
-//                                val recCall = applicationContext.getSharedPreferences(Config.SHARED_PREF23,0)
-//                                val CallRec = recCall.edit()
-//                                CallRec.putString("SCall", "ScCall")
-//                                CallRec.putString("Record", "")
-//                                CallRec.commit()
-//
-////                                val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-////                                i.putExtra("SubModule",SubModule)
-////                                i.putExtra("FK_Account",FK_Account)
-////                                i.putExtra("AccountNo",accno)
-////                                i.putExtra("Custname",customername)
-////                                i.putExtra("SCall","ScCall")
-////                                i.putExtra("Record","")
-////                                startService(i)
-//
-//                                Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                                intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                                startActivity(intent)
-//                            })
-//
-//                        val alert = dialogBuilder.create()
-//                        alert.show()
-//                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                        val nbutton = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-//                        pbutton.setTextColor(Color.RED)
-//                        nbutton.setTextColor(Color.RED)
-
-//                        val i = Intent(this@LoanDetailsActivity, PhoneCallStatesService::class.java)
-//                        i.putExtra("SubModule",SubModule)
-//                        i.putExtra("FK_Account",FK_Account)
-//                        i.putExtra("AccountNo",accno)
-//                        i.putExtra("Custname",customername)
-//                        i.putExtra("SCall","ScCall")
-//                        i.putExtra("Record","Yes")
-//                        startService(i)
-//
-//                        Log.e(TAG,"  MOBILE_NO 302 "+mobileno);
-//                        intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "+91" + mobileno))
-//                        startActivity(intent)
-
                     }
-
                 }
-
-
             }
 
             R.id.tvMsg -> {
@@ -1137,6 +990,20 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                startActivity(i)
 
                 getAccountShare()
+            }
+
+            R.id.llqrshare -> {
+                Config.disableClick1(v)
+                Log.i("anusreee......",shareupid+", "+shareqrCode)
+                if (shareqrCode != null ) {
+                    shareQR()
+                } else {
+                    Toast.makeText(
+                        getApplicationContext(),
+                        "QR Code not available",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
 
             R.id.llduedates -> {
@@ -1946,52 +1813,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                 }
             })
-            /*ll_share!!.setOnClickListener(object : View.OnClickListener {
-                override fun onClick(v: View?) {
-                    if (v != null) {
-                        Config.disableClick(v)
-                    }
-                    val bitmap = Bitmap.createBitmap(
-                        lnr_success.width,
-                        lnr_success.height, Bitmap.Config.ARGB_8888
-                    )
-                    val canvas = Canvas(bitmap)
-                    canvas.drawColor(Color.WHITE)
-                    lnr_success.draw(canvas)
-                    try {
-                        val file: File = saveBitmap(
-                            bitmap,
-                            "Deposit" + "_" + System.currentTimeMillis() + ".png"
-                        )!!
-                        val bmpUri = Uri.fromFile(file)
-                        Log.i("Uri", bmpUri.toString())
-                        val contentUri = FileProvider.getUriForFile(
-                            this@LoanDetailsActivity,
-                            applicationContext.packageName + ".provider",
-                            file
-                        )
-                        val shareIntent = Intent(Intent.ACTION_SEND)
-                        shareIntent.type = "image/png" // Adjust MIME type accordingly
-                        // Set the content URI as an extra
-                        shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri)
-                        // Grant read permission to the content URI
-                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        // Verify that the intent will resolve to an activity
-                        if (shareIntent.resolveActivity(packageManager) != null) {
-                            alertDialog.dismiss()
-                            // Start the activity
-                            startActivity(Intent.createChooser(shareIntent, "Share File"))
-                        } else {
-                            // No app can handle this intent
-                            // Handle this scenario accordingly, maybe show a message to the user
-                        }
-                    } catch (e: java.lang.Exception) {
-                        e.printStackTrace()
-                        Log.e(TAG, "Exception   2496   " + e.toString())
-                    }
 
-                }
-            })*/
 
             ll_share!!.setOnClickListener {
                 Config.disableClick(it)
@@ -2506,6 +2328,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     } else {
                                         card_acountshare!!.visibility = View.GONE
                                     }
+
                                     tv_branch.text =
                                         loanDueJobjArrayList.getJSONObject(0).getString(
                                             "BraName"
@@ -4324,7 +4147,6 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         Log.e(TAG, "filePath   2779   " + filePath)
         val pdfFile = File(filePath, "")
         val uri = Uri.fromFile(pdfFile)
-        //  val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", pdfFile)
         if (pdfFile.exists()) {
             //Do something
             Log.e(TAG, "pdfFile   27791   " + pdfFile)
@@ -5650,6 +5472,283 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    private fun getqrShare() {
+
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val commonCode = CommonCodepref.getString("commonappcode", null)
+                try {
+                    val sdf = SimpleDateFormat("dd-MM-yyyy")
+                    val currentDate = sdf.format(Date())
+
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1: String = ""
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = Token.getString("Token", null)!!
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put(
+                            "FK_OdMonUsers", FK_OdMonUsers.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("Reqmode", "30")
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("SubModule", SubModule)
+                        requestObject1.put("SubMode", "1")
+                        //  requestObject1.put("AccStatus", "1")
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                        requestObject1.put("FK_Account", FK_Account)
+
+
+                        Log.e(
+                            "TAG",
+                            "requestObject1  DuedetrequestObject1  Duedet   " + requestObject1
+                        )
+
+                    } catch (e: Exception) {
+
+                        e.printStackTrace()
+                    }
+
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getAccntqrshare("perfect_url", token1, body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                //    progressDialog!!.dismiss()
+                                val jObject = JSONObject(response.body())
+                                Log.i("ResponseAccShare", response.body())
+
+
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt =
+                                        jObject.getJSONObject("AccountQRDetails")
+
+                                    shareqrCode = jobjt.getString("QR")
+                                    shareupid = jobjt.getString("UPIID")
+                                    enableshareqr = jobjt.getString("QREnabled")
+                                    if (enableshareqr.equals("true")) {
+                                        card_qrshare!!.visibility = View.VISIBLE
+                                    } else {
+                                        card_qrshare!!.visibility = View.GONE
+                                    }
+
+
+                                } /*else {
+                                    try {
+                                        val jobj: JSONObject =
+                                            jObject.getJSONObject("CustomerLoanAndDepositDetails")
+                                        val ResponseMessage = jobj.getString("ResponseMessage")
+                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        builder.setMessage(ResponseMessage) //                                builder.setMessage("No data found.")
+                                            .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
+                                        val alert = builder.create()
+                                        alert.show()
+                                    }
+                                    catch (e: JSONException) {
+                                        val EXMessage: String = jObject.getString("EXMessage")
+                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        builder.setMessage(EXMessage) //                                builder.setMessage("No data found.")
+                                            .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
+                                        val alert = builder.create()
+                                        alert.show()
+                                    }
+                                }*/
+                            } catch (e: Exception) {
+                                //  progressDialog!!.dismiss()
+
+                                e.printStackTrace()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        }
+                    })
+
+                } catch (e: Exception) {
+
+                    e.printStackTrace()
+
+                }
+            }
+
+            false -> {
+
+            }
+        }
+    }
+
+    private fun shareQR() {
+        val dialogBuilder = AlertDialog.Builder(this)
+        val inflater = this.getLayoutInflater()
+        val dialogView = inflater.inflate(R.layout.shareqr, null)
+        dialogBuilder.setView(dialogView)
+        dialogBuilder.setCancelable(false)
+
+        val rltv_share = dialogView.findViewById<LinearLayout?>(R.id.rltv_share)
+        val tv_cancel = dialogView.findViewById<TextView?>(R.id.tv_cancel)
+        val tv_share = dialogView.findViewById<TextView?>(R.id.tv_share)
+        val tv_accno = dialogView.findViewById<TextView?>(R.id.tv_accno)
+        val tv_upi_id = dialogView.findViewById<TextView?>(R.id.tv_upi_id)
+        val img_copy_upi = dialogView.findViewById<ImageView?>(R.id.img_copy_upi)
+        val img_qr = dialogView.findViewById<ImageView?>(R.id.img_qr)
+
+        val alertDialog = dialogBuilder.create()
+        val customerNameSP = getApplicationContext().getSharedPreferences(Config.SHARED_PREF28, 0)
+        tv_accno.setText("" + customerNameSP.getString("customerName", "") + "")
+        tv_upi_id.setText(shareupid)
+        val upiId = tv_upi_id.getText().toString()
+
+        if (shareqrCode!!.contains("base64,")) {
+            shareqrCode = shareqrCode!!.split("base64,".toRegex()).dropLastWhile { it.isEmpty() }
+                .toTypedArray()[1]
+        }
+        val decodedString = Base64.decode(shareqrCode, Base64.DEFAULT)
+        val decodedBitmap = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
+        img_qr.setImageBitmap(decodedBitmap)
+
+        // Copy UPI ID on click
+        img_copy_upi.setOnClickListener(object : View.OnClickListener {
+            override fun onClick(v: View?) {
+                var clipboard: ClipboardManager? = null
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager?
+                }
+                val clip = ClipData.newPlainText("UPI ID", upiId)
+                clipboard!!.setPrimaryClip(clip)
+                Toast.makeText(
+                    this@LoanDetailsActivity,
+                    "UPI ID copied!",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+
+        try {
+            tv_share.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    Log.e("img_share", "img_share   1170   ")
+
+                    // Hide the copy icon before capturing the bitmap
+                    img_copy_upi.setVisibility(View.GONE)
+
+                    val bitmap = Bitmap.createBitmap(
+                        rltv_share.getWidth(),
+                        rltv_share.getHeight(), Bitmap.Config.ARGB_8888
+                    )
+                    val canvas = Canvas(bitmap)
+                    canvas.drawColor(Color.WHITE)
+
+                    rltv_share.draw(canvas)
+
+                    // Show the copy icon again after capturing
+                    img_copy_upi.setVisibility(View.VISIBLE)
+
+                    try {
+                        val file: File = saveBitmap1(bitmap, "QRcodeaccount" + ".png")
+                        Log.e("chase  2044   ", "filepath: " + file.getAbsolutePath())
+                        val bmpUri = Uri.fromFile(file)
+
+                        val contentUri = FileProvider.getUriForFile(
+                            this@LoanDetailsActivity,
+                            getApplicationContext().getPackageName() + ".provider",
+                            file
+                        )
+
+                        val shareIntent = Intent(Intent.ACTION_SEND)
+                        shareIntent.setType("image/png")
+                        shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri)
+                        // Add UPI ID as text to share along with image
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "UPI ID: " + upiId)
+                        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
+                        if (shareIntent.resolveActivity(getPackageManager()) != null) {
+                            startActivity(Intent.createChooser(shareIntent, "Share QR Code"))
+                        } else {
+                            Toast.makeText(
+                                this@LoanDetailsActivity,
+                                "No app available to share",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    } catch (e: java.lang.Exception) {
+                        e.printStackTrace()
+                        Log.e("Exception", "Exception   117   " + e.toString())
+                    }
+                    alertDialog.dismiss()
+                }
+            })
+
+            tv_cancel.setOnClickListener(object : View.OnClickListener {
+                override fun onClick(v: View?) {
+                    alertDialog.dismiss()
+                }
+            })
+        } catch (e: java.lang.Exception) {
+            e.printStackTrace()
+        }
+
+        alertDialog.setCanceledOnTouchOutside(false)
+        alertDialog.getWindow()!!.setBackgroundDrawableResource(R.color.color_activity_transparent)
+        alertDialog.show()
+    }
+    private fun saveBitmap1(bm: Bitmap, fileName: String): File {
+        // Use internal cache directory — private to app, no external storage permission needed
+        val cacheDir = cacheDir // or getCacheDir()
+        if (!cacheDir.exists()) cacheDir.mkdirs()
+
+        val file = File(cacheDir, fileName)
+        if (file.exists()) file.delete()
+
+        try {
+            val fOut = FileOutputStream(file)
+            bm.compress(Bitmap.CompressFormat.PNG, 90, fOut)
+            fOut.flush()
+            fOut.close()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return file
+    }
+
+
 }
 
 fun openWhatsAppChooser(context: Context, phoneNumber: String, message: String) {
@@ -5736,96 +5835,3 @@ fun getDialingCode(context: Context): String {
 
     return "+$countryCode"
 }
-
-//fun openWhatsAppChooser(context: Context, phoneNumber: String, msg: String) {
-//    val pm = context.packageManager
-//    val isWhatsAppInstalled = isAppInstalled(pm, "com.whatsapp")
-//    val isWhatsAppBusinessInstalled = isAppInstalled(pm, "com.whatsapp.w4b")
-//
-//    if (!isWhatsAppInstalled && !isWhatsAppBusinessInstalled) {
-//        Toast.makeText(context, "Neither WhatsApp nor WhatsApp Business is installed", Toast.LENGTH_LONG).show()
-//        return
-//    }
-//
-//    if (isWhatsAppInstalled && isWhatsAppBusinessInstalled) {
-//        val options = arrayOf("WhatsApp", "WhatsApp Business (if logged in)")
-//        AlertDialog.Builder(context)
-//            .setTitle("Choose WhatsApp")
-//            .setItems(options) { _, which ->
-//                val packageName = if (which == 0) "com.whatsapp" else "com.whatsapp.w4b"
-//                openWhatsApp(context, packageName, phoneNumber, msg)
-//            }
-//            .show()
-//    } else {
-//        val packageName = if (isWhatsAppInstalled) "com.whatsapp" else "com.whatsapp.w4b"
-//        openWhatsApp(context, packageName, phoneNumber, msg)
-//    }
-//}
-//
-//fun isAppInstalled(pm: PackageManager, packageName: String): Boolean {
-//    return try {
-//        pm.getPackageInfo(packageName, 0)
-//        true
-//    } catch (e: PackageManager.NameNotFoundException) {
-//        false
-//    }
-//}
-//
-//fun openWhatsApp(context: Context, packageName: String, phoneNumber: String, message: String) {
-//    try {
-//        val encodedMessage = URLEncoder.encode(message, "UTF-8")
-//        val url = "https://wa.me/$phoneNumber?text=$encodedMessage"
-//
-//        val intent = Intent(Intent.ACTION_VIEW)
-//        intent.data = Uri.parse(url)
-//        intent.setPackage(packageName)
-//
-//        context.startActivity(intent)
-//    } catch (e: Exception) {
-//        Toast.makeText(context, "Failed to open WhatsApp", Toast.LENGTH_SHORT).show()
-//    }
-//}
-
-//fun openWhatsAppOrBusiness(context: Context, phoneNumberWithCountryCode: String, message: String?) {
-//    val pm = context.packageManager
-//
-//    val isWhatsAppInstalled: Boolean = isAppInstalled(pm, "com.whatsapp")
-//    val isWhatsAppBusinessInstalled: Boolean = isAppInstalled(pm, "com.whatsapp.w4b")
-//
-//    // URL encode the message to avoid special characters breaking the URL
-//    val encodedMessage = Uri.encode(message)
-//    val url = "https://wa.me/$phoneNumberWithCountryCode?text=$encodedMessage"
-//
-//    val intent = Intent(Intent.ACTION_VIEW)
-//    intent.setData(Uri.parse(url))
-//
-//    if (isWhatsAppBusinessInstalled) {
-//        intent.setPackage("com.whatsapp.w4b")
-//    } else if (isWhatsAppInstalled) {
-//        intent.setPackage("com.whatsapp")
-//    } else {
-//        Toast.makeText(context, "Neither WhatsApp nor WhatsApp Business is installed", Toast.LENGTH_LONG).show()
-//        return
-//    }
-//
-//    if (intent.resolveActivity(pm) != null) {
-//        context.startActivity(intent)
-//    } else {
-//        Toast.makeText(context, "Unable to open WhatsApp", Toast.LENGTH_LONG).show()
-//    }
-//}
-//
-//private fun isAppInstalled(pm: PackageManager, packageName: String): Boolean {
-//    return try {
-//        pm.getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
-//        true
-//    } catch (e: PackageManager.NameNotFoundException) {
-//        false
-//    }
-//
-////    openWhatsAppOrBusiness(
-////        context = this,
-////        phoneNumberWithCountryCode = "919876543210",  // 👈 include country code, no +
-////        message = "Hi there! This is a message from my Kotlin app."
-////    )
-//}

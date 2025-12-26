@@ -162,6 +162,9 @@ interface ApiInterface {
     @POST("User/CustomerLoanAndDepositDetails")
     fun getAccntshare(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
+   @POST("User/GetAccountQR")
+    fun getAccntqrshare(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
+
     @POST("User/AgentNoteHistoryDetails")
     fun getAgentNoteHistoryDetails(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
