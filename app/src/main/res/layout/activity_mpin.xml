@@ -54,7 +54,7 @@
                     android:background="@drawable/toggle_left_selected"
                     android:gravity="center"
                     android:text="MPIN"
-                    android:textColor="@color/colorPrimaryDark"
+                    android:textColor="@color/White"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                     android:background="@drawable/toggle_right_unselected"
                     android:gravity="center"
                     android:text="Fingerprint"
-                    android:textColor="@color/White"
+                    android:textColor="@color/colorPrimaryDark"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>

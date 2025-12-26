@@ -6,6 +6,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
@@ -109,28 +110,23 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
     private fun doLogout() {
         try {
             val dialog1 = Dialog(this)
-            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1 .setCancelable(false)
-            dialog1 .setContentView(R.layout.logout_popup)
-            val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-            val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-
+            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog1.setCancelable(false)
+            dialog1.setContentView(R.layout.logout_popup)
+            val btn_Yes = dialog1.findViewById(R.id.btnYes) as Button
+            val btn_No = dialog1.findViewById(R.id.btnNo) as Button
             btn_No.setOnClickListener {
-                dialog1 .dismiss()
+                dialog1.dismiss()
             }
             btn_Yes.setOnClickListener {
-                dialog1 .dismiss()
-                dologoutchanges()
-
-                //finish()
+                dialog1.dismiss()
+                Config.dologoutchanges(this@SetMpinActivity)
                 startActivity(Intent(this@SetMpinActivity, SplashActivity::class.java))
             }
-
             dialog1.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
-
     }
 
     private fun dologoutchanges() {
@@ -227,23 +223,7 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
         when(v.id){
             R.id.tvLogout->{
                 try {
-                    val dialog1 = Dialog(this)
-                    dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-                    dialog1 .setCancelable(false)
-                    dialog1 .setContentView(R.layout.logout_popup)
-                    val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-                    val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-
-                    btn_No.setOnClickListener {
-                        dialog1 .dismiss()
-                    }
-
-                    btn_Yes.setOnClickListener {
-                        dialog1.dismiss()
-                        doLogout()
-                    }
-
-                    dialog1.show()
+                    doLogout()
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -889,6 +869,34 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
         val sslContext = SSLContext.getInstance("TLS")
         sslContext.init(null, wrappedTrustManagers, null)
         return sslContext.socketFactory
+    }
+
+    private fun quit() {
+        try {
+            val dialog1 = Dialog(this)
+            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog1.setCancelable(false)
+            dialog1.setContentView(R.layout.quit_popup)
+            val btn_Yes = dialog1.findViewById(R.id.btn_Yes) as Button
+            val btn_No = dialog1.findViewById(R.id.btn_No) as Button
+            btn_No.setOnClickListener {
+                dialog1.dismiss()
+            }
+            btn_Yes.setOnClickListener {
+                dialog1.dismiss()
+                finish()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                    finishAffinity()
+                }
+            }
+            dialog1.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    override fun onBackPressed() {
+        quit()
     }
 
 }

@@ -662,6 +662,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                 dialog1.dismiss()
                 Config.dologoutchanges(this@MpinActivity)
                 startActivity(Intent(this@MpinActivity, SplashActivity::class.java))
+                finish()
             }
 
             dialog1.show()
@@ -1044,10 +1045,10 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         return sslContext.socketFactory
     }
 
-    override fun onBackPressed() {
+/*    override fun onBackPressed() {
        // super.onBackPressed()
         finishAffinity()
-    }
+    }*/
 
 
 
@@ -1055,9 +1056,9 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         if (isFingerprintMode) {
             isFingerprintMode = false
             tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_selected)
-            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
+            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
             tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_unselected)
-            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
+            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
 
             tv_auth_title.visibility = View.VISIBLE
             layout_mpin_input.visibility = View.VISIBLE
@@ -1069,9 +1070,9 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         if (!isFingerprintMode) {
             isFingerprintMode = true
             tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_unselected)
-            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
+            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
             tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_selected)
-            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
+            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
 
             tv_auth_title.visibility = View.GONE
             layout_mpin_input.visibility = View.GONE
@@ -1100,6 +1101,34 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun triggerFingerprintAuth() {
         biometricPrompt?.authenticate(promptInfo!!)
+    }
+
+    private fun quit() {
+        try {
+            val dialog1 = Dialog(this)
+            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog1.setCancelable(false)
+            dialog1.setContentView(R.layout.quit_popup)
+            val btn_Yes = dialog1.findViewById(R.id.btn_Yes) as Button
+            val btn_No = dialog1.findViewById(R.id.btn_No) as Button
+            btn_No.setOnClickListener {
+                dialog1.dismiss()
+            }
+            btn_Yes.setOnClickListener {
+                dialog1.dismiss()
+                finish()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                    finishAffinity()
+                }
+            }
+            dialog1.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    override fun onBackPressed() {
+        quit()
     }
 }
 
