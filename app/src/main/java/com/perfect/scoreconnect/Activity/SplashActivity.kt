@@ -80,6 +80,7 @@ class SplashActivity : AppCompatActivity() {
 
 		val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
 		val commonCode = CommonCodepref.getString("commonappcode", null)
+		Log.d(TAG,"4545454  "+Config.BASE_URL)
 		try {
 			val client = OkHttpClient.Builder()
 				.sslSocketFactory(getSSLSocketFactory())

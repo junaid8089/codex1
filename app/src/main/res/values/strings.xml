@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Score Connect</string>
+    <string name="app_name">ScoreConnect</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Score Connect</string>
@@ -362,12 +362,21 @@
     <!--//DEVELOPMENT-->
 
 
-        <string name="BankKey">500</string>
-        <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>
+<!--        <string name="BankKey">500</string>-->
+<!--        <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
 
- <!--   <string name="BankKey">d.22333</string>
+    <string name="BankKey">d.22333</string>
     <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
--->
+
+<!--    <string name="BankKey">D.1946</string>-->
+<!--    <string name="BankName">"The East Ernad Service Co-operative Bank Ltd., No.D.1946 HEAD OFFICE CUM MAIN BRANCH"</string>-->
+
+<!--    <string name="BankKey">F.1621</string>-->
+<!--    <string name="BankName">"The Mannur Service Co-operative Rural Bank Ltd.,No.F.1621 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.2665</string>-->
+<!--    <string name="BankName">"The Calicut Town Service Co-operative Bank Ltd.No.D.2665 HO CUM MAIN BRANCH"</string>-->
+
 
 
     <!--        <string name="BankKey">D.2777</string>-->

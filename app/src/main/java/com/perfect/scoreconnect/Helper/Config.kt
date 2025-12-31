@@ -11,11 +11,11 @@ object Config {
 
 
     // DEVELOPMENTS 23-01-2025
-/*    val CERT_NAME = "static-vm.pem"
+    val CERT_NAME = "static-vm.pem"
     val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
     val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
     val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"*/
+    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 //    val CERT_NAME = "mscoreserver.pem"
 //    val BASE_URL = "https://112.133.227.123:14013/scoreconnect/api/"
@@ -24,11 +24,11 @@ object Config {
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
  //    QA 23-01-2025
-    val CERT_NAME = "scoreco_qa.pem"
-    val BASE_URL = "https://112.133.227.123:14422/SCORECONNECT/api/"
-    val STATEMENT_URL = "https://112.133.227.123:14422/SCORECONNECT/"
-    val IMAGE_URL = "https://112.133.227.123:14422/SCORECONNECT/"
-    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+//    val CERT_NAME = "scoreco_qa.pem"
+//    val BASE_URL = "https://112.133.227.123:14422/SCORECONNECT/api/"
+//    val STATEMENT_URL = "https://112.133.227.123:14422/SCORECONNECT/"
+//    val IMAGE_URL = "https://112.133.227.123:14422/SCORECONNECT/"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 //    val CERT_NAME = "scoreconnectserver.pem"
 //    val BASE_URL = "https://40.81.77.56:14024/SCORECONNECT2024/api/"
@@ -55,6 +55,24 @@ object Config {
 //    val BASE_URL = "https://20.204.216.111:14090/SCORECONNECT/api/"
 //    val STATEMENT_URL = "https://20.204.216.111:14090/SCORECONNECT"
 //    val IMAGE_URL = "https://20.204.216.111:14090/SCORECONNECT"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "easrernad.pem"
+//    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectEastEarnadSCB/api/"
+//    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectEastEarnadSCB"
+//    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectEastEarnadSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "mannurscb.pem"
+//    val BASE_URL = "https://103.199.161.144:14090/ScoreconnectMannurRCB/api/"
+//    val STATEMENT_URL = "https://103.199.161.144:14090/ScoreconnectMannurRCB"
+//    val IMAGE_URL = "https://103.199.161.144:14090/ScoreconnectMannurRCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "calicuttown.pem"
+//    val BASE_URL = "https://4.213.177.36:14090/ScoreConnectCalicutTownBank/api/"
+//    val STATEMENT_URL = "https://4.213.177.36:14090/ScoreConnectCalicutTownBank"
+//    val IMAGE_URL = "https://4.213.177.36:14090/ScoreConnectCalicutTownBank"
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
