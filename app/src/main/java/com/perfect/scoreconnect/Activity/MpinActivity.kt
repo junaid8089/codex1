@@ -1077,6 +1077,35 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
             tv_auth_title.visibility = View.GONE
             layout_mpin_input.visibility = View.GONE
             layout_fingerprint_mode.visibility = View.VISIBLE
+
+
+            val biometricManager =
+                BiometricManager.from(this@MpinActivity)
+
+            when (biometricManager.canAuthenticate(
+                BiometricManager.Authenticators.BIOMETRIC_STRONG
+            )) {
+                BiometricManager.BIOMETRIC_SUCCESS ->                         // Biometric authentication is available, show prompt
+                    biometricPrompt!!.authenticate(promptInfo!!)
+
+                BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> AlertClass().alertMessage1(
+                    "Fingerprint Not Available",
+                    "This device does not support fingerprint authentication.",
+                    0, this@MpinActivity, this@MpinActivity
+                )
+
+                BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> AlertClass().alertMessage1(
+                    "Fingerprint Unavailable",
+                    "Fingerprint sensor is currently unavailable.",
+                    0, this@MpinActivity, this@MpinActivity
+                )
+
+                BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> AlertClass().alertMessage1(
+                    "No Fingerprint Enrolled",
+                    "Please enroll at least one fingerprint in device settings.",
+                    0, this@MpinActivity, this@MpinActivity
+                )
+            }
         }
     }
 
