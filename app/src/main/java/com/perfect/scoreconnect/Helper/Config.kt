@@ -76,6 +76,68 @@ object Config {
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
+//    val CERT_NAME = "scoreurban.pem"
+//    val BASE_URL = "https://scoreaidemo.perfectlimited.com:14012/UrbanScoreConnect/api/"
+//    val STATEMENT_URL = "https://scoreaidemo.perfectlimited.com:14012/UrbanScoreConnect"
+//    val IMAGE_URL = "https://scoreaidemo.perfectlimited.com:14012/UrbanScoreConnect"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "scoreai.pem"
+//    val BASE_URL = "https://scoreaidemo.perfectlimited.com:14012/Ai-ScoreConnect/api/"
+//    val STATEMENT_URL = "https://scoreaidemo.perfectlimited.com:14012/Ai-ScoreConnect"
+//    val IMAGE_URL = "https://scoreaidemo.perfectlimited.com:14012/Ai-ScoreConnect"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "chathamangalam.pem"
+//    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectChathamangalamSCB/api/"
+//    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectChathamangalamSCB"
+//    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectChathamangalamSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "scoreclappana.pem"
+//    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectClappanaSCB/api/"
+//    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectClappanaSCB"
+//    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectClappanaSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "mannarkadscb.pem"
+//    val BASE_URL = "https://52.172.13.11:14090/ScoreConnectMannarkkad/api/"
+//    val STATEMENT_URL = "https://52.172.13.11:14090/ScoreConnectMannarkkad"
+//    val IMAGE_URL = "https://52.172.13.11:14090/ScoreConnectMannarkkad"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "kuruvatturscb.pem"
+//    val BASE_URL = "https://20.207.204.0:14090/ScoreConnectKuruvatturSCB/api/"
+//    val STATEMENT_URL = "https://20.207.204.0:14090/ScoreConnectKuruvatturSCB"
+//    val IMAGE_URL = "https://20.207.204.0:14090/ScoreConnectKuruvatturSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "azhikodescb.pem"
+//    val BASE_URL = "https://4.224.58.243:14090/SCORECONNECTAZHIKODE/api/"
+//    val STATEMENT_URL = "https://4.224.58.243:14090/SCORECONNECTAZHIKODE"
+//    val IMAGE_URL = "https://4.224.58.243:14090/SCORECONNECTAZHIKODE"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "ramanattukarascb.pem"
+//    val BASE_URL = "https://13.71.91.134:14003/ScoreConnectRamanattukaraSCB/api/"
+//    val STATEMENT_URL = "https://13.71.91.134:14003/ScoreConnectRamanattukaraSCB"
+//    val IMAGE_URL = "https://13.71.91.134:14003/ScoreConnectRamanattukaraSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "omasseryscore.pem"
+//    val BASE_URL = "https://103.56.38.162:14090/ScoreConnectOmasserySCB/api/"
+//    val STATEMENT_URL = "https://103.56.38.162:14090/ScoreConnectOmasserySCB"
+//    val IMAGE_URL = "https://103.56.38.162:14090/ScoreConnectOmasserySCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+//    val CERT_NAME = "kadalundiscore.pem"
+//    val BASE_URL = "https://4.213.168.33:14090/ScoreconnectKadalundiSCB/api/"
+//    val STATEMENT_URL = "https://4.213.168.33:14090/ScoreconnectKadalundiSCB"
+//    val IMAGE_URL = "https://4.213.168.33:14090/ScoreconnectKadalundiSCB"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+
+
     lateinit var dbHelper : DBHandler
 
     const val SHARED_PREF25 = "personalDet"

@@ -368,6 +368,24 @@
     <string name="BankKey">d.22333</string>
     <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
 
+<!--    <string name="BankKey">F.1500</string>-->
+<!--    <string name="BankName">The Kadalundi Service Co-operative Bank Ltd., No.F.1500 HEAD OFFICE</string>-->
+
+<!--    <string name="BankKey">No.7721</string>-->
+<!--    <string name="BankName">Ramanattukara Service Co-operative Bank Ltd.,No.7721 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.1957</string>-->
+<!--    <string name="BankName">Omassery Service Co-operative Bank Ltd No.D.1957 Head Office Cum Main Branch</string>-->
+
+<!--    <string name="BankKey">F.1149</string>-->
+<!--    <string name="BankName">Azhikode Service Co-Operative Bank Ltd., No. F 1149, Head Office</string>-->
+
+<!--    <string name="BankKey">D.1973</string>-->
+<!--    <string name="BankName">The Kuruvattoor Service Co-operative Bank Ltd., No.D.1973, HO And Main Branch</string>-->
+
+<!--    <string name="BankKey">F.1839</string>-->
+<!--    <string name="BankName">The Chathamangalam Service Co-operative Bank Ltd.,No.F.1839 HO CUM MAIN BRANCH</string>-->
+
 <!--    <string name="BankKey">D.1946</string>-->
 <!--    <string name="BankName">"The East Ernad Service Co-operative Bank Ltd., No.D.1946 HEAD OFFICE CUM MAIN BRANCH"</string>-->
 
@@ -395,6 +413,11 @@
     <!--    <string name="BankKey">No.1408</string>-->
     <!--    <string name="BankName">The Kuttiadi Panchayat Service Co-operative Bank Ltd., No.1408 HEAD OFFICE CUM MAIN BRANCH</string>-->
 
+<!--    <string name="BankKey">867</string>-->
+<!--    <string name="BankName">The Clappana Service Co-operative Bank Ltd No. 867 Head Office Cum Main Branch</string>-->
+
+<!--    <string name="BankKey">P.922</string>-->
+<!--    <string name="BankName">"The Mannarkkad Rural Service Co-Operative Bank Ltd. No. P.922, HO AND MAIN BRANCH"</string>-->
 
     <!-- <string name="BankKey">P.922</string>-->
     <!-- TODO: Remove or change this placeholder text -->
