@@ -9,13 +9,28 @@ import java.text.DecimalFormat
 
 object Config {
 
+    // DEVELOPMENTS 04-06-2026
+
+//    val CERT_NAME = "scoretestpg.pem"
+//    val BASE_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect/api/"
+//    val STATEMENT_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect"
+//    val IMAGE_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+    // QA 04-06-2026
+    val CERT_NAME = "bankingqa.pem"
+    val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
+    val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+    val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
 
     // DEVELOPMENTS 23-01-2025
-    val CERT_NAME = "static-vm.pem"
-    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
-    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+//    val CERT_NAME = "static-vm.pem"
+//    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
+//    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 //    val CERT_NAME = "mscoreserver.pem"
 //    val BASE_URL = "https://112.133.227.123:14013/scoreconnect/api/"

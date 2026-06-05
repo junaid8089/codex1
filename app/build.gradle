@@ -8,19 +8,19 @@ android {
 
     signingConfigs {
         release {
-            storeFile file('D:\\Build\\SC\\2025\\JAN\\CalicutCity\\scoreconnect_calicut.jks')
-            storePassword '1C0ux}f,ZUPgdy28'
-            keyAlias 'calicutcitymscore'
-            keyPassword 'D=pu%y\\}w!&Lc2nY'
+            storeFile file('D:\\Build\\SC\\playstore\\scoreCconnect.jks')
+            storePassword 'scorescore'
+            keyAlias 'score'
+            keyPassword 'scorescore'
         }
     }
 
-    compileSdkVersion 34
+    compileSdkVersion 35
     defaultConfig {
         applicationId "com.perfect.scoreconnect"
 //        applicationId "com.perfect.scoreconnect_ccscb"
         minSdkVersion 19
-        targetSdkVersion 34
+        targetSdkVersion 35
         namespace 'com.perfect.scoreconnect'
         versionCode 6
         versionName "3.1.0"
@@ -41,6 +41,7 @@ android {
 //            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 //        }
 //    }
+    buildFeatures {buildConfig = true}
     buildTypes {
         release {
             lintOptions {
