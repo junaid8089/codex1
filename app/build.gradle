@@ -4,14 +4,20 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'com.google.gms.google-services'
 
+def releaseStoreFilePath = findProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE') ?: 'D:\\Build\\SC\\playstore\\scoreCconnect.jks'
+def releaseStoreFile = file(releaseStoreFilePath)
+def hasReleaseKeystore = releaseStoreFile.exists()
+
 android {
 
     signingConfigs {
-        release {
-            storeFile file('D:\\Build\\SC\\playstore\\scoreCconnect.jks')
-            storePassword 'scorescore'
-            keyAlias 'score'
-            keyPassword 'scorescore'
+        if (hasReleaseKeystore) {
+            release {
+                storeFile releaseStoreFile
+                storePassword findProperty('RELEASE_STORE_PASSWORD') ?: System.getenv('RELEASE_STORE_PASSWORD') ?: 'scorescore'
+                keyAlias findProperty('RELEASE_KEY_ALIAS') ?: System.getenv('RELEASE_KEY_ALIAS') ?: 'score'
+                keyPassword findProperty('RELEASE_KEY_PASSWORD') ?: System.getenv('RELEASE_KEY_PASSWORD') ?: 'scorescore'
+            }
         }
     }
 
@@ -50,7 +56,9 @@ android {
                 abortOnError false
             }
             minifyEnabled false
-            signingConfig signingConfigs.release
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         debug {
