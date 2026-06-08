@@ -52,6 +52,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
@@ -83,18 +84,8 @@ import de.hdodenhof.circleimageview.CircleImageView
 import kotlinx.android.synthetic.main.activity_main.drawer_layout
 import kotlinx.android.synthetic.main.activity_main.nav_view
 import kotlinx.android.synthetic.main.activity_main.tv_version
-import kotlinx.android.synthetic.main.content_main.btn_menu
 import kotlinx.android.synthetic.main.content_main.btn_scan
 import kotlinx.android.synthetic.main.content_main.imgBanner
-import kotlinx.android.synthetic.main.content_main.llDemandlist
-import kotlinx.android.synthetic.main.content_main.llLoanapplication
-import kotlinx.android.synthetic.main.content_main.lldefaulters
-import kotlinx.android.synthetic.main.content_main.llnotification
-import kotlinx.android.synthetic.main.content_main.lloffline
-import kotlinx.android.synthetic.main.content_main.llreminder
-import kotlinx.android.synthetic.main.content_main.llreport
-import kotlinx.android.synthetic.main.content_main.llsearch
-import kotlinx.android.synthetic.main.content_main.lltodolist
 import kotlinx.android.synthetic.main.content_main.rcyData
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -172,8 +163,6 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvdemandncount: TextView? = null
     internal var tvsiteverificationcount: TextView? = null
     internal var tvreportcount: TextView? = null
-    internal var tvaccountsearch: TextView? = null
-    internal var imaccountsearch: ImageView? = null
     private val REQUEST_READ_PHONE_STATE = 123
     private val QR_SCAN_REQUEST_CODE = 101
     private var qrDialog: AlertDialog? = null
@@ -189,6 +178,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_main)
+        drawer_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         nav_view.setNavigationItemSelectedListener(this)
 
         tvdefaulterslistcount = findViewById<TextView>(R.id.tvdefaulterslistcount)
@@ -232,12 +222,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         Log.e(TAG, "AccountSearch    154    " + AccountSearchSP.getString("AccountSearch", null))
         if (AccountSearchSP.getString("AccountSearch", null).equals("true")) {
             navMenus.findItem(R.id.nav_accountsearch).isVisible = true
-            imaccountsearch!!.setImageResource(R.drawable.acsearch)
-            tvaccountsearch!!.text = "Account Search"
+            findViewById<View>(R.id.btn_header_search).visibility = VISIBLE
         } else {
             navMenus.findItem(R.id.nav_accountsearch).isVisible = false
-            imaccountsearch!!.setImageResource(R.drawable.grid_reminder)
-            tvaccountsearch!!.text = "Reminder"
+            findViewById<View>(R.id.btn_header_search).visibility = GONE
         }
         val apiKey = getApiKey(this)
         Log.e(TAG,"002211  :  "+apiKey)
@@ -1030,31 +1018,27 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
         txtv_bnkname = findViewById(R.id.txtv_bnkname)
         imgv_bnkicon = findViewById(R.id.imgv_bnkicon)
-        tvaccountsearch = findViewById(R.id.tvaccountsearch)
-        imaccountsearch = findViewById(R.id.imaccountsearch)
 
-        btn_menu.setOnClickListener(this)
         btn_scan.setOnClickListener(this)
-        lltodolist.setOnClickListener(this)
-        lldefaulters.setOnClickListener(this)
-        llsearch.setOnClickListener(this)
-        llreport.setOnClickListener(this)
-        lloffline.setOnClickListener(this)
-        llnotification.setOnClickListener(this)
-        llnotification.setOnClickListener(this)
-        llreminder.setOnClickListener(this)
-        llDemandlist.setOnClickListener(this)
-        llLoanapplication.setOnClickListener(this)
+        findViewById<View>(R.id.btn_header_search).setOnClickListener(this)
+        findViewById<View>(R.id.btn_header_notification).setOnClickListener(this)
+        findViewById<View>(R.id.lltodolist).setOnClickListener(this)
+        findViewById<View>(R.id.lldefaulters).setOnClickListener(this)
+        findViewById<View>(R.id.llDemandlist).setOnClickListener(this)
+        findViewById<View>(R.id.llLoanapplication).setOnClickListener(this)
+        findViewById<View>(R.id.lldashboard).setOnClickListener(this)
+        findViewById<View>(R.id.llreport).setOnClickListener(this)
+        findViewById<View>(R.id.llfooter_set_reminder).setOnClickListener(this)
+        findViewById<View>(R.id.llfooter_reports).setOnClickListener(this)
+        findViewById<View>(R.id.llfooter_offline).setOnClickListener(this)
+        findViewById<View>(R.id.llfooter_more).setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.btn_menu -> {
-                if (drawer_layout.isDrawerOpen(GravityCompat.START)) {
-                    drawer_layout.closeDrawer(GravityCompat.START)
-                } else {
-                    drawer_layout.openDrawer(GravityCompat.START)
-                }
+            R.id.llfooter_more -> {
+                val intent = Intent(this, MoreActivity::class.java)
+                startActivity(intent)
             }
 
             R.id.btn_scan -> {
@@ -1062,12 +1046,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             }
 
-            R.id.llreport -> {
+            R.id.llreport, R.id.llfooter_reports -> {
                 val intent = Intent(this, ReportActivity::class.java)
                 startActivity(intent)
             }
 
-            R.id.llnotification -> {
+            R.id.btn_header_notification -> {
 //                val intent = Intent(this, NotificationActivity::class.java)
 //                startActivity(intent)
                 val intent = Intent(this, NotificationStatusActivity::class.java)
@@ -1084,9 +1068,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
             }
 
-            R.id.llsearch -> {
-//                val intent= Intent(this, AccountSearchActivity::class.java)
-//                startActivity(intent)
+            R.id.btn_header_search -> {
+                val intent = Intent(this, AccountSearchActivity::class.java)
+                startActivity(intent)
+            }
+
+            R.id.lldashboard -> {
                 val intent = Intent(this, DashBoardActivity::class.java)
                 startActivity(intent)
             }
@@ -1101,7 +1088,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
             }
 
-            R.id.lloffline -> {
+            R.id.lloffline, R.id.llfooter_offline -> {
 
                 Log.e(TAG, "Userpref   ")
                 val Userpref = applicationContext.getSharedPreferences(Config.SHARED_PREF16, 0)
@@ -1140,7 +1127,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
             }
 
-            R.id.llreminder -> {
+            R.id.llreminder, R.id.llfooter_set_reminder -> {
                 val AccountSearchSP =
                     applicationContext.getSharedPreferences(Config.SHARED_PREF27, 0)
                 if (AccountSearchSP.getString("AccountSearch", null).equals("true")) {
@@ -2100,18 +2087,18 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 Log.e(TAG, "onResponse   1384   " + response.body());
                                 val jobjt = jObject.getJSONObject("NotificationDetails")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    tvnotificationcount!!.visibility = View.VISIBLE
+                                    tvnotificationcount?.visibility = View.VISIBLE
 
                                     ////////////todo akn ////////////
                                     val count: String = jobjt.getString("count")
                                     val parsedInt = count.toInt()
                                     val s: Int = 1
                                     val newcount = parsedInt + s
-                                    if (count.equals(0)) {
-                                        tvnotificationcount!!.visibility = GONE
+                                    if (parsedInt == 0) {
+                                        tvnotificationcount?.visibility = GONE
                                     } else {
-                                        tvnotificationcount!!.visibility = VISIBLE
-                                        tvnotificationcount!!.setText(count)
+                                        tvnotificationcount?.visibility = VISIBLE
+                                        tvnotificationcount?.setText(count)
                                     }
                                     //  tvnotificationcount!!.setText(count)
                                     ///////////////////////////////////
@@ -2122,31 +2109,31 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 //                                        tvnotificationcount!!.setText("0")
 //                                    }
                                 } else {
-                                    tvnotificationcount!!.visibility = View.VISIBLE
-                                    tvnotificationcount!!.setText("0")
+                                    tvnotificationcount?.visibility = View.GONE
+                                    tvnotificationcount?.setText("0")
                                 }
                             } catch (e: Exception) {
                                 //  progressDialog!!.dismiss()
                                 e.printStackTrace()
-                                tvnotificationcount!!.visibility = View.GONE
+                                tvnotificationcount?.visibility = View.GONE
                             }
                         }
 
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             //  progressDialog!!.dismiss()
-                            tvnotificationcount!!.visibility = View.GONE
+                            tvnotificationcount?.visibility = View.GONE
                         }
                     })
 
                 } catch (e: Exception) {
                     // progressDialog!!.dismiss()
                     e.printStackTrace()
-                    tvnotificationcount!!.visibility = View.GONE
+                    tvnotificationcount?.visibility = View.GONE
                 }
             }
 
             false -> {
-                tvnotificationcount!!.visibility = View.GONE
+                tvnotificationcount?.visibility = View.GONE
             }
         }
     }

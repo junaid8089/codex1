@@ -1,1140 +1,388 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/greylight"
-    android:id="@+id/rl_main"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/home_surface"
     android:orientation="vertical">
-    <LinearLayout
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:orientation="horizontal"
-        android:background="@color/color_home"
-        android:gravity="center"
-        android:paddingTop="15dp"
-        android:paddingBottom="15dp"
-        android:paddingRight="15dp"
-        android:layout_gravity="center">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <ImageView
-            android:id="@+id/btn_menu"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="right"
-            android:gravity="right"
-            android:layout_weight="3"
-            android:paddingTop="15dp"
-            android:paddingBottom="15dp"
-            android:paddingLeft="5dp"
-            android:src="@drawable/icon_dash"/>
-
-        <LinearLayout
-            android:id="@+id/l1"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingRight="20dp"
-            android:paddingLeft="-5dp"
-            android:paddingTop="15dp"
-            android:paddingBottom="10dp"
-            android:layout_weight="1">
-
-            <ImageView
-                android:layout_width="200dp"
-                android:layout_height="60dp"
-                android:layout_gravity="right"
-                android:background="@drawable/logo"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/l1"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="10dp"
-            android:layout_weight="3">
-
-            <ImageView
-                android:id="@+id/btn_scan"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="right"
-                android:gravity="right"
-                android:layout_weight="3"
-                android:paddingLeft="5dp"
-                android:src="@drawable/scan"/>
-
-        </LinearLayout>
-
-
-
-
-
-        <ImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="right"
-            android:gravity="center"
-            android:layout_weight="3"
-            android:layout_marginLeft="10dp"
-            android:visibility="gone"/>
-
-
-
-    </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        android:orientation="horizontal"
-        android:background="@color/color_home"
-        android:gravity="center"
-        android:layout_gravity="center">
-        <ImageView
-            android:id="@+id/imgv_bnkicon"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_marginLeft="5dp" />
-<!--        android:background="@drawable/bankicon"-->
-        <TextView
-            android:id="@+id/txtv_bnkname"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textStyle="bold"
-            android:maxLines="3"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
-            android:textSize="15sp"
-            android:textColor="@color/colorPrimary"
-            android:text="" />
+        android:orientation="vertical"
+        android:paddingBottom="20dp">
 
-    </LinearLayout>
-
-
-
-    <!--  <LinearLayout
-          android:id="@+id/linearLayout6"
-          android:layout_width="0dp"
-          android:layout_height="match_parent"
-          android:layout_weight="0.25"
-          android:weightSum="1"
-          android:gravity="center"
-          android:orientation="horizontal" >
-
-          <ImageView
-              android:id="@+id/imageView6"
-              android:layout_width="70dp"
-              android:layout_height="70dp"
-              android:layout_gravity="center_horizontal"
-              android:src="@drawable/companylogo" />
-
-
-      </LinearLayout>-->
-
-   <!-- <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:background="@color/color_home">
-        <ImageView
-            android:id="@+id/sign_in_button"
-            android:layout_width="wrap_content"
-            android:src="@drawable/companylogo"
-            android:layout_marginBottom="15dp"
-            android:layout_height="0dp"></ImageView>
-    </LinearLayout>-->
-    <androidx.recyclerview.widget.RecyclerView
-    android:id="@+id/rcyData"
-        android:visibility="gone"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"/>
-
-    <ImageView
-        android:id="@+id/imgBanner"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:scaleType="fitXY"
-        android:src="@drawable/bc_empty"
-        android:visibility="visible" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="2.5dp"
-        android:background="@color/color_home"
-        android:orientation="vertical">
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:weightSum="3"
-            android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
+            android:layout_height="190dp"
+            android:background="@drawable/home_header_bg"
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingTop="18dp"
+            android:paddingRight="18dp"
+            android:paddingBottom="18dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/lldefaulters"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_defaulters_list"-->
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center_horizontal"
-                            android:padding="10dp"
-                            android:src="@drawable/grid_defaulterslist" />
-
-                        <TextView
-                            android:id="@+id/tvdefaulterslistcount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:layout_weight="2"
-                        android:text="Defaulters List"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/lltodolist"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_todolist"-->
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center_horizontal"
-                            android:padding="10dp"
-                            android:src="@drawable/grid_todolist" />
-
-                        <TextView
-                            android:id="@+id/tvtodolistcount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="2"
-                        android:text="To Do List"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold"/>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llnotification"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:padding="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/grid_notification" />
-
-                        <TextView
-                            android:id="@+id/tvnotificationcount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="2"
-                        android:gravity="center"
-                        android:text="Notification"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-
-                <LinearLayout
-                    android:id="@+id/llDemandlist"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_deman_list"-->
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center_horizontal"
-                            android:padding="10dp"
-                            android:src="@drawable/todolist_grid" />
-
-                        <TextView
-                            android:id="@+id/tvdemandncount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="Demand List"
-                        android:textColor="@color/black"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_weight="2"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llLoanapplication"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_loan_applicaionlist"-->
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center_horizontal"
-                            android:padding="10dp"
-                            android:src="@drawable/grid_sitevisit" />
-
-                        <TextView
-                            android:id="@+id/tvsiteverificationcount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_marginBottom="5dp"
-                        android:gravity="center"
-                        android:text="Site Verification List"
-                        android:layout_weight="2"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llreminder"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_reminder"-->
-
-                    <ImageView
-                        android:id="@+id/imaccountsearch"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:padding="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/grid_reminder" />
-
-                    <TextView
-                        android:id="@+id/tvaccountsearch"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="Account Search"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:textSize="11dp"
-                        android:layout_weight="2"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:textColor="@color/black"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llreport"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_reports"-->
-
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1">
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:padding="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/grid_report" />
-
-                        <TextView
-                            android:id="@+id/tvreportcount"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_marginLeft="55dp"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="10dp"
-                            android:background="@drawable/countbg"
-                            android:gravity="center"
-                            android:text=""
-                            android:visibility="gone"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="13dp"
-                            android:textStyle="bold" />
-                    </RelativeLayout>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="Reports"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="2"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/lloffline"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_offline"-->
-
-                    <ImageView
-                        android:id="@+id/imsiteapproval"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:padding="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/grid_approval" />
-
-                    <TextView
-                        android:id="@+id/tvsiteapproval"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:layout_weight="2"
-                        android:gravity="center"
-                        android:text="Offline"
-                        android:textColor="@color/black"
-                        android:textSize="11dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="10dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llsearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
-<!--                    android:background="@drawable/home_accountsearch"-->
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:visibility="visible"
-                        android:padding="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/dashboard_grid" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="DashBoard"
-                        android:textColor="@color/black"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_weight="2"
-                        android:layout_marginLeft="5dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="5dp"
-                        android:textSize="11dp"
-                        android:textStyle="bold"  />
-<!--                    Account Search-->
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-        </LinearLayout>
-        <ImageView
-            android:id="@+id/im2"
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:src="@drawable/companylogo"
-            />
-
-
-    </LinearLayout>
-
-</LinearLayout>
-
-
-
-
-
-
-
-<!--
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:background="@color/greylight"
-              android:id="@+id/rl_main"
-              xmlns:app="http://schemas.android.com/apk/res-auto"
-              android:orientation="vertical">
-        <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:layout_gravity="center"
-                android:background="@drawable/homeheadernew">
-            <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:gravity="center"
-                    android:padding="20dp"
-                    android:layout_weight="1"/>
-            <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:gravity="center"
-                    android:layout_weight="1.5"/>
-            <ImageView
-                    android:id="@+id/btn_menu"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:gravity="right"
-                    android:layout_weight="1.5"
-                    android:padding="25dp"
-                    android:src="@drawable/ic_nav_data_item"/>
-
-        </LinearLayout>
-<androidx.recyclerview.widget.RecyclerView
-    android:id="@+id/rcyData"
-        android:visibility="visible"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"/>
-    <ImageView
-        android:id="@+id/imgBanner"
-        android:visibility="gone"
-        android:scaleType="fitXY"
-        android:src="@drawable/bc_empty"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"/>
-       &lt;!&ndash; <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:orientation="horizontal">
-           &lt;!&ndash; <LinearLayout
-                android:id="@+id/lnrStr1"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="100dp"
+                android:layout_height="48dp"
                 android:gravity="center_vertical"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginRight="12dp"
+                    android:layout_weight="1"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitStart"
+                    android:src="@drawable/logo" />
 
-                <com.perfect.scoreconnect.Helper.HexagonMaskView
-                    android:id="@+id/imgPerformer"
-                    android:layout_width="100dp"
-                    android:layout_height="120dp"
-                    android:layout_gravity="center_horizontal"
-                    android:scaleType="centerInside" />
+                <ImageView
+                    android:id="@+id/btn_header_search"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/home_icon_button_bg"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_search" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:id="@+id/imgStar1"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="TODO"
-                        android:src="@drawable/ic_baseline_star_border" />
-
-                    <ImageView
-                        android:id="@+id/imgStar2"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="TODO"
-                        android:src="@drawable/ic_baseline_star_border" />
+                <FrameLayout
+                    android:id="@+id/btn_header_notification"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/home_icon_button_bg"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <ImageView
-                        android:id="@+id/imgStar3"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="TODO"
-                        android:src="@drawable/ic_baseline_star_border" />
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_notification" />
 
-                    <ImageView
-                        android:id="@+id/imgStar4"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="TODO"
-                        android:src="@drawable/ic_baseline_star_border" />
+                    <TextView
+                        android:id="@+id/tvnotificationcount"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="top|right"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginRight="4dp"
+                        android:background="@drawable/notification_bg"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="0"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
 
-                    <ImageView
-                        android:id="@+id/imgStar5"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center_horizontal"
-                        android:contentDescription="TODO"
-                        android:src="@drawable/ic_baseline_star_border" />
+                <ImageView
+                    android:id="@+id/btn_scan"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/home_icon_button_bg"
+                    android:padding="10dp"
+                    android:src="@drawable/scan" />
+            </LinearLayout>
 
-                </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Today"
+                android:textColor="@color/home_header_muted"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtv_bnkname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Scoreconnect"
+                android:textColor="@color/colorWhite"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/home_bank_bar_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp">
+
+                <ImageView
+                    android:id="@+id/imgv_bnkicon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp" />
 
                 <TextView
-                    android:id="@+id/txtStrName1"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center|center_horizontal"
-                    android:padding="5dp"
+                    android:layout_marginLeft="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Scoreconnect"
                     android:textColor="@color/colorWhite"
-                    android:textSize="16sp" />
-            </LinearLayout>&ndash;&gt;
-        </LinearLayout>&ndash;&gt;
-        <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_margin="2.5dp"
-                android:orientation="vertical">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                        android:id="@+id/lldefaulters"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/defaulters" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Defaulters List"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:textColor="#6eb7e7"
-                        android:textSize="15dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/lltodolist"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/todo" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="To Do List"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:textColor="#926df1"
-                        android:textSize="15dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llnotification"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/notii" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Notification"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:textColor="#3562e5"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:textSize="15dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_margin="2.5dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
-                    <LinearLayout
-                        android:id="@+id/llDemandlist"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/demand" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Demand List"
-                            android:textColor="#dc7f3f"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:textSize="15dp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_margin="2.5dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
-                    <LinearLayout
-                        android:id="@+id/llLoanapplication"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/loanappli" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Loan Application"
-                            android:textColor="#6c9ab8"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:textSize="15dp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_margin="2.5dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
-                    <LinearLayout
-                        android:id="@+id/llreminder"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/reprt" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Set Reminder"
-                            android:textColor="#e687db"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:textSize="15dp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/llreport"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/reprt" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Reports"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:textColor="#e687db"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:textSize="15dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                app:cardCornerRadius="4dp"
-                app:cardElevation="4dp">
-                <LinearLayout
-                    android:id="@+id/lloffline"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:layout_gravity="center_horizontal"
-                        android:src="@drawable/offline1" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Offline"
-                        android:textColor="#eaaa7e"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginRight="10dp"
-                        android:textSize="15dp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                android:layout_margin="2.5dp"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
-                    <LinearLayout
-                        android:id="@+id/llsearch"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center_horizontal"
-                            android:src="@drawable/acntsrch1" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Account Search"
-                            android:textColor="#66e271"
-                            android:layout_marginTop="5dp"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:textSize="15dp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
-</LinearLayout>-->
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcyData"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="-18dp"
+            android:layout_marginRight="16dp"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/imgBanner"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="-18dp"
+            android:layout_marginRight="16dp"
+            android:background="@drawable/home_banner_frame_bg"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bc_empty"
+            android:visibility="visible" />
+
+        <include layout="@layout/home_dashboard_tile_todo_summary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="16dp"
+            android:background="@drawable/home_quick_panel_bg"
+            android:elevation="2dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp">
+
+                <FrameLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/home_quick_section_icon_bg">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/grid_dashboard" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:text="Quick Access"
+                    android:textColor="@color/home_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:orientation="horizontal">
+
+                <include
+                    layout="@layout/home_dashboard_tile_defaulters"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <include
+                    layout="@layout/home_dashboard_tile_demand"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <include
+                    layout="@layout/home_dashboard_tile_loan"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="106dp"
+                android:orientation="horizontal">
+
+                <include
+                    layout="@layout/home_dashboard_tile_dashboard"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <include
+                    layout="@layout/home_dashboard_tile_report"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/home_footer_nav"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:background="@drawable/home_footer_bg"
+        android:baselineAligned="false"
+        android:elevation="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <LinearLayout
+            android:id="@+id/llfooter_set_reminder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/grid_reminder" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Set Reminder"
+                android:textColor="@color/home_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llfooter_reports"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/grid_report" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Reports"
+                android:textColor="@color/home_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llfooter_offline"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/grid_offline" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Offline"
+                android:textColor="@color/home_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llfooter_more"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_more" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="More"
+                android:textColor="@color/home_text"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
