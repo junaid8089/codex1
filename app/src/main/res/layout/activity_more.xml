@@ -92,10 +92,26 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/tv_more_datasync"
+                        android:id="@+id/tv_more_set_reminder"
                         style="@style/MoreMenuItem"
-                        android:drawableLeft="@drawable/ic_sync"
-                        android:text="Data Sync" />
+                        android:drawableLeft="@drawable/ic_menu_reminder"
+                        android:text="Set Reminder" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_reports"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_reports"
+                        android:text="Reports" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_offline"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_offline"
+                        android:text="Offline" />
 
                     <View style="@style/MoreMenuDivider" />
 
