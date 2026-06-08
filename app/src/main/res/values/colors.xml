@@ -71,6 +71,23 @@
 
   <color name="blink_color">#F19DBA</color>
   <color name="IndianRed">#CD5C5C</color>
+  <color name="home_surface">#F5F7FA</color>
+  <color name="home_text">#17212B</color>
+  <color name="home_text_muted">#687483</color>
+  <color name="home_header_muted">#BEE7F3</color>
+  <color name="home_navy">#15435A</color>
+  <color name="home_teal">#087C89</color>
+  <color name="home_green">#157A53</color>
+  <color name="home_mint">#DDF6EA</color>
+  <color name="home_blue_soft">#E7F2FF</color>
+  <color name="home_pink_soft">#FFE8EF</color>
+  <color name="home_orange_soft">#FFF1DF</color>
+  <color name="home_green_soft">#E8F7EF</color>
+  <color name="home_violet_soft">#F1ECFF</color>
+  <color name="home_yellow_soft">#FFF8D9</color>
+  <color name="home_red_soft">#FFE9E4</color>
+  <color name="home_cyan_soft">#E4F8FA</color>
+  <color name="home_gray_soft">#EEF1F5</color>
 
 </resources>
 
