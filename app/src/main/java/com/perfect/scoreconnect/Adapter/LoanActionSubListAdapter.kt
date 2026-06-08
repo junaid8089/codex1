@@ -48,6 +48,7 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
                 val face = ResourcesCompat.getFont(context, R.font.meera_regular)
+                holder.resetActionSections()
                 if(jsonObject!!.getString("Status").equals("1")){
                     holder.llcall.visibility=View.VISIBLE
                     holder.tvcalldate.text = jsonObject!!.getString("SiteVisitedCusName")+" / "+jsonObject!!.getString("SendTime")
@@ -372,6 +373,21 @@ class LoanActionSubListAdapter(internal var context: Context, internal var jsonA
             ll_actiondate = v.findViewById(R.id.ll_actiondate)as LinearLayout
             ll_collamount = v.findViewById(R.id.ll_collamount)as LinearLayout
             ll_custnote = v.findViewById(R.id.ll_custnote)as LinearLayout
+        }
+
+        fun resetActionSections() {
+            llcall.visibility = View.GONE
+            llsite.visibility = View.GONE
+            llmsg.visibility = View.GONE
+            llemail.visibility = View.GONE
+            llwhtsup.visibility = View.GONE
+            llAudio.visibility = View.GONE
+            needSitevisite.visibility = View.GONE
+            sendnotice.visibility = View.GONE
+            sendAck.visibility = View.GONE
+            callStatus.visibility = View.GONE
+            sitevisitStatus.visibility = View.GONE
+            lin_admin_review.visibility = View.GONE
         }
     }
 

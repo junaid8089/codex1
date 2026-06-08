@@ -324,12 +324,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun getVersionDetails() {
-//        val manager: PackageManager = this.getPackageManager()
-//        val info: PackageInfo = manager.getPackageInfo(this.getPackageName(), 0)
-        val info = packageManager.getPackageInfo(
-            packageName,
-            PackageManager.PackageInfoFlags.of(0)
-        )
+        val info: PackageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0)
+        }
         val version: String? = info.versionName
         tv_version.setText("Version : " + version)
     }
