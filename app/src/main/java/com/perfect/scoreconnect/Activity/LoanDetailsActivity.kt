@@ -289,6 +289,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
     var toNumber: String = ""
     var SmsIntimationContent: String = ""
     var SmsReminderContent: String = ""
+    var SmsBhfooter: String = ""
     private var transDate: String? = null
 
     private var documentjarray: JSONArray? = null
@@ -4773,9 +4774,11 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
                                     SmsIntimationContent = jobjt.getString("SmsIntimationContent")
                                     SmsReminderContent = jobjt.getString("SmsReminderContent")
+                                    SmsBhfooter = jobjt.getString("SmsBhfooter")
 
                                     Log.e(TAG,"smsmsms21   "+SmsIntimationContent)
                                     Log.e(TAG,"smsmsms12   "+SmsReminderContent)
+                                    Log.e(TAG,"smsmsms13   "+SmsBhfooter)
                                     sendMessageValidation(toNumber, toEmail)
 
                                 }
@@ -4958,6 +4961,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                                                 if (chkWhats.equals("true")) {
                                                     val isWhatsappInstalled = whatsappInstalledOrNot(this@LoanDetailsActivity)
                                                     if (isWhatsappInstalled) {
+                                                        Log.e(TAG,"checckckckck.....mobile...."+mobile)
 //                                                        val sendIntent = Intent("android.intent.action.MAIN")
 //                                                        sendIntent.putExtra("", "$mobile@s.whatsapp.net")
 //                                                        sendIntent.putExtra(Intent.EXTRA_TEXT, message)
@@ -4965,7 +4969,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 //                                                        sendIntent.setPackage("com.whatsapp")
 //                                                        sendIntent.type = "text/plain"
 //                                                        startActivity(sendIntent)
-                                                        val url = "https://wa.me/$mobile?text=${URLEncoder.encode(message, "UTF-8")}"
+                                                        val url = "https://wa.me/$mobile?text=${URLEncoder.encode(message +"\n \n"+SmsBhfooter, "UTF-8")}"
                                                         val intent = Intent(Intent.ACTION_VIEW)
                                                         intent.setPackage("com.whatsapp")
                                                         intent.data = Uri.parse(url)
