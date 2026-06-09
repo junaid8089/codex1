@@ -105,6 +105,7 @@ class SplashActivity : AppCompatActivity() {
 				requestObject1.put("UtlProjectType", ("1"))
 				requestObject1.put("BankKey",(resources.getString(R.string.BankKey)))
 				Log.e("TAG", "BASE_URL   Maintenance $requestObject1")
+                Log.d(TAG, "1170000001 ${requestObject1}")
 			} catch (e: java.lang.Exception) {
 				e.printStackTrace()
 			}
@@ -114,10 +115,12 @@ class SplashActivity : AppCompatActivity() {
 			call!!.enqueue(object : Callback<String?> {
 				override fun onResponse(call: Call<String?>, response: Response<String?>) {
 					try {
-//						Log.i("Imagedetails", response.body())
+                        Log.d(TAG, "1170000002 ${response.body()}")
+						//Log.i("Imagedetails", response.body())
 						val jObject = JSONObject(response.body())
 						val statuscode = jObject.getString("StatusCode")
 						if (statuscode == "0") {
+                            Log.d(TAG, "1170000003 0")
 							val jobjt = jObject.getJSONObject("MaintenanceMessage")
 							val maintenancejobjt = jobjt.getJSONArray("MaintenanceMessageList")
 							val MaintenanceMessageList = maintenancejobjt.getJSONObject(0)
@@ -132,9 +135,11 @@ class SplashActivity : AppCompatActivity() {
 							when (type) {
 								"-1" -> {
 //									startApp()
+                                    Log.d(TAG, "1170000004 -1")
 									gotoChecking()
 								}
 								"0" -> {
+                                    Log.d(TAG, "117000000 0")
 									val builder = AlertDialog.Builder(this@SplashActivity)
 									builder.setMessage(message.trim())
 										.setCancelable(false)
@@ -150,6 +155,7 @@ class SplashActivity : AppCompatActivity() {
 									builder.create().show()
 								}
 								"1" -> {
+                                    Log.d(TAG, "1170000005 1")
 									val builder = AlertDialog.Builder(this@SplashActivity)
 									builder.setMessage(message.trim())
 										.setCancelable(false)
@@ -161,6 +167,7 @@ class SplashActivity : AppCompatActivity() {
 								}
 							}
 						} else {
+                            Log.d(TAG, "1170000006 else")
 							try {
 								val jobjt = jObject.getJSONObject("MaintenanceMessage")
 								val ResponseMessage = jobjt.getString("ResponseMessage")
@@ -177,15 +184,18 @@ class SplashActivity : AppCompatActivity() {
 							}
 						}
 					} catch (e: java.lang.Exception) {
+                        Log.d(TAG, "1170000007 ${e}")
 						e.printStackTrace()
 					}
 				}
 
 				override fun onFailure(call: Call<String?>, t: Throwable) {
+                    Log.d(TAG, "1170000008 ${t}")
 					Log.i("Imagedetails", "Something went wrong")
 				}
 			})
 		} catch (e: java.lang.Exception) {
+            Log.d(TAG, "1170000009 ${e}")
 			e.printStackTrace()
 		}
 	}

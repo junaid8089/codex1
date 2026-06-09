@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="92dp"
     android:layout_marginLeft="16dp"
-    android:layout_marginTop="16dp"
+    android:layout_marginTop="5dp"
     android:layout_marginRight="16dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="4dp">
@@ -28,6 +28,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_gravity="center"
+                android:tint="@color/colorWhite"
                 android:src="@drawable/grid_todolist" />
         </FrameLayout>
 
@@ -51,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="Priority actions for today"
-                android:textColor="@color/home_header_muted"
+                android:textColor="#DDEBFA"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -65,7 +66,7 @@
             android:paddingLeft="9dp"
             android:paddingRight="9dp"
             android:text=""
-            android:textColor="#2468C9"
+            android:textColor="@color/colorWhite"
             android:textSize="13sp"
             android:textStyle="bold"
             android:visibility="gone" />

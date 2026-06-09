@@ -18,13 +18,11 @@ object Config {
     val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
     // QA 04-06-2026
-/*
-    val CERT_NAME = "bankingqa.pem"
-    val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
-    val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
-    val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
-    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
-*/
+//    val CERT_NAME = "bankingqa.pem"
+//    val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
+//    val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+//    val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
     // DEVELOPMENTS 23-01-2025
