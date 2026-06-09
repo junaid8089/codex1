@@ -46,6 +46,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -163,6 +164,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvHomeDashDemand: TextView? = null
     internal var tvHomeDashTodo: TextView? = null
     internal var tvHomeDashSiteVisit: TextView? = null
+    internal var tvTaskSummaryTotalAssigned: TextView? = null
+    internal var tvTaskSummaryCompleted: TextView? = null
+    internal var tvTaskSummaryCompletedPercent: TextView? = null
+    internal var tvTaskSummaryTodo: TextView? = null
+    internal var tvTaskSummarySiteAssigned: TextView? = null
+    internal var tvTaskSummarySiteCompleted: TextView? = null
+    internal var tvTaskSummarySitePercent: TextView? = null
+    internal var tvTaskSummaryVerificationAssigned: TextView? = null
+    internal var tvTaskSummaryVerificationCompleted: TextView? = null
+    internal var tvTaskSummaryVerificationPercent: TextView? = null
+    internal var tvCallSummaryAssigned: TextView? = null
+    internal var tvCallSummaryCompleted: TextView? = null
+    internal var tvCallSummaryPending: TextView? = null
+    internal var tvCallSummaryPercent: TextView? = null
+    internal var pbCallSummaryCompletion: ProgressBar? = null
+    internal var llCallSummaryGraph: LinearLayout? = null
     private val REQUEST_READ_PHONE_STATE = 123
     private val QR_SCAN_REQUEST_CODE = 101
     private var qrDialog: AlertDialog? = null
@@ -193,6 +210,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         tvHomeDashDemand = findViewById<TextView>(R.id.tvHomeDashDemand)
         tvHomeDashTodo = findViewById<TextView>(R.id.tvHomeDashTodo)
         tvHomeDashSiteVisit = findViewById<TextView>(R.id.tvHomeDashSiteVisit)
+        tvTaskSummaryTotalAssigned = findViewById<TextView>(R.id.tvTaskSummaryTotalAssigned)
+        tvTaskSummaryCompleted = findViewById<TextView>(R.id.tvTaskSummaryCompleted)
+        tvTaskSummaryCompletedPercent = findViewById<TextView>(R.id.tvTaskSummaryCompletedPercent)
+        tvTaskSummaryTodo = findViewById<TextView>(R.id.tvTaskSummaryTodo)
+        tvTaskSummarySiteAssigned = findViewById<TextView>(R.id.tvTaskSummarySiteAssigned)
+        tvTaskSummarySiteCompleted = findViewById<TextView>(R.id.tvTaskSummarySiteCompleted)
+        tvTaskSummarySitePercent = findViewById<TextView>(R.id.tvTaskSummarySitePercent)
+        tvTaskSummaryVerificationAssigned = findViewById<TextView>(R.id.tvTaskSummaryVerificationAssigned)
+        tvTaskSummaryVerificationCompleted = findViewById<TextView>(R.id.tvTaskSummaryVerificationCompleted)
+        tvTaskSummaryVerificationPercent = findViewById<TextView>(R.id.tvTaskSummaryVerificationPercent)
+        tvCallSummaryAssigned = findViewById<TextView>(R.id.tvCallSummaryAssigned)
+        tvCallSummaryCompleted = findViewById<TextView>(R.id.tvCallSummaryCompleted)
+        tvCallSummaryPending = findViewById<TextView>(R.id.tvCallSummaryPending)
+        tvCallSummaryPercent = findViewById<TextView>(R.id.tvCallSummaryPercent)
+        pbCallSummaryCompletion = findViewById<ProgressBar>(R.id.pbCallSummaryCompletion)
+        llCallSummaryGraph = findViewById<LinearLayout>(R.id.llCallSummaryGraph)
 
         tvHeaderdata = findViewById<TextView>(R.id.tvHeaderdata)
         tvnotificationcount = findViewById<TextView>(R.id.tvnotificationcount)
@@ -220,6 +253,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         offlineActions()
         getPerformerList()
         getBankdetails()
+        getHomeTaskSummaryDashboardData()
         FireBaseConfig.ServiceStart(this)
         FireBaseConfig.getToken(this)
         // todo akn notification badge
@@ -980,7 +1014,8 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         findViewById<View?>(R.id.llDemandlist)?.setOnClickListener(this)
         findViewById<View?>(R.id.llLoanapplication)?.setOnClickListener(this)
         findViewById<View?>(R.id.lldashboard)?.setOnClickListener(this)
-        findViewById<View>(R.id.card_home_dashboard_values).setOnClickListener(this)
+        findViewById<View?>(R.id.card_home_dashboard_values)?.setOnClickListener(this)
+        findViewById<View?>(R.id.card_home_task_summary)?.setOnClickListener(this)
         findViewById<View?>(R.id.llreport)?.setOnClickListener(this)
         findViewById<View>(R.id.llfooter_defaulters).setOnClickListener(this)
         findViewById<View>(R.id.llfooter_demand).setOnClickListener(this)
@@ -1027,7 +1062,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
             }
 
-            R.id.lldashboard, R.id.card_home_dashboard_values -> {
+            R.id.lldashboard, R.id.card_home_dashboard_values, R.id.card_home_task_summary -> {
                 val intent = Intent(this, DashBoardActivity::class.java)
                 startActivity(intent)
             }
@@ -2175,6 +2210,307 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    private data class TaskSummaryCounts(val assigned: Int, val completed: Int)
+    private data class DashboardDetail(val key: String, val value: Int)
+
+    private fun getHomeTaskSummaryDashboardData() {
+        requestDashboardSummary("2") { counts ->
+            val pending = (counts.assigned - counts.completed).coerceAtLeast(0)
+            val percentage = getCompletionPercentage(counts.assigned, counts.completed)
+            tvCallSummaryAssigned?.text = counts.assigned.toString()
+            tvCallSummaryCompleted?.text = counts.completed.toString()
+            tvCallSummaryPending?.text = pending.toString()
+            tvCallSummaryPercent?.text = "$percentage%"
+            pbCallSummaryCompletion?.progress = percentage
+        }
+        requestDashboardDetails("2") { details ->
+            bindCallSummaryDetails(details)
+        }
+        requestDashboardSummary("1") { counts ->
+            tvTaskSummaryTotalAssigned?.text = counts.assigned.toString()
+            tvTaskSummaryCompleted?.text = counts.completed.toString()
+            tvTaskSummaryCompletedPercent?.text = getCompletionLabel(counts.assigned, counts.completed, "completion")
+        }
+        requestDashboardSummary("3") { counts ->
+            tvTaskSummarySiteAssigned?.text = counts.assigned.toString()
+            tvTaskSummarySiteCompleted?.text = counts.completed.toString()
+            tvTaskSummarySitePercent?.text = getCompletionLabel(counts.assigned, counts.completed, "done")
+        }
+        requestDashboardSummary("4") { counts ->
+            tvTaskSummaryVerificationAssigned?.text = counts.assigned.toString()
+            tvTaskSummaryVerificationCompleted?.text = counts.completed.toString()
+            tvTaskSummaryVerificationPercent?.text = getCompletionLabel(counts.assigned, counts.completed, "done")
+        }
+    }
+
+    private fun requestDashboardSummary(submode: String, onResult: (TaskSummaryCounts) -> Unit) {
+        if (!ConnectivityUtils.isConnected(this)) {
+            return
+        }
+        try {
+            val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+            val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF33, 0)
+            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+            val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF30, 0)
+            val commonCode = CommonCodepref.getString("commonappcode", null)
+            val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: return
+
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val gson = GsonBuilder()
+                .setLenient()
+                .create()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject()
+            requestObject1.put("Reqmode", "18")
+            requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+            requestObject1.put("Token", TokenSP.getString("Token", null))
+            requestObject1.put("BankKey", commonCode)
+            requestObject1.put("CommonAPIURL", CommonAPIURL)
+            requestObject1.put("CommonAPI", CommonAPI)
+            requestObject1.put("Submode", submode)
+            Log.e(TAG, "requestDashboardSummary  $submode  $requestObject1")
+
+            val apiService = retrofit.create(ApiInterface::class.java!!)
+            val body = RequestBody.create(
+                okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                requestObject1.toString()
+            )
+            apiService.getDashboard("perfect_url", token1, body)
+                .enqueue(object : retrofit2.Callback<String> {
+                    override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        onResult(parseTaskSummaryCounts(response.body()))
+                    }
+
+                    override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        Log.e(TAG, "requestDashboardSummary failed $submode ${t.message}")
+                    }
+                })
+        } catch (e: Exception) {
+            Log.e(TAG, "requestDashboardSummary error $submode ${e.message}")
+        }
+    }
+
+    private fun requestDashboardDetails(submode: String, onResult: (List<DashboardDetail>) -> Unit) {
+        if (!ConnectivityUtils.isConnected(this)) {
+            return
+        }
+        try {
+            val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+            val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF33, 0)
+            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+            val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF30, 0)
+            val commonCode = CommonCodepref.getString("commonappcode", null)
+            val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: return
+
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val gson = GsonBuilder()
+                .setLenient()
+                .create()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject()
+            requestObject1.put("Reqmode", "18")
+            requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+            requestObject1.put("Token", TokenSP.getString("Token", null))
+            requestObject1.put("BankKey", commonCode)
+            requestObject1.put("CommonAPIURL", CommonAPIURL)
+            requestObject1.put("CommonAPI", CommonAPI)
+            requestObject1.put("Submode", submode)
+            Log.e(TAG, "requestDashboardDetails  $submode  $requestObject1")
+
+            val apiService = retrofit.create(ApiInterface::class.java!!)
+            val body = RequestBody.create(
+                okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                requestObject1.toString()
+            )
+            apiService.getDashboard("perfect_url", token1, body)
+                .enqueue(object : retrofit2.Callback<String> {
+                    override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        onResult(parseDashboardDetails(response.body()))
+                    }
+
+                    override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        Log.e(TAG, "requestDashboardDetails failed $submode ${t.message}")
+                    }
+                })
+        } catch (e: Exception) {
+            Log.e(TAG, "requestDashboardDetails error $submode ${e.message}")
+        }
+    }
+
+    private fun parseTaskSummaryCounts(responseBody: String?): TaskSummaryCounts {
+        return try {
+            val parsedDetails = parseDashboardDetails(responseBody)
+            var assigned = 0
+            var completed = 0
+            for (item in parsedDetails) {
+                val key = item.key.toLowerCase(Locale.getDefault())
+                val value = item.value
+                assigned += value
+                if (key.contains("completed") ||
+                    key.contains("complete") ||
+                    key.contains("done") ||
+                    key.contains("closed") ||
+                    key.contains("attended") ||
+                    key.contains("called") ||
+                    key.contains("contacted") ||
+                    key.contains("connected") ||
+                    key.contains("visited") ||
+                    key.contains("verified")
+                ) {
+                    completed += value
+                }
+            }
+            TaskSummaryCounts(assigned, completed)
+        } catch (e: Exception) {
+            Log.e(TAG, "parseTaskSummaryCounts error ${e.message}")
+            TaskSummaryCounts(0, 0)
+        }
+    }
+
+    private fun parseDashboardDetails(responseBody: String?): List<DashboardDetail> {
+        val result = ArrayList<DashboardDetail>()
+        try {
+            val jObject = JSONObject(responseBody ?: "")
+            if (jObject.optString("StatusCode") != "0") {
+                return result
+            }
+            val jobjt = jObject.getJSONObject("DashBoardMainData")
+            val data = jobjt.getJSONArray("DashBoardPercData")
+            if (data.length() == 0) {
+                return result
+            }
+            val detailsValue = data.getJSONObject(0).opt("Details")
+            val details = when (detailsValue) {
+                is JSONArray -> detailsValue
+                is String -> JSONArray(detailsValue)
+                else -> JSONArray()
+            }
+            for (x in 0 until details.length()) {
+                val item = details.getJSONObject(x)
+                result.add(
+                    DashboardDetail(
+                        item.optString("Key", "Call"),
+                        item.optDouble("Value", 0.0).toInt()
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "parseDashboardDetails error ${e.message}")
+        }
+        return result
+    }
+
+    private fun bindCallSummaryDetails(details: List<DashboardDetail>) {
+        val container = llCallSummaryGraph ?: return
+        container.removeAllViews()
+        if (details.isEmpty()) {
+            tvCallSummaryAssigned?.text = "0"
+            tvCallSummaryCompleted?.text = "0"
+            tvCallSummaryPending?.text = "0"
+            tvCallSummaryPercent?.text = "0%"
+            pbCallSummaryCompletion?.progress = 0
+            return
+        }
+        var total = 0
+        var topValue = 0
+        for (item in details) {
+            total += item.value
+            if (item.value > topValue) {
+                topValue = item.value
+            }
+        }
+        tvCallSummaryAssigned?.text = total.toString()
+        tvCallSummaryCompleted?.text = details.firstOrNull()?.value?.toString() ?: "0"
+        tvCallSummaryPending?.text = if (details.size > 1) {
+            var pendingTotal = 0
+            for (x in 1 until details.size) {
+                pendingTotal += details[x].value
+            }
+            pendingTotal.toString()
+        } else {
+            "0"
+        }
+        val percentage = getCompletionPercentage(total, details.firstOrNull()?.value ?: 0)
+        tvCallSummaryPercent?.text = "$percentage%"
+        pbCallSummaryCompletion?.progress = percentage
+
+        for (item in details.take(4)) {
+            val row = LinearLayout(this)
+            row.orientation = LinearLayout.VERTICAL
+            row.setPadding(0, 4, 0, 4)
+
+            val label = TextView(this)
+            label.text = "${item.key}  ${item.value}"
+            label.setTextColor(ContextCompat.getColor(this, R.color.home_text_muted))
+            label.textSize = 10f
+            label.setTypeface(null, android.graphics.Typeface.BOLD)
+            row.addView(label)
+
+            val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
+            bar.max = 100
+            bar.progress = if (topValue > 0) {
+                ((item.value.toDouble() * 100) / topValue.toDouble()).toInt()
+            } else {
+                0
+            }
+            bar.progressDrawable = ContextCompat.getDrawable(this, R.drawable.home_call_progress)
+            val barParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                10
+            )
+            barParams.topMargin = 4
+            row.addView(bar, barParams)
+
+            container.addView(row)
+        }
+    }
+
+    private fun getCompletionLabel(assigned: Int, completed: Int, suffix: String): String {
+        return "${getCompletionPercentage(assigned, completed)}% $suffix"
+    }
+
+    private fun getCompletionPercentage(assigned: Int, completed: Int): Int {
+        return if (assigned > 0) {
+            ((completed.toDouble() * 100) / assigned.toDouble()).toInt().coerceIn(0, 100)
+        } else {
+            0
+        }
+    }
+
+    private fun getCountValue(value: String?): Int {
+        return value?.trim()?.toIntOrNull() ?: 0
+    }
+
     private fun getBankdetails() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
@@ -2260,9 +2596,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 if (jObject.getString("StatusCode") == "0") {
                                     Log.v("sdfsdfsdfds", "in1")
                                     txtv_bnkname!!.text = jobjt.getString("BraBankTitle")
+                                    var summaryDefaulters = 0
+                                    var summaryDemand = 0
+                                    var summaryTodo = 0
+                                    var summarySiteVisit = 0
 
                                     if (jobjt.getString("DefaultersListCount").length > 0) {
                                         val defaultersCount = jobjt.getString("DefaultersListCount")
+                                        summaryDefaulters = getCountValue(defaultersCount)
                                         tvdefaulterslistcount?.visibility = VISIBLE
                                         tvdefaulterslistcount?.text = defaultersCount
                                         tvfooterdefaulterscount?.visibility = VISIBLE
@@ -2276,6 +2617,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     Log.v("sdfsdfsdfds", "in2")
                                     if (jobjt.getString("DemandListCount").length > 0) {
                                         val demandCount = jobjt.getString("DemandListCount")
+                                        summaryDemand = getCountValue(demandCount)
                                         tvdemandncount?.visibility = VISIBLE
                                         tvdemandncount?.text = demandCount
                                         tvfooterdemandcount?.visibility = VISIBLE
@@ -2296,21 +2638,32 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     }
                                     Log.v("sdfsdfsdfds", "in3")
                                     if (jobjt.getString("TodoListCount").length > 0) {
+                                        summaryTodo = getCountValue(jobjt.getString("TodoListCount"))
                                         tvtodolistcount!!.visibility = VISIBLE
                                         tvtodolistcount!!.setText(jobjt.getString("TodoListCount"))
                                         tvHomeDashTodo?.text = jobjt.getString("TodoListCount")
+                                        tvTaskSummaryTodo?.text = jobjt.getString("TodoListCount")
                                     } else {
                                         tvtodolistcount!!.visibility = INVISIBLE
                                         tvHomeDashTodo?.text = "0"
+                                        tvTaskSummaryTodo?.text = "0"
                                     }
                                     Log.v("sdfsdfsdfds", "in4")
                                     if (jobjt.getString("SiteVisitCout").length > 0) {
+                                        summarySiteVisit = getCountValue(jobjt.getString("SiteVisitCout"))
                                         tvsiteverificationcount?.visibility = VISIBLE
                                         tvsiteverificationcount?.text = jobjt.getString("SiteVisitCout")
                                         tvHomeDashSiteVisit?.text = jobjt.getString("SiteVisitCout")
+                                        if (tvTaskSummarySiteAssigned?.text.toString() == "0") {
+                                            tvTaskSummarySiteAssigned?.text = jobjt.getString("SiteVisitCout")
+                                        }
                                     } else {
                                         tvsiteverificationcount?.visibility = INVISIBLE
                                         tvHomeDashSiteVisit?.text = "0"
+                                    }
+                                    if (tvTaskSummaryTotalAssigned?.text.toString() == "0") {
+                                        tvTaskSummaryTotalAssigned?.text =
+                                            (summaryDefaulters + summaryDemand + summaryTodo + summarySiteVisit).toString()
                                     }
 
 //                                    if(jobjt.getString("ReportCount").length>0){
