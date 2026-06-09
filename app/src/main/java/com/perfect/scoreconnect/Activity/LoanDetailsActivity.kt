@@ -6,7 +6,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.DatePickerDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -43,7 +43,7 @@ import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -181,7 +181,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
+class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LoanDetailsActivity";
     var bitmapt: Bitmap? = null
@@ -411,7 +411,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     @SuppressLint("MissingInflatedId")
     private fun alertSpeacialInstruction(jsonArray: JSONArray) {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =
                 getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
@@ -444,7 +444,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //    private fun alertSpeacialInstruction(message: String)
 //    {
 //        try {
-//            val builder = AlertDialog.Builder(this)
+//            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //            val inflater1 =
 //                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 //            val layout = inflater1.inflate(R.layout.speacial_inst_popup, null)
@@ -672,7 +672,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             R.id.call_lonee -> {
                 Log.e(TAG, "  MOBILE_NO  " + mobileno);
                 if (mobileno.isEmpty()) {
-                    val dialogBuilder = android.app.AlertDialog.Builder(
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                         this@LoanDetailsActivity,
                         R.style.MyDialogTheme
                     )
@@ -829,7 +829,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             R.id.add_callremark -> {
                 when (ConnectivityUtils.isConnected(this)) {
                     false -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                             this@LoanDetailsActivity,
                             R.style.MyDialogTheme
                         )
@@ -930,7 +930,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 getDocument()
 
 //                try {
-//                    val builder = AlertDialog.Builder(this)
+//                    val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //                    val inflater1 =
 //                        getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 //                    val layout = inflater1.inflate(R.layout.loc_popup, null)
@@ -1349,7 +1349,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1439,7 +1439,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //            // Clear existing tabs before adding new ones
 //            tabLayout.removeAllTabs()
 //
-//            val builder = AlertDialog.Builder(this)
+//            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //            val inflater1 =
 //                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 //            val layout = inflater1.inflate(R.layout.loc_popup, null)
@@ -1526,7 +1526,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //            viewPager.currentItem = 2
 //
 //
-//            val alertDialog = AlertDialog.Builder(this)
+//            val alertDialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //                .setView(layout)
 //                .create()
 //
@@ -1607,7 +1607,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
             tabLayout.removeAllTabs()
 
-            val alertDialog = AlertDialog.Builder(this)
+            val alertDialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 .setView(layout)
                 .create()
 
@@ -1682,7 +1682,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     @SuppressLint("MissingInflatedId")
     private fun StatementPopup() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.statement_popup, null)
             builder.setCancelable(false)
@@ -1768,7 +1768,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun DueDetails(date: JSONArray, accno: String, dat: String, typ: String) {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.duedate_popup, null)
             builder.setCancelable(false)
@@ -2546,7 +2546,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     btn_more!!.visibility = View.GONE
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2886,7 +2886,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun sendMessage(Mobile: String, Mailid: String) {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.msg_popup, null)
             val llWhatsup = layout.findViewById<LinearLayout>(R.id.llWhatsup)
@@ -2905,7 +2905,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                     alertDialog.dismiss()
                     if (Mailid.equals("")) {
 
-                        val mAlertDialog = AlertDialog.Builder(this@LoanDetailsActivity)
+                        val mAlertDialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                         mAlertDialog.setMessage("There is no EMail id saved against this surety")
                         mAlertDialog.setNegativeButton("cancel") { dialogInterface: DialogInterface,
                                                                    i: Int ->
@@ -2931,7 +2931,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun whtsuppopup(Mobile: String) {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.alert_layout)
@@ -3006,7 +3006,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun sendMsg(Mobile: String) {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.alert_layout1)
@@ -3021,7 +3021,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                 dialog.dismiss()
             } else {
                 Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, it)
-                val dialogBuilder = android.app.AlertDialog.Builder(
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                     this@LoanDetailsActivity,
                     R.style.MyDialogTheme
                 )
@@ -3040,7 +3040,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun sendEmail(Mailid: String) {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.emailalert_layout)
@@ -3062,7 +3062,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         send.setOnClickListener {
             Config.Utils.hideSoftKeyBoard(this@LoanDetailsActivity, it)
             if (Msg.text.toString().trim().length <= 0) {
-                val dialogBuilder = android.app.AlertDialog.Builder(
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                     this@LoanDetailsActivity,
                     R.style.MyDialogTheme
                 )
@@ -3176,7 +3176,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 if (Reqmode != 5) {
                                     val jobjt = jObject.getJSONObject("CustomerSendMessage")
                                     if (jObject.getString("StatusCode") == "0") {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanDetailsActivity,
                                             R.style.MyDialogTheme
                                         )
@@ -3196,7 +3196,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanDetailsActivity,
                                             R.style.MyDialogTheme
                                         )
@@ -3221,7 +3221,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                             alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)
                                     } else {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanDetailsActivity,
                                             R.style.MyDialogTheme
                                         )
@@ -3822,7 +3822,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3847,7 +3847,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3994,7 +3994,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                         Log.e(TAG, "onFailure  6758      " + statusCode + "    " + errMsg)
                         //   pDialog.dismiss()
                         //  StatementPopup(errMsg,"0")
-                        val dialogBuilder = android.app.AlertDialog.Builder(
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                             this@LoanDetailsActivity,
                             R.style.MyDialogTheme
                         )
@@ -4027,7 +4027,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun downloadLocation(filePath: String) {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             builder.setTitle("Download Successful")
             builder.setMessage(filePath)
 
@@ -4071,7 +4071,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 //    private fun downloadLocation(filePath: String) {
 //        try {
-////            val dialog1 = Dialog(this)
+////            val dialog1 = SessionDialog(this)
 ////            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
 ////            dialog1 .setCancelable(false)
 ////            dialog1 .setContentView(R.layout.statement_location)
@@ -4087,7 +4087,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 ////            }
 ////            dialog1.show()
 //
-//            val builder = AlertDialog.Builder(this)
+//            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //            //set title for alert dialog
 //            builder.setTitle("Download successfully")
 //            //set message for alert dialog
@@ -4188,7 +4188,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
         chk_text = "fasle"
 
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.send_message, null)
             builder.setCancelable(false)
@@ -4471,7 +4471,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
 
 //                if (txtMsg.text.toString().trim().length <= 0) {
-//                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 //                        this@LoanDetailsActivity,
 //                        R.style.MyDialogTheme
 //                    )
@@ -4488,7 +4488,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                    pbutton.setTextColor(Color.RED)
 //                } else if (!cb_whatsapp.isChecked() && !cb_mail.isChecked() && !cb_message.isChecked()) {
 //
-//                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 //                        this@LoanDetailsActivity,
 //                        R.style.MyDialogTheme
 //                    )
@@ -4534,7 +4534,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //                        } else {
 //                            Log.e(TAG, "WhatsApp is not installed.")
 //
-//                            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
 //                            dialogBuilder.setMessage("WhatsApp not Installed")
 //                                .setCancelable(false)
 //                                .setPositiveButton("OK") { dialog, _ ->
@@ -4550,7 +4550,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //
 //                    }else if (cb_mail.isChecked() && Email.equals("")){
 //
-//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
 //                        dialogBuilder.setMessage("Mail not Registered")
 //                            .setCancelable(false)
 //                            .setPositiveButton("OK") { dialog, _ ->
@@ -4565,7 +4565,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 //
 //                    }else if (cb_message.isChecked() && Mobile.equals("")){
 //
-//                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+//                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
 //                        dialogBuilder.setMessage("Mobile Number not Registered")
 //                            .setCancelable(false)
 //                            .setPositiveButton("OK") { dialog, _ ->
@@ -4616,7 +4616,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 ////                    } else {
 ////
 ////                        if (cb_whatsapp.isChecked()) {
-////                            val dialogBuilder = android.app.AlertDialog.Builder(
+////                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 ////                                this@LoanDetailsActivity,
 ////                                R.style.MyDialogTheme
 ////                            )
@@ -4668,7 +4668,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun alertCommen(content: String){
 
-        val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
         dialogBuilder.setMessage(content)
             .setCancelable(false)
             .setPositiveButton("OK") { dialog, _ ->
@@ -4781,7 +4781,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
 //                                    progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -4794,7 +4794,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -4945,7 +4945,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("CustomerSendMessage")
                                 if (jObject.getString("StatusCode") == "0") {
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 //                                        this@LoanDetailsActivity,
 //                                        R.style.MyDialogTheme
 //                                    )
@@ -4984,7 +4984,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanDetailsActivity,
                                             R.style.MyDialogTheme
                                         )
@@ -5013,7 +5013,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     if (chkWhats.equals("true")) {
                                         Log.e(TAG,"checkkckckckck.......")
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanDetailsActivity,
                                             R.style.MyDialogTheme
                                         )
@@ -5202,7 +5202,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -5227,7 +5227,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -5377,7 +5377,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         jobjt.getJSONArray("CustomerLoanAndDepositDetailsList")
                                     val jsonObject = jarray.getJSONObject(0)
                                     if (jarray!!.length() != 0) {
-                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                                         val inflater1 =
                                             getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                                         val layout: View =
@@ -5434,14 +5434,14 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         val jobj: JSONObject =
                                             jObject.getJSONObject("CustomerLoanAndDepositDetails")
                                         val ResponseMessage = jobj.getString("ResponseMessage")
-                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                                         builder.setMessage(ResponseMessage) //                                builder.setMessage("No data found.")
                                             .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
                                         val alert = builder.create()
                                         alert.show()
                                     } catch (e: JSONException) {
                                         val EXMessage: String = jObject.getString("EXMessage")
-                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                                         builder.setMessage(EXMessage) //                                builder.setMessage("No data found.")
                                             .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
                                         val alert = builder.create()
@@ -5576,7 +5576,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                         val jobj: JSONObject =
                                             jObject.getJSONObject("CustomerLoanAndDepositDetails")
                                         val ResponseMessage = jobj.getString("ResponseMessage")
-                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                                         builder.setMessage(ResponseMessage) //                                builder.setMessage("No data found.")
                                             .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
                                         val alert = builder.create()
@@ -5584,7 +5584,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
                                     }
                                     catch (e: JSONException) {
                                         val EXMessage: String = jObject.getString("EXMessage")
-                                        val builder = AlertDialog.Builder(this@LoanDetailsActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsActivity)
                                         builder.setMessage(EXMessage) //                                builder.setMessage("No data found.")
                                             .setPositiveButton("Ok") { dialog, which -> dialog.dismiss() }
                                         val alert = builder.create()
@@ -5616,7 +5616,7 @@ class LoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun shareQR() {
-        val dialogBuilder = AlertDialog.Builder(this)
+        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
         val inflater = this.getLayoutInflater()
         val dialogView = inflater.inflate(R.layout.shareqr, null)
         dialogBuilder.setView(dialogView)

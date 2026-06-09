@@ -21,6 +21,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
@@ -201,7 +202,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                         }
                     }
                     else{
-                        val dialogBuilder = android.app.AlertDialog.Builder(
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                             this@LoginActivity,
                             R.style.MyDialogTheme
                         )
@@ -362,7 +363,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         startActivity(intent)
                                         finish()
                                     } else if(jObject.getString("StatusCode") == "-8") {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoginActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoginActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage("Please Update License.")
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -374,7 +375,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         pbutton.setTextColor(Color.RED)
                                     } else {
                                         val jobjt = jObject.getJSONObject("UserLoginInfodet")
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LoginActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoginActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -508,7 +509,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     }
     private fun showLocationIsDisabledAlert() {
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
         dialog.setTitle("Allow Location Permissions")
             // .setMessage("This app wants to change your device settings.")
             .setPositiveButton("Location Services") { paramDialogInterface, paramInt ->
@@ -542,7 +543,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access location services")
                     //  .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Location") { paramDialogInterface, paramInt ->
@@ -619,7 +620,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
     }
 
     private fun showMessageOKCancel(message: String, okListener: DialogInterface.OnClickListener) {
-        AlertDialog.Builder(this@LoginActivity)
+        com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoginActivity)
             .setMessage(message)
             .setPositiveButton("OK", okListener)
             .setNegativeButton("Cancel", null)
@@ -659,7 +660,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
 
         } else {
             Toast.makeText(this, "Location not Detected.", Toast.LENGTH_SHORT).show()
-/*            val dialogBuilder = android.app.AlertDialog.Builder(
+/*            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@SitevisitRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -713,7 +714,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 dialog.setTitle("Storage permissions")
                     //  .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

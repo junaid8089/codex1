@@ -1,6 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -10,7 +10,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RatingBar
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.multidex.BuildConfig
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.R
@@ -22,7 +22,7 @@ import kotlinx.android.synthetic.main.activity_more.tv_rate_us
 import kotlinx.android.synthetic.main.activity_more.tv_version
 
 
-class MoreActivity : AppCompatActivity(), View.OnClickListener {
+class MoreActivity : BaseActivity(), View.OnClickListener {
 
     var mailSubject = "Complaints"
 
@@ -79,7 +79,7 @@ class MoreActivity : AppCompatActivity(), View.OnClickListener {
     }
     private fun showFeedBack()
     {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(false)
         dialog .setContentView(R.layout.feed_back)
@@ -118,7 +118,7 @@ class MoreActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun showRateUsk()
     {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(false)
         dialog .setContentView(R.layout.rate_us)

@@ -23,7 +23,7 @@ public class AlertClass {
         try{
 
 
-            AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
+            com.perfect.scoreconnect.session.SessionAlertDialogBuilder dialogBuilder = new com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context);
 
             LayoutInflater inflater = activity.getLayoutInflater();
 
@@ -155,7 +155,7 @@ public class AlertClass {
         try{
 
 
-            AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
+            com.perfect.scoreconnect.session.SessionAlertDialogBuilder dialogBuilder = new com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context);
 
             LayoutInflater inflater = activity.getLayoutInflater();
 
@@ -280,7 +280,7 @@ public class AlertClass {
     }
     public void alertSucess(String msg1, String msg2, int type, Context context, Activity activity) {
 
-        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(context);
+        com.perfect.scoreconnect.session.SessionAlertDialogBuilder dialogBuilder = new com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context);
 
         LayoutInflater inflater = activity.getLayoutInflater();
         View dialogView = inflater.inflate(R.layout.alert_layout_new, null);

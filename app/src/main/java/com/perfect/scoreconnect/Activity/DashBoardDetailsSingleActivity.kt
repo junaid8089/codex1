@@ -11,7 +11,7 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.components.YAxis
@@ -49,7 +49,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener {
+class DashBoardDetailsSingleActivity : BaseActivity(), View.OnClickListener {
 
 
     val TAG: String = "DashBoardDetailsSingleActivity"
@@ -240,7 +240,7 @@ class DashBoardDetailsSingleActivity : AppCompatActivity(), View.OnClickListener
 
                             else{
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardDetailsSingleActivity, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardDetailsSingleActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {

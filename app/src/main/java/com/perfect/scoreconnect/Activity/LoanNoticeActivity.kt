@@ -7,7 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Adapter.NoticeListAdapter
@@ -17,7 +17,7 @@ import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import kotlinx.android.synthetic.main.activity_loan_notice.rvNoticelist
 import org.json.JSONArray
 
-class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
+class LoanNoticeActivity : BaseActivity() , View.OnClickListener {
 
     private var tvcustname: TextView?=null
     private var tvaccno: TextView?=null
@@ -65,7 +65,7 @@ class LoanNoticeActivity : AppCompatActivity() , View.OnClickListener {
             rvNoticelist!!.adapter = adapter
         }
         else{
-            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanNoticeActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanNoticeActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No Data Found.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {

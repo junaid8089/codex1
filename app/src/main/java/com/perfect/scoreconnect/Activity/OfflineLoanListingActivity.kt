@@ -13,7 +13,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.Spinner
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
@@ -34,7 +34,7 @@ import kotlinx.android.synthetic.main.activity_offline_loan_listing.llOverdue
 import org.json.JSONArray
 
 
-class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
+class OfflineLoanListingActivity : BaseActivity()  , View.OnClickListener {
 
     lateinit var dbHelper : DBHandler
     internal var transactionlist = ArrayList<AccountModel>()
@@ -99,7 +99,7 @@ class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
 
     private fun getPendingInstallment() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -136,7 +136,7 @@ class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
 
     private fun getModule() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -214,7 +214,7 @@ class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
                     }
                     else {
                         offline_data_list.visibility=View.GONE
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineLoanListingActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineLoanListingActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("No data found.")
                             .setCancelable(false)
                             .setPositiveButton(
@@ -229,7 +229,7 @@ class OfflineLoanListingActivity : AppCompatActivity()  , View.OnClickListener {
                         pbutton.setTextColor(Color.BLUE)
                     }
                 }else{
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineLoanListingActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineLoanListingActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener {

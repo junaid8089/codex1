@@ -162,7 +162,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
     private fun getModule() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -202,7 +202,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
     private fun getReportType() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.report_type_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -405,7 +405,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                         i.putExtra("reporttype",strType )
                                         startActivity(i)
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage("No Data Found.")
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -420,7 +420,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -435,7 +435,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -589,7 +589,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
-        val caInput = activity!!.applicationContext.assets.open(Config.CERT_NAME)
+        val caInput = requireActivity().applicationContext.assets.open(Config.CERT_NAME)
         val ca = cf.generateCertificate(caInput)
         caInput.close()
         val keyStore = KeyStore.getInstance("BKS")
@@ -607,13 +607,13 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     override fun onClick(v: View) {
         when(v.id){
             R.id.edt_txt_module->{
-                Config.Utils.hideSoftKeyBoard(context!!,v)
+                Config.Utils.hideSoftKeyBoard(requireContext(),v)
                 strModule = ""
                 strSubModule = ""
                 getModule()
             }
             R.id.edt_txt_branch->{
-                Config.Utils.hideSoftKeyBoard(context!!,v)
+                Config.Utils.hideSoftKeyBoard(requireContext(),v)
                 Log.e("TAG","edt_txt_branch   596     ")
               //  Config.disableClick(v)
                 strBranchTypecode=""
@@ -621,7 +621,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 getBranchType()
             }
             R.id.edt_txt_reporttype->{
-                Config.Utils.hideSoftKeyBoard(context!!,v)
+                Config.Utils.hideSoftKeyBoard(requireContext(),v)
                 strType = ""
                 strSubType = ""
                 getReportType()
@@ -641,7 +641,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                 validation()
             }
             R.id.edt_txt_assignedto->{
-                Config.Utils.hideSoftKeyBoard(context!!,v)
+                Config.Utils.hideSoftKeyBoard(requireContext(),v)
                 if (strBranchTypecode!!.isEmpty()){
                     Toast.makeText(activity,"Select Branch ",Toast.LENGTH_LONG).show()
                 }else{
@@ -656,7 +656,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
      private fun validation() {
          if(strModule!!.isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select Module.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -670,7 +670,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              pbutton.setTextColor(Color.RED)
          }
          else if(strBranchTypecode!!.isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select Branch.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -684,7 +684,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              pbutton.setTextColor(Color.RED)
          }
          else if(strUserId!!.isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select Assignee.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -698,7 +698,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              pbutton.setTextColor(Color.RED)
          }
          else if(strType!!.isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select Report Type.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -712,7 +712,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              pbutton.setTextColor(Color.RED)
          }
          else if(tv_fromdate.text.toString().isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select From Date.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -726,7 +726,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
              pbutton.setTextColor(Color.RED)
          }
          else if(tv_todate.text.toString().isEmpty()){
-             val dialogBuilder = android.app.AlertDialog.Builder(context,R.style.MyDialogTheme)
+             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context,R.style.MyDialogTheme)
              dialogBuilder.setMessage("Please Select To Date.")
                  .setCancelable(false)
                  .setPositiveButton(
@@ -802,7 +802,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 =
                 context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
@@ -971,7 +971,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -985,7 +985,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1027,7 +1027,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
     }
     private fun getUser() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 =
                 context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchuser_popup, null)
@@ -1208,7 +1208,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                         ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
 //                                    progressDialog!!.dismiss()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@FilterActivity, R.style.MyDialogTheme)
 //                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
 //                                        .setCancelable(false)
 //                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1228,7 +1228,7 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
                                         ""+jobj.getString("ResponseMessage"), Snackbar.LENGTH_SHORT
                                     )
                                     mySnackbar.show()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@FilterActivity, R.style.MyDialogTheme)
 //                                    dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
 //                                        .setCancelable(false)
 //                                        .setPositiveButton("OK", DialogInterface.OnClickListener {

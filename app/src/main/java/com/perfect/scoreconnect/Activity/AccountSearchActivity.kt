@@ -24,7 +24,7 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
@@ -74,7 +74,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
+class AccountSearchActivity : BaseActivity() , View.OnClickListener {
 
     val TAG : String = "AccountSearchActivity"
     lateinit var dbHelper : DBHandler
@@ -119,7 +119,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
     @SuppressLint("InflateParams")
     private fun getModule() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -186,7 +186,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                 Config.Utils.hideSoftKeyBoard(this@AccountSearchActivity,v)
               /*  if(strModule!!.isNotEmpty()) {
                     if(edt_txt_branch.text.toString().isEmpty()){
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Enter Branch Name.")
                             .setCancelable(false)
                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -198,7 +198,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         pbutton.setTextColor(Color.RED)
                     }
                    else if(edt_txt_mobile.text.toString().isEmpty()&&edt_txt_acc_num.text.toString().isEmpty()&&edt_txt_cus_name.text.toString().isEmpty()){
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Enter Customer Name, Mobile Number or Account Number.")
                             .setCancelable(false)
                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -225,7 +225,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
                 }
                 else{
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -237,7 +237,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                     pbutton.setTextColor(Color.RED)}*/
                 if(strModule!!.isNotEmpty()) {
                     if(edt_txt_mobile.text.toString().isEmpty()&&edt_txt_acc_num.text.toString().isEmpty()&&edt_txt_cus_name.text.toString().isEmpty()&&edt_txt_memberno.text.toString().isEmpty()){
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Please Enter Customer Name, Mobile Number, Member Number or Account Number.")
                                 .setCancelable(false)
                                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -263,7 +263,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                         }
                     }
                 } else{
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Select Module.")
                             .setCancelable(false)
                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -305,7 +305,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
     private fun getMemberNoCode() {
 
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -536,7 +536,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -552,7 +552,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                 }
 
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -688,7 +688,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =
                 getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
@@ -834,7 +834,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -848,7 +848,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AccountSearchActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AccountSearchActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -906,7 +906,7 @@ class AccountSearchActivity : AppCompatActivity() , View.OnClickListener {
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                         .setMessage("This app wants to change your app permissions.")
                         .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

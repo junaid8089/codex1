@@ -283,7 +283,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
      private fun setReminder(title: String) {
         try
         {
-        val builder = android.app.AlertDialog.Builder(context)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
         val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         val layout = inflater1.inflate(R.layout.reminder_popup, null)
         val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
@@ -371,7 +371,7 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
         cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
 
-        val builder = AlertDialog.Builder(context)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
         builder.setMessage("Due date reminder set on calender successfully.")
             .setCancelable(false)
             .setPositiveButton(

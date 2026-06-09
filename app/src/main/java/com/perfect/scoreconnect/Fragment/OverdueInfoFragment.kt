@@ -539,7 +539,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             activity,
                                             R.style.MyDialogTheme
                                     )
@@ -564,7 +564,7 @@ class OverdueInfoFragment : Fragment(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             activity,
                                             R.style.MyDialogTheme
                                     )

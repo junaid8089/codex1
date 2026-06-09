@@ -4,7 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -23,6 +23,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
@@ -140,7 +141,7 @@ class SplashActivity : AppCompatActivity() {
 								}
 								"0" -> {
                                     Log.d(TAG, "117000000 0")
-									val builder = AlertDialog.Builder(this@SplashActivity)
+									val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity)
 									builder.setMessage(message.trim())
 										.setCancelable(false)
 										.setPositiveButton("Proceed") { dialog, _ ->
@@ -156,7 +157,7 @@ class SplashActivity : AppCompatActivity() {
 								}
 								"1" -> {
                                     Log.d(TAG, "1170000005 1")
-									val builder = AlertDialog.Builder(this@SplashActivity)
+									val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity)
 									builder.setMessage(message.trim())
 										.setCancelable(false)
 										.setPositiveButton("Ok") { dialog, _ ->
@@ -171,13 +172,13 @@ class SplashActivity : AppCompatActivity() {
 							try {
 								val jobjt = jObject.getJSONObject("MaintenanceMessage")
 								val ResponseMessage = jobjt.getString("ResponseMessage")
-								val builder = AlertDialog.Builder(this@SplashActivity)
+								val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity)
 								builder.setMessage(ResponseMessage)
 									.setPositiveButton("Ok") { dialog, _ -> dialog.dismiss() }
 								builder.create().show()
 							} catch (e: JSONException) {
 								val EXMessage = jObject.getString("EXMessage")
-								val builder = AlertDialog.Builder(this@SplashActivity)
+								val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity)
 								builder.setMessage(EXMessage)
 									.setPositiveButton("Ok") { dialog, _ -> dialog.dismiss() }
 								builder.create().show()
@@ -233,7 +234,7 @@ class SplashActivity : AppCompatActivity() {
 				) != PackageManager.PERMISSION_GRANTED
 			) {
 				// Step 1: Show dialog
-				AlertDialog.Builder(activity)
+				com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity)
 					.setTitle("Permission Needed")
 					.setMessage("This app needs notification permission to send you alerts.")
 					.setPositiveButton("Allow") { _, _ ->
@@ -330,7 +331,7 @@ class SplashActivity : AppCompatActivity() {
 	}
 
 	private fun showSettingsDialog() {
-		AlertDialog.Builder(this)
+		com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 			.setTitle("Notification Permission Required")
 			.setMessage("Please enable notification permission in settings to receive important alerts.")
 			.setPositiveButton("Go to Settings") { _, _ ->
@@ -465,7 +466,7 @@ class SplashActivity : AppCompatActivity() {
 									}
 									else if (jObject.getString("StatusCode") == "1") {
 										//val jobjt = jObject.getJSONObject("EXMessage")
-										val dialogBuilder = android.app.AlertDialog.Builder(this@SplashActivity, R.style.MyDialogTheme)
+										val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity, R.style.MyDialogTheme)
 										dialogBuilder.setMessage(jObject.getString("EXMessage"))
 											.setCancelable(false)
 											.setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -525,7 +526,7 @@ class SplashActivity : AppCompatActivity() {
 
 
 	private fun appcodepopup() {
-			val dialog = Dialog(this)
+			val dialog = SessionDialog(this)
 			dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
 			dialog.setContentView(R.layout.popup_commonappcode)
 			dialog.setCanceledOnTouchOutside(false);
@@ -637,7 +638,7 @@ class SplashActivity : AppCompatActivity() {
 									else if (jObject.getString("StatusCode") == "1") {
 
 										//val jobjt = jObject.getJSONObject("EXMessage")
-										val dialogBuilder = android.app.AlertDialog.Builder(this@SplashActivity, R.style.MyDialogTheme)
+										val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SplashActivity, R.style.MyDialogTheme)
 										dialogBuilder.setMessage(jObject.getString("EXMessage"))
 											.setCancelable(false)
 											.setPositiveButton("OK", DialogInterface.OnClickListener {

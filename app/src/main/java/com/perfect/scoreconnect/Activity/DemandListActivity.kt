@@ -20,7 +20,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
@@ -67,7 +67,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class DemandListActivity: AppCompatActivity(), View.OnClickListener {
+class DemandListActivity: BaseActivity(), View.OnClickListener {
 
     private var branchCode:String?=""
     val TAG : String ="DemandListActivity";
@@ -263,7 +263,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
 
                                     } else {
-                                        val builder = AlertDialog.Builder(this@DemandListActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity)
                                         //set title for alert dialog
                                         //set message for alert dialog
                                         builder.setMessage("Some Error has occured ")
@@ -284,7 +284,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                     /*  progressDialog!!.dismiss()
 
 
-                                      val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationActivity, R.style.MyDialogTheme)
+                                      val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanApplicationActivity, R.style.MyDialogTheme)
                                       dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                           .setCancelable(false)
                                           .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -302,7 +302,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                     tvTitle!!.text= "0"
                                       progressDialog!!.dismiss()
                                     var jobject = jObject.getJSONObject("DemandListDetails")
-                                     val dialogBuilder = android.app.AlertDialog.Builder(this@DemandListActivity, R.style.MyDialogTheme)
+                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity, R.style.MyDialogTheme)
                                      dialogBuilder.setMessage(""+jobject.get("ResponseMessage"))
                                          .setCancelable(false)
                                          .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -321,7 +321,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                 else {
                                     tvTitle!!.text= "0"
                                     var jobj = jObject.getJSONObject("DemandListDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DemandListActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -474,7 +474,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialogm!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DemandListActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -488,7 +488,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    /*val dialogBuilder = android.app.AlertDialog.Builder(this@FilterActivity, R.style.MyDialogTheme)
+                                    /*val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@FilterActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -627,7 +627,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
 
     private fun FilterModule() {
         try {
-            val builder = AlertDialog.Builder(this@DemandListActivity)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity)
             val inflater1 =
                 this@DemandListActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchmodule_popup, null)
@@ -694,7 +694,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         strMaxAmnt = ""
 
         try {
-            val builder1 = AlertDialog.Builder(this)
+            val builder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout1 = inflater1.inflate(R.layout.demand_sort_popup, null)
 
@@ -887,7 +887,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
         strMobNo = ""
         strCustName=""
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.demand_filter_popup, null)
             val tv_demandCustName  = layout.findViewById<EditText>(R.id.tv_demandCustName)
@@ -900,7 +900,7 @@ class DemandListActivity: AppCompatActivity(), View.OnClickListener {
             tv_demandmodule.setOnClickListener(View.OnClickListener {
 //                sortData1()
                 try {
-                    val builder = AlertDialog.Builder(this@DemandListActivity)
+                    val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity)
                     val inflater1 =
                         this@DemandListActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                     val layout = inflater1.inflate(R.layout.searchmodule_popup, null)

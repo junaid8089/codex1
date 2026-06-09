@@ -38,7 +38,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -194,7 +194,7 @@ class SuretyListAdapter(
                         Log.e(TAG, "  MOBILE_NO  " + mobileno)
 
                         if (mobileno.isEmpty()) {
-                            val dialogBuilder = AlertDialog.Builder(context, R.style.MyDialogTheme)
+                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                             dialogBuilder.setMessage("No Mobile number registered in this account.")
                                 .setCancelable(false)
                                 .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
@@ -410,7 +410,7 @@ class SuretyListAdapter(
                         val accno =accountNo
                         val list =listString
 
-                        val builder = AlertDialog.Builder(context)
+                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
                             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                             val layout = inflater1.inflate(R.layout.loc_popup, null)
                             val llWhatsup  = layout.findViewById<LinearLayout>(R.id.llWhatsup)
@@ -739,7 +739,7 @@ class SuretyListAdapter(
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     /*    progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -755,7 +755,7 @@ class SuretyListAdapter(
                                 } else {
                                     /*  progressDialog!!.dismiss()
 
-                                      val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                      val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                       dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                           .setCancelable(false)
                                           .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1013,7 +1013,7 @@ class SuretyListAdapter(
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1025,7 +1025,7 @@ class SuretyListAdapter(
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1066,7 +1066,7 @@ class SuretyListAdapter(
 
     private fun sendMessage(Mobile:String,Mailid:String,ID_Customer:String) {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.msg_popup, null)
             val llWhatsup  = layout.findViewById<LinearLayout>(R.id.llWhatsup)
@@ -1084,7 +1084,7 @@ class SuretyListAdapter(
                     alertDialog.dismiss()
                     if (Mailid.equals("")){
 
-                        val mAlertDialog = AlertDialog.Builder(context)
+                        val mAlertDialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
                         mAlertDialog.setMessage("There is no EMail id saved against this surety")
                         mAlertDialog.setNegativeButton("cancel") {
                                 dialogInterface: DialogInterface,
@@ -1116,7 +1116,7 @@ class SuretyListAdapter(
         chk_text = "fasle"
 
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.send_message, null)
             builder.setCancelable(false)
@@ -1194,7 +1194,7 @@ class SuretyListAdapter(
             ll_send.setOnClickListener {
                 Config.Utils.hideSoftKeyBoard(context, it)
                 if (txtMsg.text.toString().trim().length <= 0) {
-                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please Enter Message to Send.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -1211,7 +1211,7 @@ class SuretyListAdapter(
 
                 } else if (!cb_whatsapp.isChecked() && !cb_mail.isChecked() && !cb_message.isChecked()) {
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please select sending option")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -1249,7 +1249,7 @@ class SuretyListAdapter(
                     } else {
 
                         if (cb_whatsapp.isChecked()) {
-                            val dialogBuilder = android.app.AlertDialog.Builder(
+                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                 context,
                                 R.style.MyDialogTheme
                             )
@@ -1301,7 +1301,7 @@ class SuretyListAdapter(
     }
 
     private fun whtsuppopup(Mobile:String,ID_Customer:String) {
-        val dialog = Dialog(context)
+        val dialog = SessionDialog(context)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(true)
         dialog .setContentView(R.layout.alert_layout)
@@ -1367,7 +1367,7 @@ class SuretyListAdapter(
     }
 
     private fun sendMsg(Mobile: String,ID_Customer:String) {
-        val dialog = Dialog(context)
+        val dialog = SessionDialog(context)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(true)
         dialog .setContentView(R.layout.alert_layout1)
@@ -1380,7 +1380,7 @@ class SuretyListAdapter(
                 dialog .dismiss()
             }
             else{
-                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("Please Enter Message to Send.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1396,7 +1396,7 @@ class SuretyListAdapter(
     }
 
     private fun sendEmail(Mailid:String,ID_Customer:String) {
-        val dialog = Dialog(context)
+        val dialog = SessionDialog(context)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(true)
         dialog .setContentView(R.layout.emailalert_layout)
@@ -1418,7 +1418,7 @@ class SuretyListAdapter(
         send.setOnClickListener {
             Config.Utils.hideSoftKeyBoard(context, it)
             if(Msg.text.toString().trim().length<=0) {
-                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("Please Enter Message to Send.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1516,7 +1516,7 @@ class SuretyListAdapter(
                                 val jObject = JSONObject(response.body())
                                 val jobjt = jObject.getJSONObject("CustomerSendMessage")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -1544,7 +1544,7 @@ class SuretyListAdapter(
                                 if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -1560,7 +1560,7 @@ class SuretyListAdapter(
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         context,
                                         R.style.MyDialogTheme
                                     )

@@ -8,6 +8,7 @@ import android.app.ActivityManager
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.app.TimePickerDialog
 import android.content.ContentValues
@@ -45,10 +46,10 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupWindow
+import com.perfect.scoreconnect.session.SessionPopupWindow as PopupWindow
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
@@ -130,7 +131,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
+class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener,
     View.OnClickListener {
 
     val TAG: String = "HomeActivity"
@@ -637,7 +638,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 } else {
                                     rcyData.visibility = View.GONE
                                     imgBanner.visibility = View.VISIBLE
-                                    /* val dialogBuilder = android.app.AlertDialog.Builder(
+                                    /* val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1276,7 +1277,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.quit_popup)
@@ -1371,7 +1372,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun doLogout() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.logout_popup)
@@ -1492,7 +1493,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun showDialog() {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.activity_changempin)
@@ -1679,7 +1680,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1704,7 +1705,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 if (jObject.getString("StatusCode") == "-4") {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1721,7 +1722,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                         alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1848,7 +1849,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun setReminder() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = this.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_setter, null)
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
@@ -1949,7 +1950,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             e.printStackTrace()
         }
 
-        val builder = AlertDialog.Builder(this)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
         builder.setMessage("Reminder set successfully.")
             .setCancelable(false)
             .setPositiveButton(
@@ -2199,7 +2200,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
@@ -2411,7 +2412,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     //  progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2436,7 +2437,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )

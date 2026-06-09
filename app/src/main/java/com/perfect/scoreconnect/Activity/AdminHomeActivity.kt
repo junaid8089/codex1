@@ -2,7 +2,7 @@ package com.perfect.scoreconnect.Activity
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -22,7 +22,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -59,7 +59,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
+class AdminHomeActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "AdminHomeActivity"
     private var strBranchTypecode:String?=""
@@ -107,7 +107,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun validation() {
         if(strBranchtype!!.isEmpty()){
-            val dialogBuilder = android.app.AlertDialog.Builder(this,R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this,R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please Select Branch.")
                 .setCancelable(false)
                 .setPositiveButton(
@@ -121,7 +121,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
             pbutton.setTextColor(Color.RED)
         }
         else if(strUserId!!.isEmpty()){
-            val dialogBuilder = android.app.AlertDialog.Builder(this,R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this,R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please Select Assignee.")
                 .setCancelable(false)
                 .setPositiveButton(
@@ -147,7 +147,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
     }
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1 .setCancelable(false)
             dialog1 .setContentView(R.layout.quit_popup)
@@ -191,7 +191,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getUser() {
         try {
-            val builder = AlertDialog.Builder(this@AdminHomeActivity)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AdminHomeActivity)
             val inflater1 =
                 this@AdminHomeActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchuser_popup, null)
@@ -366,7 +366,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AdminHomeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AdminHomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -380,7 +380,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AdminHomeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AdminHomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -424,7 +424,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =
                 getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
@@ -575,7 +575,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AdminHomeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AdminHomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -589,7 +589,7 @@ class AdminHomeActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AdminHomeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AdminHomeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

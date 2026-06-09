@@ -1,6 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -13,7 +13,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -55,7 +55,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineModeActivity : BaseActivity(), View.OnClickListener {
 
     public var TAG : String = "OfflineModeActivity"
     private var progressDialog: ProgressDialog? = null
@@ -110,7 +110,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.lnrDataSync->{
-                val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("Please do data synchronization while online, to get data for accessing in offline mode.")
                         .setCancelable(false)
                         .setPositiveButton(
@@ -137,7 +137,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 
                 when(ConnectivityUtils.isConnected(this)) {
                     true -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it")
                             .setCancelable(false)
                             .setPositiveButton(
@@ -156,7 +156,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                             startActivity(i)
                         }
                         else{
-                            val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                             dialogBuilder.setMessage("No data to display.")
                                 .setCancelable(false)
                                 .setPositiveButton(
@@ -178,7 +178,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                 offlineSearch()
             /*    when(ConnectivityUtils.isConnected(this)) {
                     true -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it")
                             .setCancelable(false)
                             .setPositiveButton(
@@ -206,7 +206,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                     startActivity(i)
                 }
                 else {
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No data to display.")
                         .setCancelable(false)
                         .setPositiveButton(
@@ -242,7 +242,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
             startActivity(i)
         }
         else {
-            val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No data to display.")
                 .setCancelable(false)
                 .setPositiveButton(
@@ -381,7 +381,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 //                                    tvLastsync.setText("Last Synced On : " + currentDate)
 //
 //
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 //                                        this@OfflineModeActivity,
 //                                        R.style.MyDialogTheme
 //                                    )
@@ -404,7 +404,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     Log.e(TAG,"response   2931   ")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -425,7 +425,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                     /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT)
                                     mySnackbar.show()*/
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineModeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -591,7 +591,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                     tvLastsync.setText("Last Synced On : " + currentDate)
 
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineModeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -614,7 +614,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -634,7 +634,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
                                     /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
                                         " Some technical issues.", Snackbar.LENGTH_SHORT)
                                     mySnackbar.show()*/
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineModeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -859,7 +859,7 @@ class OfflineModeActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1 .setCancelable(false)
             dialog1 .setContentView(R.layout.quit_popup)

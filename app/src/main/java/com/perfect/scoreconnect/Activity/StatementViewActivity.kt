@@ -11,7 +11,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -48,7 +48,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
+class StatementViewActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "StatementViewActivity";
     var SubModule : String = ""
@@ -227,7 +227,7 @@ class StatementViewActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@StatementViewActivity,
                                         R.style.MyDialogTheme
                                     )

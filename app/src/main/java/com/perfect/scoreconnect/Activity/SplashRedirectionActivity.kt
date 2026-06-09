@@ -8,7 +8,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.Config
@@ -29,7 +29,7 @@ import java.security.cert.X509Certificate
 import javax.net.ssl.*
 
 
-class SplashRedirectionActivity : AppCompatActivity() {
+class SplashRedirectionActivity : BaseActivity() {
 	private var progressDialog: ProgressDialog? = null
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)

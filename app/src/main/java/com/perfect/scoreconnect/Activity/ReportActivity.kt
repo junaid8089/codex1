@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -15,7 +15,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_todo_list.*
 import java.util.ArrayList
 
-class ReportActivity : AppCompatActivity()  , View.OnClickListener {
+class ReportActivity : BaseActivity()  , View.OnClickListener {
     private var tabLayout: TabLayout? = null
     private var viewPager: ViewPager? = null
     override fun onCreate(savedInstanceState: Bundle?) {

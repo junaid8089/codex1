@@ -7,7 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.activity_todo_list.imHome
 import kotlinx.android.synthetic.main.activity_todo_list.imback
 import java.util.*
 
-class TodoListActivity : AppCompatActivity()  , View.OnClickListener {
+class TodoListActivity : BaseActivity()  , View.OnClickListener {
     val TAG: String="TodoListActivity"
     private var tabLayout: TabLayout? = null
     private var viewPager: ViewPager? = null
