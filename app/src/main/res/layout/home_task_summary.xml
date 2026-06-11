@@ -42,6 +42,16 @@
                 android:textColor="@color/home_text_muted"
                 android:textSize="13sp"
                 android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btnHomeTaskSummaryDetails"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/home_dashboard_values_chip_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="4dp"
+                android:src="@drawable/ic_next" />
         </LinearLayout>
 
         <TextView
@@ -55,105 +65,23 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="78dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginRight="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Total assigned"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryTotalAssigned"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#073B78"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Completed"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryCompleted"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#14B86B"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryCompletedPercent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0% completion"
-                    android:textColor="#14B86B"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="10dp"
             android:background="@drawable/home_dashboard_values_chip_bg"
-            android:gravity="center_vertical"
             android:orientation="vertical"
-            android:paddingLeft="14dp"
-            android:paddingRight="14dp">
+            android:paddingLeft="12dp"
+            android:paddingTop="12dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="8dp">
 
-            <TextView
+            <com.perfect.scoreconnect.Helper.HorizontalBarChartView
+                android:id="@+id/taskSummaryBarChart"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="To do list"
-                android:textColor="@color/home_text_muted"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvTaskSummaryTodo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="#E43F4F"
-                android:textSize="23sp"
-                android:textStyle="bold" />
+                android:layout_height="174dp"
+                android:layout_marginTop="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:tooltipText="Pending 0.00%, Completed 0.00%" />
         </LinearLayout>
 
         <View
@@ -173,7 +101,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="78dp"
+            android:layout_height="210dp"
             android:layout_marginTop="8dp"
             android:baselineAligned="false"
             android:orientation="horizontal">
@@ -184,35 +112,47 @@
                 android:layout_marginRight="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
                 android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
+                android:paddingLeft="10dp"
+                android:paddingTop="10dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="10dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Site visit"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:layout_height="28dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvTaskSummarySiteAssigned"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#0B6FB7"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Site visit"
+                        android:textColor="@color/home_text_muted"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <TextView
+                    <ImageView
+                        android:id="@+id/btnHomeSiteVisitDetails"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/home_dashboard_values_chip_bg"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="3dp"
+                        android:src="@drawable/ic_next" />
+                </LinearLayout>
+
+                <com.perfect.scoreconnect.Helper.TaskCircleChartView
+                    android:id="@+id/siteVisitDonutChart"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="assigned"
-                    android:textColor="#0B6FB7"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tooltipText="Pending 0.00%, Completed 0.00%" />
             </LinearLayout>
 
             <LinearLayout
@@ -221,119 +161,47 @@
                 android:layout_marginLeft="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
                 android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
+                android:paddingLeft="10dp"
+                android:paddingTop="10dp"
+                android:paddingRight="10dp"
+                android:paddingBottom="10dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Completed"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:layout_height="28dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvTaskSummarySiteCompleted"
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Verification"
+                        android:textColor="@color/home_text_muted"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/btnHomeVerificationDetails"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/home_dashboard_values_chip_bg"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="3dp"
+                        android:src="@drawable/ic_next" />
+                </LinearLayout>
+
+                <com.perfect.scoreconnect.Helper.TaskCircleChartView
+                    android:id="@+id/verificationPieChart"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#14B86B"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummarySitePercent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0% done"
-                    android:textColor="#14B86B"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="78dp"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginRight="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Site verification"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryVerificationAssigned"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#0B6FB7"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="assigned"
-                    android:textColor="#0B6FB7"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:gravity="center_vertical"
-                android:orientation="vertical"
-                android:paddingLeft="14dp"
-                android:paddingRight="10dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Completed"
-                    android:textColor="@color/home_text_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryVerificationCompleted"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textColor="#14B86B"
-                    android:textSize="23sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTaskSummaryVerificationPercent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="0% done"
-                    android:textColor="#14B86B"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tooltipText="Pending 0.00%, Completed 0.00%" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
