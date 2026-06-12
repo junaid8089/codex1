@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
@@ -53,7 +53,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineActionSummaryActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String? = "OfflineActionSummaryActivity"
     lateinit var dbHelper: DBHandler
@@ -378,7 +378,7 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
                                         )
                                     }
                                     dbHelper.deleteSiteVisitData()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineActionSummaryActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -396,7 +396,7 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.BLUE)
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineActionSummaryActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -421,7 +421,7 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
                                 } else {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@OfflineActionSummaryActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -453,7 +453,7 @@ class OfflineActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             false -> {
-                val dialogBuilder = AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->

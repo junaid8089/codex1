@@ -337,7 +337,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
 //                    when(ConnectivityUtils.isConnected(context)) {
 //                        false -> {
-//                            val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+//                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
 //                            dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
 //                                .setCancelable(false)
 //                                .setPositiveButton(
@@ -438,7 +438,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
         try {
 
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.notification_popup, null)
 
@@ -475,7 +475,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
         if(tv_agentnote.text.toString().isEmpty()){
             tv_agentnote.setError("Please Enter notification note")
         }else if(jsData==null){
-            val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please select recipient.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -575,7 +575,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                     val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
                                     //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setIcon(R.drawable.applogo)
                                     dialogBuilder.setTitle(R.string.app_name)
                                     dialogBuilder.setMessage(jsonObj.getString("Message"))
@@ -594,7 +594,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -610,7 +610,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -646,7 +646,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -755,7 +755,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -770,7 +770,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -802,7 +802,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {

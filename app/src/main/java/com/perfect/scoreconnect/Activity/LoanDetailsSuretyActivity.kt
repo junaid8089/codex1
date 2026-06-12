@@ -10,7 +10,7 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -44,7 +44,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
+class LoanDetailsSuretyActivity : BaseActivity(), View.OnClickListener {
 
     val TAG : String = "LoanDetailsSuretyActivity"
     var SubModule : String = ""
@@ -127,7 +127,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
                 rvsuretylist!!.adapter = adapter
             }
         else{
-            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanDetailsSuretyActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanDetailsSuretyActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No Data Found.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -316,7 +316,7 @@ class LoanDetailsSuretyActivity : AppCompatActivity(), View.OnClickListener {
                                     }
                                 } else {
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanDetailsSuretyActivity,
                                         R.style.MyDialogTheme
                                     )

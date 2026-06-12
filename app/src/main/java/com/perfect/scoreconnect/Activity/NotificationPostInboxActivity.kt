@@ -14,7 +14,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.GsonBuilder
@@ -57,7 +57,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener {
+class NotificationPostInboxActivity : BaseActivity(), View.OnClickListener {
 
     private var progressDialog: ProgressDialog? = null
     lateinit var dbHelper : DBHandler
@@ -167,7 +167,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
 //                                        rcyNotif.adapter = adapter
 
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -182,7 +182,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
 
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -197,7 +197,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
                                  //   dialogBuilder.setMessage("Data Synchronization Failed.")
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
@@ -230,7 +230,7 @@ class NotificationPostInboxActivity : AppCompatActivity(), View.OnClickListener 
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {

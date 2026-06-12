@@ -33,7 +33,7 @@ import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -113,7 +113,7 @@ import kotlin.arrayOf
 import kotlin.plus
 import kotlin.toString
 
-class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
+class AddRemarkActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "AddRemarkActivity"
     lateinit var dbHelper: DBHandler
@@ -446,7 +446,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
             false -> {
                 try {
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                         this@AddRemarkActivity,
                         R.style.MyDialogTheme
                     )
@@ -496,7 +496,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                     pnubutton.setTextColor(Color.BLUE)
 
 
-//                    val builder = AlertDialog.Builder(this)
+//                    val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
 //                    builder.setCancelable(false)
 //                    val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 //                    val layout = inflater1.inflate(R.layout.go_offline_popup, null)
@@ -1266,7 +1266,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
     private fun checkValidation() {
 
         if (strCallStatus!!.isEmpty()) {
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@AddRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -1285,7 +1285,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
             tv_agentnote.error = "Please Enter Agent Note"
         } else if (adminReview.equals("1") && tv_adminReview!!.text!!.length == 0) {
             Log.v("sfsdfsdfs", "in")
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@AddRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -1325,7 +1325,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
 
             saveDataItems()
         } else {
-            val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please synchronize your offline data & continue.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -1705,7 +1705,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                         )
                                     }
                                     dbHelper.deleteSiteVisitData()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1724,7 +1724,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.BLUE)
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1748,7 +1748,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1780,7 +1780,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -2017,7 +2017,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getCallStatus() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.callstatus_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
@@ -2230,7 +2230,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     val jobjt = jObject.getJSONObject("OdMonActionDetailsList")
                                     val ResponseCode = jobjt.getString("ResponseCode")
                                     if (ResponseCode.equals("0")) {
-                                        val builder = AlertDialog.Builder(this@AddRemarkActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddRemarkActivity)
                                         //  builder.setTitle("Add Remark")
                                         builder.setMessage(jobjt.getString("ResponseMessage"))
                                         builder.setIcon(android.R.drawable.ic_btn_speak_now)
@@ -2264,7 +2264,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2289,7 +2289,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2455,7 +2455,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getRisk() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
@@ -2565,7 +2565,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getAgentNote() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -2597,7 +2597,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun getCustomerNote() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -2801,7 +2801,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2825,7 +2825,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3046,7 +3046,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3070,7 +3070,7 @@ class AddRemarkActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@AddRemarkActivity,
                                         R.style.MyDialogTheme
                                     )

@@ -1,6 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -19,6 +19,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.biometric.BiometricPrompt.PromptInfo
@@ -648,7 +649,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun doLogout() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1 .setCancelable(false)
             dialog1 .setContentView(R.layout.logout_popup)
@@ -859,7 +860,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                               else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -881,7 +882,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                     et_4.text.clear()
                                     et_5.text.clear()
                                     et_6.text.clear()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -925,7 +926,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                 val mpin = applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0)
                 if (mpin.getString("Mpin", null) == Mpin) {
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No internet connection, you can proceed your work in offline mode.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -950,7 +951,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                 }
                 else{
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
 //                    dialogBuilder.setMessage("Invalid MPIN.")
                     dialogBuilder.setMessage("No internet connection, you can't proceed with offline mode due to Invalid Mpin.")
                         .setCancelable(false)
@@ -1134,7 +1135,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.quit_popup)

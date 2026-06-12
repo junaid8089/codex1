@@ -19,7 +19,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.bumptech.glide.Glide
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
@@ -63,7 +63,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
+class LandmarkImageActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LandmarkImageActivity";
     lateinit var dbHelper : DBHandler
@@ -227,7 +227,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                                 e.printStackTrace()
                                             }
                                         }else{
-                                            val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                             dialogBuilder.setMessage("No Data Found.")
                                                 .setCancelable(false)
                                                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -246,7 +246,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                    else if(jObject.getString("StatusCode") == "1") {
                                         progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -261,7 +261,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                         pbutton.setTextColor(Color.RED)
                                     }
                                     else {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -413,7 +413,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                                             e.printStackTrace()
                                         }
                                     }else{
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage("No Data Found.")
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -429,7 +429,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -445,7 +445,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -460,7 +460,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
 
-                                val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Some technical issues.")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -819,7 +819,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -835,7 +835,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LandmarkImageActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -854,7 +854,7 @@ class LandmarkImageActivity : AppCompatActivity(), View.OnClickListener {
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
                                 Log.e(TAG,"11000003   "+e.message)
-                                val dialogBuilder = android.app.AlertDialog.Builder(this@LandmarkImageActivity, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LandmarkImageActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Some technical issues.")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->

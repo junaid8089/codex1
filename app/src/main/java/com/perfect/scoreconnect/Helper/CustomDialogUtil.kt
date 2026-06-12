@@ -46,7 +46,7 @@ object CustomDialogUtil {
             img.visibility = View.VISIBLE
         }
 
-        val dialog = AlertDialog.Builder(context)
+        val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             .setView(dialogView)
             .setCancelable(false)
             .create()
@@ -102,7 +102,7 @@ object CustomDialogUtil {
             img.visibility = View.VISIBLE
         }
 
-        val dialog = AlertDialog.Builder(context)
+        val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             .setView(dialogView)
             .setCancelable(false)
             .create()

@@ -8,7 +8,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.perfect.scoreconnect.Adapter.ActionSummaryReportAdapter
@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.activity_loan_listing.imHome
 import kotlinx.android.synthetic.main.activity_loan_listing.imback
 import org.json.JSONArray
 
-class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
+class ActionSummaryReportActivity : BaseActivity() , View.OnClickListener {
 
     val TAG : String? ="ActionSummaryReportActivity";
 
@@ -58,7 +58,7 @@ class ActionSummaryReportActivity : AppCompatActivity() , View.OnClickListener {
             rvActionSummarylist!!.adapter = adapter
         }
         else{
-            val dialogBuilder = android.app.AlertDialog.Builder(this@ActionSummaryReportActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@ActionSummaryReportActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No Data Found.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -14,7 +14,7 @@ import android.view.Window
 import android.view.WindowManager
 import android.widget.ListView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -63,7 +63,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
+class NotificationActivity : BaseActivity() ,View.OnClickListener {
 
     val TAG : String ="NotificationActivity"
     private var mYear:Int = 0
@@ -133,7 +133,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
         if(tv_agentnote.text.toString().isEmpty()){
             tv_agentnote.setError("Please Enter notification note")
         }else if(jsData==null){
-            val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please select recipient.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -238,7 +238,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                                     val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
                                     //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setIcon(R.drawable.applogo)
                                     dialogBuilder.setTitle(R.string.app_name)
                                     dialogBuilder.setMessage(jsonObj.getString("Message"))
@@ -255,7 +255,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
 
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -270,7 +270,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -303,7 +303,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -517,7 +517,7 @@ class NotificationActivity : AppCompatActivity() ,View.OnClickListener {
                 userListData.edit().clear().apply()
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -195,7 +195,7 @@ class HigherAuthFragment : Fragment() {
 
                                  }else if(jObject.getString("StatusCode") == "1") {
                                      progressDialog!!.dismiss()
-                                     val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                      dialogBuilder.setMessage("Token Mismatch.")
                                          .setCancelable(false)
                                          .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -210,7 +210,7 @@ class HigherAuthFragment : Fragment() {
                                  }
                                  else {
                                      progressDialog!!.dismiss()
-                                     val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                      dialogBuilder.setMessage("Data Synchronization Failed.")
                                          .setCancelable(false)
                                          .setPositiveButton(
@@ -242,7 +242,7 @@ class HigherAuthFragment : Fragment() {
                  }
              }
              false -> {
-                 val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                 val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                  dialogBuilder.setMessage("No Internet Connection, Please try later.")
                      .setCancelable(false)
                      .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -373,7 +373,7 @@ class HigherAuthFragment : Fragment() {
 
                                 }else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -388,7 +388,7 @@ class HigherAuthFragment : Fragment() {
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -420,7 +420,7 @@ class HigherAuthFragment : Fragment() {
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -11,7 +11,7 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
@@ -60,7 +60,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
+class LoanActionSummaryActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "LoanActionSummaryActivity";
     private var tvcustname: TextView?=null
@@ -159,7 +159,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
             val adapter = LoanActionMainListAdapter(this@LoanActionSummaryActivity, finalJsonArray)
             rvActionlist!!.adapter = adapter
         }else{
-            val dialogBuilder = android.app.AlertDialog.Builder(this@LoanActionSummaryActivity, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanActionSummaryActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No Data Found.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -305,7 +305,7 @@ class LoanActionSummaryActivity : AppCompatActivity(), View.OnClickListener {
 
                                 }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanActionSummaryActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanActionSummaryActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -287,7 +287,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                         rvOverduelist!!.visibility =View.GONE
                                         tv_nadata!!.visibility =View.VISIBLE
                                         tv_nadata!!.setText(jobjt.getString("TodueListCurrentAndPendingDataRequestMesssage"))
-//                                        val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+//                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
 //                                        dialogBuilder.setMessage("No Current Data Found")
 //                                            .setCancelable(false)
 //                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -303,7 +303,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -318,7 +318,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(activity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(activity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -565,7 +565,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
         try
         {
-            val builder = android.app.AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_popup, null)
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
@@ -697,7 +697,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
         cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
 
-        val builder = AlertDialog.Builder(context)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
         builder.setMessage("Due date reminder set on calender successfully.")
             .setCancelable(false)
             .setPositiveButton(
@@ -713,7 +713,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
     private fun adminPop() {
         strBranchTypecode=""
         strUserId=""
-        val builder = android.app.AlertDialog.Builder(context)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
         val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         val layout = inflater1.inflate(R.layout.todolist_popup, null)
 
@@ -831,7 +831,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
     private fun getBranchType() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.branchtype_popup, null)
             list_view3 = layout.findViewById(R.id.list_view)
@@ -1002,7 +1002,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                             }
                             else if(jObject.getString("StatusCode") == "1") {
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1016,7 +1016,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                 pbutton.setTextColor(Color.RED)
                             }
                             else {
-                                val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1056,7 +1056,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
     private fun getUser() {
         try {
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 =
                 context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.searchuser_popup, null)
@@ -1246,7 +1246,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1260,7 +1260,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(context!!, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context!!, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -28,7 +28,7 @@ import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.gms.common.ConnectionResult
@@ -88,7 +88,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,
+class AddlocationSurety : BaseActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,
     View.OnClickListener {
     var cusname: String = ""
     var parentname: String = ""
@@ -273,7 +273,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
     }
 
     private fun showLocationIsDisabledAlert() {
-        val dialog = AlertDialog.Builder(this)
+        val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         dialog.setTitle("Allow Permissions")
             .setMessage("This app wants to change your device settings.")
             .setPositiveButton("Location Settings") { paramDialogInterface, paramInt ->
@@ -603,7 +603,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -621,7 +621,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
                                 else {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -690,7 +690,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             PERMISSION_REQUEST_CODE)
     }
     private fun showPictureDialog() {
-        val pictureDialog = AlertDialog.Builder(this)
+        val pictureDialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         pictureDialog.setTitle("Select From")
         val pictureDialogItems = arrayOf("Gallery", "Camera")
         pictureDialog.setItems(pictureDialogItems
@@ -797,7 +797,7 @@ class AddlocationSurety : AppCompatActivity(),GoogleApiClient.ConnectionCallback
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

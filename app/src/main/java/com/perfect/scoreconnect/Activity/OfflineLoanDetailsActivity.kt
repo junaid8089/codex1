@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.perfect.scoreconnect.Helper.Config
@@ -54,7 +54,7 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.Locale
 
-class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
+class OfflineLoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
     val TAG :String ="OfflineLoanDetailsActivity"
     var jsonObjectString : String = ""
@@ -158,7 +158,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
             R.id.add_siteremark->{
                 when(ConnectivityUtils.isConnected(this)) {
                     true -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it, Please go to online mode for further working")
                             .setCancelable(false)
                             .setPositiveButton(
@@ -202,7 +202,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                 when(ConnectivityUtils.isConnected(this)) {
                     true -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it, Please go to online mode for further working")
                             .setCancelable(false)
                             .setPositiveButton(
@@ -248,7 +248,7 @@ class OfflineLoanDetailsActivity : AppCompatActivity(), View.OnClickListener {
 
                 when(ConnectivityUtils.isConnected(this)) {
                     true -> {
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineLoanDetailsActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it, Please go to online mode for further working")
                             .setCancelable(false)
                             .setPositiveButton(

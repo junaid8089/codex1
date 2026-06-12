@@ -32,7 +32,7 @@ import android.view.WindowManager
 import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.gms.common.ConnectionResult
@@ -56,7 +56,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks,
+class OfflineSitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallbacks,
     GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
 
     private var progressDialog      : ProgressDialog?        = null
@@ -624,7 +624,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
     private fun getAgentNote() {
 
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -659,7 +659,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
     private fun getCustomerNote() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -885,7 +885,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
     private fun getRisk() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -930,7 +930,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
     private fun showLocationIsDisabledAlert() {
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         dialog.setTitle("Allow Permissions")
             .setMessage("This app wants to change your device settings.")
             .setPositiveButton("Location Settings") { paramDialogInterface, paramInt ->
@@ -1092,7 +1092,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
         if (result!!.equals(true)){
             progressDialog!!.dismiss()
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@OfflineSitevisitRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -1113,7 +1113,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         }
         else{
             progressDialog!!.dismiss()
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@OfflineSitevisitRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -1134,7 +1134,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
 
     private fun showPictureDialog() {
 
-        val pictureDialog = AlertDialog.Builder(this)
+        val pictureDialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         pictureDialog.setTitle("Select From")
         val pictureDialogItems = arrayOf("Gallery", "Camera")
         pictureDialog.setItems(pictureDialogItems
@@ -1403,7 +1403,7 @@ class OfflineSitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.Connec
         {
             // Should we show an explanation?
             if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION)) {
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->

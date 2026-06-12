@@ -14,7 +14,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -69,7 +69,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
+class DashBoardActivity : BaseActivity(), View.OnClickListener {
 
     val TAG: String = "DashBoardActivity"
     var text: TextView?=null
@@ -386,7 +386,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                                 }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialogTotal!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -402,7 +402,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialogTotal!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -417,7 +417,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialogTotal!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -432,7 +432,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialogTotal!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -620,7 +620,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                                 }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialogFollow!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -635,7 +635,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialogFollow!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -650,7 +650,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialogFollow!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -665,7 +665,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialogFollow!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -854,7 +854,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                                 }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialogVerification!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -869,7 +869,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialogVerification!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -884,7 +884,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialogVerification!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -899,7 +899,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialogVerification!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1083,7 +1083,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                                 }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialogSite!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1098,7 +1098,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialogSite!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1113,7 +1113,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialogSite!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1128,7 +1128,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialogSite!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1316,7 +1316,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialogCall!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1331,7 +1331,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialogCall!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1346,7 +1346,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialogCall!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1361,7 +1361,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialogCall!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1561,7 +1561,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1800,7 +1800,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
 
                             }else if (jObject.getString("StatusCode")=="-1"){
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid Token")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1815,7 +1815,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-2"){
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Invalid User")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1830,7 +1830,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if (jObject.getString("StatusCode")=="-3"){
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("No data Found")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1845,7 +1845,7 @@ class DashBoardActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DashBoardActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DashBoardActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

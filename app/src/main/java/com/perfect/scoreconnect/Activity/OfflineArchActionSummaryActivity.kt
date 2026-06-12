@@ -8,7 +8,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
@@ -20,7 +20,7 @@ import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_offlineactionsummary.*
 import org.json.JSONArray
 
-class OfflineArchActionSummaryActivity: AppCompatActivity() , View.OnClickListener  {
+class OfflineArchActionSummaryActivity: BaseActivity() , View.OnClickListener  {
     lateinit var dbHelper : DBHandler
     internal var sitevisitlist = ArrayList<SiteVisitModel>()
     private var result:Boolean? = null

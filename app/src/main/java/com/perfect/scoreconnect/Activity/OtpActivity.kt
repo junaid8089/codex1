@@ -1,6 +1,6 @@
 package com.perfect.scoreconnect.Activity
 
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -17,7 +17,7 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import com.google.android.material.snackbar.Snackbar
@@ -58,7 +58,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class OtpActivity : AppCompatActivity(), View.OnClickListener {
+class OtpActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
@@ -335,7 +335,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                         CrtfcteSPEditer.commit()
 
                                     } else if(jObject.getString("StatusCode") == "-8") {
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OtpActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage("Please Update License.")
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -347,7 +347,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                         pbutton.setTextColor(Color.RED)
                                     } else {
                                         val jobjt = jObject.getJSONObject("UserLoginInfodet")
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OtpActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -612,7 +612,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OtpActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -629,7 +629,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
                                 else {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@OtpActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OtpActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -833,7 +833,7 @@ class OtpActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.quit_popup)

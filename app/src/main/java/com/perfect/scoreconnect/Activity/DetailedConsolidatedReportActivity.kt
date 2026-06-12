@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -47,7 +47,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListener {
+class DetailedConsolidatedReportActivity : BaseActivity(),View.OnClickListener {
 
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
@@ -195,7 +195,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
 
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@DetailedConsolidatedReportActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -344,7 +344,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DetailedConsolidatedReportActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DetailedConsolidatedReportActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -357,7 +357,7 @@ class DetailedConsolidatedReportActivity : AppCompatActivity(),View.OnClickListe
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@DetailedConsolidatedReportActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DetailedConsolidatedReportActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

@@ -3,7 +3,7 @@ package com.perfect.scoreconnect.Adapter
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -100,7 +100,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
         Log.e("HHHHH","ADAPETR_HISTORY  "+Branch);
         try {
 
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.history_list_popup, null)
 
@@ -162,7 +162,7 @@ class LoanHistoryTrackerAdapter1(internal var context: Context, internal var jso
             alertDialog.show()
 
 
-//            val dialog = Dialog(context)
+//            val dialog = SessionDialog(context)
 //            dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
 //            dialog .setCancelable(true)
 //            dialog .setContentView(R.layout.history_list_popup)

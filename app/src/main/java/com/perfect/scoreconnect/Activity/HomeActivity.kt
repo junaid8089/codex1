@@ -8,6 +8,7 @@ import android.app.ActivityManager
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.app.TimePickerDialog
 import android.content.ContentValues
@@ -20,6 +21,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -45,11 +47,12 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupWindow
-import android.widget.ProgressBar
+import com.perfect.scoreconnect.session.SessionPopupWindow as PopupWindow
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
@@ -71,7 +74,11 @@ import com.perfect.scoreconnect.Helper.CryptoHelper
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.Helper.DialogType
 import com.perfect.scoreconnect.Helper.FireBaseConfig
+import com.perfect.scoreconnect.Helper.HorizontalBarChartView
 import com.perfect.scoreconnect.Helper.PicassoTrustAll
+import com.perfect.scoreconnect.Helper.PolarAreaChartView
+import com.perfect.scoreconnect.Helper.RangeBarView
+import com.perfect.scoreconnect.Helper.TaskCircleChartView
 import com.perfect.scoreconnect.Helper.PreferenceHelper
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
@@ -102,6 +109,7 @@ import java.security.NoSuchAlgorithmException
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
+import java.text.DecimalFormat
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -115,7 +123,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener,
+class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedListener,
     View.OnClickListener {
 
     val TAG: String = "HomeActivity"
@@ -164,22 +172,20 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     internal var tvHomeDashDemand: TextView? = null
     internal var tvHomeDashTodo: TextView? = null
     internal var tvHomeDashSiteVisit: TextView? = null
-    internal var tvTaskSummaryTotalAssigned: TextView? = null
-    internal var tvTaskSummaryCompleted: TextView? = null
-    internal var tvTaskSummaryCompletedPercent: TextView? = null
-    internal var tvTaskSummaryTodo: TextView? = null
-    internal var tvTaskSummarySiteAssigned: TextView? = null
-    internal var tvTaskSummarySiteCompleted: TextView? = null
-    internal var tvTaskSummarySitePercent: TextView? = null
-    internal var tvTaskSummaryVerificationAssigned: TextView? = null
-    internal var tvTaskSummaryVerificationCompleted: TextView? = null
-    internal var tvTaskSummaryVerificationPercent: TextView? = null
-    internal var tvCallSummaryAssigned: TextView? = null
-    internal var tvCallSummaryCompleted: TextView? = null
-    internal var tvCallSummaryPending: TextView? = null
-    internal var tvCallSummaryPercent: TextView? = null
-    internal var pbCallSummaryCompletion: ProgressBar? = null
-    internal var llCallSummaryGraph: LinearLayout? = null
+    internal var polarCallSummaryChart: PolarAreaChartView? = null
+    internal var taskSummaryBarChart: HorizontalBarChartView? = null
+    internal var siteVisitDonutChart: TaskCircleChartView? = null
+    internal var verificationPieChart: TaskCircleChartView? = null
+    internal var todoSummaryPendingRangeBar: RangeBarView? = null
+    internal var todoSummaryCompletedRangeBar: RangeBarView? = null
+    private var callSummaryDetails: List<DashboardDetail> = emptyList()
+    private var taskSummaryDetails: List<DashboardDetail> = emptyList()
+    private var siteVisitDetails: List<DashboardDetail> = emptyList()
+    private var verificationDetails: List<DashboardDetail> = emptyList()
+    private var callSummaryCountDetails: List<DashboardDetail> = emptyList()
+    private var taskSummaryCountDetails: List<DashboardDetail> = emptyList()
+    private var siteVisitCountDetails: List<DashboardDetail> = emptyList()
+    private var verificationCountDetails: List<DashboardDetail> = emptyList()
     private val REQUEST_READ_PHONE_STATE = 123
     private val QR_SCAN_REQUEST_CODE = 101
     private var qrDialog: AlertDialog? = null
@@ -210,22 +216,12 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         tvHomeDashDemand = findViewById<TextView>(R.id.tvHomeDashDemand)
         tvHomeDashTodo = findViewById<TextView>(R.id.tvHomeDashTodo)
         tvHomeDashSiteVisit = findViewById<TextView>(R.id.tvHomeDashSiteVisit)
-        tvTaskSummaryTotalAssigned = findViewById<TextView>(R.id.tvTaskSummaryTotalAssigned)
-        tvTaskSummaryCompleted = findViewById<TextView>(R.id.tvTaskSummaryCompleted)
-        tvTaskSummaryCompletedPercent = findViewById<TextView>(R.id.tvTaskSummaryCompletedPercent)
-        tvTaskSummaryTodo = findViewById<TextView>(R.id.tvTaskSummaryTodo)
-        tvTaskSummarySiteAssigned = findViewById<TextView>(R.id.tvTaskSummarySiteAssigned)
-        tvTaskSummarySiteCompleted = findViewById<TextView>(R.id.tvTaskSummarySiteCompleted)
-        tvTaskSummarySitePercent = findViewById<TextView>(R.id.tvTaskSummarySitePercent)
-        tvTaskSummaryVerificationAssigned = findViewById<TextView>(R.id.tvTaskSummaryVerificationAssigned)
-        tvTaskSummaryVerificationCompleted = findViewById<TextView>(R.id.tvTaskSummaryVerificationCompleted)
-        tvTaskSummaryVerificationPercent = findViewById<TextView>(R.id.tvTaskSummaryVerificationPercent)
-        tvCallSummaryAssigned = findViewById<TextView>(R.id.tvCallSummaryAssigned)
-        tvCallSummaryCompleted = findViewById<TextView>(R.id.tvCallSummaryCompleted)
-        tvCallSummaryPending = findViewById<TextView>(R.id.tvCallSummaryPending)
-        tvCallSummaryPercent = findViewById<TextView>(R.id.tvCallSummaryPercent)
-        pbCallSummaryCompletion = findViewById<ProgressBar>(R.id.pbCallSummaryCompletion)
-        llCallSummaryGraph = findViewById<LinearLayout>(R.id.llCallSummaryGraph)
+        polarCallSummaryChart = findViewById<PolarAreaChartView>(R.id.polarCallSummaryChart)
+        taskSummaryBarChart = findViewById<HorizontalBarChartView>(R.id.taskSummaryBarChart)
+        siteVisitDonutChart = findViewById<TaskCircleChartView>(R.id.siteVisitDonutChart)
+        verificationPieChart = findViewById<TaskCircleChartView>(R.id.verificationPieChart)
+        todoSummaryPendingRangeBar = findViewById<RangeBarView>(R.id.todoSummaryPendingRangeBar)
+        todoSummaryCompletedRangeBar = findViewById<RangeBarView>(R.id.todoSummaryCompletedRangeBar)
 
         tvHeaderdata = findViewById<TextView>(R.id.tvHeaderdata)
         tvnotificationcount = findViewById<TextView>(R.id.tvnotificationcount)
@@ -612,7 +608,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 } else {
                                     findViewById<RecyclerView>(R.id.rcyStarPerformance).visibility = View.GONE
                                     findViewById<TextView>(R.id.tvStarPerformanceEmpty).visibility = View.VISIBLE
-                                    /* val dialogBuilder = android.app.AlertDialog.Builder(
+                                    // val dialogBuilder = android.app.AlertDialog.Builder(
+                                    // rcyData.visibility = View.GONE
+                                    // imgBanner.visibility = View.VISIBLE
+                                    /* val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1016,6 +1015,14 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         findViewById<View?>(R.id.lldashboard)?.setOnClickListener(this)
         findViewById<View?>(R.id.card_home_dashboard_values)?.setOnClickListener(this)
         findViewById<View?>(R.id.card_home_task_summary)?.setOnClickListener(this)
+        polarCallSummaryChart?.setOnClickListener(this)
+        taskSummaryBarChart?.setOnClickListener(this)
+        siteVisitDonutChart?.setOnClickListener(this)
+        verificationPieChart?.setOnClickListener(this)
+        findViewById<View?>(R.id.btnHomeCallSummaryDetails)?.setOnClickListener(this)
+        findViewById<View?>(R.id.btnHomeTaskSummaryDetails)?.setOnClickListener(this)
+        findViewById<View?>(R.id.btnHomeSiteVisitDetails)?.setOnClickListener(this)
+        findViewById<View?>(R.id.btnHomeVerificationDetails)?.setOnClickListener(this)
         findViewById<View?>(R.id.llreport)?.setOnClickListener(this)
         findViewById<View>(R.id.llfooter_defaulters).setOnClickListener(this)
         findViewById<View>(R.id.llfooter_demand).setOnClickListener(this)
@@ -1065,6 +1072,22 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             R.id.lldashboard, R.id.card_home_dashboard_values, R.id.card_home_task_summary -> {
                 val intent = Intent(this, DashBoardActivity::class.java)
                 startActivity(intent)
+            }
+
+            R.id.polarCallSummaryChart, R.id.btnHomeCallSummaryDetails -> {
+                showHomeGraphDetailsPopup("Call Status", "2", callSummaryCountDetails)
+            }
+
+            R.id.taskSummaryBarChart, R.id.btnHomeTaskSummaryDetails -> {
+                showHomeGraphDetailsPopup("Total Job", "1", taskSummaryCountDetails)
+            }
+
+            R.id.siteVisitDonutChart, R.id.btnHomeSiteVisitDetails -> {
+                showHomeGraphDetailsPopup("Site Visit", "3", siteVisitCountDetails)
+            }
+
+            R.id.verificationPieChart, R.id.btnHomeVerificationDetails -> {
+                showHomeGraphDetailsPopup("Site Verification", "4", verificationCountDetails)
             }
 
             R.id.llDemandlist, R.id.llfooter_demand -> {
@@ -1252,7 +1275,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun quit() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.quit_popup)
@@ -1347,7 +1370,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun doLogout() {
         try {
-            val dialog1 = Dialog(this)
+            val dialog1 = SessionDialog(this)
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.logout_popup)
@@ -1468,7 +1491,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     }
 
     private fun showDialog() {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.activity_changempin)
@@ -1655,7 +1678,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1680,7 +1703,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 if (jObject.getString("StatusCode") == "-4") {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1697,7 +1720,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                         alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1824,7 +1847,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
     private fun setReminder() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = this.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_setter, null)
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
@@ -1925,7 +1948,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             e.printStackTrace()
         }
 
-        val builder = AlertDialog.Builder(this)
+        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
         builder.setMessage("Reminder set successfully.")
             .setCancelable(false)
             .setPositiveButton(
@@ -2175,7 +2198,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
@@ -2210,37 +2233,49 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    private data class TaskSummaryCounts(val assigned: Int, val completed: Int)
-    private data class DashboardDetail(val key: String, val value: Int)
+    private data class TaskSummaryCounts(val pending: Double, val completed: Double)
+    private data class DashboardDetail(val key: String, val value: Double)
 
     private fun getHomeTaskSummaryDashboardData() {
-        requestDashboardSummary("2") { counts ->
-            val pending = (counts.assigned - counts.completed).coerceAtLeast(0)
-            val percentage = getCompletionPercentage(counts.assigned, counts.completed)
-            tvCallSummaryAssigned?.text = counts.assigned.toString()
-            tvCallSummaryCompleted?.text = counts.completed.toString()
-            tvCallSummaryPending?.text = pending.toString()
-            tvCallSummaryPercent?.text = "$percentage%"
-            pbCallSummaryCompletion?.progress = percentage
-        }
         requestDashboardDetails("2") { details ->
+            callSummaryDetails = details
             bindCallSummaryDetails(details)
         }
-        requestDashboardSummary("1") { counts ->
-            tvTaskSummaryTotalAssigned?.text = counts.assigned.toString()
-            tvTaskSummaryCompleted?.text = counts.completed.toString()
-            tvTaskSummaryCompletedPercent?.text = getCompletionLabel(counts.assigned, counts.completed, "completion")
+        requestDashboardCountDetails("2") { details ->
+            callSummaryCountDetails = details
         }
-        requestDashboardSummary("3") { counts ->
-            tvTaskSummarySiteAssigned?.text = counts.assigned.toString()
-            tvTaskSummarySiteCompleted?.text = counts.completed.toString()
-            tvTaskSummarySitePercent?.text = getCompletionLabel(counts.assigned, counts.completed, "done")
+        requestDashboardDetails("1") { details ->
+            taskSummaryDetails = details
+            bindTaskSummaryGraph(splitDashboardDetails(details))
         }
-        requestDashboardSummary("4") { counts ->
-            tvTaskSummaryVerificationAssigned?.text = counts.assigned.toString()
-            tvTaskSummaryVerificationCompleted?.text = counts.completed.toString()
-            tvTaskSummaryVerificationPercent?.text = getCompletionLabel(counts.assigned, counts.completed, "done")
+        requestDashboardCountDetails("1") { details ->
+            taskSummaryCountDetails = details
         }
+        requestDashboardDetails("3") { details ->
+            siteVisitDetails = details
+            val counts = splitDashboardDetails(details)
+            siteVisitDonutChart?.setValues(counts.pending, counts.completed, true)
+        }
+        requestDashboardCountDetails("3") { details ->
+            siteVisitCountDetails = details
+        }
+        requestDashboardDetails("4") { details ->
+            verificationDetails = details
+            val counts = splitDashboardDetails(details)
+            verificationPieChart?.setValues(counts.pending, counts.completed, false)
+        }
+        requestDashboardCountDetails("4") { details ->
+            verificationCountDetails = details
+        }
+    }
+
+    private fun bindTaskSummaryGraph(counts: TaskSummaryCounts) {
+        taskSummaryBarChart?.setValues(counts.pending, counts.completed)
+        val total = counts.pending + counts.completed
+        val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
+        val completedPercent = if (total > 0) (counts.completed * 100) / total else 0.0
+        todoSummaryPendingRangeBar?.setProgress("Pending", pendingPercent, android.graphics.Color.parseColor("#3A92EA"))
+        todoSummaryCompletedRangeBar?.setProgress("Completed", completedPercent, android.graphics.Color.parseColor("#19A879"))
     }
 
     private fun requestDashboardSummary(submode: String, onResult: (TaskSummaryCounts) -> Unit) {
@@ -2367,33 +2402,74 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    private fun requestDashboardCountDetails(submode: String, onResult: (List<DashboardDetail>) -> Unit) {
+        if (!ConnectivityUtils.isConnected(this)) {
+            return
+        }
+        try {
+            val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+            val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF33, 0)
+            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+            val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF30, 0)
+            val commonCode = CommonCodepref.getString("commonappcode", null)
+            val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: return
+
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val gson = GsonBuilder()
+                .setLenient()
+                .create()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject()
+            requestObject1.put("Reqmode", "17")
+            requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+            requestObject1.put("Submode", submode)
+            requestObject1.put("Token", TokenSP.getString("Token", null))
+            requestObject1.put("BankKey", commonCode)
+            requestObject1.put("CommonAPIURL", CommonAPIURL)
+            requestObject1.put("CommonAPI", CommonAPI)
+            Log.e(TAG, "requestDashboardCountDetails  $submode  $requestObject1")
+
+            val apiService = retrofit.create(ApiInterface::class.java!!)
+            val body = RequestBody.create(
+                okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                requestObject1.toString()
+            )
+            apiService.getDashBoardCountDetailsView("perfect_url", token1, body)
+                .enqueue(object : retrofit2.Callback<String> {
+                    override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        onResult(parseDashboardCountDetails(response.body()))
+                    }
+
+                    override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        Log.e(TAG, "requestDashboardCountDetails failed $submode ${t.message}")
+                    }
+                })
+        } catch (e: Exception) {
+            Log.e(TAG, "requestDashboardCountDetails error $submode ${e.message}")
+        }
+    }
+
     private fun parseTaskSummaryCounts(responseBody: String?): TaskSummaryCounts {
         return try {
-            val parsedDetails = parseDashboardDetails(responseBody)
-            var assigned = 0
-            var completed = 0
-            for (item in parsedDetails) {
-                val key = item.key.toLowerCase(Locale.getDefault())
-                val value = item.value
-                assigned += value
-                if (key.contains("completed") ||
-                    key.contains("complete") ||
-                    key.contains("done") ||
-                    key.contains("closed") ||
-                    key.contains("attended") ||
-                    key.contains("called") ||
-                    key.contains("contacted") ||
-                    key.contains("connected") ||
-                    key.contains("visited") ||
-                    key.contains("verified")
-                ) {
-                    completed += value
-                }
-            }
-            TaskSummaryCounts(assigned, completed)
+            splitDashboardDetails(parseDashboardDetails(responseBody))
         } catch (e: Exception) {
             Log.e(TAG, "parseTaskSummaryCounts error ${e.message}")
-            TaskSummaryCounts(0, 0)
+            TaskSummaryCounts(0.0, 0.0)
         }
     }
 
@@ -2420,7 +2496,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 result.add(
                     DashboardDetail(
                         item.optString("Key", "Call"),
-                        item.optDouble("Value", 0.0).toInt()
+                        item.optDouble("Value", 0.0)
                     )
                 )
             }
@@ -2430,69 +2506,353 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         return result
     }
 
+    private fun parseDashboardCountDetails(responseBody: String?): List<DashboardDetail> {
+        val result = ArrayList<DashboardDetail>()
+        try {
+            val jObject = JSONObject(responseBody ?: "")
+            if (jObject.optString("StatusCode") != "0") {
+                return result
+            }
+            val jobjt = jObject.getJSONObject("DashBoardDetailsView")
+            val data = jobjt.getJSONArray("DashBoardCountData")
+            if (data.length() == 0) {
+                return result
+            }
+            val detailsValue = data.getJSONObject(0).opt("Details")
+            val details = when (detailsValue) {
+                is JSONArray -> detailsValue
+                is String -> JSONArray(detailsValue)
+                else -> JSONArray()
+            }
+            for (x in 0 until details.length()) {
+                val item = details.getJSONObject(x)
+                result.add(
+                    DashboardDetail(
+                        item.optString("Key", "Details"),
+                        item.optDouble("Value", 0.0)
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "parseDashboardCountDetails error ${e.message}")
+        }
+        return result
+    }
+
     private fun bindCallSummaryDetails(details: List<DashboardDetail>) {
-        val container = llCallSummaryGraph ?: return
-        container.removeAllViews()
-        if (details.isEmpty()) {
-            tvCallSummaryAssigned?.text = "0"
-            tvCallSummaryCompleted?.text = "0"
-            tvCallSummaryPending?.text = "0"
-            tvCallSummaryPercent?.text = "0%"
-            pbCallSummaryCompletion?.progress = 0
+        val counts = splitDashboardDetails(details)
+        polarCallSummaryChart?.setValues(counts.pending, counts.completed)
+    }
+
+    private fun showHomeGraphDetailsPopup(
+        title: String,
+        mode: String,
+        details: List<DashboardDetail>,
+        shouldFetch: Boolean = true
+    ) {
+        if (details.isEmpty() && shouldFetch && ConnectivityUtils.isConnected(this)) {
+            requestDashboardCountDetails(mode) { freshDetails ->
+                setCachedDashboardCountDetails(mode, freshDetails)
+                showHomeGraphDetailsPopup(title, mode, freshDetails, false)
+            }
             return
         }
-        var total = 0
-        var topValue = 0
-        for (item in details) {
+
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        val rows = details.ifEmpty {
+            listOf(DashboardDetail("No data", 0.0))
+        }
+        val total = getDashboardDetailsTotal(rows).coerceAtLeast(0.0)
+        val counts = splitDashboardDetails(rows)
+        val completed = counts.completed.coerceAtLeast(0.0)
+        val pending = (total - completed).coerceAtLeast(counts.pending.coerceAtLeast(0.0))
+        val completedPercent = if (total > 0) completed / total else 0.0
+        val pendingPercent = if (total > 0) pending / total else 0.0
+
+        val root = LinearLayout(this)
+        root.orientation = LinearLayout.VERTICAL
+        root.setPadding(dp(22), dp(22), dp(20), dp(22))
+        root.background = createRoundedDrawable(Color.WHITE, dp(12).toFloat())
+
+        val header = LinearLayout(this)
+        header.orientation = LinearLayout.HORIZONTAL
+        header.gravity = Gravity.CENTER_VERTICAL
+
+        val titleView = TextView(this)
+        titleView.text = title
+        titleView.setTextColor(Color.BLACK)
+        titleView.textSize = 24f
+        titleView.setTypeface(null, Typeface.BOLD)
+        header.addView(
+            titleView,
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        )
+
+        val closeButton = TextView(this)
+        closeButton.text = "X"
+        closeButton.gravity = Gravity.CENTER
+        closeButton.background = createRoundedDrawable(Color.parseColor("#ECECF0"), dp(20).toFloat())
+        closeButton.setTextColor(Color.BLACK)
+        closeButton.textSize = 24f
+        closeButton.setTypeface(null, Typeface.BOLD)
+        closeButton.setOnClickListener { dialog.dismiss() }
+        header.addView(closeButton, LinearLayout.LayoutParams(dp(42), dp(42)))
+        root.addView(header)
+
+        val totalLabel = TextView(this)
+        totalLabel.text = "Total"
+        totalLabel.setTextColor(Color.BLACK)
+        totalLabel.textSize = 16f
+        totalLabel.setTypeface(null, Typeface.BOLD)
+        val totalLabelParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        totalLabelParams.topMargin = dp(8)
+        root.addView(totalLabel, totalLabelParams)
+
+        val totalValue = TextView(this)
+        totalValue.text = formatGraphDetailValue(total)
+        totalValue.setTextColor(Color.BLACK)
+        totalValue.textSize = 40f
+        totalValue.setTypeface(null, Typeface.BOLD)
+        root.addView(totalValue)
+
+        val summaryRow = LinearLayout(this)
+        summaryRow.orientation = LinearLayout.HORIZONTAL
+        summaryRow.gravity = Gravity.CENTER_VERTICAL
+        val summaryParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        summaryParams.topMargin = dp(18)
+
+        summaryRow.addView(
+            createGraphSummaryColumn(
+                "Completed",
+                completed,
+                completedPercent,
+                Color.parseColor("#19C765"),
+                "C"
+            ),
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        )
+
+        val divider = View(this)
+        divider.setBackgroundColor(Color.parseColor("#E3E4EA"))
+        val dividerParams = LinearLayout.LayoutParams(dp(1), dp(86))
+        dividerParams.leftMargin = dp(18)
+        dividerParams.rightMargin = dp(18)
+        summaryRow.addView(divider, dividerParams)
+
+        summaryRow.addView(
+            createGraphSummaryColumn(
+                "Pending",
+                pending,
+                pendingPercent,
+                Color.parseColor("#FF9F00"),
+                "!"
+            ),
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        )
+
+        root.addView(summaryRow, summaryParams)
+
+        dialog.setContentView(root)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.show()
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.90f).toInt(),
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+
+    private fun createGraphSummaryColumn(
+        label: String,
+        value: Double,
+        progress: Double,
+        accentColor: Int,
+        iconText: String
+    ): View {
+        val column = LinearLayout(this)
+        column.orientation = LinearLayout.VERTICAL
+
+        val labelRow = LinearLayout(this)
+        labelRow.orientation = LinearLayout.HORIZONTAL
+        labelRow.gravity = Gravity.CENTER_VERTICAL
+
+        val icon = TextView(this)
+        icon.text = iconText
+        icon.gravity = Gravity.CENTER
+        icon.background = createRoundedDrawable(accentColor, dp(10).toFloat())
+        icon.setTextColor(Color.WHITE)
+        icon.textSize = 12f
+        icon.setTypeface(null, Typeface.BOLD)
+        val iconParams = LinearLayout.LayoutParams(dp(20), dp(20))
+        labelRow.addView(icon, iconParams)
+
+        val labelView = TextView(this)
+        labelView.text = label
+        labelView.setTextColor(Color.BLACK)
+        labelView.textSize = 17f
+        labelView.setTypeface(null, Typeface.BOLD)
+        val labelParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        labelParams.leftMargin = dp(6)
+        labelRow.addView(labelView, labelParams)
+        column.addView(labelRow)
+
+        val valueView = TextView(this)
+        valueView.text = formatGraphDetailValue(value)
+        valueView.setTextColor(Color.BLACK)
+        valueView.textSize = 38f
+        valueView.setTypeface(null, Typeface.BOLD)
+        val valueParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        valueParams.topMargin = dp(4)
+        column.addView(valueView, valueParams)
+
+        val progressTrack = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
+        progressTrack.max = 100
+        progressTrack.progress = (progress * 100).toInt().coerceIn(0, 100)
+        progressTrack.progressDrawable = createProgressDrawable(accentColor)
+        val progressParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(8)
+        )
+        progressParams.topMargin = dp(4)
+        column.addView(progressTrack, progressParams)
+
+        return column
+    }
+
+    private fun createRoundedDrawable(color: Int, radius: Float): GradientDrawable {
+        val drawable = GradientDrawable()
+        drawable.setColor(color)
+        drawable.cornerRadius = radius
+        return drawable
+    }
+
+    private fun createProgressDrawable(progressColor: Int): android.graphics.drawable.Drawable {
+        val background = createRoundedDrawable(Color.parseColor("#E2E3EA"), dp(4).toFloat())
+        val progress = createRoundedDrawable(progressColor, dp(4).toFloat())
+        val clippedProgress = android.graphics.drawable.ClipDrawable(
+            progress,
+            Gravity.LEFT,
+            android.graphics.drawable.ClipDrawable.HORIZONTAL
+        )
+        val layers = arrayOf<android.graphics.drawable.Drawable>(background, clippedProgress)
+        val layerDrawable = android.graphics.drawable.LayerDrawable(layers)
+        layerDrawable.setId(0, android.R.id.background)
+        layerDrawable.setId(1, android.R.id.progress)
+        return layerDrawable
+    }
+
+    private fun getDashboardDetailsTotal(details: List<DashboardDetail>): Double {
+        var total = 0.0
+        details.forEach { item ->
             total += item.value
-            if (item.value > topValue) {
-                topValue = item.value
+        }
+        return total
+    }
+
+    private fun createGraphDetailRow(label: String, value: String): View {
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        row.gravity = Gravity.CENTER_VERTICAL
+        row.setPadding(0, dp(10), 0, dp(10))
+
+        val labelView = TextView(this)
+        labelView.text = label.ifEmpty { "Details" }
+        labelView.setTextColor(ContextCompat.getColor(this, R.color.home_text_muted))
+        labelView.textSize = 14f
+        row.addView(
+            labelView,
+            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        )
+
+        val valueView = TextView(this)
+        valueView.text = value
+        valueView.gravity = Gravity.RIGHT
+        valueView.setTextColor(ContextCompat.getColor(this, R.color.home_text))
+        valueView.textSize = 18f
+        valueView.setTypeface(null, android.graphics.Typeface.BOLD)
+        row.addView(valueView, LinearLayout.LayoutParams(dp(86), ViewGroup.LayoutParams.WRAP_CONTENT))
+        return row
+    }
+
+    private fun setCachedDashboardCountDetails(mode: String, details: List<DashboardDetail>) {
+        when (mode) {
+            "1" -> taskSummaryCountDetails = details
+            "2" -> callSummaryCountDetails = details
+            "3" -> siteVisitCountDetails = details
+            "4" -> verificationCountDetails = details
+        }
+    }
+
+    private fun formatGraphDetailValue(value: Double): String {
+        return DecimalFormat("########.##").format(value)
+    }
+
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private fun splitDashboardDetails(details: List<DashboardDetail>): TaskSummaryCounts {
+        if (details.isEmpty()) {
+            return TaskSummaryCounts(0.0, 0.0)
+        }
+        var pending = 0.0
+        var completed = 0.0
+        val unclassified = ArrayList<DashboardDetail>()
+
+        for (item in details) {
+            when {
+                isPendingDashboardKey(item.key) -> pending += item.value
+                isCompletedDashboardKey(item.key) -> completed += item.value
+                else -> unclassified.add(item)
             }
         }
-        tvCallSummaryAssigned?.text = total.toString()
-        tvCallSummaryCompleted?.text = details.firstOrNull()?.value?.toString() ?: "0"
-        tvCallSummaryPending?.text = if (details.size > 1) {
-            var pendingTotal = 0
-            for (x in 1 until details.size) {
-                pendingTotal += details[x].value
-            }
-            pendingTotal.toString()
-        } else {
-            "0"
+
+        if (pending == 0.0 && completed == 0.0 && details.size >= 2) {
+            return TaskSummaryCounts(details[0].value, details[1].value)
         }
-        val percentage = getCompletionPercentage(total, details.firstOrNull()?.value ?: 0)
-        tvCallSummaryPercent?.text = "$percentage%"
-        pbCallSummaryCompletion?.progress = percentage
-
-        for (item in details.take(4)) {
-            val row = LinearLayout(this)
-            row.orientation = LinearLayout.VERTICAL
-            row.setPadding(0, 4, 0, 4)
-
-            val label = TextView(this)
-            label.text = "${item.key}  ${item.value}"
-            label.setTextColor(ContextCompat.getColor(this, R.color.home_text_muted))
-            label.textSize = 10f
-            label.setTypeface(null, android.graphics.Typeface.BOLD)
-            row.addView(label)
-
-            val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
-            bar.max = 100
-            bar.progress = if (topValue > 0) {
-                ((item.value.toDouble() * 100) / topValue.toDouble()).toInt()
-            } else {
-                0
-            }
-            bar.progressDrawable = ContextCompat.getDrawable(this, R.drawable.home_call_progress)
-            val barParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                10
-            )
-            barParams.topMargin = 4
-            row.addView(bar, barParams)
-
-            container.addView(row)
+        for (item in unclassified) {
+            pending += item.value
         }
+        return TaskSummaryCounts(pending.coerceAtLeast(0.0), completed.coerceAtLeast(0.0))
+    }
+
+    private fun isPendingDashboardKey(value: String): Boolean {
+        val key = value.toLowerCase(Locale.getDefault())
+        return key.contains("pending") ||
+            key.contains("to do") ||
+            key.contains("todo") ||
+            key.contains("not ") ||
+            key.contains("no ") ||
+            key.contains("remaining") ||
+            key.contains("balance") ||
+            key.contains("assigned")
+    }
+
+    private fun isCompletedDashboardKey(value: String): Boolean {
+        val key = value.toLowerCase(Locale.getDefault())
+        return key.contains("completed") ||
+            key.contains("complete") ||
+            key.contains("done") ||
+            key.contains("closed") ||
+            key.contains("attended") ||
+            key.contains("called") ||
+            key.contains("contacted") ||
+            key.contains("connected") ||
+            key.contains("visited") ||
+            key.contains("verified")
     }
 
     private fun getCompletionLabel(assigned: Int, completed: Int, suffix: String): String {
@@ -2507,8 +2867,28 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
+    private fun getCompletionPercentageDecimal(assigned: Double, completed: Double): Double {
+        return if (assigned > 0) {
+            ((completed * 100) / assigned).coerceIn(0.0, 100.0)
+        } else {
+            0.0
+        }
+    }
+
+    private fun formatTwoDigitValue(value: Number): String {
+        return String.format(Locale.US, "%.2f", value.toDouble())
+    }
+
+    private fun formatPercentValue(value: Number): String {
+        return "${formatTwoDigitValue(value)}%"
+    }
+
+    private fun isZeroFormattedValue(value: String?): Boolean {
+        return value?.replace("%", "")?.trim()?.toDoubleOrNull() == 0.0
+    }
+
     private fun getCountValue(value: String?): Int {
-        return value?.trim()?.toIntOrNull() ?: 0
+        return value?.trim()?.toDoubleOrNull()?.toInt() ?: 0
     }
 
     private fun getBankdetails() {
@@ -2642,11 +3022,9 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                         tvtodolistcount!!.visibility = VISIBLE
                                         tvtodolistcount!!.setText(jobjt.getString("TodoListCount"))
                                         tvHomeDashTodo?.text = jobjt.getString("TodoListCount")
-                                        tvTaskSummaryTodo?.text = jobjt.getString("TodoListCount")
                                     } else {
                                         tvtodolistcount!!.visibility = INVISIBLE
                                         tvHomeDashTodo?.text = "0"
-                                        tvTaskSummaryTodo?.text = "0"
                                     }
                                     Log.v("sdfsdfsdfds", "in4")
                                     if (jobjt.getString("SiteVisitCout").length > 0) {
@@ -2654,18 +3032,10 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                         tvsiteverificationcount?.visibility = VISIBLE
                                         tvsiteverificationcount?.text = jobjt.getString("SiteVisitCout")
                                         tvHomeDashSiteVisit?.text = jobjt.getString("SiteVisitCout")
-                                        if (tvTaskSummarySiteAssigned?.text.toString() == "0") {
-                                            tvTaskSummarySiteAssigned?.text = jobjt.getString("SiteVisitCout")
-                                        }
                                     } else {
                                         tvsiteverificationcount?.visibility = INVISIBLE
                                         tvHomeDashSiteVisit?.text = "0"
                                     }
-                                    if (tvTaskSummaryTotalAssigned?.text.toString() == "0") {
-                                        tvTaskSummaryTotalAssigned?.text =
-                                            (summaryDefaulters + summaryDemand + summaryTodo + summarySiteVisit).toString()
-                                    }
-
 //                                    if(jobjt.getString("ReportCount").length>0){
 //                                        tvreportcount!!.visibility = VISIBLE
 //                                        tvreportcount!!.setText(jobjt.getString("ReportCount"))
@@ -2729,7 +3099,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     //  progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2754,7 +3124,7 @@ class HomeActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme
                                     )

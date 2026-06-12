@@ -28,7 +28,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.google.android.material.textfield.TextInputLayout
 import com.perfect.scoreconnect.Adapter.AgentNoteListAdapter
 import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
@@ -57,7 +57,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 
-class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener{
+class OfflineAddRemarkAdminActivity : BaseActivity() , View.OnClickListener{
 
     public val TAG:String ="OfflineAddRemarkAdminActivity"
     private var progressDialog      : ProgressDialog?        = null
@@ -520,7 +520,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
     private fun getAgentNote() {
 
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -555,7 +555,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
 
     private fun getCustomerNote() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -837,7 +837,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
 
     private fun getRisk() {
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -955,7 +955,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
 
         if (result!!.equals(true)){
             progressDialog!!.dismiss()
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@OfflineAddRemarkAdminActivity,
                 R.style.MyDialogTheme
             )
@@ -976,7 +976,7 @@ class OfflineAddRemarkAdminActivity : AppCompatActivity() , View.OnClickListener
         }
         else{
             progressDialog!!.dismiss()
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@OfflineAddRemarkAdminActivity,
                 R.style.MyDialogTheme
             )

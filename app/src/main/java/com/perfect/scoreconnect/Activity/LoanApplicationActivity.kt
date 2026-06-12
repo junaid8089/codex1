@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
@@ -48,7 +48,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
+class LoanApplicationActivity: BaseActivity(),View.OnClickListener{
     private var progressDialog: ProgressDialog? = null
     private var transDate: String? = null
     var adapter: LoanAppAdapter? = null
@@ -145,7 +145,7 @@ class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
                                         rvOverduelist!!.setAdapter(adapter);
                                     }
                                     else {
-                                        val builder = AlertDialog.Builder(this@LoanApplicationActivity)
+                                        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanApplicationActivity)
                                         builder.setMessage("Some Error has occured ")
                                         builder.setIcon(android.R.drawable.ic_dialog_alert)
                                         builder.setPositiveButton("Ok") { dialogInterface, which ->
@@ -158,7 +158,7 @@ class LoanApplicationActivity: AppCompatActivity(),View.OnClickListener{
                                 else if(jObject.getString("StatusCode") == "1") {
                                   }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanApplicationActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanApplicationActivity, R.style.MyDialogTheme)
                                     var jobj = jObject.getJSONObject("LoanApplicationList")
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                           .setCancelable(false)

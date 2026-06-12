@@ -210,7 +210,7 @@ class BannerAdapter(var mContext: Context, private val array: JSONArray,var onCl
         Log.e("HomeActivity  ","ADAPTER   "+name +"  "+ Point)
         try {
 
-            val builder = AlertDialog.Builder(mContext)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(mContext)
             val inflater1 = mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.performer_detail_pop, null)
 

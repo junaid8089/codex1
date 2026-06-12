@@ -13,7 +13,7 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.bumptech.glide.Glide
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
@@ -55,7 +55,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
+class LocationDetailsSurety: BaseActivity() , View.OnClickListener {
     val TAG: String = "LocationDetailsSurety";
     private var progressDialog: ProgressDialog? = null
     var Custid: String = ""
@@ -228,7 +228,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                             }
                                         }
                                         else{
-                                            val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LocationDetailsSurety, R.style.MyDialogTheme)
                                             dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -257,7 +257,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                             }
                                         }
                                         else{
-                                            val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LocationDetailsSurety, R.style.MyDialogTheme)
                                             dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -380,7 +380,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     /*    progressDialog!!.dismiss()
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -395,7 +395,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                         pbutton.setTextColor(Color.RED)*/
                                 } else {
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LocationDetailsSurety, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -408,7 +408,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                     /*  progressDialog!!.dismiss()
 
-                                      val dialogBuilder = android.app.AlertDialog.Builder(this@AddlocationSurety, R.style.MyDialogTheme)
+                                      val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@AddlocationSurety, R.style.MyDialogTheme)
                                       dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                           .setCancelable(false)
                                           .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -676,7 +676,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
 
                                 else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LocationDetailsSurety, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -692,7 +692,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LocationDetailsSurety,
                                         R.style.MyDialogTheme
                                     )
@@ -711,7 +711,7 @@ class LocationDetailsSurety: AppCompatActivity() , View.OnClickListener {
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
                                 Log.e(TAG,"11000003   "+e.message)
-                                val dialogBuilder = android.app.AlertDialog.Builder(this@LocationDetailsSurety, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LocationDetailsSurety, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Some technical issues.")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->

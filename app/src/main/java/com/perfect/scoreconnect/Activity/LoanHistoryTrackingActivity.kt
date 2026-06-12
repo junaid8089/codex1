@@ -11,7 +11,7 @@ import android.util.Log
 import android.view.View
 import android.view.View.GONE
 import android.view.WindowManager
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
@@ -64,7 +64,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
+class LoanHistoryTrackingActivity : BaseActivity(), View.OnClickListener{
 
     private var progressDialog: ProgressDialog? = null
     var TAG : String="LoanHistoryTrackingActivity";
@@ -342,7 +342,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
 
                                 else if(jObject.getString("StatusCode") == "1") {
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -359,7 +359,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                 else {
                                     // val jobt = jobjt.getJSONObject("LoanHistoryDetails")
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -503,7 +503,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -520,7 +520,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener{
                                 else {
                                    // val jobt = jobjt.getJSONObject("LoanHistoryDetails")
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -782,7 +782,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import android.support.v7.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.util.Log
@@ -818,7 +818,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import javax.net.ssl.*
 
-class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
+class LoanHistoryTrackingActivity : BaseActivity(), View.OnClickListener {
 
     private var progressDialog: ProgressDialog? = null
 
@@ -931,7 +931,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -946,7 +946,7 @@ class LoanHistoryTrackingActivity : AppCompatActivity(), View.OnClickListener {
                                     pbutton.setTextColor(Color.RED)
                                 }
                                 else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoanHistoryTrackingActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jObject.getString("EXMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

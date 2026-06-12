@@ -198,7 +198,7 @@ class DemandListFragment : Fragment() {
 
                             }else if (jObject.getString("StatusCode")=="-1"){
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Invalid Token")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -213,7 +213,7 @@ class DemandListFragment : Fragment() {
                             }
                             else if (jObject.getString("StatusCode")=="-2"){
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Invalid User")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -228,7 +228,7 @@ class DemandListFragment : Fragment() {
                             }
                             else if (jObject.getString("StatusCode")=="-3"){
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("No data Found")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -243,7 +243,7 @@ class DemandListFragment : Fragment() {
                             }
                             else{
                                 progressDialog!!.dismiss()
-                                val dialogBuilder = android.app.AlertDialog.Builder(context, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage(""+jObject.getString("EXMessage"))
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener {

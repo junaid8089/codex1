@@ -3,7 +3,7 @@ package com.perfect.scoreconnect.Activity
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DatePickerDialog
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -43,7 +43,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.viewpager.widget.ViewPager
@@ -140,7 +140,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
+class SitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, com.google.android.gms.location.LocationListener,View.OnClickListener  {
 
     var TAG : String = "SitevisitRemarkActivity"
     lateinit var dbHelper : DBHandler
@@ -620,7 +620,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
         } else {
          //  Toast.makeText(this, "Location not Detected.", Toast.LENGTH_SHORT).show()
-/*            val dialogBuilder = android.app.AlertDialog.Builder(
+/*            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@SitevisitRemarkActivity,
                 R.style.MyDialogTheme
             )
@@ -759,7 +759,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                    if(lat.equals("0")&& longi .equals("0")){
                        ll_loc.visibility=View.GONE
                        try {
-                           val dialog1 = Dialog(this)
+                           val dialog1 = SessionDialog(this)
                            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
                            dialog1 .setCancelable(false)
                            dialog1 .setContentView(R.layout.popup_loc)
@@ -780,7 +780,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                    if(lat.equals("")&& longi .equals("")){
                        ll_loc.visibility=View.GONE
                        try {
-                           val dialog1 = Dialog(this)
+                           val dialog1 = SessionDialog(this)
                            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
                            dialog1 .setCancelable(false)
                            dialog1 .setContentView(R.layout.popup_loc)
@@ -821,7 +821,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     if(lat.equals("0")&& longi .equals("0")){
                         ll_loc_property.visibility=View.GONE
                         try {
-                            val dialog1 = Dialog(this)
+                            val dialog1 = SessionDialog(this)
                             dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
                             dialog1 .setCancelable(false)
                             dialog1 .setContentView(R.layout.popup_loc)
@@ -842,7 +842,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     if(lat.equals("")&& longi .equals("")){
                         ll_loc.visibility=View.GONE
                         try {
-                            val dialog1 = Dialog(this)
+                            val dialog1 = SessionDialog(this)
                             dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
                             dialog1 .setCancelable(false)
                             dialog1 .setContentView(R.layout.popup_loc)
@@ -1086,7 +1086,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 getAddRemark()
             }
             else {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("Please synchronize your offline data & continue.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1187,7 +1187,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             getAddRemark()
         }
         else {
-            val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please synchronize your offline data & continue.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1399,7 +1399,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                         )
                                     }
                                     dbHelper.deleteSiteVisitData()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synced Successffully.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -1416,7 +1416,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Token Mismatch.")
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1431,7 +1431,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 }
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage("Data Synchronization Failed.")
                                         .setCancelable(false)
                                         .setPositiveButton(
@@ -1457,7 +1457,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                     .setCancelable(false)
                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1475,7 +1475,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     private fun getRisk() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
@@ -1533,7 +1533,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     private fun showLocationIsDisabledAlert() {
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         dialog.setTitle("Allow Permissions")
             .setMessage("This app wants to change your device settings.")
             .setPositiveButton("Location Settings") { paramDialogInterface, paramInt ->
@@ -1734,7 +1734,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             Snackbar.LENGTH_SHORT
                         )
                         mySnackbar.show()*/
-                        val dialogBuilder = android.app.AlertDialog.Builder(
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                             this@SitevisitRemarkActivity,
                             R.style.MyDialogTheme
                         )
@@ -1772,7 +1772,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
 
                                    // Toast.makeText(applicationContext,"site visited",Toast.LENGTH_LONG).show()
-                                    val dialogBuilder1 = android.app.AlertDialog.Builder(
+                                    val dialogBuilder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1806,7 +1806,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -1823,7 +1823,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1846,7 +1846,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     "Some technical issues.", Snackbar.LENGTH_SHORT
                                 )
                                 mySnackbar.show()*/
-                                val dialogBuilder = android.app.AlertDialog.Builder(
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                     this@SitevisitRemarkActivity,
                                     R.style.MyDialogTheme
                                 )
@@ -1871,7 +1871,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 " Some technical issues.", Snackbar.LENGTH_SHORT
                             )
                             mySnackbar.show()*/
-                            val dialogBuilder = android.app.AlertDialog.Builder(
+                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                 this@SitevisitRemarkActivity,
                                 R.style.MyDialogTheme
                             )
@@ -1897,7 +1897,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     )
                     mySnackbar.show()*/
                   //  Snackbar.make(findViewById(android.R.id.content), " Some technical issues.", Snackbar.LENGTH_LONG).show();
-                    val dialogBuilder = android.app.AlertDialog.Builder(
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                         this@SitevisitRemarkActivity,
                         R.style.MyDialogTheme
                     )
@@ -1921,7 +1921,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     Snackbar.LENGTH_SHORT
                 )
                 mySnackbar.show()*/
-                val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+                val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity)
                 builder.setMessage("") //                                builder.setMessage("No data found.")
                     .setPositiveButton("No Internet Connection!!") { dialog, which -> dialog.dismiss() }
                 val alert = builder.create()
@@ -2042,7 +2042,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -2057,7 +2057,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 } else {
 //                                    edt_txt_Docs.setOnClickListener(this@SitevisitRemarkActivity)
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -2106,7 +2106,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     private fun getDocumentlist() {
         try {
             Log.e(TAG,"wwwwwewwewewewc  IN..")
-            val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity)
             val inflater1 =
                 this@SitevisitRemarkActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.documentselectpopup, null)
@@ -2277,7 +2277,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         e.printStackTrace()
 
 
-                        val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("Some technical issues.")
                             .setCancelable(false)
                             .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -2305,7 +2305,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     progressDialog!!.dismiss()
 
 
-                                    val dialogBuilder1 = android.app.AlertDialog.Builder(
+                                    val dialogBuilder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2334,7 +2334,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -2350,7 +2350,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                                 else{
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -2369,7 +2369,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
 
-                                val dialogBuilder = android.app.AlertDialog.Builder(
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                     this@SitevisitRemarkActivity,
                                     R.style.MyDialogTheme
                                 )
@@ -2390,7 +2390,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
 
-                            val dialogBuilder = android.app.AlertDialog.Builder(
+                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                 this@SitevisitRemarkActivity,
                                 R.style.MyDialogTheme
                             )
@@ -2411,7 +2411,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                     progressDialog!!.dismiss()
                     e.printStackTrace()
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                         this@SitevisitRemarkActivity,
                         R.style.MyDialogTheme
                     )
@@ -2430,7 +2430,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             }
             false -> {
 
-                val builder = android.app.AlertDialog.Builder(this@SitevisitRemarkActivity)
+                val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@SitevisitRemarkActivity)
                 builder.setMessage("") //                                builder.setMessage("No data found.")
                     .setPositiveButton("No Internet Connection!!") { dialog, which -> dialog.dismiss() }
                 val alert = builder.create()
@@ -2532,7 +2532,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     private fun showPictureDialog() {
 
-        val pictureDialog = AlertDialog.Builder(this)
+        val pictureDialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
         pictureDialog.setTitle("Select From")
         val pictureDialogItems = arrayOf("Gallery", "Camera")
         pictureDialog.setItems(pictureDialogItems
@@ -2595,7 +2595,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
     }
 
     private fun showPermissionSettingsDialog() {
-        AlertDialog.Builder(this)
+        com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
             .setTitle("Camera Permission Required")
             .setMessage("You have denied camera permission permanently. Enable it from settings.")
             .setPositiveButton("Go to Settings") { _, _ ->
@@ -3330,7 +3330,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
                                 else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3413,7 +3413,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
             ) {
 
 
-                val dialog = AlertDialog.Builder(this)
+                val dialog = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(this)
                 dialog.setTitle("Allow application to access permissions")
                     .setMessage("This app wants to change your app permissions.")
                     .setPositiveButton("Permissions") { paramDialogInterface, paramInt ->
@@ -3483,7 +3483,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     private fun getAgentNote() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -3515,7 +3515,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
 
     private fun getCustomerNote() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 =getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
@@ -3719,7 +3719,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3743,7 +3743,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3963,7 +3963,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -3987,7 +3987,7 @@ class SitevisitRemarkActivity: AppCompatActivity(),GoogleApiClient.ConnectionCal
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetail")
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@SitevisitRemarkActivity,
                                         R.style.MyDialogTheme
                                     )

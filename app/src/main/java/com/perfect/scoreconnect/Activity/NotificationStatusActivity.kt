@@ -18,7 +18,7 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -66,7 +66,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
+class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
     var TAG : String = "NotificationStatusActivity"
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
@@ -280,7 +280,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                             if (Mode.equals("0")){
 
                                             }
-                                                val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationStatusActivity, R.style.MyDialogTheme)
                                                 dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                                     .setCancelable(false)
                                                     .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -299,7 +299,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     if (Mode.equals("0")){
-                                        val dialogBuilder = android.app.AlertDialog.Builder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -317,7 +317,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
 
                                 }else {
                                     if (Mode.equals("0")){
-                                        val dialogBuilder = android.app.AlertDialog.Builder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -485,7 +485,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
 
                                         if (Mode.equals("1")){
 
-                                            val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationStatusActivity, R.style.MyDialogTheme)
                                             dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                                 .setCancelable(false)
                                                 .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -506,7 +506,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                     progressDialog1!!.dismiss()
                                     if (Mode.equals("1")){
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationStatusActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
                                             .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -525,7 +525,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                     progressDialog1!!.dismiss()
                                     if (Mode.equals("1")){
 
-                                        val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationStatusActivity, R.style.MyDialogTheme)
                                         //   dialogBuilder.setMessage("Data Synchronization Failed.")
                                         dialogBuilder.setMessage(jobj.getString("ResponseMessage"))
                                             .setCancelable(false)
@@ -562,7 +562,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
             false -> {
                 if (Mode.equals("1")){
 
-                    val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No Internet Connection, Please try later.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -669,7 +669,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
 //                                            rcyListNotif.adapter = adapter
 //                                        }
 //                                    }else{
-//                                        val dialogBuilder = android.app.AlertDialog.Builder(this@NotificationStatusActivity, R.style.MyDialogTheme)
+//                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationStatusActivity, R.style.MyDialogTheme)
 //                                        dialogBuilder.setMessage("No Data Found.")
 //                                            .setCancelable(false)
 //                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -688,7 +688,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -703,7 +703,7 @@ class NotificationStatusActivity : AppCompatActivity(),View.OnClickListener {
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(  this@NotificationStatusActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {

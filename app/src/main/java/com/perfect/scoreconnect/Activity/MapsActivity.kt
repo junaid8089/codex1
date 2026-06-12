@@ -16,7 +16,7 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -58,7 +58,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListener  {
+class MapsActivity : BaseActivity(), OnMapReadyCallback, View.OnClickListener  {
 
     private lateinit var mMap: GoogleMap
     internal var mCurrLocationMarker: Marker? = null
@@ -224,7 +224,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
 //                                            e.printStackTrace()
 //                                        }
 //                                    }else{
-//                                        val dialogBuilder = android.app.AlertDialog.Builder(this@MapsActivity, R.style.MyDialogTheme)
+//                                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MapsActivity, R.style.MyDialogTheme)
 //                                        dialogBuilder.setMessage("No Data Found.")
 //                                            .setCancelable(false)
 //                                            .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -246,7 +246,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
 
                                 else if(jObject1.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(this@MapsActivity, R.style.MyDialogTheme)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MapsActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt1.getString("ResponseMessage"))
                                         .setCancelable(false)
                                         .setPositiveButton("OK", DialogInterface.OnClickListener {
@@ -262,7 +262,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
 
                                 else{
                                     progressDialog!!.dismiss()
-//                                    val dialogBuilder = android.app.AlertDialog.Builder(
+//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
 //                                        this@LoanDetailsActivity,
 //                                        R.style.MyDialogTheme
 //                                    )
@@ -281,7 +281,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
                             }catch (e: Exception) {
                                 progressDialog!!.dismiss()
 
-                                val dialogBuilder = android.app.AlertDialog.Builder(this@MapsActivity, R.style.MyDialogTheme)
+                                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MapsActivity, R.style.MyDialogTheme)
                                 dialogBuilder.setMessage("Some technical issues.")
                                     .setCancelable(false)
                                     .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -475,7 +475,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback, View.OnClickListen
     private fun viewMaps(lati: String?,longi: String?,googleMap: GoogleMap) {
 
         if(lati!!.isEmpty()&&longi!!.isEmpty()){
-            val dialogBuilder = android.app.AlertDialog.Builder(
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                 this@MapsActivity,
                 R.style.MyDialogTheme
             )

@@ -24,7 +24,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -104,7 +104,7 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
-class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClickListener {
+class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     val TAG: String="LoanListingActivity"
     private var progressDialog: ProgressDialog? = null
@@ -447,7 +447,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
             strMaxAmnt = ""
 
             try {
-                val builder1 = AlertDialog.Builder(this)
+                val builder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                 val layout1 = inflater1.inflate(R.layout.defaulter_sort_popup, null)
 
@@ -654,7 +654,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
         strCustname = ""
         mobile_number=""
         try {
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.demand_filter_popup, null)
             val tv_demandCustName  = layout.findViewById<EditText>(R.id.tv_demandCustName)
@@ -714,7 +714,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
 
         try {
 
-            val builder = AlertDialog.Builder(this)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.notification_popup, null)
 
@@ -881,7 +881,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -900,7 +900,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -937,7 +937,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -962,7 +962,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
         if(tv_agentnote.text.toString().isEmpty()){
             tv_agentnote.setError("Please Enter notification note")
         }else if(jsData==null){
-            val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please select recipient.")
                 .setCancelable(false)
                 .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -1079,7 +1079,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                             jObject.getJSONObject("notificationDetailsUpdateInfo")
                                     //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -1103,7 +1103,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     //   progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -1123,7 +1123,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     pbutton.setTextColor(Color.RED)
                                 } else {
                                     //   progressDialog!!.dismiss()
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -1164,7 +1164,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                 }
             }
             false -> {
-                val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                 dialogBuilder.setMessage("No Internet Connection, Please try later.")
                         .setCancelable(false)
                         .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
@@ -1382,7 +1382,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     progressDialog!!.dismiss()
 
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -1412,7 +1412,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
@@ -1675,7 +1675,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     progressDialog!!.dismiss()
 
 
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanListingActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1705,7 +1705,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 } else {
-                                    val dialogBuilder = android.app.AlertDialog.Builder(
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@LoanListingActivity,
                                         R.style.MyDialogTheme
                                     )
@@ -1989,7 +1989,7 @@ class LoanListingActivity : AppCompatActivity(), View.OnClickListener, ItemClick
             var jsonObject = jarray1.getJSONObject(position)
             when(ConnectivityUtils.isConnected(this)) {
                 false -> {
-                    val dialogBuilder = android.app.AlertDialog.Builder(this, R.style.MyDialogTheme)
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No Internet Connection!! Go to offline mode for Further Purpose.")
                         .setCancelable(false)
                         .setPositiveButton(

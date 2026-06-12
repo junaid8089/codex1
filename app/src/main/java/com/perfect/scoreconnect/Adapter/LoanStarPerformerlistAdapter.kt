@@ -140,7 +140,7 @@ class LoanStarPerformerlistAdapter(internal var context: Context, internal var j
        // Log.e(TAG  ,"ADAPTER   "+name +"  "+ Point)
         try {
 
-            val builder = AlertDialog.Builder(context)
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.performer_detail_pop, null)
 

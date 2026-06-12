@@ -1,14 +1,16 @@
 package com.perfect.scoreconnect.Activity
 
+import android.app.DatePickerDialog
 import android.app.Dialog
 import android.app.ProgressDialog
+import android.app.TimePickerDialog
 import android.content.ContentValues
 import android.content.Context
 import android.content.DialogInterface
+import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.text.Editable
@@ -26,6 +28,7 @@ import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.RadioButton
 import android.widget.RatingBar
+import com.perfect.scoreconnect.session.BaseActivity
 import android.widget.TextView
 import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -65,7 +68,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class MoreActivity : AppCompatActivity(), View.OnClickListener {
+class MoreActivity : BaseActivity(), View.OnClickListener {
 
     private val TAG = "MoreActivity"
     var mailSubject = "Complaints"
@@ -880,7 +883,7 @@ class MoreActivity : AppCompatActivity(), View.OnClickListener {
     }
     private fun showFeedBack()
     {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(false)
         dialog .setContentView(R.layout.feed_back)
@@ -919,7 +922,7 @@ class MoreActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun showRateUsk()
     {
-        val dialog = Dialog(this)
+        val dialog = SessionDialog(this)
         dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog .setCancelable(false)
         dialog .setContentView(R.layout.rate_us)

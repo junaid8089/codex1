@@ -1,7 +1,7 @@
 package com.perfect.scoreconnect.Helper
 
 import android.app.Activity
-import android.app.Dialog
+import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Context
 import android.graphics.Color
 import android.util.Log
@@ -18,7 +18,7 @@ import com.perfect.scoreconnect.R
 object CustomAlertDialog {
 
     fun showOpenDialog(context: Context) {
-        val builder = AlertDialog.Builder(context)
+        val builder = com.perfect.scoreconnect.session.SessionAppCompatAlertDialogBuilder(context)
         val view = LayoutInflater.from(context).inflate(R.layout.alert_layout, null)
         builder.setView(view)
         builder.setPositiveButton("Done") { dialog, which ->
@@ -39,7 +39,7 @@ object CustomAlertDialog {
     ) {
         if (context is Activity && (context.isFinishing || context.isDestroyed)) return
 
-        val dialog = Dialog(context)
+        val dialog = SessionDialog(context)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setContentView(R.layout.alert_referencenumber)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
