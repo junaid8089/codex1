@@ -43,15 +43,6 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/btnHomeTaskSummaryDetails"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="4dp"
-                android:src="@drawable/ic_next" />
         </LinearLayout>
 
         <TextView
@@ -133,15 +124,6 @@
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:id="@+id/btnHomeSiteVisitDetails"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:background="@drawable/home_dashboard_values_chip_bg"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:padding="3dp"
-                        android:src="@drawable/ic_next" />
                 </LinearLayout>
 
                 <com.perfect.scoreconnect.Helper.TaskCircleChartView
@@ -182,15 +164,6 @@
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:id="@+id/btnHomeVerificationDetails"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:background="@drawable/home_dashboard_values_chip_bg"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:padding="3dp"
-                        android:src="@drawable/ic_next" />
                 </LinearLayout>
 
                 <com.perfect.scoreconnect.Helper.TaskCircleChartView

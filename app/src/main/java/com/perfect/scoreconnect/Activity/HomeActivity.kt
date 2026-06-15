@@ -1019,10 +1019,6 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         taskSummaryBarChart?.setOnClickListener(this)
         siteVisitDonutChart?.setOnClickListener(this)
         verificationPieChart?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeCallSummaryDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeTaskSummaryDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeSiteVisitDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeVerificationDetails)?.setOnClickListener(this)
         findViewById<View?>(R.id.llreport)?.setOnClickListener(this)
         findViewById<View>(R.id.llfooter_defaulters).setOnClickListener(this)
         findViewById<View>(R.id.llfooter_demand).setOnClickListener(this)
@@ -1074,19 +1070,19 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 startActivity(intent)
             }
 
-            R.id.polarCallSummaryChart, R.id.btnHomeCallSummaryDetails -> {
+            R.id.polarCallSummaryChart -> {
                 showHomeGraphDetailsPopup("Call Status", "2", callSummaryCountDetails)
             }
 
-            R.id.taskSummaryBarChart, R.id.btnHomeTaskSummaryDetails -> {
+            R.id.taskSummaryBarChart -> {
                 showHomeGraphDetailsPopup("Total Job", "1", taskSummaryCountDetails)
             }
 
-            R.id.siteVisitDonutChart, R.id.btnHomeSiteVisitDetails -> {
+            R.id.siteVisitDonutChart -> {
                 showHomeGraphDetailsPopup("Site Visit", "3", siteVisitCountDetails)
             }
 
-            R.id.verificationPieChart, R.id.btnHomeVerificationDetails -> {
+            R.id.verificationPieChart -> {
                 showHomeGraphDetailsPopup("Site Verification", "4", verificationCountDetails)
             }
 
@@ -2583,7 +2579,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val titleView = TextView(this)
         titleView.text = title
         titleView.setTextColor(Color.BLACK)
-        titleView.textSize = 24f
+        titleView.textSize = 20f
         titleView.setTypeface(null, Typeface.BOLD)
         header.addView(
             titleView,
@@ -2595,7 +2591,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         closeButton.gravity = Gravity.CENTER
         closeButton.background = createRoundedDrawable(Color.parseColor("#ECECF0"), dp(20).toFloat())
         closeButton.setTextColor(Color.BLACK)
-        closeButton.textSize = 24f
+        closeButton.textSize = 20f
         closeButton.setTypeface(null, Typeface.BOLD)
         closeButton.setOnClickListener { dialog.dismiss() }
         header.addView(closeButton, LinearLayout.LayoutParams(dp(42), dp(42)))
@@ -2604,7 +2600,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val totalLabel = TextView(this)
         totalLabel.text = "Total"
         totalLabel.setTextColor(Color.BLACK)
-        totalLabel.textSize = 16f
+        totalLabel.textSize = 14f
         totalLabel.setTypeface(null, Typeface.BOLD)
         val totalLabelParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2616,7 +2612,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val totalValue = TextView(this)
         totalValue.text = formatGraphDetailValue(total)
         totalValue.setTextColor(Color.BLACK)
-        totalValue.textSize = 40f
+        totalValue.textSize = 34f
         totalValue.setTypeface(null, Typeface.BOLD)
         root.addView(totalValue)
 
@@ -2696,7 +2692,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val labelView = TextView(this)
         labelView.text = label
         labelView.setTextColor(Color.BLACK)
-        labelView.textSize = 17f
+        labelView.textSize = 14f
         labelView.setTypeface(null, Typeface.BOLD)
         val labelParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2709,7 +2705,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val valueView = TextView(this)
         valueView.text = formatGraphDetailValue(value)
         valueView.setTextColor(Color.BLACK)
-        valueView.textSize = 38f
+        valueView.textSize = 30f
         valueView.setTypeface(null, Typeface.BOLD)
         val valueParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,

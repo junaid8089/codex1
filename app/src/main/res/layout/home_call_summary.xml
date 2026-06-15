@@ -47,15 +47,6 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/btnHomeCallSummaryDetails"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="4dp"
-                android:src="@drawable/ic_next" />
         </LinearLayout>
 
         <com.perfect.scoreconnect.Helper.PolarAreaChartView
