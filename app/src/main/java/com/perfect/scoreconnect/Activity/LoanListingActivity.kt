@@ -1177,7 +1177,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
-                                    dialogBuilder.setIcon(R.drawable.applogo)
+                                    dialogBuilder.setIcon(R.drawable.logo)
                                     dialogBuilder.setTitle(R.string.app_name)
                                     dialogBuilder.setMessage(jsonObj.getString("Message"))
                                             .setCancelable(false)

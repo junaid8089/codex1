@@ -380,7 +380,7 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
                                     "0" -> {
                                         val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
                                         val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context, R.style.MyDialogTheme)
-                                        dialogBuilder.setIcon(R.drawable.applogo)
+                                        dialogBuilder.setIcon(R.drawable.logo)
                                         dialogBuilder.setTitle(R.string.app_name)
                                         dialogBuilder.setMessage(jsonObj.getString("Message"))
                                             .setCancelable(false)
