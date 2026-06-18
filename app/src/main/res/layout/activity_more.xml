@@ -5,7 +5,7 @@
     android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/home_surface"
+    android:background="#F7F8FA"
     android:orientation="vertical"
     tools:context=".Activity.MoreActivity">
 
@@ -57,23 +57,8 @@
                 android:textColor="#687483"
                 android:textSize="13sp" />
         </LinearLayout>
-
-        <!-- Right notification bell icon -->
-        <ImageView
-            android:id="@+id/img_notification_bell"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentRight="true"
-            android:layout_centerVertical="true"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:padding="8dp"
-            android:src="@drawable/ic_header_notification"
-            app:tint="#17212B" />
     </RelativeLayout>
 
-    <!-- Scrollable content menu groups -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -86,688 +71,393 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingLeft="16dp"
-            android:paddingRight="16dp"
             android:paddingTop="8dp"
+            android:paddingRight="16dp"
             android:paddingBottom="24dp">
 
-            <!-- Main Menu Section -->
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Main Menu"
-                android:textColor="#17212B"
-                android:textSize="17dp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:cardBackgroundColor="@color/colorWhite"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="1dp"
-                app:cardUseCompatPadding="false">
+                android:background="@drawable/more_menu_card_bg"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:id="@+id/tv_more_offline"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                    <!-- Set Reminder Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_set_reminder"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_reminder"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Set Reminder"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Reports Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_reports"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_reports"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Reports"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Offline Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_offline"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_offline"
-                            app:tint="#17212B" />
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Offline"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Account Search Row (wrapped in a layout with ID to toggle visibility cleanly) -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_accountsearch"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <!-- Divider -->
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginLeft="56dp"
-                            android:layout_marginRight="16dp"
-                            android:background="#F0F4F8" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="58dp"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
-                            android:paddingLeft="16dp"
-                            android:paddingRight="16dp"
-                            android:background="?android:attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/ic_search"
-                                app:tint="#17212B" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="16dp"
-                                android:text="Account Search"
-                                android:textColor="#17212B"
-                                android:textSize="14sp"
-                                android:textStyle="bold" />
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/ic_arrow_right"
-                                app:tint="#98A2B3" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Star Performer List Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_starperformer"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_star"
-                            app:tint="#17212B" />
+                            style="@style/MoreMenuTitle"
+                            android:text="Offline mode" />
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Star Performer List"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Make changes to your account" />
                     </LinearLayout>
 
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Change MPIN Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_changempin"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_change_pin"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Change MPIN"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Share Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_share"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_share"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Share"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Help Section -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Help"
-                android:textColor="#17212B"
-                android:textSize="17dp"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                app:cardBackgroundColor="@color/colorWhite"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="1dp"
-                app:cardUseCompatPadding="false">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:id="@+id/tv_contact_us"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                    <!-- About Us Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_abt_us"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_about_us"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="About Us"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Contact Us Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_contact_us"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_contact_us"
-                            app:tint="#17212B" />
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Contact Us"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            style="@style/MoreMenuTitle"
+                            android:text="Contact us" />
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Manage your saved account" />
                     </LinearLayout>
 
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
 
-                    <!-- Rate Us Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_rate_us"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
+                <LinearLayout
+                    android:id="@+id/tv_more_changempin"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_star"
-                            app:tint="#17212B" />
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_change_pin"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Rate Us"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- Feed Back Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_feed_back"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_more"
-                            app:tint="#17212B" />
+                            style="@style/MoreMenuTitle"
+                            android:text="Change MPIN" />
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Feed Back"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
-                    </LinearLayout>
-
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
-
-                    <!-- FAQ Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_faq"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_more"
-                            app:tint="#17212B" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="FAQ"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Manage your device security" />
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
 
-            <!-- Session Section -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Session"
-                android:textColor="#17212B"
-                android:textSize="17dp"
-                android:textStyle="bold" />
+                <LinearLayout
+                    android:id="@+id/tv_more_reports"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
-            <androidx.cardview.widget.CardView
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_reports"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Report" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Further secure your account for safety" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tv_more_set_reminder"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_reminder"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Set reminder" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Further secure your account for safety" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/colorWhite"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="1dp"
-                app:cardUseCompatPadding="false">
+                android:background="@drawable/more_menu_card_bg"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:id="@+id/tv_abt_us"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
 
-                    <!-- Logout Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_logout"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_quit"
-                            app:tint="#17212B"/>
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_about_us"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Logout"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            style="@style/MoreMenuTitle"
+                            android:text="About us" />
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Know more about Score Connect" />
                     </LinearLayout>
 
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginLeft="56dp"
-                        android:layout_marginRight="16dp"
-                        android:background="#F0F4F8" />
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
 
-                    <!-- Quit Row -->
-                    <LinearLayout
-                        android:id="@+id/tv_more_quit"
-                        android:layout_width="match_parent"
-                        android:layout_height="58dp"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="16dp"
-                        android:paddingRight="16dp"
-                        android:background="?android:attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true">
+                <LinearLayout
+                    android:id="@+id/tv_rate_us"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_menu_logout"
-                            />
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_star"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginLeft="16dp"
-                            android:text="Quit"
-                            android:textColor="#17212B"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            style="@style/MoreMenuTitle"
+                            android:text="Rate us" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Share your app experience" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tv_feed_back"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
 
                         <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrow_right"
-                            app:tint="#98A2B3" />
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_more"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Feed Back" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Send your suggestions and comments" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tv_faq"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_more"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="FAQ" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Find answers to common questions" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/more_menu_card_bg"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <LinearLayout
+                    android:id="@+id/tv_more_share"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_share"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Share" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Further secure your account for safety" />
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/tv_more_logout"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_quit"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Log out" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Further secure your account for safety" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tv_more_accountsearch"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/tv_more_starperformer"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/tv_more_quit"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

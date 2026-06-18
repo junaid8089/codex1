@@ -1,92 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/rl_main"
-    android:background="@drawable/bg"
-    tools:context=".Activity.LoanListingActivity">
+    android:background="@color/home_surface"
+    android:orientation="vertical"
+    tools:context=".Fragment.ActionSummaryReport">
 
+    <!-- Filter Form Card -->
     <androidx.cardview.widget.CardView
-        app:cardCornerRadius="10dp"
-        app:cardElevation="30dp"
-        android:layout_marginTop="40dp"
-        android:layout_marginBottom="20dp"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="@color/colorWhite"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="10dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
+
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/TextInputLayoutStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1">
+                android:layout_marginBottom="12dp">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edt_txt_module"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/custom_edt_txt_account_border"
                     android:drawableRight="@drawable/ic_arrowdown"
                     android:hint="Module *"
+                    android:textColor="@color/black"
                     android:inputType="textPersonName"
-                    android:padding="10dp"
+                    android:padding="12dp"
                     android:textColorHint="@color/colorPrimaryDark" />
             </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                    style="@style/TextInputLayoutStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginBottom="10dp"
-                    android:layout_weight="1">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edt_txt_branch"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/custom_edt_txt_account_border"
-                        android:drawableRight="@drawable/ic_arrowdown"
-                        android:hint="Branch *"
-                        android:textColor="@color/black"
-                        android:inputType="textPersonName"
-                        android:padding="10dp"
-                        android:textColorHint="@color/colorPrimaryDark" />
-                </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/TextInputLayoutStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1">
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edt_txt_branch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/custom_edt_txt_account_border"
+                    android:drawableRight="@drawable/ic_arrowdown"
+                    android:hint="Branch *"
+                    android:textColor="@color/black"
+                    android:inputType="textPersonName"
+                    android:padding="12dp"
+                    android:textColorHint="@color/colorPrimaryDark" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/TextInputLayoutStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edt_txt_assignedto"
                     android:visibility="gone"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/custom_edt_txt_account_border"
                     android:drawableRight="@drawable/ic_arrowdown"
                     android:hint="Select Assignee"
+                    android:textColor="@color/black"
                     android:inputType="textPersonName"
-                    android:padding="10dp"
+                    android:padding="12dp"
                     android:textColorHint="@color/colorPrimaryDark" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -94,112 +86,111 @@
                 style="@style/TextInputLayoutStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1">
+                android:layout_marginBottom="12dp">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edt_txt_reporttype"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:background="@drawable/custom_edt_txt_account_border"
                     android:drawableRight="@drawable/ic_arrowdown"
                     android:hint="Report Type *"
+                    android:textColor="@color/black"
                     android:inputType="textPersonName"
-                    android:padding="10dp"
+                    android:padding="12dp"
                     android:textColorHint="@color/colorPrimaryDark" />
             </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/TextInputLayoutStyle"
-                    android:layout_weight="1"
-                    android:layout_marginBottom="10dp"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/tv_fromdate"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/custom_edt_txt_account_border"
-                        android:hint="From Date *"
-                        android:drawableRight="@drawable/ic_date"
-                        android:inputType="textPersonName"
-                        android:padding="10dp"
-                        android:textColorHint="@color/colorPrimaryDark" />
-                </com.google.android.material.textfield.TextInputLayout>
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/TextInputLayoutStyle"
-                    android:layout_weight="1"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_marginBottom="20dp"
-
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/tv_todate"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/custom_edt_txt_account_border"
-                        android:hint="To Date *"
-                        android:drawableRight="@drawable/ic_date"
-                        android:inputType="textPersonName"
-                        android:padding="10dp"
-                        android:textColorHint="@color/colorPrimaryDark" />
-                </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
-                android:layout_marginBottom="35dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/TextInputLayoutStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginRight="6dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tv_fromdate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/custom_edt_txt_account_border"
+                        android:hint="From Date *"
+                        android:textColor="@color/black"
+                        android:drawableRight="@drawable/ic_date"
+                        android:inputType="textPersonName"
+                        android:padding="12dp"
+                        android:textColorHint="@color/colorPrimaryDark" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/TextInputLayoutStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/tv_todate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/custom_edt_txt_account_border"
+                        android:hint="To Date *"
+                        android:textColor="@color/black"
+                        android:drawableRight="@drawable/ic_date"
+                        android:inputType="textPersonName"
+                        android:padding="12dp"
+                        android:textColorHint="@color/colorPrimaryDark" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Submit & Reset Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnReset"
-                    style="?android:textAppearanceSmall"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
-                    android:layout_margin="5dp"
-                    android:background="@drawable/button_bg3"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/bg_btn_reset"
                     android:text="Reset"
-                    android:textColor="@color/colorWhite"
-                    android:layout_marginBottom="20dp"
+                    android:textColor="#17212B"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
 
                 <Button
                     android:id="@+id/btnSubmit"
-                    style="?android:textAppearanceSmall"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
-                    android:layout_margin="5dp"
-                    android:background="@drawable/button_bg3"
+                    android:layout_marginLeft="8dp"
+                    android:background="@drawable/bg_btn_submit"
                     android:text="Submit"
                     android:textColor="@color/colorWhite"
-                    android:layout_marginBottom="20dp"
                     android:textSize="15sp"
                     android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
+
+    <!-- Report Results Recycler View -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvActionSummarylist"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:visibility="gone"
-        android:layout_below="@+id/layoutTop" />
-
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never" />
 
 </LinearLayout>

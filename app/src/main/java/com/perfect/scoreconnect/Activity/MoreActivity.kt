@@ -11,6 +11,7 @@ import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.text.Editable
@@ -593,8 +594,8 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.logout_popup)
-        val btnYes = dialog.findViewById(R.id.btn_Yes) as Button
-        val btnNo = dialog.findViewById(R.id.btn_No) as Button
+        val btnYes = dialog.findViewById(R.id.btnYes) as Button
+        val btnNo = dialog.findViewById(R.id.btnNo) as Button
         btnNo.setOnClickListener { dialog.dismiss() }
         btnYes.setOnClickListener {
             dialog.dismiss()
