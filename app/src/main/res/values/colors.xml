@@ -88,6 +88,24 @@
   <color name="home_red_soft">#FFE9E4</color>
   <color name="home_cyan_soft">#E4F8FA</color>
   <color name="home_gray_soft">#EEF1F5</color>
+  <color name="defaulter_surface">#F4F7FB</color>
+  <color name="defaulter_card">#FFFFFF</color>
+  <color name="defaulter_text">#1F2933</color>
+  <color name="defaulter_text_muted">#7B8794</color>
+  <color name="defaulter_border">#DDE4EE</color>
+  <color name="defaulter_primary">#145C8A</color>
+  <color name="defaulter_primary1">#15A3FF</color>
+  <color name="defaulter_primary_soft">#E8F3FB</color>
+  <color name="defaulter_green">#11845B</color>
+  <color name="defaulter_green_soft">#E6F6EF</color>
+  <color name="defaulter_red">#D92D20</color>
+  <color name="defaulter_red_soft">#FDECEC</color>
+  <color name="defaulter_orange">#B85C00</color>
+  <color name="defaulter_orange_soft">#FFF0DF</color>
+  <color name="defaulter_blue_soft">#E9F1FF</color>
+  <color name="defaulter_pink_soft">#FFE7F0</color>
+  <color name="defaulter_gold_soft">#DAD6FF</color>
+  <color name="defaulter_gold">#8A5B00</color>
 
 </resources>
 

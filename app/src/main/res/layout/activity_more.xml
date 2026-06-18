@@ -144,6 +144,14 @@
                         style="@style/MoreMenuItem"
                         android:drawableLeft="@drawable/ic_menu_share"
                         android:text="Share" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_theme"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_theme"
+                        android:text="Color Theme" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
