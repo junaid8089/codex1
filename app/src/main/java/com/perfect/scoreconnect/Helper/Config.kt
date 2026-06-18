@@ -17,13 +17,11 @@ object Config {
 //    val IMAGE_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect"
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
-
     val CERT_NAME = "bankingqa-perfectlimited-com_qq.pem"
     val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
     val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
     val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
     val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
-
 
 
 //    val CERT_NAME = "scoreconnectserver_new.pem"
@@ -33,11 +31,11 @@ object Config {
 //    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
     // QA 04-06-2026
-    val CERT_NAME = "bankingqa.pem"
-    val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
-    val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
-    val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
-    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+//    val CERT_NAME = "bankingqa.pem"
+//    val BASE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT/api/"
+//    val STATEMENT_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+//    val IMAGE_URL = "https://bankingqa.perfectlimited.com:16006/SCORECONNECT"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
 
 
     // DEVELOPMENTS 23-01-2025
@@ -208,7 +206,6 @@ object Config {
     const val SHARED_PREF35 = "fireBaseToken"  //FireBase User Token
     const val SHARED_PREF36 = "deviceID"  //FireBase User Token
     const val SHARED_PREF37 = "QR_VALUE"  //FireBase User Token
-    const val SHARED_PREF38 = "themeSettings"  // App Color Theme
 
 
     object Utils {
