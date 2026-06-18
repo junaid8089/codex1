@@ -1,359 +1,547 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/rl_main"
-    android:layout_margin="1dp"
-    android:orientation="vertical">
+    android:background="@drawable/bg_reminder_dialog"
+    android:orientation="vertical"
+    android:paddingLeft="18dp"
+    android:paddingTop="10dp"
+    android:paddingRight="18dp"
+    android:paddingBottom="18dp">
+
+    <View
+        android:layout_width="42dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_bottom_sheet_handle" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorWhite"
-        android:orientation="vertical"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_reminder_icon_circle">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_reminder_bell_blue" />
+        </FrameLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:textSize="15dp"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:textStyle="bold"
-            android:padding="10dp"
-            android:background="@drawable/headertoolbar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_weight="1"
             android:text="Personal Reminder"
-            android:textColor="@color/colorWhite"/>
+            android:textColor="#1C2530"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
+        <ImageView
+            android:id="@+id/iv_reminder_close"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:visibility="gone"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@null"
+            android:padding="7dp"
+            android:src="@drawable/ic_reminder_close" />
+    </LinearLayout>
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="40dp"
+        android:layout_marginTop="8dp"
+        android:text="Set your convenient date &amp; time."
+        android:textColor="#7D8795"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Select Date"
+        android:textColor="#566272"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etdate"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_reminder_input"
+        android:drawableLeft="@drawable/ic_reminder_date"
+        android:drawableRight="@drawable/ic_reminder_close"
+        android:drawablePadding="10dp"
+        android:gravity="center_vertical"
+        android:hint="Select date"
+        android:inputType="none"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textColor="#1C2530"
+        android:textColorHint="#98A2B1"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:id="@+id/ll_reminder_calendar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_reminder_calendar"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingTop="10dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_calendar_prev"
+                android:layout_width="36dp"
+                android:layout_height="match_parent"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="&lt;"
+                android:textColor="#536071"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_calendar_month"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_reminder_picker_chip"
+                    android:gravity="center"
+                    android:minWidth="94dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:textColor="#1C2530"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_calendar_year"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginLeft="8dp"
+                    android:background="@drawable/bg_reminder_picker_chip"
+                    android:gravity="center"
+                    android:minWidth="72dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:textColor="#1C2530"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_calendar_next"
+                android:layout_width="36dp"
+                android:layout_height="match_parent"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="&gt;"
+                android:textColor="#536071"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:weightSum="7">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Su"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Mo"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Tu"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="We"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Th"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Fr"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Sa"
+                android:textColor="#1C2530"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_calendar_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Select Time"
+        android:textColor="#566272"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/ettime"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_reminder_input"
+        android:drawableLeft="@drawable/ic_reminder_time"
+        android:drawableRight="@drawable/ic_reminder_close"
+        android:drawablePadding="10dp"
+        android:gravity="center_vertical"
+        android:hint="Select time"
+        android:inputType="none"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textColor="#1C2530"
+        android:textColorHint="#98A2B1"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:id="@+id/ll_reminder_time_picker"
+        android:layout_width="234dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_reminder_calendar"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@color/colorWhite"
+            android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
             android:orientation="vertical">
 
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="10dp" />
             <TextView
+                android:id="@+id/tv_hour_up"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:textSize="15dp"
-                android:layout_gravity="center"
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:gravity="center"
-                android:textStyle="bold"
-                android:text="Set your convenient date &amp; time."
-                android:textColor="@color/black"/>
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_marginBottom="10dp"
-                style="@style/TextInputLayoutStyle"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etdate"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="10dp"
-                    android:hint="Select Date"
-                    android:drawableRight="@drawable/ic_date"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:inputType="number"/>
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_marginBottom="10dp"
-                style="@style/TextInputLayoutStyle"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/ettime"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="10dp"
-                    android:drawableRight="@drawable/ic_time"
-                    android:hint="Select Time"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:inputType="number"/>
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_marginBottom="10dp"
-                style="@style/TextInputLayoutStyle"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etdis"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="10dp"
-                    android:maxLines="2"
-                    android:lines="4"
-                    android:hint="Description"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    />
-            </com.google.android.material.textfield.TextInputLayout>
-
-
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:textSize="12dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textStyle="bold|italic"
-                android:text="* You can change date, time &amp; description as your wish."
-                android:textColor="@color/colorRed"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
-            android:background="@color/colorPrimaryDark"
-            android:orientation="horizontal"
-            android:weightSum="1">
-
-            <LinearLayout
-                android:id="@+id/ll_cancel"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight=".5"
-                android:background="@color/colorPrimaryDark"
-                android:gravity="center">
-
-                <TextView
-                    android:drawablePadding="10dp"
-                    android:textColor="@color/colorWhite"
-                    android:text="Cancel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginBottom="7dp"
-                android:layout_marginTop="7dp"
-                android:layout_weight=".005"
-                android:background="#fff" />
-
-            <LinearLayout
-                android:id="@+id/ll_ok"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight=".5"
-                android:background="@color/colorPrimaryDark"
-                android:gravity="center">
-
-
-                <TextView
-                    android:id="@+id/edit"
-                    android:drawablePadding="10dp"
-                    android:textColor="@color/colorWhite"
-                    android:text="Submit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-</RelativeLayout>
-
-
-
-
-
-
-<!--
-    <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/greylight"
-    android:orientation="vertical">
-
-    <android.support.design.widget.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/appHeader"
-        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-        <LinearLayout
-            android:id="@+id/header"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:orientation="horizontal"
-            android:layout_alignParentTop="true"
-            android:background="@color/colorPrimaryDark">
-            <ImageView
-                android:id="@+id/ll_cancel"
-                android:src="@drawable/backarrow"
-                android:layout_weight="3"
-                android:layout_gravity="left|center_vertical"
-                android:layout_margin="10dp"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="Add Reminder"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"
-                android:layout_weight="1"/>
-            <ImageView
-                android:id="@+id/ll_ok"
-                android:src="@drawable/backarrow"
-                android:layout_margin="10dp"
-                android:layout_gravity="right|center_vertical"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_weight="3"
-                android:layout_height="match_parent"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:background="@color/greylight"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="148dp">
+                android:text="^"
+                android:textColor="#1C2530"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/etdis"
-                android:lines="4"
-                android:minLines="4"
-                android:gravity="center_vertical|left"
-                android:hint="Description"
-                android:scrollHorizontally="false"
-                android:textColor="@color/colorWhite"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
+                android:id="@+id/tv_time_hour"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColorHint="@android:color/primary_text_dark"/>
-
-        </LinearLayout>
-    </android.support.design.widget.AppBarLayout>
-    <ScrollView
-        android:layout_below="@+id/appHeader"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <LinearLayout
-            android:layout_marginTop="50dp"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+                android:layout_height="38dp"
+                android:background="@drawable/bg_reminder_time_value"
+                android:gravity="center"
+                android:inputType="number"
+                android:maxLength="2"
+                android:padding="0dp"
+                android:selectAllOnFocus="true"
+                android:textColor="#1C2530"
+                android:textColorHint="#98A2B1"
+                android:textSize="13sp" />
 
             <TextView
-                android:text="Details"
-                android:textSize="18sp"
-                android:textColor="@color/black"
-                android:layout_marginTop="20dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
+                android:id="@+id/tv_hour_down"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-            <RelativeLayout
-                android:layout_margin="20dp"
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="v"
+                android:textColor="#1C2530"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="18dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center_vertical"
+            android:gravity="center"
+            android:text=":"
+            android:textColor="#1C2530"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_minute_up"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:clickable="true">
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="^"
+                android:textColor="#1C2530"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-                <ImageView
-                    android:id="@+id/date_icon"
-                    android:layout_marginRight="32dp"
-                    android:layout_marginLeft="16dp"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_date"/>
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_toRightOf="@+id/date_icon"
-                    android:layout_centerVertical="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:text="Date"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:id="@+id/etdate"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-            <RelativeLayout
-                android:layout_margin="20dp"
+            <EditText
+                android:id="@+id/tv_time_minute"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:clickable="true">
+                android:layout_height="38dp"
+                android:background="@drawable/bg_reminder_time_value"
+                android:gravity="center"
+                android:inputType="number"
+                android:maxLength="2"
+                android:padding="0dp"
+                android:selectAllOnFocus="true"
+                android:textColor="#1C2530"
+                android:textColorHint="#98A2B1"
+                android:textSize="13sp" />
 
-                <ImageView
-                    android:id="@+id/time_icon"
-                    android:layout_marginRight="32dp"
-                    android:layout_marginLeft="16dp"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_time"/>
-                <LinearLayout
-                    android:orientation="vertical"
-                    android:layout_toRightOf="@+id/time_icon"
-                    android:layout_centerVertical="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tv_minute_down"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="v"
+                android:textColor="#1C2530"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-                    <TextView
-                        android:text="Date"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:id="@+id/ettime"
-                        android:textSize="15sp"
-                        android:textColor="@color/black"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+        <LinearLayout
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:gravity="center"
+            android:orientation="vertical">
 
-                </LinearLayout>
+            <TextView
+                android:id="@+id/tv_ampm_up"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="^"
+                android:textColor="#8B96A6"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-            </RelativeLayout>
+            <TextView
+                android:id="@+id/tv_time_ampm"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_reminder_time_value"
+                android:gravity="center"
+                android:textColor="#1C2530"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_ampm_down"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="v"
+                android:textColor="#1C2530"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         </LinearLayout>
-    </ScrollView>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
 
+            <TextView
+                android:id="@+id/tv_time_reset"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_reminder_cancel_button"
+                android:gravity="center"
+                android:text="Reset"
+                android:textColor="#111827"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-</RelativeLayout>-->
+            <TextView
+                android:id="@+id/tv_time_ok"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_reminder_primary_button"
+                android:gravity="center"
+                android:text="OK"
+                android:textColor="@color/colorWhite"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Description (Optional)"
+        android:textColor="#566272"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etdis"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_reminder_input"
+        android:gravity="top|left"
+        android:hint="Add a note or description..."
+        android:inputType="textMultiLine"
+        android:maxLines="4"
+        android:minLines="3"
+        android:paddingLeft="12dp"
+        android:paddingTop="10dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="10dp"
+        android:textColor="#1C2530"
+        android:textColorHint="#98A2B1"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginRight="10dp"
+        android:text="You can change date, time &amp; description as per your wish."
+        android:textColor="#6F7B8A"
+        android:textSize="11sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="22dp"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <LinearLayout
+            android:id="@+id/ll_cancel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="7dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_reminder_cancel_button"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textColor="#111827"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_ok"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="7dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_reminder_primary_button"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/edit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Set Reminder"
+                android:textColor="@color/colorWhite"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

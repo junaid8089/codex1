@@ -150,7 +150,8 @@ class ActionSummaryReport : Fragment(), View.OnClickListener {
 
         }
         else {
-            edt_txt_assignedto!!.visibility=View.GONE
+//            edt_txt_assignedto!!.visibility=View.GONE
+            edt_txt_assignedto!!.visibility=View.VISIBLE
             edt_txt_branch!!.isEnabled = false
             val CustBranchSP = context!!.getSharedPreferences(Config.SHARED_PREF10, 0)
             edt_txt_branch!!.setText(CustBranchSP.getString("Branch", null))

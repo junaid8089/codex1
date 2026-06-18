@@ -11,8 +11,11 @@ import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.CalendarContract
+import android.text.Editable
+import android.text.TextWatcher
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.view.LayoutInflater
@@ -23,11 +26,13 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import android.widget.RadioButton
 import android.widget.RatingBar
 import com.perfect.scoreconnect.session.BaseActivity
 import android.widget.TextView
 import android.widget.Toast
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.multidex.BuildConfig
 import com.google.android.material.snackbar.Snackbar
@@ -44,9 +49,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import java.io.IOException
-import java.text.ParseException
+import java.text.DateFormatSymbols
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 import java.security.KeyManagementException
 import java.security.KeyStore
@@ -72,6 +78,23 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     private lateinit var tvVersion: android.widget.TextView
     private var etdate: TextView? = null
     private var ettime: TextView? = null
+    private var reminderCalendar: LinearLayout? = null
+    private var reminderCalendarDays: LinearLayout? = null
+    private var reminderCalendarMonth: TextView? = null
+    private var reminderCalendarYear: TextView? = null
+    private var reminderTimePicker: LinearLayout? = null
+    private var reminderTimeHour: EditText? = null
+    private var reminderTimeMinute: EditText? = null
+    private var reminderTimeAmPm: TextView? = null
+    private var isRenderingReminderTime = false
+    private var initialDisplayHour = 12
+    private var initialDisplayMinute = 0
+    private var initialDisplayAmPm = "AM"
+    private val selectedReminderDate = Calendar.getInstance()
+    private val visibleReminderMonth = Calendar.getInstance()
+    private var displayHour = 12
+    private var displayMinute = 0
+    private var displayAmPm = "AM"
     private var yr = 0
     private var month = 0
     private var day = 0
@@ -180,48 +203,110 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
 
     private fun setReminder() {
         try {
-            val builder = android.app.AlertDialog.Builder(this)
+            val bottomSheetDialog = BottomSheetDialog(this)
             val inflater1 = this.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_setter, null)
             val llOk = layout.findViewById(R.id.ll_ok) as LinearLayout
             val llCancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
+            val ivClose = layout.findViewById(R.id.iv_reminder_close) as ImageView
             etdate = layout.findViewById(R.id.etdate) as TextView
             ettime = layout.findViewById(R.id.ettime) as TextView
+            reminderCalendar = layout.findViewById(R.id.ll_reminder_calendar) as LinearLayout
+            reminderCalendarDays = layout.findViewById(R.id.ll_calendar_days) as LinearLayout
+            reminderCalendarMonth = layout.findViewById(R.id.tv_calendar_month) as TextView
+            reminderCalendarYear = layout.findViewById(R.id.tv_calendar_year) as TextView
+            reminderTimePicker = layout.findViewById(R.id.ll_reminder_time_picker) as LinearLayout
+            reminderTimeHour = layout.findViewById(R.id.tv_time_hour) as EditText
+            reminderTimeMinute = layout.findViewById(R.id.tv_time_minute) as EditText
+            reminderTimeAmPm = layout.findViewById(R.id.tv_time_ampm) as TextView
+            val calendarPrev = layout.findViewById(R.id.tv_calendar_prev) as TextView
+            val calendarNext = layout.findViewById(R.id.tv_calendar_next) as TextView
+            val hourUp = layout.findViewById(R.id.tv_hour_up) as TextView
+            val hourDown = layout.findViewById(R.id.tv_hour_down) as TextView
+            val minuteUp = layout.findViewById(R.id.tv_minute_up) as TextView
+            val minuteDown = layout.findViewById(R.id.tv_minute_down) as TextView
+            val amPmUp = layout.findViewById(R.id.tv_ampm_up) as TextView
+            val amPmDown = layout.findViewById(R.id.tv_ampm_down) as TextView
+            val timeOk = layout.findViewById(R.id.tv_time_ok) as TextView
+            val timeReset = layout.findViewById(R.id.tv_time_reset) as TextView
             val etdis = layout.findViewById(R.id.etdis) as EditText
 
             etdate!!.keyListener = null
             ettime!!.keyListener = null
 
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            bottomSheetDialog.setContentView(layout)
             val c = Calendar.getInstance()
-            val sdf = SimpleDateFormat("dd-MM-yyyy")
-            val sdf1 = SimpleDateFormat("hh:mm a")
-            val sdf2 = SimpleDateFormat("hh:mm")
+            val sdf = SimpleDateFormat("dd MMM yyyy", Locale.US)
+            val sdf1 = SimpleDateFormat("hh:mm a", Locale.US)
 
             yr = c.get(Calendar.YEAR)
             month = c.get(Calendar.MONTH)
             day = c.get(Calendar.DAY_OF_MONTH)
+            selectedReminderDate.time = c.time
+            visibleReminderMonth.time = c.time
             etdate!!.text = sdf.format(c.time)
+            hr = c.get(Calendar.HOUR_OF_DAY)
+            min = c.get(Calendar.MINUTE)
+            displayHour = c.get(Calendar.HOUR)
+            if (displayHour == 0) displayHour = 12
+            displayMinute = min
+            displayAmPm = if (c.get(Calendar.AM_PM) == Calendar.AM) "AM" else "PM"
+            initialDisplayHour = displayHour
+            initialDisplayMinute = displayMinute
+            initialDisplayAmPm = displayAmPm
             ettime!!.text = sdf1.format(c.time)
-
-            val split = sdf2.format(c.time).split((":").toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-            hr = Integer.parseInt(split[0])
-            min = Integer.parseInt(split[1])
 
             ettime!!.setOnClickListener { timeSelector() }
             etdate!!.setOnClickListener { dateSelector() }
+            reminderCalendarMonth?.setOnClickListener { showMonthPicker(it) }
+            reminderCalendarYear?.setOnClickListener { showYearPicker(it) }
+            calendarPrev.setOnClickListener {
+                visibleReminderMonth.add(Calendar.MONTH, -1)
+                renderReminderCalendar()
+            }
+            calendarNext.setOnClickListener {
+                visibleReminderMonth.add(Calendar.MONTH, 1)
+                renderReminderCalendar()
+            }
+            hourUp.setOnClickListener { changeDisplayHour(1) }
+            hourDown.setOnClickListener { changeDisplayHour(-1) }
+            minuteUp.setOnClickListener { changeDisplayMinute(1) }
+            minuteDown.setOnClickListener { changeDisplayMinute(-1) }
+            amPmUp.setOnClickListener { toggleDisplayAmPm() }
+            amPmDown.setOnClickListener { toggleDisplayAmPm() }
+            timeOk.setOnClickListener {
+                applyTypedReminderTime()
+                reminderTimePicker?.visibility = View.GONE
+                ettime?.setBackgroundResource(R.drawable.bg_reminder_input)
+            }
+            timeReset.setOnClickListener {
+                displayHour = initialDisplayHour
+                displayMinute = initialDisplayMinute
+                displayAmPm = initialDisplayAmPm
+                renderReminderTime()
+            }
+            reminderTimeHour?.addTextChangedListener(createReminderTimeWatcher(isHour = true))
+            reminderTimeMinute?.addTextChangedListener(createReminderTimeWatcher(isHour = false))
+            renderReminderCalendar()
+            renderReminderTime()
 
             llCancel.setOnClickListener {
                 Config.Utils.hideSoftKeyBoard(this, it)
-                alertDialog.dismiss()
+                bottomSheetDialog.dismiss()
+            }
+            ivClose.setOnClickListener {
+                Config.Utils.hideSoftKeyBoard(this, it)
+                bottomSheetDialog.dismiss()
             }
             llOk.setOnClickListener {
                 Config.Utils.hideSoftKeyBoard(this, it)
                 addEvent(yr, month, day, hr, min, etdis.text.toString(), " Reminder")
-                alertDialog.dismiss()
+                bottomSheetDialog.dismiss()
             }
-            alertDialog.show()
+            bottomSheetDialog.show()
+            bottomSheetDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            bottomSheetDialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+                ?.setBackgroundColor(Color.TRANSPARENT)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -267,44 +352,246 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun timeSelector() {
-        val c = Calendar.getInstance()
-        mHour = c.get(Calendar.HOUR_OF_DAY)
-        mMinute = c.get(Calendar.MINUTE)
-        val timePickerDialog = TimePickerDialog(
-            this,
-            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
-                val strDate = String.format(
-                    "%02d:%02d %s", if (hourOfDay == 0) 12 else hourOfDay,
-                    minute, if (hourOfDay < 12) "am" else "pm"
-                )
-                ettime!!.text = strDate
-                hr = hourOfDay
-                min = minute
-            }, mHour, mMinute, false
+        reminderCalendar?.visibility = View.GONE
+        etdate?.setBackgroundResource(R.drawable.bg_reminder_input)
+        reminderTimePicker?.visibility =
+            if (reminderTimePicker?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        ettime?.setBackgroundResource(
+            if (reminderTimePicker?.visibility == View.VISIBLE) {
+                R.drawable.bg_reminder_input_active
+            } else {
+                R.drawable.bg_reminder_input
+            }
         )
-        timePickerDialog.show()
     }
 
     private fun dateSelector() {
-        try {
-            val c = Calendar.getInstance()
-            mYear = c.get(Calendar.YEAR)
-            mMonth = c.get(Calendar.MONTH)
-            mDay = c.get(Calendar.DAY_OF_MONTH)
-            val datePickerDialog = DatePickerDialog(
-                this,
-                DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-                    yr = year
-                    month = monthOfYear
-                    day = dayOfMonth
-                    etdate!!.text = dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                }, mYear, mMonth, mDay
+        reminderTimePicker?.visibility = View.GONE
+        ettime?.setBackgroundResource(R.drawable.bg_reminder_input)
+        reminderCalendar?.visibility =
+            if (reminderCalendar?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        etdate?.setBackgroundResource(
+            if (reminderCalendar?.visibility == View.VISIBLE) {
+                R.drawable.bg_reminder_input_active
+            } else {
+                R.drawable.bg_reminder_input
+            }
+        )
+    }
+
+    private fun renderReminderCalendar() {
+        val monthFormat = SimpleDateFormat("MMMM", Locale.US)
+        val yearFormat = SimpleDateFormat("yyyy", Locale.US)
+        reminderCalendarMonth?.text = monthFormat.format(visibleReminderMonth.time)
+        reminderCalendarYear?.text = yearFormat.format(visibleReminderMonth.time)
+        reminderCalendarDays?.removeAllViews()
+
+        val firstDayOfMonth = visibleReminderMonth.clone() as Calendar
+        firstDayOfMonth.set(Calendar.DAY_OF_MONTH, 1)
+        val daysInMonth = firstDayOfMonth.getActualMaximum(Calendar.DAY_OF_MONTH)
+        val leadingEmptyDays = firstDayOfMonth.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY
+
+        var currentDay = 1
+        val totalCells = leadingEmptyDays + daysInMonth
+        val rowCount = Math.ceil(totalCells / 7.0).toInt()
+
+        for (rowIndex in 0 until rowCount) {
+            val row = LinearLayout(this)
+            row.orientation = LinearLayout.HORIZONTAL
+            row.weightSum = 7f
+            reminderCalendarDays?.addView(
+                row,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dpToPx(32)
+                )
             )
-            datePickerDialog.datePicker.minDate = c.timeInMillis
-            datePickerDialog.show()
-        } catch (e: ParseException) {
-            e.printStackTrace()
+
+            for (columnIndex in 0 until 7) {
+                val cellIndex = rowIndex * 7 + columnIndex
+                val dayCell = TextView(this)
+                dayCell.gravity = android.view.Gravity.CENTER
+                dayCell.textSize = 12f
+                dayCell.setTextColor(Color.parseColor("#1C2530"))
+
+                val cellParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                row.addView(dayCell, cellParams)
+
+                if (cellIndex >= leadingEmptyDays && currentDay <= daysInMonth) {
+                    val dayOfMonth = currentDay
+                    dayCell.text = dayOfMonth.toString()
+                    if (isSelectedReminderDay(dayOfMonth)) {
+                        dayCell.setTextColor(Color.WHITE)
+                        dayCell.background = resources.getDrawable(R.drawable.bg_reminder_date_selected)
+                    }
+                    dayCell.setOnClickListener {
+                        selectReminderDate(dayOfMonth)
+                    }
+                    currentDay++
+                }
+            }
         }
+    }
+
+    private fun isSelectedReminderDay(dayOfMonth: Int): Boolean {
+        return selectedReminderDate.get(Calendar.YEAR) == visibleReminderMonth.get(Calendar.YEAR)
+                && selectedReminderDate.get(Calendar.MONTH) == visibleReminderMonth.get(Calendar.MONTH)
+                && selectedReminderDate.get(Calendar.DAY_OF_MONTH) == dayOfMonth
+    }
+
+    private fun selectReminderDate(dayOfMonth: Int) {
+        selectedReminderDate.set(
+            visibleReminderMonth.get(Calendar.YEAR),
+            visibleReminderMonth.get(Calendar.MONTH),
+            dayOfMonth
+        )
+        yr = selectedReminderDate.get(Calendar.YEAR)
+        month = selectedReminderDate.get(Calendar.MONTH)
+        day = selectedReminderDate.get(Calendar.DAY_OF_MONTH)
+        etdate?.text = SimpleDateFormat("dd MMM yyyy", Locale.US).format(selectedReminderDate.time)
+        reminderCalendar?.visibility = View.GONE
+        etdate?.setBackgroundResource(R.drawable.bg_reminder_input)
+        renderReminderCalendar()
+    }
+
+    private fun renderReminderTime() {
+        isRenderingReminderTime = true
+        reminderTimeHour?.setText(String.format(Locale.US, "%02d", displayHour))
+        reminderTimeMinute?.setText(String.format(Locale.US, "%02d", displayMinute))
+        reminderTimeAmPm?.text = displayAmPm
+        hr = if (displayAmPm == "AM") {
+            if (displayHour == 12) 0 else displayHour
+        } else {
+            if (displayHour == 12) 12 else displayHour + 12
+        }
+        min = displayMinute
+        ettime?.text = String.format(Locale.US, "%02d:%02d %s", displayHour, displayMinute, displayAmPm)
+        isRenderingReminderTime = false
+    }
+
+    private fun changeDisplayHour(delta: Int) {
+        applyTypedReminderTime()
+        displayHour += delta
+        if (displayHour > 12) displayHour = 1
+        if (displayHour < 1) displayHour = 12
+        renderReminderTime()
+    }
+
+    private fun changeDisplayMinute(delta: Int) {
+        applyTypedReminderTime()
+        displayMinute += delta
+        if (displayMinute > 59) displayMinute = 0
+        if (displayMinute < 0) displayMinute = 59
+        renderReminderTime()
+    }
+
+    private fun toggleDisplayAmPm() {
+        applyTypedReminderTime()
+        displayAmPm = if (displayAmPm == "AM") "PM" else "AM"
+        renderReminderTime()
+    }
+
+    private fun createReminderTimeWatcher(isHour: Boolean): TextWatcher {
+        return object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                if (isRenderingReminderTime) return
+                val typedValue = s?.toString()?.toIntOrNull() ?: return
+                if (isHour) {
+                    if (typedValue > 12) {
+                        updateTypedTimeValue(reminderTimeHour, 12)
+                    } else if (typedValue > 0) {
+                        displayHour = typedValue
+                        updateTimeFieldText()
+                    }
+                } else {
+                    when {
+                        typedValue == 60 -> updateTypedTimeValue(reminderTimeMinute, 59)
+                        typedValue > 59 -> updateTypedTimeValue(reminderTimeMinute, 59)
+                        else -> {
+                            displayMinute = typedValue
+                            updateTimeFieldText()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun updateTypedTimeValue(editText: EditText?, value: Int) {
+        isRenderingReminderTime = true
+        editText?.setText(String.format(Locale.US, "%02d", value))
+        editText?.setSelection(editText.text.length)
+        isRenderingReminderTime = false
+        applyTypedReminderTime()
+    }
+
+    private fun applyTypedReminderTime() {
+        val typedHour = reminderTimeHour?.text?.toString()?.toIntOrNull()
+        val typedMinute = reminderTimeMinute?.text?.toString()?.toIntOrNull()
+        displayHour = when {
+            typedHour == null || typedHour < 1 -> 12
+            typedHour > 12 -> 12
+            else -> typedHour
+        }
+        displayMinute = when {
+            typedMinute == null || typedMinute < 0 -> 0
+            typedMinute == 60 -> 0
+            typedMinute > 59 -> 59
+            else -> typedMinute
+        }
+        renderReminderTime()
+    }
+
+    private fun updateTimeFieldText() {
+        hr = if (displayAmPm == "AM") {
+            if (displayHour == 12) 0 else displayHour
+        } else {
+            if (displayHour == 12) 12 else displayHour + 12
+        }
+        min = displayMinute
+        ettime?.text = String.format(Locale.US, "%02d:%02d %s", displayHour, displayMinute, displayAmPm)
+    }
+
+    private fun dpToPx(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
+    }
+
+    private fun showMonthPicker(anchor: View) {
+        val monthPicker = PopupMenu(this, anchor)
+        val months = DateFormatSymbols(Locale.US).months
+        for (index in 0 until 12) {
+            monthPicker.menu.add(0, index, index, months[index])
+        }
+        monthPicker.setOnMenuItemClickListener { item ->
+            updateVisibleCalendarMonth(item.itemId, visibleReminderMonth.get(Calendar.YEAR))
+            true
+        }
+        monthPicker.show()
+    }
+
+    private fun showYearPicker(anchor: View) {
+        val yearPicker = PopupMenu(this, anchor)
+        val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+        val endYear = currentYear + 20
+        for (year in currentYear..endYear) {
+            yearPicker.menu.add(year.toString())
+        }
+        yearPicker.setOnMenuItemClickListener { item ->
+            updateVisibleCalendarMonth(visibleReminderMonth.get(Calendar.MONTH), item.title.toString().toInt())
+            true
+        }
+        yearPicker.show()
+    }
+
+    private fun updateVisibleCalendarMonth(newMonth: Int, newYear: Int) {
+        visibleReminderMonth.set(Calendar.YEAR, newYear)
+        visibleReminderMonth.set(Calendar.MONTH, newMonth)
+        visibleReminderMonth.set(Calendar.DAY_OF_MONTH, 1)
+        renderReminderCalendar()
     }
 
     private fun doLogout() {
@@ -312,8 +599,8 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.logout_popup)
-        val btnYes = dialog.findViewById(R.id.btn_Yes) as Button
-        val btnNo = dialog.findViewById(R.id.btn_No) as Button
+        val btnYes = dialog.findViewById(R.id.btnYes) as Button
+        val btnNo = dialog.findViewById(R.id.btnNo) as Button
         btnNo.setOnClickListener { dialog.dismiss() }
         btnYes.setOnClickListener {
             dialog.dismiss()
