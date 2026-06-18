@@ -206,6 +206,7 @@ object Config {
     const val SHARED_PREF35 = "fireBaseToken"  //FireBase User Token
     const val SHARED_PREF36 = "deviceID"  //FireBase User Token
     const val SHARED_PREF37 = "QR_VALUE"  //FireBase User Token
+    const val SHARED_PREF38 = "AppTheme"  //Dark/Light mode preference
 
 
     object Utils {

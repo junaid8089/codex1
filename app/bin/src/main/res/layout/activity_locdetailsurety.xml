@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:orientation="vertical"
+    android:id="@+id/rl_main"
+    android:background="@drawable/bg"
+    tools:context=".Activity.LandmarkImageActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg"
+        android:orientation="vertical">
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:layout_alignParentTop="true"
+            android:background="@drawable/headertoolbar">
+            <ImageView
+                android:id="@+id/imback"
+                android:src="@drawable/backarrow"
+                android:layout_weight="3"
+                android:layout_gravity="left|center_vertical"
+                android:layout_margin="10dp"
+                android:layout_alignParentLeft="true"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+            <TextView
+                android:id="@+id/landmark_header"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="LANDMARK"
+                android:textSize="18dp"
+                android:textStyle="bold"
+                android:padding="5dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:textColor="@color/colorWhite"
+                android:layout_weight="1"/>
+           <ImageView
+                android:id="@+id/imHome"
+                android:src="@drawable/ic_menu_home"
+                android:layout_margin="10dp"
+                android:layout_gravity="right|center_vertical"
+                android:layout_alignParentLeft="true"
+                android:layout_width="match_parent"
+                android:layout_weight="3"
+                android:layout_height="match_parent"/>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@drawable/bg">
+            <androidx.cardview.widget.CardView
+                android:id="@+id/pers_info_detail"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="30dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_width="match_parent"
+                app:cardBackgroundColor="@color/color_activity_transparent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:background="@color/colorWhite"
+                    android:layout_width="match_parent"
+                    android:padding="10dp"
+                    android:layout_height="match_parent">
+                    <TextView
+                        android:id="@+id/tv_name"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:padding="10dp"
+                        android:layout_gravity="center"
+                        android:textColor="@color/black"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_address"
+                            android:text=" "
+                            android:textSize="13sp"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/tv_CusAddress1"
+                            android:text=" "
+                            android:textSize="13sp"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/tv_Post"
+                            android:text=" "
+                            android:textSize="13sp"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:id="@+id/tv_mob_no"
+                            android:textSize="15sp"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/tv_Email"
+                            android:text=" "
+                            android:textSize="13sp"
+                            android:layout_gravity="center"
+                            android:textColor="@color/black"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="20dp">
+
+
+
+                <ImageView
+                    android:id="@+id/imLandmark"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY" />
+
+                <ImageView
+                    android:id="@+id/imDelete"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/icon_delete_white"
+                    android:layout_alignParentRight="true"
+                    android:layout_margin="10dp"
+                    android:visibility="visible"/>
+
+            </RelativeLayout>
+<!--            <ImageView-->
+<!--                android:id="@+id/imLandmark"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_margin="20dp"-->
+<!--                android:scaleType="fitXY"/>-->
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

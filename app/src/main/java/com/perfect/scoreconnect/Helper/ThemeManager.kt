@@ -4,63 +4,53 @@ import android.content.Context
 import android.graphics.Color
 
 object ThemeManager {
-    private const val PREF_NAME = "scoreconnect_theme"
-    private const val KEY_DARK_MODE = "dark_mode"
 
-    data class ThemeColors(
-        val isDark: Boolean,
+    private const val PREF_DARK_MODE = "isDarkMode"
+
+    data class ResolvedColors(
         val bgColor: String,
+        val buttonColor: String,
+        val inputBgColor: String,
         val textPrimary: String,
         val textSecondary: String,
-        val inputBgColor: String,
         val inputTextColor: String,
         val inputHintColor: String,
-        val buttonColor: String
+        val isDark: Boolean,
     )
 
-    fun resolve(context: Context): ThemeColors {
-        return if (isDarkMode(context)) {
-            ThemeColors(
-                isDark = true,
-                bgColor = "#0D1B2E",
-                textPrimary = "#FFFFFF",
-                textSecondary = "#9EB0C3",
-                inputBgColor = "#1A2E45",
-                inputTextColor = "#FFFFFF",
-                inputHintColor = "#6B84A0",
-                buttonColor = "#1B4070"
-            )
-        } else {
-            ThemeColors(
-                isDark = false,
-                bgColor = "#F0F4F8",
-                textPrimary = "#1F2933",
-                textSecondary = "#7B8794",
-                inputBgColor = "#FFFFFF",
-                inputTextColor = "#1F2933",
-                inputHintColor = "#9AA5B1",
-                buttonColor = "#145C8A"
-            )
-        }
+    private val light = ResolvedColors(
+        bgColor        = "#EEF4F9",
+        buttonColor    = "#1B3D6E",
+        inputBgColor   = "#FFFFFF",
+        textPrimary    = "#111111",
+        textSecondary  = "#666666",
+        inputTextColor = "#111111",
+        inputHintColor = "#AAAAAA",
+        isDark         = false,
+    )
+
+    private val dark = ResolvedColors(
+        bgColor        = "#0D1B2E",
+        buttonColor    = "#5B9BD5",
+        inputBgColor   = "#1E2D42",
+        textPrimary    = "#FFFFFF",
+        textSecondary  = "#AAAAAA",
+        inputTextColor = "#FFFFFF",
+        inputHintColor = "#777777",
+        isDark         = true,
+    )
+
+    fun saveDarkMode(context: Context, dark: Boolean) {
+        context.getSharedPreferences(Config.SHARED_PREF38, Context.MODE_PRIVATE)
+            .edit().putBoolean(PREF_DARK_MODE, dark).apply()
     }
 
-    fun isDarkMode(context: Context): Boolean {
-        return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .getBoolean(KEY_DARK_MODE, false)
-    }
+    fun isDarkMode(context: Context): Boolean =
+        context.getSharedPreferences(Config.SHARED_PREF38, Context.MODE_PRIVATE)
+            .getBoolean(PREF_DARK_MODE, false)
 
-    fun setDarkMode(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(KEY_DARK_MODE, enabled)
-            .apply()
-    }
+    fun resolve(context: Context): ResolvedColors =
+        if (isDarkMode(context)) dark else light
 
-    fun parseColor(color: String): Int {
-        return try {
-            Color.parseColor(color)
-        } catch (e: IllegalArgumentException) {
-            Color.BLACK
-        }
-    }
+    fun parseColor(hex: String): Int = Color.parseColor(hex)
 }

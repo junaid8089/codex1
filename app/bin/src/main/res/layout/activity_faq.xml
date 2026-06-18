@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+    android:id="@+id/rl_main"
+        android:background="@drawable/morebdnew"
+        tools:context=".Activity.MoreActivity">
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:gravity="left"
+            android:layout_height="200dp"
+            android:background="@drawable/moreheader"
+                android:orientation="vertical">
+            <TextView
+                    android:layout_width="200dp"
+                    android:layout_height="100dp"
+                    android:layout_gravity="left"
+                    android:gravity="center"
+                    android:contentDescription="@string/app_logo"
+                    android:text="Frequently Asked Questions"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="28sp"
+                    android:textStyle="bold"/>
+
+        </LinearLayout>
+        <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+
+            <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:layout_alignBottom="@+id/ll_orderconfirm"
+                    android:layout_alignParentStart="true" android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true" android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true" android:layout_marginStart="0dp"
+                    android:layout_marginLeft="0dp" android:layout_marginTop="0dp"
+                    android:layout_marginEnd="0dp" android:layout_marginRight="0dp"
+                    android:layout_marginBottom="10dp">
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="16dp"
+                            android:text="LOAN MONITORING :"
+                            android:textColor="@color/black"
+                            android:textStyle="bold"
+                            android:layout_marginTop="30dp"
+                            android:textSize="20sp"/>
+                    <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginRight="20dp"
+                            android:background="@color/colorPrimary"
+                            app:cardCornerRadius="5dp">
+                        <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                <LinearLayout
+                                        android:id="@+id/FAQ1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/colorPrimary"
+                                        android:orientation="horizontal">
+                                    <ImageView
+                                            android:id="@+id/img1"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="5"
+                                            android:layout_margin="5dp"
+                                            android:background="@drawable/ic_arrow_right_white"/>
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="45dp"
+                                            android:textSize="16dp"
+                                            android:textColor="@android:color/black"
+                                            android:background="@color/grey"
+                                            android:gravity="center_vertical"
+                                            android:text="How does Score Connect works?"
+                                            android:paddingLeft="10dp"
+                                            android:layout_weight="1"/>
+                                </LinearLayout>
+
+                                <TextView
+                                        android:id="@+id/faq1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:layout_margin="10dp"
+                                        android:visibility="gone"
+                                        android:textSize="14dp"
+                                        android:text="@string/faq1"/>
+                            </LinearLayout>
+                            <View
+                                    android:layout_width="match_parent"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_height="1dp"/>
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                <LinearLayout
+                                        android:id="@+id/FAQ2"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/colorPrimary"
+                                        android:orientation="horizontal">
+                                    <ImageView
+                                            android:id="@+id/img2"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="5"
+                                            android:layout_margin="5dp"
+                                            android:background="@drawable/ic_arrow_right_white"/>
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="50dp"
+                                            android:textSize="16dp"
+                                            android:textColor="@android:color/black"
+                                            android:gravity="center_vertical"
+                                            android:background="@color/grey"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"
+                                            android:text="How to contact the Loan defaulters?"/>
+                                </LinearLayout>
+
+
+                                <TextView
+                                        android:id="@+id/faq2"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:layout_margin="10dp"
+                                        android:visibility="gone"
+                                        android:textSize="14dp"
+                                        android:text="@string/faq2"/>
+                            </LinearLayout>
+                            <View
+                                    android:layout_width="match_parent"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_height="1dp"/>
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+
+                                <LinearLayout
+                                        android:id="@+id/FAQ3"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/colorPrimary"
+                                        android:orientation="horizontal">
+                                    <ImageView
+                                            android:id="@+id/img3"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="5"
+                                            android:layout_margin="5dp"
+                                            android:background="@drawable/ic_arrow_right_white"/>
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="50dp"
+                                            android:textSize="16dp"
+                                            android:textColor="@android:color/black"
+                                            android:gravity="center_vertical"
+                                            android:background="@color/grey"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"
+                                            android:text="Will we be reminded with the dates scheduled?"/>
+                                </LinearLayout>
+
+
+                                <TextView
+                                        android:id="@+id/faq3"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:layout_margin="10dp"
+                                        android:visibility="gone"
+                                        android:textSize="14dp"
+                                        android:text="@string/faq3"/>
+
+                            </LinearLayout>
+                            <View
+                                    android:layout_width="match_parent"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_height="1dp"/>
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                <LinearLayout
+                                        android:id="@+id/FAQ4"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/colorPrimary"
+                                        android:orientation="horizontal">
+                                    <ImageView
+                                            android:id="@+id/img4"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="5"
+                                            android:layout_margin="5dp"
+                                            android:background="@drawable/ic_arrow_right_white"/>
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="50dp"
+                                            android:textSize="16dp"
+                                            android:textColor="@android:color/black"
+                                            android:gravity="center_vertical"
+                                            android:background="@color/grey"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"
+                                            android:text="How effective is Score Connect in Loan repayments?"/>
+                                </LinearLayout>
+
+
+                                <TextView
+                                        android:id="@+id/faq4"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:layout_margin="10dp"
+                                        android:visibility="gone"
+                                        android:textSize="14dp"
+                                        android:text="@string/faq4"/>
+
+                            </LinearLayout>
+                            <View
+                                    android:layout_width="match_parent"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_height="1dp"/>
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical">
+                                <LinearLayout
+                                        android:id="@+id/FAQ5"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/colorPrimary"
+                                        android:orientation="horizontal">
+                                    <ImageView
+                                            android:id="@+id/img5"
+
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_weight="5"
+                                            android:layout_margin="5dp"
+                                            android:background="@drawable/ic_arrow_right_white"/>
+                                    <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="50dp"
+                                            android:textSize="16dp"
+                                            android:textColor="@android:color/black"
+                                            android:gravity="center_vertical"
+                                            android:background="@color/grey"
+                                            android:layout_weight="1"
+                                            android:paddingLeft="10dp"
+                                            android:text="What are the benefits we Banks get from Score Connect?"/>
+                                </LinearLayout>
+
+
+                                <TextView
+                                        android:id="@+id/faq5"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:layout_margin="10dp"
+                                        android:visibility="gone"
+                                        android:textSize="14dp"
+                                        android:text="@string/faq5"/>
+
+                            </LinearLayout>
+                            <View
+                                    android:layout_width="match_parent"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_height="1dp"/>
+
+
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </ScrollView>
+            <!--<LinearLayout-->
+                    <!--android:id="@+id/ll_orderconfirm"-->
+                    <!--android:layout_width="match_parent"-->
+                    <!--android:layout_height="60dp"-->
+                    <!--android:layout_alignParentBottom="true"-->
+                    <!--android:layout_centerHorizontal="true"-->
+                    <!--android:orientation="vertical">-->
+                <!--<RelativeLayout-->
+                        <!--android:id="@+id/relative_footer"-->
+                        <!--android:layout_width="match_parent"-->
+                        <!--android:layout_height="50dp"-->
+                        <!--android:layout_alignParentBottom="true"-->
+                        <!--android:layout_marginBottom="20dp"-->
+                        <!--android:gravity="center">-->
+
+
+                    <!--<ImageView-->
+                            <!--android:layout_width="wrap_content"-->
+                            <!--android:layout_height="wrap_content"-->
+                            <!--android:background="@drawable/companylogo"-->
+                    <!--/>-->
+                <!--</RelativeLayout>-->
+            <!--</LinearLayout>-->
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

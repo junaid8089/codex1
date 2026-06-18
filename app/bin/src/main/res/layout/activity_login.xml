@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+        android:id="@+id/rl_main"
+              android:orientation="vertical">
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" >
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:padding="45dp"
+                    android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:background="@drawable/logo"
+                    android:gravity="center"
+                    android:scaleType="fitXY" />
+
+            </LinearLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginBottom="100dp">
+
+                    <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                        <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginLeft="10dp"
+                                android:layout_marginRight="10dp"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+                            <TextView
+                                    android:id="@+id/tv_otp1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="Enter your Mobile Number"
+                                    android:textColor="@color/colorPrimaryDark"
+                                    android:textSize="23sp" />
+
+
+                            <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_gravity="center_horizontal">
+
+                                <EditText
+                                        android:id="@+id/etprefix"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="20dp"
+                                        android:layout_marginTop="20dp"
+                                        android:layout_marginBottom="20dp"
+                                        android:layout_weight="2.2"
+                                        android:background="@drawable/et_squar_bg"
+                                        android:gravity="center"
+                                        android:maxLength="30"
+                                        android:maxLines="1"
+                                        android:padding="10dp"
+                                        android:drawableLeft="@drawable/india"
+                                        android:text="+91"
+                                        android:textColor="@color/colorPrimary"/>
+
+
+                                <EditText
+                                        android:id="@+id/etMobileno"
+                                        android:maxLength="10"
+                                        android:maxLines="1"
+                                        android:padding="10dp"
+                                        android:layout_weight="1"
+                                        android:inputType="number"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:background="@drawable/et_squar_bg"
+                                        android:textColor="@color/colorPrimary"
+                                        android:layout_margin="20dp"
+                                        android:hint="Mobile Number" />
+
+
+
+                            </LinearLayout>
+                            <TextView
+                                    android:id="@+id/tv_otp2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:gravity="center"
+                                    android:text="Tap Activate to verify your account. An OTP SMS will be sent to verify your mobile number."
+                                    android:textColor="@color/colorPrimaryDark"
+                                    android:textSize="14sp" />
+<!--                            <Button-->
+<!--                                    android:id="@+id/btnLogin"-->
+<!--                                    style="?android:textAppearanceSmall"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:layout_height="50dp"-->
+<!--                                    android:layout_gravity="center"-->
+<!--                                    android:layout_marginLeft="80dp"-->
+<!--                                    android:layout_marginTop="20dp"-->
+<!--                                    android:layout_marginRight="80dp"-->
+<!--                                    android:background="@drawable/bhnpressed"-->
+<!--                                    android:text="Activate"-->
+<!--                                    android:textColor="@color/colorWhite"-->
+<!--                                    android:layout_marginBottom="20dp"-->
+<!--                                    android:textSize="15sp"-->
+<!--                                    android:textStyle="bold"/>-->
+
+                            <Button
+                                android:id="@+id/btnLogin"
+                                android:layout_width="match_parent"
+                                android:layout_height="50dp"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="80dp"
+                                android:layout_marginTop="20dp"
+                                android:layout_marginRight="80dp"
+                                android:layout_marginBottom="20dp"
+                                android:background="@drawable/button_bg"
+                                android:shadowColor="@color/greylight"
+                                android:text="Activate"
+                                android:textColor="@color/colorWhite"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/txt_policy"
+                                android:layout_width="match_parent"
+                                android:textColor="@color/black"
+                                android:gravity="center"
+                                android:padding="10dp"
+                                android:layout_height="wrap_content"
+                                android:text="Privacy Policy"/>
+
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+                android:id="@+id/ll_orderconfirm"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/loginfooter"
+                android:orientation="vertical">
+
+            <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:layout_gravity="bottom"
+                    android:layout_height="match_parent">
+
+                <ImageView
+                        android:id="@+id/sign_in_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="50dp"
+                        android:gravity="center"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="10dp"
+                        android:src="@drawable/companylogo"
+                        android:textAllCaps="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>
+

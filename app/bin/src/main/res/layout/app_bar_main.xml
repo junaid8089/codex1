@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+         android:id="@+id/rl_main"
+        android:layout_height="match_parent"
+        tools:context=".Activity.HomeActivity">
+
+    <!--<android.support.design.widget.AppBarLayout-->
+            <!--android:layout_height="wrap_content"-->
+            <!--android:layout_width="match_parent"-->
+            <!--android:theme="@style/AppTheme.AppBarOverlay">-->
+
+        <!--&lt;!&ndash;<android.support.v7.widget.Toolbar&ndash;&gt;-->
+                <!--&lt;!&ndash;android:id="@+id/toolbar"&ndash;&gt;-->
+                <!--&lt;!&ndash;android:layout_width="match_parent"&ndash;&gt;-->
+                <!--&lt;!&ndash;android:layout_height="?attr/actionBarSize"&ndash;&gt;-->
+                <!--&lt;!&ndash;android:background="@color/colorViolet"&ndash;&gt;-->
+                <!--&lt;!&ndash;app:popupTheme="@style/AppTheme.PopupOverlay"/>&ndash;&gt;-->
+
+    <!--</android.support.design.widget.AppBarLayout>-->
+    <include layout="@layout/content_main"/>
+  <!--  <include layout="@layout/home_card_view_main"/>-->
+</androidx.appcompat.widget.LinearLayoutCompat>

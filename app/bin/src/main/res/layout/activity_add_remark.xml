@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg"
+    android:id="@+id/rl_main"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:layout_alignParentTop="true"
+        android:background="@drawable/headertoolbar">
+        <ImageView
+            android:id="@+id/imback"
+            android:src="@drawable/backarrow"
+            android:layout_weight="3"
+            android:layout_gravity="left|center_vertical"
+            android:layout_margin="10dp"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Call Summary"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            android:padding="5dp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textColor="@color/colorWhite"
+            android:layout_weight="1"/>
+        <ImageView
+            android:id="@+id/imHome"
+            android:src="@drawable/ic_menu_home"
+            android:layout_margin="10dp"
+            android:layout_gravity="right|center_vertical"
+            android:layout_alignParentLeft="true"
+            android:layout_width="match_parent"
+            android:layout_weight="3"
+            android:layout_height="match_parent"/>
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+                <androidx.cardview.widget.CardView
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="30dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tvcustname"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorViolet"
+                            android:layout_weight="1"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:textSize="22dp"
+                            android:textStyle="bold"
+                            android:layout_marginRight="5dp"
+                            android:gravity="center"
+                            android:text=""/>
+                        <TextView
+                            android:id="@+id/tvmemberno"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/black"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textSize="13dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="5dp"
+                            android:text=""/>
+                        <TextView
+                            android:id="@+id/tvaccno"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/colorViolet"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textSize="15dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="5dp"
+                            android:text=""/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/TextInputLayoutStyle"
+                                android:layout_weight="1"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginLeft="20dp"
+                                android:layout_marginRight="5dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/tv_date"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/custom_edt_txt_account_border"
+                                    android:hint="Date *"
+                                    android:drawableRight="@drawable/ic_date"
+                                    android:inputType="textPersonName"
+                                    android:padding="10dp"
+                                    android:textColorHint="@color/colorPrimaryDark" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/TextInputLayoutStyle"
+                                android:layout_weight="1"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginLeft="5dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/tv_time"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/custom_edt_txt_account_border"
+                                    android:hint="Time *"
+                                    android:drawableRight="@drawable/ic_time"
+                                    android:inputType="textPersonName"
+                                    android:padding="10dp"
+                                    android:textColorHint="@color/colorPrimaryDark" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_weight="1"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_callStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/arrowright"
+                                android:hint="Call Status"
+                                android:inputType="textPersonName"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_weight="1"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_CallDuration"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:hint="Call Duration(Seconds)"
+                                android:text="0"
+                                android:inputType="number"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_weight="1"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_risk"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:drawableRight="@drawable/arrowright"
+                                android:hint="Risk Type"
+                                android:inputType="textPersonName"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="30dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_gravity="right"
+                            android:gravity="center"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:visibility="gone">
+
+                            <Switch
+                                android:id="@+id/switchlang"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:switchMinWidth="56dp"
+                                android:text="മലയാളം"
+                                android:textStyle="bold"
+                                android:checked="false"
+                                android:textOff="OFF"
+                                android:textOn="ON"/>
+                            <!--  <CheckBox
+                                  android:id="@+id/cBoxeng"
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="English"
+                                  app:layout_constraintStart_toStartOf="parent"
+                                  app:layout_constraintTop_toTopOf="parent" />
+  
+                              <CheckBox
+                                  android:id="@+id/cBoxmal"
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:layout_marginLeft="25dp"
+                                  android:text="മലയാളം"
+                                  app:layout_constraintStart_toStartOf="parent"
+                                  app:layout_constraintTop_toBottomOf="@+id/checkBox" />-->
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:orientation="horizontal">
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1">
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/TextInputLayoutStyle"
+                                    android:id="@+id/til_agentnote"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="90dp">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/tv_agentnote"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:hint="Agent Note *"
+                                        android:inputType="textPersonName"
+                                        android:padding="10dp"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                </com.google.android.material.textfield.TextInputLayout>
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:layout_alignParentRight="true"
+                                    android:gravity="center"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="20dp"
+                                    android:layout_marginRight="20dp">
+
+                                    <Switch
+                                        android:id="@+id/agentswitchlang"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:switchMinWidth="56dp"
+                                        android:text=""
+                                        android:textStyle="bold"
+                                        android:checked="false"
+                                        android:textOff="OFF"
+                                        android:textOn="ON"/>
+
+                                    <ImageView
+                                        android:id="@+id/imagentsave"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:layout_marginLeft="5dp"
+                                        android:layout_marginRight="5dp"
+                                        android:padding="3dp"
+                                        android:tint="@color/greydark"
+                                        android:src="@drawable/ic_save"/>
+                                    <ImageView
+                                        android:id="@+id/imagentnote"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:layout_gravity="center"
+                                        android:padding="3dp"
+                                        android:src="@drawable/arrowright"/></LinearLayout>
+
+                            </RelativeLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:orientation="horizontal">
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1">
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/til_custnote"
+                                    style="@style/TextInputLayoutStyle"
+                                    android:layout_width="match_parent"
+                                    android:hint="Customer Note"
+                                    android:layout_height="90dp"
+                                    android:textColorHint="@color/greydark" >
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/tv_custnote"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:hint=""
+                                        android:singleLine="true"
+                                        android:maxLines="3"
+                                        android:padding="10dp"
+                                        android:text=""
+                                        android:inputType="textPersonName"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                    <!--                            android:hint="Customer Note"-->
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <LinearLayout
+                                        android:id="@+id/im_down"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal"
+                                        android:layout_alignParentLeft="true"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginLeft="5dp"
+                                        android:layout_marginRight="5dp">
+                                        <ImageView
+                                            android:id="@+id/immaster"
+                                            android:layout_width="30dp"
+                                            android:layout_height="30dp"
+                                            android:padding="3dp"
+                                            android:tint="@color/greydark"
+                                            android:src="@drawable/notemaster"/>
+                                    </LinearLayout>
+
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_marginLeft="20dp"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginRight="20dp"
+                                        android:gravity="center"
+                                        android:orientation="horizontal">
+
+                                        <Switch
+                                            android:id="@+id/customerswitchlang"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:checked="false"
+                                            android:switchMinWidth="56dp"
+                                            android:text=""
+                                            android:textOff="OFF"
+                                            android:textOn="ON"
+                                            android:textStyle="bold" />
+
+
+                                        <ImageView
+                                            android:id="@+id/imcustsave"
+                                            android:layout_width="30dp"
+                                            android:layout_height="30dp"
+                                            android:layout_gravity="center"
+                                            android:layout_marginLeft="5dp"
+                                            android:layout_marginRight="5dp"
+                                            android:padding="3dp"
+                                            android:src="@drawable/ic_save" />
+
+                                        <ImageView
+                                            android:id="@+id/imacustnote"
+                                            android:layout_width="30dp"
+                                            android:layout_height="30dp"
+                                            android:layout_gravity="center"
+                                            android:padding="3dp"
+                                            android:src="@drawable/arrowright" />
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+
+                            </RelativeLayout>
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:visibility="gone"
+                            android:layout_marginRight="20dp">
+
+                            <CheckBox
+                                android:id="@+id/cBoxAbove"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Master"
+                                android:visibility="gone"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <CheckBox
+                                android:id="@+id/cBoxSave"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="25dp"
+                                android:text="Save Note"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/checkBox" />
+
+                        </LinearLayout>
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_marginBottom="10dp"
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_weight="1"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_custdate"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:hint="Customer Mention Date"
+                                android:inputType="textPersonName"
+                                android:padding="10dp"
+                                android:textColorHint="@color/colorPrimaryDark" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="10dp"
+                            android:id="@+id/llco1"
+                            android:visibility="gone"
+                            android:layout_marginLeft="105dp"
+                            android:layout_marginRight="15dp">
+
+                            <EditText
+                                android:id="@+id/etxt_lat"
+                                android:text=" "
+                                android:layout_weight="1"
+                                android:textSize="15sp"
+                                android:padding="5dp"
+                                android:fontFamily="@font/meera_regular"
+                                android:layout_gravity="center"
+                                android:textColor="@color/black"
+                                android:layout_width="20dp"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:layout_height="wrap_content" />
+                            <EditText
+                                android:id="@+id/etxt_long"
+                                android:text=" "
+                                android:layout_weight="1"
+                                android:textSize="15sp"
+                                android:padding="5dp"
+                                android:layout_marginLeft="15dp"
+                                android:fontFamily="@font/meera_regular"
+                                android:layout_gravity="center"
+                                android:textColor="@color/black"
+                                android:layout_width="20dp"
+                                android:background="@drawable/custom_edt_txt_account_border"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="30dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginLeft="20dp"
+                            android:visibility="gone"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="10dp">
+                            <ImageView
+                                android:id="@+id/tv_fileupload"
+                                android:text=" "
+                                android:layout_weight="1"
+                                android:textSize="15sp"
+                                android:padding="5dp"
+                                android:layout_gravity="center"
+                                android:textColor="@color/black"
+                                android:layout_width="match_parent"
+                                android:background="@drawable/callrecording"
+                                android:layout_height="50dp" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/custom_edt_txt_account_border"
+                            android:orientation="vertical">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="10dp"
+                                android:layout_marginRight="10dp"
+                                android:orientation="vertical">
+                                <CheckBox
+                                    android:id="@+id/chkAcknowledgement"
+                                    android:text="Send Acknowledgement"
+                                    android:layout_weight="1"
+                                    android:textSize="13sp"
+                                    android:textColor="@color/red"
+                                    android:layout_gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+                <androidx.cardview.widget.CardView
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="30dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="65dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginLeft="20dp"
+                            android:visibility="gone"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="10dp">
+                            <ImageView
+                                android:id="@+id/tv_fileupload"
+                                android:text=" "
+                                android:layout_weight="1"
+                                android:textSize="15sp"
+                                android:padding="5dp"
+                                android:layout_gravity="center"
+                                android:textColor="@color/black"
+                                android:layout_width="match_parent"
+                                android:background="@drawable/callrecording"
+                                android:layout_height="50dp" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginRight="20dp"
+                            android:layout_marginBottom="20dp"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/custom_edt_txt_account_border"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/ll_image"
+                                android:orientation="horizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <TextView
+                                    android:id="@+id/im_img"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:layout_weight="1"
+                                    android:text="Requests"
+                                    android:drawableRight="@drawable/request"
+                                    android:paddingRight="20dp"
+                                    android:paddingLeft="20dp"
+                                    android:textColor="@color/colorWhite"
+                                    android:textStyle="bold"
+                                    android:background="@drawable/addremarkbg" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:id="@+id/ll_upload2"
+                                android:orientation="horizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="10dp"
+                                android:layout_gravity="center"
+                                android:gravity="center">
+                                <CheckBox
+                                    android:id="@+id/chkVisit"
+                                    android:text="Site Visit"
+                                    android:layout_weight="1"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"
+                                    android:layout_gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"/>
+
+                                <CheckBox
+                                    android:id="@+id/chkNotice"
+                                    android:text="Notice"
+                                    android:layout_weight="1"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"
+                                    android:layout_gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"/>
+
+
+                            </LinearLayout>
+                            <LinearLayout
+                                android:orientation="vertical"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="10dp"
+                                android:layout_gravity="center"
+                                android:gravity="center">
+                                <CheckBox
+                                    android:id="@+id/chkReview"
+                                    android:text="Admin Review"
+                                    android:layout_weight="1"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"
+                                    android:layout_gravity="center"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"/>
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/tl_adminReview"
+                                    android:layout_marginBottom="10dp"
+                                    style="@style/TextInputLayoutStyle"
+                                    android:layout_weight="1"
+                                    android:layout_marginTop="10dp"
+                                    android:visibility="gone"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/tv_adminReview"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:minHeight="80dp"
+                                        android:background="@drawable/custom_edt_txt_account_border"
+                                        android:hint="Admin Review Reason"
+                                        android:padding="10dp"
+                                        android:textColorHint="@color/colorPrimaryDark" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+            </LinearLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="center"
+            android:background="@color/colorPrimaryDark"
+            android:gravity="center"
+            android:text="SUBMIT"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+</LinearLayout>
