@@ -16,85 +16,90 @@
         android:id="@+id/panel_home_task_summary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/home_dashboard_values_bg"
+        android:background="@drawable/home_quick_panel_bg"
         android:orientation="vertical"
         android:paddingLeft="16dp"
         android:paddingTop="16dp"
         android:paddingRight="16dp"
         android:paddingBottom="16dp">
 
+        <!-- Header — same pattern as Call Summary -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_task_summary" />
+            <FrameLayout
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/home_dashboard_values_icon_bg">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_task_summary" />
+            </FrameLayout>
 
             <TextView
+                android:id="@+id/tv_task_summary_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="6dp"
+                android:layout_marginLeft="8dp"
                 android:layout_weight="1"
                 android:text="TASK SUMMARY"
-                android:textColor="@color/home_text_muted"
-                android:textSize="13sp"
+                android:textColor="@color/home_text"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- Tasks section label -->
         <TextView
+            android:id="@+id/tv_task_section_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:text="TASKS"
             android:textColor="@color/home_text_muted"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
-        <LinearLayout
+        <!-- Bar chart — no background -->
+        <com.perfect.scoreconnect.Helper.HorizontalBarChartView
+            android:id="@+id/taskSummaryBarChart"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="174dp"
             android:layout_marginTop="8dp"
-            android:background="@drawable/home_dashboard_values_chip_bg"
-            android:orientation="vertical"
-            android:paddingLeft="12dp"
-            android:paddingTop="12dp"
-            android:paddingRight="12dp"
-            android:paddingBottom="8dp">
+            android:clickable="true"
+            android:focusable="true"
+            android:tooltipText="Pending 0.00%, Completed 0.00%" />
 
-            <com.perfect.scoreconnect.Helper.HorizontalBarChartView
-                android:id="@+id/taskSummaryBarChart"
-                android:layout_width="match_parent"
-                android:layout_height="174dp"
-                android:layout_marginTop="4dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:tooltipText="Pending 0.00%, Completed 0.00%" />
-        </LinearLayout>
-
+        <!-- Divider -->
         <View
+            android:id="@+id/task_summary_divider"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:background="#E8EDF3" />
 
+        <!-- Site visit / Verification section label -->
         <TextView
+            android:id="@+id/tv_sitevisit_section_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:text="SITE VISIT / VERIFICATION"
             android:textColor="@color/home_text_muted"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
+        <!-- Donut charts side by side — no background -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="210dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:baselineAligned="false"
             android:orientation="horizontal">
 
@@ -103,29 +108,15 @@
                 android:layout_height="match_parent"
                 android:layout_marginRight="6dp"
                 android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:orientation="vertical"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="10dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Site visit"
-                        android:textColor="@color/home_text_muted"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:text="Site visit"
+                    android:textColor="@color/home_text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <com.perfect.scoreconnect.Helper.TaskCircleChartView
                     android:id="@+id/siteVisitDonutChart"
@@ -143,29 +134,15 @@
                 android:layout_height="match_parent"
                 android:layout_marginLeft="6dp"
                 android:layout_weight="1"
-                android:background="@drawable/home_dashboard_values_chip_bg"
-                android:orientation="vertical"
-                android:paddingLeft="10dp"
-                android:paddingTop="10dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="10dp">
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Verification"
-                        android:textColor="@color/home_text_muted"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:text="Verification"
+                    android:textColor="@color/home_text_muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <com.perfect.scoreconnect.Helper.TaskCircleChartView
                     android:id="@+id/verificationPieChart"
@@ -178,5 +155,6 @@
                     android:tooltipText="Pending 0.00%, Completed 0.00%" />
             </LinearLayout>
         </LinearLayout>
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>
