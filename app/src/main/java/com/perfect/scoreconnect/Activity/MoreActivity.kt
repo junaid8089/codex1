@@ -40,6 +40,7 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -110,10 +111,104 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_more)
+        applyColorTheme()
         tvVersion = findViewById(R.id.tv_version)
         tvVersion.text = "Version  :  " + BuildConfig.VERSION_NAME
         setRegViews()
     }
+    private fun applyColorTheme() {
+        val c = ThemeManager.resolve(this)
+        val isDark = c.isDark
+
+        val screenBg  = if (isDark) "#1A2B3E" else "#F7F8FA"
+        val headerBg  = if (isDark) "#162233" else "#FFFFFF"
+        val cardBg    = if (isDark) "#243648" else "#FFFFFF"
+        val cardBdr   = if (isDark) "#2E4460" else "#EDF1F6"
+        val iconBg    = if (isDark) "#2A3E55" else "#F0F4FA"
+        val textMain  = if (isDark) "#FFFFFF" else "#17212B"
+        val textMuted = if (isDark) "#7A9AB8" else "#687483"
+        val iconTint  = if (isDark) "#A8BECC" else "#1F2A33"
+        val arrowTint = if (isDark) "#4A6A88" else "#A4A8AD"
+
+        fun makeCard(bg: String, bdr: String): android.graphics.drawable.GradientDrawable {
+            return android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                setColor(android.graphics.Color.parseColor(bg))
+                cornerRadius = 16f * resources.displayMetrics.density
+                setStroke((1f * resources.displayMetrics.density).toInt(), android.graphics.Color.parseColor(bdr))
+            }
+        }
+
+        fun makeCircle(bg: String): android.graphics.drawable.GradientDrawable {
+            return android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(bg))
+            }
+        }
+
+        // Screen & header backgrounds
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+        findViewById<android.view.View>(R.id.more_header_section)
+            .setBackgroundColor(android.graphics.Color.parseColor(headerBg))
+
+        // Header text colours
+        findViewById<android.widget.TextView?>(R.id.tv_more_title)
+            ?.setTextColor(android.graphics.Color.parseColor(textMain))
+        findViewById<android.widget.TextView?>(R.id.tv_version)
+            ?.setTextColor(android.graphics.Color.parseColor(textMuted))
+
+        // Back arrow tint
+        findViewById<android.widget.ImageView?>(R.id.img_more_back)
+            ?.imageTintList = android.content.res.ColorStateList.valueOf(
+                android.graphics.Color.parseColor(textMain))
+
+        // Card group backgrounds
+        listOf(R.id.more_card_group_1, R.id.more_card_group_2, R.id.more_card_group_3).forEach { id ->
+            findViewById<android.view.View?>(id)?.background = makeCard(cardBg, cardBdr)
+        }
+
+        // Theme each menu row: tint icon, tint arrow, tint icon circle bg, tint title/subtitle
+        val rowIds = listOf(
+            R.id.tv_more_offline, R.id.tv_contact_us, R.id.tv_more_changempin,
+            R.id.tv_more_reports, R.id.tv_more_set_reminder, R.id.tv_more_theme,
+            R.id.tv_abt_us, R.id.tv_rate_us, R.id.tv_feed_back, R.id.tv_faq,
+            R.id.tv_more_share, R.id.tv_more_logout
+        )
+        val tintList = android.content.res.ColorStateList.valueOf(
+            android.graphics.Color.parseColor(iconTint))
+        val arrowTintList = android.content.res.ColorStateList.valueOf(
+            android.graphics.Color.parseColor(arrowTint))
+
+        for (rowId in rowIds) {
+            val row = findViewById<android.widget.LinearLayout?>(rowId) ?: continue
+            for (i in 0 until row.childCount) {
+                when (val child = row.getChildAt(i)) {
+                    is android.widget.FrameLayout -> {
+                        // Icon circle
+                        child.background = makeCircle(iconBg)
+                        for (j in 0 until child.childCount) {
+                            (child.getChildAt(j) as? android.widget.ImageView)
+                                ?.imageTintList = tintList
+                        }
+                    }
+                    is android.widget.LinearLayout -> {
+                        // Text block: title + subtitle
+                        for (j in 0 until child.childCount) {
+                            val tv = child.getChildAt(j) as? android.widget.TextView ?: continue
+                            if (j == 0) tv.setTextColor(android.graphics.Color.parseColor(textMain))
+                            else tv.setTextColor(android.graphics.Color.parseColor(textMuted))
+                        }
+                    }
+                    is android.widget.ImageView -> {
+                        // Arrow
+                        child.imageTintList = arrowTintList
+                    }
+                }
+            }
+        }
+    }
+
     private fun setRegViews() {
         findViewById<View>(R.id.img_more_back).setOnClickListener(this)
         findViewById<View>(R.id.tv_more_set_reminder).setOnClickListener(this)
