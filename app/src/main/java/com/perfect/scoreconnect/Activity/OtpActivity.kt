@@ -71,6 +71,7 @@ class OtpActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_otp)
+        applyColorTheme()
         setRegViews()
         edtFocus()
 
@@ -223,6 +224,42 @@ class OtpActivity : BaseActivity(), View.OnClickListener {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
         })
+    }
+
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(tm.parseColor(c.bgColor))
+
+        // Heading + subtitle text
+        findViewById<android.widget.TextView>(R.id.tv_otp1)
+            .setTextColor(tm.parseColor(c.textPrimary))
+        findViewById<android.widget.TextView>(R.id.tv_otp2)
+            .setTextColor(tm.parseColor(c.textSecondary))
+        (findViewById<android.view.View?>(R.id.tv_otp3) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+
+        // OTP digit boxes
+        val otpBorderColor = android.graphics.Color.parseColor(
+            if (c.isDark) "#555555" else "#CCCCCC"
+        )
+        val otpIds = listOf(R.id.et_otp1, R.id.et_otp2, R.id.et_otp3,
+                            R.id.et_otp4, R.id.et_otp5, R.id.et_otp6)
+        otpIds.forEach { id ->
+            val et = findViewById<android.widget.EditText>(id)
+            et.setTextColor(tm.parseColor(c.inputTextColor))
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                setColor(tm.parseColor(c.inputBgColor))
+                setStroke((2f * dp).toInt(), otpBorderColor)
+                cornerRadius = 5f * dp
+            }
+            et.background = shape
+        }
     }
 
     private fun setRegViews() {

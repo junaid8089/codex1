@@ -103,7 +103,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_mpin)
-
+        applyColorTheme()
         setRegViews()
 
         initializeFingerprintAuth()
@@ -197,11 +197,75 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        val keypadText   = if (c.isDark) "#FFFFFF" else "#1B3060"
+        val circleFill   = if (c.isDark) "#1E2D42" else "#F5F2EC"
+        val circleBorder = if (c.isDark) "#444444" else "#CCC7BE"
+        val dotFill      = if (c.isDark) "#1E2D42" else "#DDD9D2"
+        val dotBorder    = if (c.isDark) "#555555" else "#B8B4AC"
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(tm.parseColor(c.bgColor))
+
+        // Title
+        (findViewById<android.view.View?>(R.id.tv_auth_title) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textPrimary))
+
+        // PIN dot circles
+        listOf(R.id.et_1, R.id.et_2, R.id.et_3, R.id.et_4, R.id.et_5, R.id.et_6).forEach { id ->
+            val et = findViewById<android.widget.EditText>(id)
+            et.setTextColor(tm.parseColor(c.inputTextColor))
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(dotFill))
+                setStroke((1.5f * dp).toInt(), android.graphics.Color.parseColor(dotBorder))
+            }
+            et.background = shape
+        }
+
+        // Digit keypad buttons
+        listOf(R.id.one, R.id.two, R.id.three, R.id.four, R.id.five,
+               R.id.six, R.id.seven, R.id.eight, R.id.nine, R.id.zero).forEach { id ->
+            val btn = findViewById<android.widget.Button>(id)
+            btn.setTextColor(android.graphics.Color.parseColor(keypadText))
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                this.shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(circleFill))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(circleBorder))
+            }
+            btn.background = shape
+        }
+
+        // Action circle buttons (eye, backspace)
+        listOf(R.id.showPin, R.id.clear).forEach { id ->
+            val view = findViewById<android.view.View>(id)
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                this.shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(circleFill))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(circleBorder))
+            }
+            view?.background = shape
+        }
+
+        // Logout + Privacy Policy
+        (findViewById<android.view.View?>(R.id.tvLogout) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+        (findViewById<android.view.View?>(R.id.txt_policy1) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+    }
+
     private fun setRegViews() {
 
 
         tv_mpin_toggle.setOnClickListener { switchToMpin() }
         tv_fingerprint_toggle.setOnClickListener { switchToFingerprint() }
+        findViewById<android.view.View>(R.id.tab_mpin).setOnClickListener { switchToMpin() }
+        findViewById<android.view.View>(R.id.tab_fingerprint).setOnClickListener { switchToFingerprint() }
         img_fingerprint.setOnClickListener { triggerFingerprintAuth() }
 
         //img_fingerprint.setOnClickListener(this)
@@ -1053,13 +1117,54 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
 
 
+    private fun applyTabState(mpinActive: Boolean) {
+        val dp = resources.displayMetrics.density
+        val tabMpin = findViewById<android.view.View>(R.id.tab_mpin)
+        val tabFp   = findViewById<android.view.View>(R.id.tab_fingerprint)
+        val iconMpin = findViewById<android.widget.ImageView>(R.id.img_tab_mpin_icon)
+        val iconFp   = findViewById<android.widget.ImageView>(R.id.img_tab_fp_icon)
+
+        val activePill = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.WHITE)
+            cornerRadius = 21f * dp
+        }
+
+        if (mpinActive) {
+            tabMpin.background = activePill
+            tabMpin.elevation = 3f * dp
+            tv_mpin_toggle.setTextColor(android.graphics.Color.parseColor("#1B3060"))
+            tv_mpin_toggle.alpha = 1f
+            iconMpin?.imageTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#1B3060"))
+            iconMpin?.alpha = 1f
+
+            tabFp.background = null
+            tabFp.elevation = 0f
+            tv_fingerprint_toggle.setTextColor(android.graphics.Color.WHITE)
+            tv_fingerprint_toggle.alpha = 0.6f
+            iconFp?.imageTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            iconFp?.alpha = 0.6f
+        } else {
+            tabFp.background = activePill
+            tabFp.elevation = 3f * dp
+            tv_fingerprint_toggle.setTextColor(android.graphics.Color.parseColor("#1B3060"))
+            tv_fingerprint_toggle.alpha = 1f
+            iconFp?.imageTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#1B3060"))
+            iconFp?.alpha = 1f
+
+            tabMpin.background = null
+            tabMpin.elevation = 0f
+            tv_mpin_toggle.setTextColor(android.graphics.Color.WHITE)
+            tv_mpin_toggle.alpha = 0.6f
+            iconMpin?.imageTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            iconMpin?.alpha = 0.6f
+        }
+    }
+
     private fun switchToMpin() {
         if (isFingerprintMode) {
             isFingerprintMode = false
-            tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_selected)
-            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
-            tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_unselected)
-            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
+            applyTabState(mpinActive = true)
 
             tv_auth_title.visibility = View.VISIBLE
             layout_mpin_input.visibility = View.VISIBLE
@@ -1070,15 +1175,11 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
     private fun switchToFingerprint() {
         if (!isFingerprintMode) {
             isFingerprintMode = true
-            tv_mpin_toggle.setBackgroundResource(R.drawable.toggle_left_unselected)
-            tv_mpin_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorPrimaryDark))
-            tv_fingerprint_toggle.setBackgroundResource(R.drawable.toggle_right_selected)
-            tv_fingerprint_toggle.setTextColor(ContextCompat.getColor(this, R.color.colorWhite))
+            applyTabState(mpinActive = false)
 
             tv_auth_title.visibility = View.GONE
             layout_mpin_input.visibility = View.GONE
             layout_fingerprint_mode.visibility = View.VISIBLE
-
 
             val biometricManager =
                 BiometricManager.from(this@MpinActivity)
@@ -1086,7 +1187,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
             when (biometricManager.canAuthenticate(
                 BiometricManager.Authenticators.BIOMETRIC_STRONG
             )) {
-                BiometricManager.BIOMETRIC_SUCCESS ->                         // Biometric authentication is available, show prompt
+                BiometricManager.BIOMETRIC_SUCCESS ->
                     biometricPrompt!!.authenticate(promptInfo!!)
 
                 BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE -> AlertClass().alertMessage1(
@@ -1120,7 +1221,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
         if (canAuthenticate && hasStoredMpin) {
             layout_auth_toggle.visibility = View.VISIBLE
-            switchToMpin() // default to MPIN
+            switchToMpin()
         } else {
             layout_auth_toggle.visibility = View.GONE
             layout_fingerprint_mode.visibility = View.GONE
@@ -1161,5 +1262,3 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
         quit()
     }
 }
-
-

@@ -79,11 +79,70 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_setmpin)
-
-
+        applyColorTheme()
         setRegViews()
 
     }
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        val keypadText   = if (c.isDark) "#FFFFFF" else "#1B3060"
+        val circleFill   = if (c.isDark) "#1E2D42" else "#F5F2EC"
+        val circleBorder = if (c.isDark) "#444444" else "#CCC7BE"
+        val dotFill      = if (c.isDark) "#1E2D42" else "#DDD9D2"
+        val dotBorder    = if (c.isDark) "#555555" else "#B8B4AC"
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(tm.parseColor(c.bgColor))
+
+        // Heading
+        (findViewById<android.view.View?>(R.id.tvText) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textPrimary))
+
+        // PIN dot circles
+        listOf(R.id.et_1, R.id.et_2, R.id.et_3, R.id.et_4, R.id.et_5, R.id.et_6).forEach { id ->
+            val et = findViewById<android.widget.EditText>(id)
+            et.setTextColor(tm.parseColor(c.inputTextColor))
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(dotFill))
+                setStroke((1.5f * dp).toInt(), android.graphics.Color.parseColor(dotBorder))
+            }
+            et.background = shape
+        }
+
+        // Digit keypad buttons
+        listOf(R.id.one, R.id.two, R.id.three, R.id.four, R.id.five,
+               R.id.six, R.id.seven, R.id.eight, R.id.nine, R.id.zero).forEach { id ->
+            val btn = findViewById<android.widget.Button>(id)
+            btn.setTextColor(android.graphics.Color.parseColor(keypadText))
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                this.shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(circleFill))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(circleBorder))
+            }
+            btn.background = shape
+        }
+
+        // Action circle buttons (eye, backspace)
+        listOf(R.id.showPin, R.id.clear).forEach { id ->
+            val view = findViewById<android.view.View>(id)
+            val shape = android.graphics.drawable.GradientDrawable().apply {
+                this.shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(android.graphics.Color.parseColor(circleFill))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(circleBorder))
+            }
+            view?.background = shape
+        }
+
+        // Logout
+        (findViewById<android.view.View?>(R.id.tvLogout) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+    }
+
     private fun setRegViews() {
         tvLogout.setOnClickListener(this)
         one.setOnClickListener(this)
