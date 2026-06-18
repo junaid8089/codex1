@@ -169,6 +169,7 @@
         <item name="android:background">#F0F4F8</item>
     </style>
 
+
     <style name="MoreMenuRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">60dp</item>
@@ -223,6 +224,84 @@
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
+
+    <style name="DefaulterFilterRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+    </style>
+
+    <style name="DefaulterFilterLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/defaulter_text_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="DefaulterFilterValue">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/defaulter_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- PIN input circle box (old rectangular style) -->
+    <style name="PinBoxStyle">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">@drawable/pin_box_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">numberPassword</item>
+        <item name="android:maxLength">1</item>
+        <item name="android:textColor">#111111</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColorHint">#FFFFFF</item>
+    </style>
+
+    <!-- PIN dot circle (large, for MPIN screens) -->
+    <style name="PinDotStyle">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:background">@drawable/pin_circle_empty_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">numberPassword</item>
+        <item name="android:maxLength">1</item>
+        <item name="android:textColor">#1B3060</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColorHint">#00000000</item>
+    </style>
+
+    <!-- Circular keypad button -->
+    <style name="CircleKeypadButton">
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:background">@drawable/keypad_circle_bg</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">#1B3060</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">3dp</item>
+    </style>
+
+    <!-- Numeric keypad button (rectangular, kept for other uses) -->
+    <style name="KeypadButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:background">@drawable/keypad_button_bg</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">#111111</item>
+        <item name="android:textStyle">bold</item>
+
     </style>
 
 </resources>

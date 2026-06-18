@@ -170,7 +170,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                 WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_loan_listing)
-
+        applyColorTheme()
 
         if (getIntent().hasExtra("strUserId")) {
             strUserId = intent.getStringExtra("strUserId")
@@ -362,6 +362,100 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
         sharedPreferences = getSharedPreferences("AccountNo", Context.MODE_PRIVATE)
 
 
+    }
+
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        val isDark = c.isDark
+        val screenBg   = if (isDark) "#0D1B2E" else "#F0F4F8"
+        val toolbarBg  = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr = if (isDark) "#1A2E45" else "#E5E9EE"
+        val cardBg     = if (isDark) "#142233" else "#FFFFFF"
+        val cardBdr    = if (isDark) "#1E3450" else "#DDE4EE"
+        val textMain   = if (isDark) "#FFFFFF" else "#1F2933"
+        val textMuted  = if (isDark) "#6B84A0" else "#7B8794"
+        val btnBg      = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr     = if (isDark) "#2A4060" else "#DDE4EE"
+        val filterBg   = if (isDark) "#1A2E45" else "#EBF0F7"
+        val intimationBg = if (isDark) "#1B4070" else "#145C8A"
+        val badgeBg    = if (isDark) "#1B4070" else "#145C8A"
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+
+        // Toolbar
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        (findViewById<android.view.View?>(R.id.header) as? android.widget.LinearLayout)
+            ?.background = toolbarShape
+
+        // Toolbar icon buttons — background + tint
+        val iconTint = if (isDark) android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
+        val iconBtnShape = {
+            android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(android.graphics.Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+            }
+        }
+        listOf(R.id.imback, R.id.imSort, R.id.imFilter, R.id.imHome).forEach { id ->
+            val v = findViewById<android.view.View?>(id)
+            v?.background = iconBtnShape()
+            (v as? android.widget.ImageView)?.imageTintList = iconTint
+        }
+
+        // Toolbar title
+        (findViewById<android.view.View?>(R.id.tvScreenTitle) as? android.widget.TextView)
+            ?.setTextColor(android.graphics.Color.parseColor(textMain))
+
+        // Count badge
+        val badgeShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(android.graphics.Color.parseColor(badgeBg))
+        }
+        (findViewById<android.view.View?>(R.id.tvTitle) as? android.widget.TextView)?.apply {
+            background = badgeShape
+            setTextColor(android.graphics.Color.WHITE)
+        }
+
+        // Info card (CardView containing heading + Set Intimation + filter panel)
+        (findViewById<android.view.View?>(R.id.tvheading) as? android.widget.TextView)
+            ?.setTextColor(android.graphics.Color.parseColor(textMuted))
+        (findViewById<android.view.View?>(R.id.tvSetIntimation) as? android.widget.TextView)?.apply {
+            val bgShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(android.graphics.Color.parseColor(intimationBg))
+            }
+            background = bgShape
+            setTextColor(android.graphics.Color.WHITE)
+        }
+
+        // Filter panel background
+        (findViewById<android.view.View?>(R.id.cvFilterData) as? android.widget.LinearLayout)?.apply {
+            val bgShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(android.graphics.Color.parseColor(filterBg))
+            }
+            background = bgShape
+        }
+
+        // Outer info CardView — light blue in both themes
+        val infoBlueBg = if (isDark) "#0D2545" else "#E3F0FF"
+        val infoCard = (findViewById<android.view.View?>(R.id.tvheading))?.parent?.parent
+        if (infoCard is androidx.cardview.widget.CardView) {
+            infoCard.setCardBackgroundColor(android.graphics.Color.parseColor(infoBlueBg))
+        }
     }
 
     private fun setRegViews() {
@@ -1083,7 +1177,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                                             this@LoanListingActivity,
                                             R.style.MyDialogTheme
                                     )
-                                    dialogBuilder.setIcon(R.drawable.applogo)
+                                    dialogBuilder.setIcon(R.drawable.logo)
                                     dialogBuilder.setTitle(R.string.app_name)
                                     dialogBuilder.setMessage(jsonObj.getString("Message"))
                                             .setCancelable(false)
@@ -1359,7 +1453,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                                         rvOverduelist!!.layoutManager =
                                             lLayout as RecyclerView.LayoutManager?
                                         rvOverduelist!!.setHasFixedSize(true)
-                                        adapter = LoanDuelistAdapter(applicationContext, jarray1, strUserName!!)
+                                        adapter = LoanDuelistAdapter(applicationContext, jarray1, strUserName!!, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(applicationContext))
                                         rvOverduelist!!.adapter = adapter
                                         adapter!!.setClickListener(this@LoanListingActivity)
                                     }else{

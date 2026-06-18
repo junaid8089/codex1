@@ -3,7 +3,7 @@
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:id="@+id/rl_main"
-              android:background="@color/greylight"
+              android:background="@color/colorWhite"
               android:orientation="vertical">
 <ScrollView
         android:layout_width="match_parent"
@@ -18,6 +18,7 @@
     android:layout_width="match_parent"
     android:layout_height="100dp"
     android:layout_marginBottom="100dp"
+    android:visibility="gone"
     android:src="@drawable/logo"/>
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,16 +32,20 @@
             android:id="@+id/tv_otp1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Enter the 6 digit OTP"
+            android:gravity="left"
+            android:layout_marginTop="180dp"
+            android:layout_marginRight="50dp"
+            android:layout_marginLeft="30dp"
+            android:text="Enter the 6 digit \nOTP"
             android:textColor="@color/colorPrimaryDark"
-            android:textSize="23sp" />
+            android:textSize="40dp" />
 
         <TextView
             android:id="@+id/tv_otp2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="40dp"
             android:gravity="center"
             android:text="Please type OTP sent to your registered mobile number"
             android:textColor="@color/colorPrimaryDark"

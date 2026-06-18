@@ -239,7 +239,7 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
                                     //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
 
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setIcon(R.drawable.applogo)
+                                    dialogBuilder.setIcon(R.drawable.logo)
                                     dialogBuilder.setTitle(R.string.app_name)
                                     dialogBuilder.setMessage(jsonObj.getString("Message"))
                                         .setCancelable(false)

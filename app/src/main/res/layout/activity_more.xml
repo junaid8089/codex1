@@ -116,6 +116,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+
                     android:id="@+id/tv_contact_us"
                     style="@style/MoreMenuRow"
                     android:background="?android:attr/selectableItemBackground"
@@ -145,6 +146,71 @@
                         style="@style/MoreMenuArrow"
                         android:src="@drawable/ic_arrow_right"
                         app:tint="#A4A8AD" />
+<
+              
+
+                    <TextView
+                        android:id="@+id/tv_more_set_reminder"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_reminder"
+                        android:text="Set Reminder" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_reports"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_reports"
+                        android:text="Reports" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_offline"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_offline"
+                        android:text="Offline" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_accountsearch"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_search"
+                        android:text="Account Search" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_starperformer"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_star"
+                        android:text="Star Performer List" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_changempin"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_change_pin"
+                        android:text="Change MPIN" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_share"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_share"
+                        android:text="Share" />
+
+                    <View style="@style/MoreMenuDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_more_theme"
+                        style="@style/MoreMenuItem"
+                        android:drawableLeft="@drawable/ic_menu_theme"
+                        android:text="Color Theme" />
+
                 </LinearLayout>
 
                 <LinearLayout

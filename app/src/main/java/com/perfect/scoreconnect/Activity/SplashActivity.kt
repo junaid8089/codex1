@@ -61,6 +61,10 @@ class SplashActivity : AppCompatActivity() {
 		super.onCreate(savedInstanceState)
 		window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
 		setContentView(R.layout.activity_splash)
+		// Apply saved color theme
+		val theme = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+		findViewById<android.view.View>(R.id.rl_main)
+			.setBackgroundColor(com.perfect.scoreconnect.Helper.ThemeManager.parseColor(theme.bgColor))
 	/*	val TokenSP1 = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)VC,
 		val TokenEditer1 = TokenSP1.edit()
 		val sess2 =""
