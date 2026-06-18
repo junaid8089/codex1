@@ -210,8 +210,8 @@
 
     <!-- PIN dot circle (large, for MPIN screens) -->
     <style name="PinDotStyle">
-        <item name="android:layout_width">52dp</item>
-        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
         <item name="android:background">@drawable/pin_circle_empty_bg</item>
         <item name="android:gravity">center</item>
         <item name="android:inputType">numberPassword</item>

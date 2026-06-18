@@ -66,7 +66,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 
 
-class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var strUsername: String) :
+class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: JSONArray, internal var strUsername: String, internal var isDark: Boolean = false) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     internal var jsonObject: JSONObject? = null
@@ -98,12 +98,12 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
 
             if (holder is MainViewHolder) {
 
-                holder.rl_main.setCardBackgroundColor(ContextCompat.getColor(context, R.color.defaulter_card))
+                applyRowTheme(holder)
                 holder.tvStatus.visibility = View.GONE
                 holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
                 holder.tvStatus.setBackgroundResource(R.drawable.defaulter_status_blue_bg)
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.defaulter_primary))
-                holder.tvPending.setTextColor(ContextCompat.getColor(context, R.color.defaulter_green))
+                holder.tvPending.setTextColor(ContextCompat.getColor(context, if (isDark) R.color.defaulter_primary1 else R.color.defaulter_green))
                 holder.tvLastcall.visibility = View.VISIBLE
                 holder.tvLastvisit.visibility = View.GONE
 
@@ -653,6 +653,40 @@ class LoanDuelistAdapter(internal var context: Context, internal var jsonArray: 
     override fun getItemId(position: Int): Long = super.getItemId(position)
 
     override fun getItemViewType(position: Int): Int = position
+
+    private fun applyRowTheme(holder: MainViewHolder) {
+        val dp = context.resources.displayMetrics.density
+        val cardBg    = if (isDark) "#142233" else "#FFFFFF"
+        val cardBdr   = if (isDark) "#1E3450" else "#DDE4EE"
+        val textMain  = if (isDark) "#FFFFFF" else "#1F2933"
+        val textMuted = if (isDark) "#6B84A0" else "#7B8794"
+        val divColor  = if (isDark) "#1E3450" else "#DDE4EE"
+        val amtColor  = if (isDark) "#FF6B72" else "#D92D20"
+
+        // Card and inner layout
+        holder.rl_main.setCardBackgroundColor(android.graphics.Color.parseColor(cardBg))
+        val lnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(android.graphics.Color.parseColor(cardBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(cardBdr))
+        }
+        holder.lnLayout.background = lnShape
+
+        // Text colors
+        holder.tvName.setTextColor(android.graphics.Color.parseColor(textMain))
+        holder.tvMemberNo.setTextColor(android.graphics.Color.parseColor(textMain))
+        holder.tvLoanid.setTextColor(android.graphics.Color.parseColor(textMain))
+        holder.tvLastcall.setTextColor(android.graphics.Color.parseColor(textMuted))
+        holder.tvLastvisit.setTextColor(android.graphics.Color.parseColor(textMuted))
+        holder.tvAmount.setTextColor(android.graphics.Color.parseColor(amtColor))
+
+        // Dividers
+        holder.itemView.findViewById<android.view.View?>(R.id.divider1)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(divColor))
+        holder.itemView.findViewById<android.view.View?>(R.id.divider2)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(divColor))
+    }
 
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
         internal var tvLoanid: TextView
