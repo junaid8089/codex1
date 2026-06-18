@@ -9,7 +9,7 @@
     android:orientation="vertical"
     tools:context=".Activity.MoreActivity">
 
-    <!-- Premium White Header Layout -->
+    <!-- Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="72dp"
@@ -17,7 +17,6 @@
         android:paddingLeft="16dp"
         android:paddingRight="16dp">
 
-        <!-- Left simple back button -->
         <ImageView
             android:id="@+id/img_more_back"
             android:layout_width="40dp"
@@ -31,7 +30,6 @@
             android:src="@drawable/ic_back1"
             app:tint="#17212B" />
 
-        <!-- Title & Version Info -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -75,6 +73,7 @@
             android:paddingRight="16dp"
             android:paddingBottom="24dp">
 
+            <!-- Card Group 1: offline, contact_us, changempin, reports, set_reminder, theme -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -91,7 +90,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_offline"
@@ -99,11 +97,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Offline mode" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Make changes to your account" />
@@ -123,7 +119,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_contact_us"
@@ -131,11 +126,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Contact us" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Manage your saved account" />
@@ -155,7 +148,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_change_pin"
@@ -163,11 +155,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Change MPIN" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Manage your device security" />
@@ -182,7 +172,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_reports"
@@ -190,11 +179,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Report" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Further secure your account for safety" />
@@ -214,7 +201,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_reminder"
@@ -222,11 +208,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Set reminder" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Further secure your account for safety" />
@@ -237,8 +221,34 @@
                         android:src="@drawable/ic_arrow_right"
                         app:tint="#A4A8AD" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tv_more_theme"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_theme"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Color Theme" />
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Switch between light and dark mode" />
+                    </LinearLayout>
+                </LinearLayout>
+
             </LinearLayout>
 
+            <!-- Card Group 2: abt_us, rate_us, feed_back, faq -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -256,7 +266,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_about_us"
@@ -264,11 +273,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="About us" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Know more about Score Connect" />
@@ -288,7 +295,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_star"
@@ -296,11 +302,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Rate us" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Share your app experience" />
@@ -320,7 +324,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_more"
@@ -328,11 +331,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Feed Back" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Send your suggestions and comments" />
@@ -352,7 +353,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_more"
@@ -360,11 +360,9 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="FAQ" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
                             android:text="Find answers to common questions" />
@@ -409,6 +407,7 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Card Group 3: share, logout -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -426,7 +425,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_share"
@@ -434,14 +432,12 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Share" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
-                            android:text="Further secure your account for safety" />
+                            android:text="Share the app with friends" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -453,7 +449,6 @@
                     android:focusable="true">
 
                     <FrameLayout style="@style/MoreMenuIconCircle">
-
                         <ImageView
                             style="@style/MoreMenuIcon"
                             android:src="@drawable/ic_menu_quit"
@@ -461,18 +456,18 @@
                     </FrameLayout>
 
                     <LinearLayout style="@style/MoreMenuTextBlock">
-
                         <TextView
                             style="@style/MoreMenuTitle"
                             android:text="Log out" />
-
                         <TextView
                             style="@style/MoreMenuSubtitle"
-                            android:text="Further secure your account for safety" />
+                            android:text="Sign out of your account" />
                     </LinearLayout>
                 </LinearLayout>
+
             </LinearLayout>
 
+            <!-- Hidden items required by MoreActivity -->
             <LinearLayout
                 android:id="@+id/tv_more_accountsearch"
                 android:layout_width="0dp"
@@ -490,6 +485,7 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:visibility="gone" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

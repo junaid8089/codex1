@@ -1121,30 +1121,15 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             ?.setTextColor(android.graphics.Color.parseColor(textMuted))
 
         // Task summary
-        themeCard(R.id.card_home_task_summary, R.id.panel_home_task_summary)
-        // Task summary chip backgrounds (chip_bg for bar chart container + donut containers)
-        val taskPanel = findViewById<android.view.ViewGroup?>(R.id.panel_home_task_summary)
-        taskPanel?.let {
-            fun applyChips(vg: android.view.ViewGroup) {
-                for (i in 0 until vg.childCount) {
-                    val child = vg.getChildAt(i)
-                    when {
-                        child is android.view.View && child.tag?.toString() == "chip" ->
-                            child.background = makeShape(chipBg, 10f)
-                        child is android.widget.TextView ->
-                            child.setTextColor(android.graphics.Color.parseColor(textMuted))
-                        child is android.view.View && child.id == android.R.id.background ->
-                            child.setBackgroundColor(android.graphics.Color.parseColor(if (isDark) "#2A3E55" else "#E8EDF3"))
-                        child is android.view.ViewGroup -> applyChips(child)
-                    }
-                    // Divider line
-                    if (child is android.view.View && child !is android.view.ViewGroup && child.layoutParams?.height == 1) {
-                        child.setBackgroundColor(android.graphics.Color.parseColor(if (isDark) "#2A3E55" else "#E8EDF3"))
-                    }
-                }
-            }
-            applyChips(it)
+        // Task summary — same style as call summary
+        themeCard(R.id.card_home_task_summary, R.id.panel_home_task_summary, R.id.tv_task_summary_title)
+        val dividerColor = if (isDark) "#2A3E55" else "#E8EDF3"
+        listOf(R.id.tv_task_section_label, R.id.tv_sitevisit_section_label).forEach { id ->
+            findViewById<android.widget.TextView?>(id)
+                ?.setTextColor(android.graphics.Color.parseColor(textMuted))
         }
+        findViewById<android.view.View?>(R.id.task_summary_divider)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(dividerColor))
 
         // Dashboard values card
         themeCard(R.id.card_home_dashboard_values)
