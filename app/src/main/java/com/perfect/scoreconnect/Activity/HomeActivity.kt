@@ -201,6 +201,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_main)
+        applyColorTheme()
         drawer_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         nav_view.setNavigationItemSelectedListener(this)
 
@@ -1000,6 +1001,247 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         return BitmapFactory.decodeStream(arrayInputStream)
     }
 
+    private fun applyColorTheme() {
+        val c      = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark = c.isDark
+
+        // ── Color palette ────────────────────────────────────────────────
+        val screenBg   = if (isDark) "#1A2B3E" else "#F5F7FA"
+        val cardBg     = if (isDark) "#243648" else "#FFFFFF"
+        val cardBdr    = if (isDark) "#2E4460" else "#EDF1F6"
+        val chipBg     = if (isDark) "#2A3E55" else "#F6F8FB"
+        val textMain   = if (isDark) "#FFFFFF" else "#17212B"
+        val textMuted  = if (isDark) "#7A9AB8" else "#687483"
+        val footerBdr  = if (isDark) "#2E4460" else "#DDE4EE"
+        val iconBtnBg  = if (isDark) "#2A3E55" else "#F0F4FA"
+        val iconBtnBdr = if (isDark) "#3A5070" else "#DDE4EE"
+
+        fun makeShape(color: String, radius: Float = 14f, borderColor: String? = null): android.graphics.drawable.GradientDrawable {
+            val dp = resources.displayMetrics.density
+            return android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                setColor(android.graphics.Color.parseColor(color))
+                cornerRadius = radius * dp
+                if (borderColor != null) setStroke((1 * dp).toInt(), android.graphics.Color.parseColor(borderColor))
+            }
+        }
+
+        // ── Root background ──────────────────────────────────────────────
+        findViewById<android.view.View?>(R.id.rl_main)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+
+        // ── Header icon buttons ──────────────────────────────────────────
+        val iconTint = if (isDark)
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+        else
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#333333"))
+
+        listOf(R.id.btn_header_search, R.id.btn_scan).forEach { id ->
+            val v = findViewById<android.view.View?>(id)
+            v?.background = makeShape(iconBtnBg, 14f, iconBtnBdr)
+            (v as? android.widget.ImageView)?.imageTintList = iconTint
+        }
+        // Notification button (FrameLayout) — set bg, tint inner ImageView
+        val notifFrame = findViewById<android.view.View?>(R.id.btn_header_notification)
+        notifFrame?.background = makeShape(iconBtnBg, 14f, iconBtnBdr)
+        (notifFrame as? android.view.ViewGroup)?.let { vg ->
+            for (i in 0 until vg.childCount) {
+                val child = vg.getChildAt(i)
+                if (child is android.widget.ImageView) child.imageTintList = iconTint
+            }
+        }
+
+        // ── Bank name text ───────────────────────────────────────────────
+        findViewById<android.widget.TextView?>(R.id.txtv_bnkname)
+            ?.setTextColor(android.graphics.Color.parseColor(textMain))
+
+        // ── Footer nav bar ───────────────────────────────────────────────
+        val footerNav = findViewById<android.view.View?>(R.id.home_footer_nav)
+        if (footerNav != null) {
+            val footerShape = android.graphics.drawable.GradientDrawable().apply {
+                val dp = resources.displayMetrics.density
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                setColor(android.graphics.Color.TRANSPARENT)   // no fill — oval outline only
+                cornerRadius = 38f * dp
+                setStroke((1 * dp).toInt(), android.graphics.Color.parseColor(footerBdr))
+            }
+            footerNav.background = footerShape
+        }
+
+        // Footer label text — direct IDs, no traversal needed
+        val footerLabelColor = if (isDark) "#A8BECC" else "#6E737A"
+        listOf(
+            R.id.tv_footer_label_defaults,
+            R.id.tv_footer_label_demand,
+            R.id.tv_footer_label_loan,
+            R.id.tv_footer_label_more
+        ).forEach { id ->
+            findViewById<android.widget.TextView?>(id)
+                ?.setTextColor(android.graphics.Color.parseColor(footerLabelColor))
+        }
+
+        // Footer icon tints — direct IDs
+        val footerIconTint = if (isDark)
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#7A9AB8"))
+        else null
+        listOf(
+            R.id.img_footer_defaults,
+            R.id.img_footer_demand,
+            R.id.img_footer_loan,
+            R.id.img_footer_more
+        ).forEach { id ->
+            findViewById<android.widget.ImageView?>(id)?.imageTintList = footerIconTint
+        }
+
+        // ── content_main card tiles ──────────────────────────────────────
+        // Helper: set CardView bg + its inner panel bg in one call
+        fun themeCard(cardId: Int, panelId: Int? = null, titleId: Int? = null) {
+            (findViewById<android.view.View?>(cardId) as? androidx.cardview.widget.CardView)
+                ?.setCardBackgroundColor(android.graphics.Color.parseColor(cardBg))
+            panelId?.let {
+                findViewById<android.view.View?>(it)
+                    ?.background = makeShape(cardBg, 16f, cardBdr)
+            }
+            titleId?.let {
+                findViewById<android.widget.TextView?>(it)
+                    ?.setTextColor(android.graphics.Color.parseColor(textMain))
+            }
+        }
+
+        // Todo summary — gradient bg, keep card transparent so gradient shows
+        (findViewById<android.view.View?>(R.id.card_home_todo_summary) as? androidx.cardview.widget.CardView)
+            ?.setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
+
+        // Call summary
+        themeCard(R.id.card_home_call_summary, R.id.panel_home_call_summary, R.id.tv_call_summary_title)
+
+        // Star performance
+        themeCard(R.id.card_home_star_performance, R.id.panel_home_star_performance, R.id.tv_star_performance_title)
+        findViewById<android.widget.TextView?>(R.id.tvStarPerformanceEmpty)
+            ?.setTextColor(android.graphics.Color.parseColor(textMuted))
+
+        // Task summary
+        themeCard(R.id.card_home_task_summary, R.id.panel_home_task_summary)
+        // Task summary chip backgrounds (chip_bg for bar chart container + donut containers)
+        val taskPanel = findViewById<android.view.ViewGroup?>(R.id.panel_home_task_summary)
+        taskPanel?.let {
+            fun applyChips(vg: android.view.ViewGroup) {
+                for (i in 0 until vg.childCount) {
+                    val child = vg.getChildAt(i)
+                    when {
+                        child is android.view.View && child.tag?.toString() == "chip" ->
+                            child.background = makeShape(chipBg, 10f)
+                        child is android.widget.TextView ->
+                            child.setTextColor(android.graphics.Color.parseColor(textMuted))
+                        child is android.view.View && child.id == android.R.id.background ->
+                            child.setBackgroundColor(android.graphics.Color.parseColor(if (isDark) "#2A3E55" else "#E8EDF3"))
+                        child is android.view.ViewGroup -> applyChips(child)
+                    }
+                    // Divider line
+                    if (child is android.view.View && child !is android.view.ViewGroup && child.layoutParams?.height == 1) {
+                        child.setBackgroundColor(android.graphics.Color.parseColor(if (isDark) "#2A3E55" else "#E8EDF3"))
+                    }
+                }
+            }
+            applyChips(it)
+        }
+
+        // Dashboard values card
+        themeCard(R.id.card_home_dashboard_values)
+        // Dashboard values inner panel (first child of CardView)
+        (findViewById<android.view.ViewGroup?>(R.id.card_home_dashboard_values))?.let { card ->
+            (card.getChildAt(0) as? android.view.ViewGroup)
+                ?.background = makeShape(cardBg, 16f, cardBdr)
+        }
+
+        // ── Text colors for dashboard value tile labels ───────────────────
+        listOf(R.id.tvHomeDashDefaulters, R.id.tvHomeDashDemand, R.id.tvHomeDashTodo, R.id.tvHomeDashSiteVisit).forEach { id ->
+            findViewById<android.widget.TextView?>(id)
+                ?.setTextColor(android.graphics.Color.parseColor(textMuted))
+        }
+
+        // ── content_main theming ─────────────────────────────────────────
+        // Root scroll container background (rl_main already set above, but also set on content)
+        // Header section (logo + icon buttons row)
+        findViewById<android.view.View?>(R.id.home_header_section)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+
+        // Bank name text
+        findViewById<android.widget.TextView?>(R.id.txtv_bnkname)
+            ?.setTextColor(android.graphics.Color.parseColor(textMain))
+
+        // Scroll container inner wrapper — no ID, but set via root
+        // Already covered by rl_main setBackgroundColor above
+
+        // ── Navigation Drawer (app_bar_main / activity_main) ─────────────
+        val navBg      = if (isDark) "#172537" else "#FFFFFF"
+        val navHdrBg   = if (isDark) "#0F1E2E" else "#1B3060"
+        val navItemTxt = if (isDark) "#D0DCE8" else "#1F2933"
+        val navIconTnt = if (isDark) "#7A9AB8" else "#4A6080"
+
+        // NavigationView background
+        val navView = findViewById<com.google.android.material.navigation.NavigationView?>(R.id.nav_view)
+        navView?.setBackgroundColor(android.graphics.Color.parseColor(navBg))
+
+        // Nav menu item text + icon tint
+        val itemTextColors = android.content.res.ColorStateList(
+            arrayOf(
+                intArrayOf(android.R.attr.state_checked),
+                intArrayOf(-android.R.attr.state_checked)
+            ),
+            intArrayOf(
+                android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1B3060"),
+                android.graphics.Color.parseColor(navItemTxt)
+            )
+        )
+        navView?.itemTextColor = itemTextColors
+        navView?.itemIconTintList = android.content.res.ColorStateList(
+            arrayOf(
+                intArrayOf(android.R.attr.state_checked),
+                intArrayOf(-android.R.attr.state_checked)
+            ),
+            intArrayOf(
+                android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1B3060"),
+                android.graphics.Color.parseColor(navIconTnt)
+            )
+        )
+
+        // Nav header background (the LinearLayout inside NavigationView with navheader.jpg)
+        // It's the first child of navView that is a ViewGroup (above the menu scroll)
+        if (navView != null) {
+            for (i in 0 until navView.childCount) {
+                val child = navView.getChildAt(i)
+                if (child is android.view.ViewGroup) {
+                    child.setBackgroundColor(android.graphics.Color.parseColor(navHdrBg))
+                    // Theme texts inside header
+                    fun themeNavHeader(vg: android.view.ViewGroup) {
+                        for (j in 0 until vg.childCount) {
+                            when (val v = vg.getChildAt(j)) {
+                                is android.widget.TextView ->
+                                    v.setTextColor(android.graphics.Color.parseColor(
+                                        if (isDark) "#FFFFFF" else "#FFFFFF"
+                                    ))
+                                is android.view.ViewGroup -> themeNavHeader(v)
+                            }
+                        }
+                    }
+                    themeNavHeader(child)
+                    break
+                }
+            }
+        }
+
+        // Also theme tvHeaderdata and tv_version which are inside the nav header
+        listOf(R.id.tvHeaderdata, R.id.tv_version).forEach { id ->
+            findViewById<android.widget.TextView?>(id)
+                ?.setTextColor(android.graphics.Color.WHITE)
+        }
+
+        // DrawerLayout background
+        findViewById<android.view.View?>(R.id.drawer_layout)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+    }
+
     private fun setRegViews() {
 
         txtv_bnkname = findViewById(R.id.txtv_bnkname)
@@ -1019,10 +1261,6 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         taskSummaryBarChart?.setOnClickListener(this)
         siteVisitDonutChart?.setOnClickListener(this)
         verificationPieChart?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeCallSummaryDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeTaskSummaryDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeSiteVisitDetails)?.setOnClickListener(this)
-        findViewById<View?>(R.id.btnHomeVerificationDetails)?.setOnClickListener(this)
         findViewById<View?>(R.id.llreport)?.setOnClickListener(this)
         findViewById<View>(R.id.llfooter_defaulters).setOnClickListener(this)
         findViewById<View>(R.id.llfooter_demand).setOnClickListener(this)
@@ -1074,19 +1312,19 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 startActivity(intent)
             }
 
-            R.id.polarCallSummaryChart, R.id.btnHomeCallSummaryDetails -> {
+            R.id.polarCallSummaryChart -> {
                 showHomeGraphDetailsPopup("Call Status", "2", callSummaryCountDetails)
             }
 
-            R.id.taskSummaryBarChart, R.id.btnHomeTaskSummaryDetails -> {
+            R.id.taskSummaryBarChart -> {
                 showHomeGraphDetailsPopup("Total Job", "1", taskSummaryCountDetails)
             }
 
-            R.id.siteVisitDonutChart, R.id.btnHomeSiteVisitDetails -> {
+            R.id.siteVisitDonutChart -> {
                 showHomeGraphDetailsPopup("Site Visit", "3", siteVisitCountDetails)
             }
 
-            R.id.verificationPieChart, R.id.btnHomeVerificationDetails -> {
+            R.id.verificationPieChart -> {
                 showHomeGraphDetailsPopup("Site Verification", "4", verificationCountDetails)
             }
 
@@ -2583,7 +2821,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val titleView = TextView(this)
         titleView.text = title
         titleView.setTextColor(Color.BLACK)
-        titleView.textSize = 24f
+        titleView.textSize = 20f
         titleView.setTypeface(null, Typeface.BOLD)
         header.addView(
             titleView,
@@ -2595,7 +2833,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         closeButton.gravity = Gravity.CENTER
         closeButton.background = createRoundedDrawable(Color.parseColor("#ECECF0"), dp(20).toFloat())
         closeButton.setTextColor(Color.BLACK)
-        closeButton.textSize = 24f
+        closeButton.textSize = 20f
         closeButton.setTypeface(null, Typeface.BOLD)
         closeButton.setOnClickListener { dialog.dismiss() }
         header.addView(closeButton, LinearLayout.LayoutParams(dp(42), dp(42)))
@@ -2604,7 +2842,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val totalLabel = TextView(this)
         totalLabel.text = "Total"
         totalLabel.setTextColor(Color.BLACK)
-        totalLabel.textSize = 16f
+        totalLabel.textSize = 14f
         totalLabel.setTypeface(null, Typeface.BOLD)
         val totalLabelParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2616,7 +2854,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val totalValue = TextView(this)
         totalValue.text = formatGraphDetailValue(total)
         totalValue.setTextColor(Color.BLACK)
-        totalValue.textSize = 40f
+        totalValue.textSize = 34f
         totalValue.setTypeface(null, Typeface.BOLD)
         root.addView(totalValue)
 
@@ -2696,7 +2934,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val labelView = TextView(this)
         labelView.text = label
         labelView.setTextColor(Color.BLACK)
-        labelView.textSize = 17f
+        labelView.textSize = 14f
         labelView.setTypeface(null, Typeface.BOLD)
         val labelParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2709,7 +2947,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val valueView = TextView(this)
         valueView.text = formatGraphDetailValue(value)
         valueView.setTextColor(Color.BLACK)
-        valueView.textSize = 38f
+        valueView.textSize = 30f
         valueView.setTypeface(null, Typeface.BOLD)
         val valueParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
