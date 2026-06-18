@@ -60,6 +60,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.navigation.NavigationView
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.messaging.FirebaseMessaging
@@ -1714,55 +1715,56 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     }
 
     private fun showDialog() {
-        val dialog = SessionDialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
+        val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.activity_changempin)
-        val chngempinBtn = dialog.findViewById(R.id.btnChangempin) as Button
-        val etxt_OldPin = dialog.findViewById(R.id.etxt_OldPin) as EditText
-        val etxt_ConfirmPin = dialog.findViewById(R.id.etxt_ConfirmPin) as EditText
-        val etxt_NewPin = dialog.findViewById(R.id.etxt_NewPin) as EditText
+        val chngempinBtn = dialog.findViewById<Button>(R.id.btnChangempin)!!
+        val etxt_OldPin = dialog.findViewById<EditText>(R.id.etxt_OldPin)!!
+        val etxt_ConfirmPin = dialog.findViewById<EditText>(R.id.etxt_ConfirmPin)!!
+        val etxt_NewPin = dialog.findViewById<EditText>(R.id.etxt_NewPin)!!
+        val btnClose = dialog.findViewById<View>(R.id.btn_close)
+
+        btnClose?.setOnClickListener {
+            dialog.dismiss()
+        }
+
         etxt_OldPin.transformationMethod = PasswordTransformationMethod()
         etxt_NewPin.transformationMethod = PasswordTransformationMethod()
         etxt_ConfirmPin.transformationMethod = PasswordTransformationMethod()
-        val imgv_pin1 = dialog.findViewById(R.id.imgv_pin1) as ImageView
-        val imgv_pin2 = dialog.findViewById(R.id.imgv_pin2) as ImageView
-        val imgv_pin3 = dialog.findViewById(R.id.imgv_pin3) as ImageView
+        val imgv_pin1 = dialog.findViewById<ImageView>(R.id.imgv_pin1)!!
+        val imgv_pin2 = dialog.findViewById<ImageView>(R.id.imgv_pin2)!!
+        val imgv_pin3 = dialog.findViewById<ImageView>(R.id.imgv_pin3)!!
         imgv_pin1.setBackgroundResource(R.drawable.ic_visibility_off)
         imgv_pin2.setBackgroundResource(R.drawable.ic_visibility_off)
         imgv_pin3.setBackgroundResource(R.drawable.ic_visibility_off)
         imgv_pin1.setOnClickListener(View.OnClickListener {
-            if (show == false) {
+            if (etxt_OldPin.transformationMethod is PasswordTransformationMethod) {
                 etxt_OldPin.transformationMethod = null
-                show = true
                 imgv_pin1.setBackgroundResource(R.drawable.ic_visibility)
             } else {
                 etxt_OldPin.transformationMethod = PasswordTransformationMethod()
-                show = false
                 imgv_pin1.setBackgroundResource(R.drawable.ic_visibility_off)
             }
+            etxt_OldPin.setSelection(etxt_OldPin.text.length)
         })
         imgv_pin2.setOnClickListener(View.OnClickListener {
-            if (show == false) {
+            if (etxt_NewPin.transformationMethod is PasswordTransformationMethod) {
                 etxt_NewPin.transformationMethod = null
-                show = true
                 imgv_pin2.setBackgroundResource(R.drawable.ic_visibility)
             } else {
                 etxt_NewPin.transformationMethod = PasswordTransformationMethod()
-                show = false
                 imgv_pin2.setBackgroundResource(R.drawable.ic_visibility_off)
             }
+            etxt_NewPin.setSelection(etxt_NewPin.text.length)
         })
         imgv_pin3.setOnClickListener(View.OnClickListener {
-            if (show == false) {
+            if (etxt_ConfirmPin.transformationMethod is PasswordTransformationMethod) {
                 etxt_ConfirmPin.transformationMethod = null
-                show = true
                 imgv_pin3.setBackgroundResource(R.drawable.ic_visibility)
             } else {
                 etxt_ConfirmPin.transformationMethod = PasswordTransformationMethod()
-                show = false
                 imgv_pin3.setBackgroundResource(R.drawable.ic_visibility_off)
             }
+            etxt_ConfirmPin.setSelection(etxt_ConfirmPin.text.length)
         })
         chngempinBtn.setOnClickListener {
             Config.Utils.hideSoftKeyBoard(this@HomeActivity, it)
@@ -1897,6 +1899,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                     mpinEditer.commit()
 
                                     dialog.dismiss()
+                                    Toast.makeText(applicationContext, jobjt.getString("ResponseMessage"), Toast.LENGTH_LONG).show()
 
                                 } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
@@ -1925,7 +1928,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                     val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                     pbutton.setTextColor(Color.RED)
                                 }
-                                if (jObject.getString("StatusCode") == "-4") {
+                                else if (jObject.getString("StatusCode") == "-4") {
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
                                         this@HomeActivity,
                                         R.style.MyDialogTheme

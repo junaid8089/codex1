@@ -11,6 +11,7 @@
 
     <!-- Header -->
     <RelativeLayout
+        android:id="@+id/more_header_section"
         android:layout_width="match_parent"
         android:layout_height="72dp"
         android:background="@color/colorWhite"
@@ -39,6 +40,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tv_more_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="More"
@@ -75,6 +77,7 @@
 
             <!-- Card Group 1: offline, contact_us, changempin, reports, set_reminder, theme -->
             <LinearLayout
+                android:id="@+id/more_card_group_1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/more_menu_card_bg"
@@ -244,12 +247,22 @@
                             style="@style/MoreMenuSubtitle"
                             android:text="Switch between light and dark mode" />
                     </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switch_dark_mode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:checked="false"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
 
             </LinearLayout>
 
             <!-- Card Group 2: abt_us, rate_us, feed_back, faq -->
             <LinearLayout
+                android:id="@+id/more_card_group_2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -374,41 +387,11 @@
                         app:tint="#A4A8AD" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/tv_more_theme"
-                    style="@style/MoreMenuRow"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <FrameLayout style="@style/MoreMenuIconCircle">
-
-                        <ImageView
-                            style="@style/MoreMenuIcon"
-                            android:src="@drawable/ic_menu_manage"
-                            app:tint="#1F2A33" />
-                    </FrameLayout>
-
-                    <LinearLayout style="@style/MoreMenuTextBlock">
-
-                        <TextView
-                            style="@style/MoreMenuTitle"
-                            android:text="Theme" />
-
-                        <TextView
-                            style="@style/MoreMenuSubtitle"
-                            android:text="Change app appearance" />
-                    </LinearLayout>
-
-                    <ImageView
-                        style="@style/MoreMenuArrow"
-                        android:src="@drawable/ic_arrow_right"
-                        app:tint="#A4A8AD" />
-                </LinearLayout>
             </LinearLayout>
 
             <!-- Card Group 3: share, logout -->
             <LinearLayout
+                android:id="@+id/more_card_group_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
