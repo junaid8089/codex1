@@ -107,6 +107,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         findViewById<View>(R.id.tv_rate_us).setOnClickListener(this)
         findViewById<View>(R.id.tv_feed_back).setOnClickListener(this)
         findViewById<View>(R.id.tv_faq).setOnClickListener(this)
+        findViewById<View>(R.id.tv_more_theme).setOnClickListener(this)
         val accountSearchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF27, 0)
         findViewById<View>(R.id.tv_more_accountsearch).visibility =
             if (accountSearchSP.getString("AccountSearch", null).equals("true")) {
@@ -168,6 +169,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             }
             R.id.tv_faq -> {
                 val intent = Intent(this, FAQActivity::class.java)
+                startActivity(intent)
+            }
+            R.id.tv_more_theme -> {
+                val intent = Intent(this, ThemeSettingsActivity::class.java)
                 startActivity(intent)
             }
         }

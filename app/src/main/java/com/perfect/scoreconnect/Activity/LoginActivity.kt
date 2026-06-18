@@ -88,6 +88,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_login)
+        applyColorTheme()
         setRegViews()
         strIMEI = Settings.Secure.getString(applicationContext.getContentResolver(), Settings.Secure.ANDROID_ID)
 
@@ -234,6 +235,51 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
         intent.data = uri
         startActivity(intent)
         finish()
+    }
+
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(tm.parseColor(c.bgColor))
+
+        // Text colours
+        findViewById<android.widget.TextView>(R.id.tv_otp1)
+            .setTextColor(tm.parseColor(c.textPrimary))
+        findViewById<android.widget.TextView>(R.id.tv_otp2)
+            .setTextColor(tm.parseColor(c.textSecondary))
+        (findViewById<android.view.View?>(R.id.tv_phone_label) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+        (findViewById<android.view.View?>(R.id.txt_policy) as? android.widget.TextView)
+            ?.setTextColor(tm.parseColor(c.textSecondary))
+
+        // Input row background + border
+        val inputShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(tm.parseColor(c.inputBgColor))
+            setStroke((1.5f * dp).toInt(),
+                android.graphics.Color.parseColor(if (c.isDark) "#444444" else "#CCCCCC"))
+        }
+        findViewById<android.view.View>(R.id.ll_phone_row).background = inputShape
+
+        // EditText colours
+        val prefix = findViewById<android.widget.EditText>(R.id.etprefix)
+        prefix.setTextColor(tm.parseColor(c.inputTextColor))
+
+        val mobile = findViewById<android.widget.EditText>(R.id.etMobileno)
+        mobile.setTextColor(tm.parseColor(c.inputTextColor))
+        mobile.setHintTextColor(tm.parseColor(c.inputHintColor))
+
+        // Button
+        val btnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(tm.parseColor(c.buttonColor))
+            cornerRadius = 10f * dp
+        }
+        btnLogin.background = btnShape
     }
 
     private fun setRegViews() {

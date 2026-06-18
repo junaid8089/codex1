@@ -35,7 +35,7 @@ interface ApiInterface {
     @POST("User/ChangeMPIN")
     fun getChangeMPIN(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
-        @POST("User/OdMonLoanIndividualDetails")
+    @POST("User/OdMonLoanIndividualDetails")
     fun getOdMonLoanIndividualDetails(@Header("auth_key") auth_key:String, @Header("token") token:String, @Body body: RequestBody):Call<String>
 
     @POST("User/ModuleTypeDetails")
