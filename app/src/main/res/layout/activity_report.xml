@@ -1,68 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rl_main"
-    android:layout_height="match_parent">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_surface"
+    android:orientation="vertical"
+    tools:context=".Activity.ReportActivity">
 
-
-    <com.google.android.material.appbar.AppBarLayout
+    <!-- Premium White Header Layout -->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+        android:layout_height="72dp"
+        android:background="@color/colorWhite"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <!-- Left simple back button -->
+        <ImageView
+            android:id="@+id/imback"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_back1"
+            app:tint="#17212B" />
+
+        <!-- Title -->
         <LinearLayout
-            android:id="@+id/header"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:orientation="horizontal"
-            android:layout_alignParentTop="true"
-            android:background="@drawable/headertoolbar">
-            <ImageView
-                android:id="@+id/imback"
-                android:src="@drawable/backarrow"
-                android:layout_weight="3"
-                android:layout_gravity="left|center_vertical"
-                android:layout_margin="10dp"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toRightOf="@id/imback"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="12dp"
+            android:orientation="vertical">
+
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="Reports"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"
-                android:layout_weight="1"/>
-            <ImageView
-                android:id="@+id/imHome"
-                android:src="@drawable/ic_menu_home"
-                android:layout_margin="10dp"
-                android:layout_gravity="right|center_vertical"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_weight="3"
-                android:layout_height="match_parent"/>
+                android:textColor="#17212B"
+                android:textSize="22sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabs"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:tabMode="fixed"
-            app:tabIndicatorColor="@color/red"
-            app:tabSelectedTextColor="@color/colorPrimary"
-            app:tabTextColor="@color/black"
-            android:background="@color/grey"
-            app:tabGravity="fill"/>
-    </com.google.android.material.appbar.AppBarLayout>
+        <!-- Right Home button -->
+        <ImageView
+            android:id="@+id/imHome"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_menu_home"
+            app:tint="#17212B" />
+    </RelativeLayout>
+
+    <!-- Custom/Premium TabLayout -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorWhite"
+        app:tabIndicatorColor="@color/colorPrimary"
+        app:tabSelectedTextColor="@color/colorPrimary"
+        app:tabTextColor="#687483"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabIndicatorHeight="3dp"
+        app:tabTextAppearance="@style/ReportTabTextAppearance"
+        app:tabRippleColor="?android:attr/colorControlHighlight"
+        android:elevation="2dp" />
+
+    <!-- ViewPager for content fragments -->
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewpager"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"  />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
-
+        android:layout_height="match_parent" />
+</LinearLayout>

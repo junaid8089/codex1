@@ -1,89 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/rl_main"
-    android:background="@drawable/bg"
-    tools:context=".Activity.LoanListingActivity">
+    android:background="@color/home_surface"
+    android:orientation="vertical"
+    tools:context=".Activity.ActionSummaryReportActivity">
 
-    <LinearLayout
-        android:id="@+id/header"
+    <!-- Premium White Header Layout -->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:orientation="horizontal"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/headertoolbar">
+        android:layout_height="72dp"
+        android:background="@color/colorWhite"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <!-- Left simple back button -->
         <ImageView
             android:id="@+id/imback"
-            android:src="@drawable/backarrow"
-            android:layout_weight="3"
-            android:layout_gravity="left|center_vertical"
-            android:layout_margin="10dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
-<!--        <TextView
-            android:id="@+id/tv_typereport"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text=""
-            android:textSize="18dp"
-            android:textStyle="bold"
-            android:padding="5dp"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:textColor="@color/colorWhite"
-            android:layout_weight="1"/>-->
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_back1"
+            app:tint="#17212B" />
 
+        <!-- Title & Count Badge -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:layout_weight="1">
+            android:layout_toRightOf="@id/imback"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tv_typereport"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="18dp"
+                android:textColor="#17212B"
+                android:textSize="22sp"
                 android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center|right"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"/>
+                tools:text="Action Summary" />
+
+            <!-- Count Badge -->
             <TextView
                 android:id="@+id/txtHeader"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:textSize="12dp"
-                android:textStyle="bold"
-                android:padding="1dp"
-                android:layout_gravity="center|left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/home_todo_count_bg"
                 android:gravity="center"
-                android:background="@drawable/ic_circle"
-                android:textColor="@color/redDark"/>
+                android:minWidth="24dp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="@color/colorWhite"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="10" />
         </LinearLayout>
+
+        <!-- Right Home button -->
         <ImageView
             android:id="@+id/imHome"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
             android:src="@drawable/ic_menu_home"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"/>
-    </LinearLayout>
+            app:tint="#17212B" />
+    </RelativeLayout>
+
+    <!-- Content RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvActionSummarylist"
-        android:layout_below="@+id/layoutTop"
-        android:layout_marginBottom="10dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="8dp"
+        android:paddingBottom="16dp" />
 
 </LinearLayout>
