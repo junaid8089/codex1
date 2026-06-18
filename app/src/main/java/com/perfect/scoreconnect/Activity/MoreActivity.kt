@@ -116,6 +116,11 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         tvVersion.text = "Version  :  " + BuildConfig.VERSION_NAME
         setRegViews()
     }
+
+    override fun onResume() {
+        super.onResume()
+        applyColorTheme()
+    }
     private fun applyColorTheme() {
         val c = ThemeManager.resolve(this)
         val isDark = c.isDark
@@ -207,6 +212,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
                 }
             }
         }
+
+        // Sync toggle switch state
+        findViewById<androidx.appcompat.widget.SwitchCompat?>(R.id.switch_dark_mode)
+            ?.isChecked = isDark
     }
 
     private fun setRegViews() {
@@ -290,8 +299,9 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
                 startActivity(intent)
             }
             R.id.tv_more_theme -> {
-                val intent = Intent(this, ThemeSettingsActivity::class.java)
-                startActivity(intent)
+                val newDark = !ThemeManager.isDarkMode(this)
+                ThemeManager.saveDarkMode(this, newDark)
+                applyColorTheme()
             }
         }
     }
