@@ -1,0 +1,429 @@
+<resources>
+    <string name="app_name">ScoreConnect</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Score Connect</string>
+    <string name="nav_header_subtitle">Welcome</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+    <string name="email">Email</string>
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_tools">Tools</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_send">Send</string>
+    <string name="btn_forgot_password">Forgot your password?</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="txt_login">Login</string>
+    <string name="txt_mobile">Mobile</string>
+    <string name="btn_register">Register</string>
+    <string name="txt_register">Register</string>
+    <string name="txt_alreadyregistered">Already have an account?Login</string>
+    <string name="cancel_text">CANCEL</string>
+    <string name="ok_text">OK</string>
+    <string name="submit_text">SUBMIT</string>
+    <string name="submit_changepasswordtext">Change Password</string>
+    <string name="one">1</string>
+    <string name="two">2</string>
+    <string name="three">3</string>
+    <string name="four">4</string>
+    <string name="five">5</string>
+    <string name="six">6</string>
+    <string name="seven">7</string>
+    <string name="eight">8</string>
+    <string name="nine">9</string>
+    <string name="zero">0</string>
+    <string name="delete">Delete</string>
+    <string name="clear">Clear</string>
+    <string name="app_logo">App logo</string>
+    <string name="logout">Logout</string>
+    <string name="share">Share</string>
+    <string name="exit">Exit</string>
+    <string name="menu_reports">Reports</string>
+    <string name="menu_notification">Notification</string>
+    <string name="menu_loan_listing">Loan Listing</string>
+    <string name="menu_admin">Admin Mode</string>
+    <string name="menu_datasync">Offline Mode</string>
+    <string name="menu_accountsearch">Account Search</string>
+    <string name="menu_reminder">Set Reminder</string>
+    <string name="menu_change_mpin">Change MPin</string>
+    <string name="menu_logout">Logout</string>
+    <string name="menu_more">More</string>
+    <string name="menu_quit">Quit</string>
+    <string name="notification_channel_id">1</string>
+    <string name="colon">:</string>
+    <string name="loan_details_E">Loan Details </string>
+    <string name="personal_Details_E">Personal Details</string>
+    <string name="title_activity_loan_details_data">LoanDetailsDataActivity</string>
+    <string name="are_you_sure">Are You Sure?</string>
+    <string name="dueday">Select a specific day for either a full OD or an installment OD.</string>
+    <string name="duedate">The specified Date will validate against the Criteria assigned for the \"OD Status\" option in the Loan Assignment Scheme in Scoreconnect.</string>
+
+
+    <string name="backslash">\</string>
+
+    <string name="confirm_dis">Call +917558980302 for reason of loan amount due in 10/10/2019</string>
+    <string name="large_text">
+        "Material is the metaphor.\n\n"
+
+        "A material metaphor is the unifying theory of a rationalized space and a system of motion."
+        "The material is grounded in tactile reality, inspired by the study of paper and ink, yet "
+        "technologically advanced and open to imagination and magic.\n"
+        "Surfaces and edges of the material provide visual cues that are grounded in reality. The "
+        "use of familiar tactile attributes helps users quickly understand affordances. Yet the "
+        "flexibility of the material creates new affordances that supercede those in the physical "
+        "world, without breaking the rules of physics.\n"
+        "The fundamentals of light, surface, and movement are key to conveying how objects move, "
+        "interact, and exist in space and in relation to each other. Realistic lighting shows "
+        "seams, divides space, and indicates moving parts.\n\n"
+
+        "Bold, graphic, intentional.\n\n"
+
+        "The foundational elements of print based design typography, grids, space, scale, color, "
+        "and use of imagery guide visual treatments. These elements do far more than please the "
+        "eye. They create hierarchy, meaning, and focus. Deliberate color choices, edge to edge "
+        "imagery, large scale typography, and intentional white space create a bold and graphic "
+        "interface that immerse the user in the experience.\n"
+        "An emphasis on user actions makes core functionality immediately apparent and provides "
+        "waypoints for the user.\n\n"bv
+
+        "Motion provides meaning.\n\n"
+
+        "Motion respects and reinforces the user as the prime mover. Primary user actions are "
+        "inflection points that initiate motion, transforming the whole design.\n"
+        "All action takes place in a single environment. Objects are presented to the user without "
+        "breaking the continuity of experience even as they transform and reorganize.\n"
+        "Motion is meaningful and appropriate, serving to focus attention and maintain continuity. "
+        "Feedback is subtle yet clear. Transitions are efﬁcient yet coherent.\n\n"
+
+        "3D world.\n\n"
+
+        "The material environment is a 3D space, which means all objects have x, y, and z "
+        "dimensions. The z-axis is perpendicularly aligned to the plane of the display, with the "
+        "positive z-axis extending towards the viewer. Every sheet of material occupies a single "
+        "position along the z-axis and has a standard 1dp thickness.\n"
+        "On the web, the z-axis is used for layering and not for perspective. The 3D world is "
+        "emulated by manipulating the y-axis.\n\n"
+
+        "Light and shadow.\n\n"
+
+        "Within the material environment, virtual lights illuminate the scene. Key lights create "
+        "directional shadows, while ambient light creates soft shadows from all angles.\n"
+        "Shadows in the material environment are cast by these two light sources. In Android "
+        "development, shadows occur when light sources are blocked by sheets of material at "
+        "various positions along the z-axis. On the web, shadows are depicted by manipulating the "
+        "y-axis only. The following example shows the card with a height of 6dp.\n\n"
+
+        "Resting elevation.\n\n"
+
+        "All material objects, regardless of size, have a resting elevation, or default elevation "
+        "that does not change. If an object changes elevation, it should return to its resting "
+        "elevation as soon as possible.\n\n"
+
+        "Component elevations.\n\n"
+
+        "The resting elevation for a component type is consistent across apps (e.g., FAB elevation "
+        "does not vary from 6dp in one app to 16dp in another app).\n"
+        "Components may have different resting elevations across platforms, depending on the depth "
+        "of the environment (e.g., TV has a greater depth than mobile or desktop).\n\n"
+
+        "Responsive elevation and dynamic elevation offsets.\n\n"
+
+        "Some component types have responsive elevation, meaning they change elevation in response "
+        "to user input (e.g., normal, focused, and pressed) or system events. These elevation "
+        "changes are consistently implemented using dynamic elevation offsets.\n"
+        "Dynamic elevation offsets are the goal elevation that a component moves towards, relative "
+        "to the component’s resting state. They ensure that elevation changes are consistent "
+        "across actions and component types. For example, all components that lift on press have "
+        "the same elevation change relative to their resting elevation.\n"
+        "Once the input event is completed or cancelled, the component will return to its resting "
+        "elevation.\n\n"
+
+        "Avoiding elevation interference.\n\n"
+
+        "Components with responsive elevations may encounter other components as they move between "
+        "their resting elevations and dynamic elevation offsets. Because material cannot pass "
+        "through other material, components avoid interfering with one another any number of ways, "
+        "whether on a per component basis or using the entire app layout.\n"
+        "On a component level, components can move or be removed before they cause interference. "
+        "For example, a floating action button (FAB) can disappear or move off screen before a "
+        "user picks up a card, or it can move if a snackbar appears.\n"
+        "On the layout level, design your app layout to minimize opportunities for interference. "
+        "For example, position the FAB to one side of stream of a cards so the FAB won’t interfere "
+        "when a user tries to pick up one of cards.\n\n"
+    </string>
+    <string name="title_activity_loan_details_scroll">LoanDetailsScrollActivity</string>
+    <string name="logoutAccnt">Logout Account</string>
+    <string name="location">Location</string>
+    <string name="logoutAccntMsg">Are you sure, you want to Logout? It will permanently delete your  offline data.</string>
+    <string name="yes">Yes</string>
+    <string name="locationmsg">Unable to Fetch Location,Please Try After Sometime</string>
+    <string name="no">No</string>
+    <string name="quitAccntMsg">Are you sure, you want to quit ?</string>
+    <string name="quitacc">Quit Account</string>
+    <string name="about_us">\t\t\t\t\t\t\t\t <b>S</b>core Connect is a loan tracking/monitoring application which helps the Bank
+        personals to track assigned loan account. It completely automates and the loan recovery processes. Score connect
+        will notify you the due dates and helps you communicate with them with just a click. Also, update the cause of
+        delay and the date they are assigned to repay the loan. This enables banks to have a hassle-free loan recovery
+        process.
+    </string>
+    <string name="faq1">Score Connect is a simple Android Application enabling bank employees a hassle-free loan tracking process.
+        Specific Loan Accounts are assigned to the bank staff and they can easily track/ monitor the loan accounts they
+        are assigned with.
+
+    </string>
+    <string name="faq2">Score Connect allows you easy communication with the loan defaulters just by tapping on the option. You may
+        contact them by the means of Call/email/SMS or WhatsApp.
+    </string>
+    <string name="faq3">Yes, Score Connect notifies you accurately on the scheduled date.
+    </string>
+    <string name="faq4">Sending a personalized note or giving them a friendly call just to check on the reason for the delay in making
+        their payment will keep them obliged to repay. This will help you in the hassle-free recovery of Loans.
+    </string>
+    <string name="faq5">There can be enormous benefits a Bank can get from Score Connect. Some of them are listed below:\n
+        * Obtain contact details with a click\n
+        * Reports regarding the amount repayable\n
+        * Rescheduling the due date\n
+        * Instantaneous communication\n
+        * Customer Credibility Report\n
+    </string>
+
+    <string-array name="modulesearch">
+        <item>All Loan</item>
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Jewel Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Daily Deposit</item>
+    </string-array>
+
+    <string-array name="module">
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Daily Deposit</item>
+    </string-array>
+
+    <string-array name="modulereport1">
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Jewel Loan</item>
+    </string-array>
+
+    <string-array name="modulereport">
+        <item>ALL</item>
+        <item>Member Loan</item>
+        <item>Cash Credit Loan</item>
+        <item>Group Deposit Scheme</item>
+        <item>Jewel Loan</item>
+    </string-array>
+
+    <string-array name="report">
+        <item>Call Report</item>
+        <item>Site Visit Report</item>
+        <item>Text Message Send Report</item>
+        <item>Email Send Report</item>
+        <item>Site Verification Report</item>
+        <!--        <item>Social Media Send Report</item>-->
+    </string-array>
+
+    <string-array name="reportAdmin">
+        <item>Call Report</item>
+        <item>Site Visit Report</item>
+        <item>Text Message Send Report</item>
+        <item>Email Send Report</item>
+        <item>Site Verification Report</item>
+        <item>Monitoring Report</item>
+    </string-array>
+
+    <string-array name="status">
+        <item>Attended</item>
+        <item>Not connected</item>
+        <item>Not Attended</item>
+    </string-array>
+
+    <string-array name="pendinginst">
+        <item>All</item>
+        <item>Full OD</item>
+        <item>Installment OD</item>
+    </string-array>
+    <string-array name="pending_inst">
+        <item>Full OD</item>
+        <item>Installment OD</item>
+    </string-array>
+    <string-array name="callstatus">
+        <item>All</item>
+        <item>Attended</item>
+        <item>Not connected</item>
+        <item>Not Attended</item>
+    </string-array>
+
+    <string-array name="sitevisitstatus">
+        <item>All</item>
+        <item>Need Site Visit</item>
+        <item>Site Visited</item>
+    </string-array>
+
+    <string-array name="risktype">
+        <item>All</item>
+        <item>High</item>
+        <item>Medium</item>
+        <item>Low</item>
+    </string-array>
+
+    <string-array name="risk_type">
+        <item>High</item>
+        <item>Medium</item>
+        <item>Low</item>
+    </string-array>
+
+    <string-array name="PendingInstalment">
+        <item> ≤ </item>
+        <item> = </item>
+        <item> ≥ </item>
+    </string-array>
+
+    <string-array name="memberNoCode">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+    </string-array>
+
+    <string-array name="Days">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+        <item>27</item>
+        <item>28</item>
+        <item>29</item>
+        <item>30</item>
+        <item>31</item>
+    </string-array>
+
+    <string name="digitsMalayalam">അആഇഈഉഊഋൠഌൡഎഏഐഒഓഔഅംഅഃകഖഗഘങചഛജഝഞട
+ഠഡഢണതഥദധനപഫബഭമഩയരലവശഷസഹളഴറക്കഗ്ഗങ്ങയ്യസ്സച്ചജ്ജഞ്ഞ
+ര്രശ്ശട്ടഡ്ഡണ്ണല്ലത്തദ്ദന്നവ്വപ്പബ്ബമ്മള്ളങ്കഗ്നഗ്മഞ്ചഞ്ജണ്മണ്ടണ്ഡന്മന്തന്ദത്മമ്പഹ്നഹ്മ
+ക്ഷശ്ചജ്ഞന്ഥ
+സ്ഥത്ഥത്സസ്റ്റ
+ത്ഭന്ധദ്ധന്റ
+ക്തല്പത്രന്ര
+ത്നഗ്ദച്ഛന്റെ
+ൾൽൻർൺൿൔൕൖ
+ുൿ്ക്
+അക്+അകകാി  കി
+ീ കീു  കു
+ൂ കൂ
+ൃ കൃ
+ൄ കൄ
+ഌ ൢ കൢ
+ൡ ൣ കൣ
+എ െ കെ
+ഏ േ കേ
+ഐ ൈ കൈ
+ഒ ൊ കൊ
+ഓ ോ കോ
+ഔ ൗ കൗ
+അം ം കം
+അഃ ഃ കഃ
+യ ്യ ക്യ
+ര ്ര ക്ര
+വ ്വ ക്വ
+ല ്ല ക്ല ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789&amp;amp</string>
+
+    <string name="digitsEnglish">abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ ~`!@#$%^*()-_+={}[]|\/:;"',.? "\`*-+÷0123456789 &amp;amp</string>
+
+    <!--//DEVELOPMENT-->
+
+
+<!--        <string name="BankKey">500</string>-->
+<!--        <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
+
+<!--    <string name="BankKey">d.22333</string>-->
+<!--    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>-->
+
+    <string name="BankKey">d.22333</string>
+    <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
+
+<!--    <string name="BankKey">F.1500</string>-->
+<!--    <string name="BankName">The Kadalundi Service Co-operative Bank Ltd., No.F.1500 HEAD OFFICE</string>-->
+
+<!--    <string name="BankKey">No.7721</string>-->
+<!--    <string name="BankName">Ramanattukara Service Co-operative Bank Ltd.,No.7721 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.1957</string>-->
+<!--    <string name="BankName">Omassery Service Co-operative Bank Ltd No.D.1957 Head Office Cum Main Branch</string>-->
+
+<!--    <string name="BankKey">F.1149</string>-->
+<!--    <string name="BankName">Azhikode Service Co-Operative Bank Ltd., No. F 1149, Head Office</string>-->
+
+<!--    <string name="BankKey">D.1973</string>-->
+<!--    <string name="BankName">The Kuruvattoor Service Co-operative Bank Ltd., No.D.1973, HO And Main Branch</string>-->
+
+<!--    <string name="BankKey">F.1839</string>-->
+<!--    <string name="BankName">The Chathamangalam Service Co-operative Bank Ltd.,No.F.1839 HO CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.1946</string>-->
+<!--    <string name="BankName">"The East Ernad Service Co-operative Bank Ltd., No.D.1946 HEAD OFFICE CUM MAIN BRANCH"</string>-->
+
+<!--    <string name="BankKey">F.1621</string>-->
+<!--    <string name="BankName">"The Mannur Service Co-operative Rural Bank Ltd.,No.F.1621 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.2665</string>-->
+<!--    <string name="BankName">"The Calicut Town Service Co-operative Bank Ltd.No.D.2665 HO CUM MAIN BRANCH"</string>-->
+
+
+
+    <!--        <string name="BankKey">D.2777</string>-->
+    <!--        <string name="BankName">The Calicut City Service Co-operative Bank Ltd No.D2777,  HO  Main Br.</string>-->
+
+    <!--    <string name="BankKey">VAS17</string>-->
+    <!--    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
+
+    <!--    <string name="BankKey">VAS17</string>-->
+    <!--    <string name="BankName">PERFECT SCORE BANK HEAD OFFICE</string>-->
+
+    <!--        <string name="BankKey">VAS17</string>-->
+    <!--        <string name="BankName">PERFECT SCORE BANK VAS HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+
+    <!--    <string name="BankKey">No.1408</string>-->
+    <!--    <string name="BankName">The Kuttiadi Panchayat Service Co-operative Bank Ltd., No.1408 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">867</string>-->
+<!--    <string name="BankName">The Clappana Service Co-operative Bank Ltd No. 867 Head Office Cum Main Branch</string>-->
+
+<!--    <string name="BankKey">P.922</string>-->
+<!--    <string name="BankName">"The Mannarkkad Rural Service Co-Operative Bank Ltd. No. P.922, HO AND MAIN BRANCH"</string>-->
+
+    <!-- <string name="BankKey">P.922</string>-->
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+</resources>

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/pers_info_detail"
+    app:cardCornerRadius="1dp"
+    app:cardElevation="30dp"
+    android:layout_width="match_parent"
+    app:cardBackgroundColor="@color/colorWhite"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:background="@drawable/headertoolbar"
+            android:layout_height="60dp">
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textColor="@color/colorWhite"
+                android:textSize="18dp"
+                android:padding="10dp"
+                android:text="Message"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtsubMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/greydark"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:padding="5dp"
+                android:textStyle="bold"
+                android:textSize="15dp"
+                android:text="Select Your Subject : "/>
+
+            <RadioGroup
+                android:id="@+id/rgSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_gravity="center"
+                android:orientation="horizontal">
+                <RadioButton
+                    android:id="@+id/rbIntimation"
+                    android:checked="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Intimation"
+                    android:textSize="14dp"
+                    android:textColor="@color/greydark"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"/>
+                <RadioButton
+                    android:id="@+id/rbReminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Reminder"
+                    android:textSize="14dp"
+                    android:textColor="@color/greydark"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"/>
+                <RadioButton
+                    android:id="@+id/rbOthers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Others"
+                    android:textSize="14dp"
+                    android:textColor="@color/greydark"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"/>
+
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/txtMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:inputType="textEmailAddress|textMultiLine"
+                android:padding="5dp"
+                android:minLines="5"
+                android:layout_marginLeft="15dp"
+                android:layout_marginRight="15dp"
+                android:lines="20"
+                android:textSize="15dp"
+                android:gravity="top|left"
+                android:scrollHorizontally="false"
+                android:scrollbars="vertical"
+                android:textColor="@color/greydark"
+                android:background="@drawable/message_box"
+                android:hint="Enter Your Message"
+                tools:ignore="Autofill" />
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="20dp">
+
+                <CheckBox
+                    android:id="@+id/cb_whatsapp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14dp"
+                    android:text="WhatsApp"
+                    android:textColor="@color/greydark"
+                    android:layout_weight="1"/>
+
+<!--                android:button="@drawable/custom_checkbox"-->
+
+                <CheckBox
+                    android:id="@+id/cb_mail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:textColor="@color/greydark"
+                    android:textSize="14dp"
+                    android:text="Email"
+                    android:layout_weight="1"/>
+
+                <CheckBox
+                    android:id="@+id/cb_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:textColor="@color/greydark"
+                    android:text="SMS"
+                    android:textSize="14dp"
+                    android:visibility="visible"
+                    android:layout_weight="1"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/colorPrimaryDark"
+                android:orientation="horizontal"
+                android:weightSum="1">
+
+                <LinearLayout
+                    android:id="@+id/ll_cancel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight=".5"
+                    android:background="@color/colorPrimaryDark"
+                    android:gravity="center">
+
+                    <TextView
+                        android:drawablePadding="10dp"
+                        android:textColor="@color/colorWhite"
+                        android:text="CANCEL"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="7dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_weight=".005"
+                    android:background="#fff" />
+
+                <LinearLayout
+                    android:id="@+id/ll_send"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight=".5"
+                    android:background="@color/colorPrimaryDark"
+                    android:gravity="center">
+
+
+                    <TextView
+                        android:drawablePadding="10dp"
+                        android:textColor="@color/colorWhite"
+                        android:text="SEND"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+

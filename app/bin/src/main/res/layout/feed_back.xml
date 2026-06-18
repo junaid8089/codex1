@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+    android:id="@+id/rl_main"
+              android:background="@drawable/square_keypad"
+              android:orientation="vertical">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true">
+        <LinearLayout android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal">
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:gravity="center"
+                    android:textColor="@color/colorPrimaryDark"
+                    android:textSize="20sp"
+                    android:text="Your Feed Back"
+                    android:layout_weight="1"/>
+            <Button
+                    android:id="@+id/btn_close"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginTop="13dp"
+                    android:layout_marginBottom="13dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/ic_close"
+                    android:layout_weight="7"/>
+
+        </LinearLayout>
+        <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/grey" />
+        <TextView
+                android:layout_marginTop="5dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginRight="5dp"
+                android:layout_marginLeft="5dp"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="15sp"
+                android:text="We would like your feedback to improve our app."/>
+        <TextView
+                android:layout_marginTop="5dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="15sp"
+                android:layout_margin="5dp"
+                android:text="Please select your feedback catagory "/>
+        <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
+            <RadioButton
+                    android:id="@+id/rb_suggetions"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Suggetions"
+                    android:checked="true"/>
+            <RadioButton
+                    android:id="@+id/rb_complaints"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Complaints"/>
+            <RadioButton
+                    android:id="@+id/rb_others"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Others"/>
+
+        </RadioGroup>
+        <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/grey" />
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="15sp"
+                android:layout_margin="5dp"
+                android:text="What is your opinion of this page?"/>
+
+        <EditText  android:id="@+id/etMSG"
+                   android:layout_width="match_parent"
+                   android:layout_height="100dp"
+                   android:layout_marginLeft="20dp"
+                   android:layout_marginRight="20dp"
+                   android:layout_marginTop="5dp"
+                   android:layout_marginBottom="10dp"
+                   android:gravity="left"
+                   android:background="@drawable/et_squar_bg"
+                   android:padding="10dp"
+                   android:inputType="textEmailAddress"
+                   android:maxLength="300"
+                   android:maxLines="10"
+                   android:textColor="@color/black"
+                   android:textSize="15sp"/>
+        <Button
+                android:id="@+id/btnOk"
+                style="?android:textAppearanceSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="SEND"
+                android:layout_marginLeft="80dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="80dp"
+                android:background="@drawable/button_bg3"
+                android:textColor="@color/colorWhite"
+                android:layout_marginBottom="20dp"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+<!--        android:background="@drawable/bhnpressed"-->
+    </LinearLayout>
+</LinearLayout>
+
+        <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<LinearLayout-->
+        <!--xmlns:android="http://schemas.android.com/apk/res/android"-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="wrap_content">-->
+
+
+<!--</LinearLayout>-->

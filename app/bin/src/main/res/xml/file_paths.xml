@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="cache" path="." />
+    <!-- Also keep these if you use them elsewhere -->
+    <files-path name="files" path="." />
+    <external-files-path name="external_files" path="." />
+    <external-path
+        name="download"
+        path="Download/" />
+
+</paths>
+
+<!--<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-path
+        name="shared_files"
+        path="Download/Score Connect/" />
+</paths>-->
+
+<!--<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="shared_images"
+        path="Download/" />
+</paths>-->

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:tools="http://schemas.android.com/tools"
+      tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+                android:id="@+id/nav_admin"
+                android:icon="@drawable/admin"
+                android:title="@string/menu_admin"
+                android:visible="false"/>
+          <item
+                android:id="@+id/nav_datasync"
+                android:icon="@drawable/ic_sync"
+                android:title="@string/menu_datasync"/>
+        <item
+                android:id="@+id/nav_accountsearch"
+                android:icon="@drawable/ic_search"
+                android:title="@string/menu_accountsearch"/>
+        <item
+                android:id="@+id/nav_reminder"
+                android:icon="@drawable/setreminder"
+                android:title="@string/menu_reminder"/>
+        <item
+                android:id="@+id/nav_starperformer"
+                android:icon="@drawable/ic_star"
+                android:title="Star Performer List"/>
+    </group>
+
+    <item android:title="Communicate">
+        <menu>
+            <item
+                    android:id="@+id/nav_share"
+                    android:icon="@drawable/ic_menu_share"
+                    android:title="@string/share"/>
+            <item
+                    android:id="@+id/nav_more"
+                    android:icon="@drawable/ic_menu_more"
+                    android:title="@string/menu_more"/>
+        </menu>
+    </item>
+
+    <item android:title="Settings">
+        <menu>
+            <item
+                    android:id="@+id/nav_changempin"
+                    android:icon="@drawable/ic_menu_change_pin"
+                    android:title="@string/menu_change_mpin"/>
+            <item
+                    android:id="@+id/nav_logout"
+                    android:icon="@drawable/ic_menu_logout"
+                    android:title="@string/menu_logout"/>
+            <item
+                    android:id="@+id/nav_quit"
+                    android:icon="@drawable/ic_menu_quit"
+                    android:title="@string/menu_quit"/>
+        </menu>
+    </item>
+
+</menu>

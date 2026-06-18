@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+    android:id="@+id/rl_main"
+              android:layout_height="match_parent"
+              android:background="@drawable/square_keypad"
+              android:orientation="vertical">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_margin="10dp"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true">
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:gravity="center"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:text="Contact Us"/>
+        <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/grey" />
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@color/colorPrimary"
+                android:layout_margin="10dp"
+                android:orientation="horizontal">
+            <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/ic_arrow_right"/>
+            <TextView
+                    android:id="@+id/kn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textSize="16dp"
+                    android:textColor="@android:color/black"
+                    android:gravity="center_vertical"
+                    android:background="@color/greylight"
+                    android:layout_weight="1"
+                    android:paddingLeft="10dp"
+                    android:text="Name"/>
+        </LinearLayout>
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@color/colorPrimary"
+                android:layout_margin="10dp"
+                android:orientation="horizontal">
+            <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/ic_arrow_right"/>
+            <TextView
+                    android:id="@+id/kk"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textSize="16dp"
+                    android:textColor="@android:color/black"
+                    android:gravity="center_vertical"
+                    android:background="@color/greylight"
+                    android:layout_weight="1"
+                    android:paddingLeft="10dp"
+                    android:text="address"/>
+        </LinearLayout>
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@color/colorPrimary"
+                android:layout_margin="10dp"
+                android:orientation="horizontal">
+            <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="5"
+                    android:layout_margin="5dp"
+                    android:background="@drawable/ic_arrow_right"/>
+            <TextView
+                    android:id="@+id/k"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:textSize="16dp"
+                    android:textColor="@android:color/black"
+                    android:gravity="center_vertical"
+                    android:background="@color/greylight"
+                    android:layout_weight="1"
+                    android:paddingLeft="10dp"
+                    android:text="mail"/>
+        </LinearLayout>
+
+        <Button
+                android:id="@+id/btnOk"
+                style="?android:textAppearanceSmall"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:layout_marginLeft="80dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="80dp"
+                android:background="@drawable/bhnpressed"
+                android:textColor="@color/colorWhite"
+                android:layout_marginBottom="20dp"
+                android:textSize="18sp"
+                android:text="OK"
+                android:textStyle="bold"/>
+    </LinearLayout>
+</LinearLayout>
+
+        <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<LinearLayout-->
+        <!--xmlns:android="http://schemas.android.com/apk/res/android"-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="wrap_content">-->
+
+
+<!--</LinearLayout>-->
