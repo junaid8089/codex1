@@ -375,6 +375,38 @@
                         android:src="@drawable/ic_arrow_right"
                         app:tint="#A4A8AD" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tv_more_theme"
+                    style="@style/MoreMenuRow"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <FrameLayout style="@style/MoreMenuIconCircle">
+
+                        <ImageView
+                            style="@style/MoreMenuIcon"
+                            android:src="@drawable/ic_menu_manage"
+                            app:tint="#1F2A33" />
+                    </FrameLayout>
+
+                    <LinearLayout style="@style/MoreMenuTextBlock">
+
+                        <TextView
+                            style="@style/MoreMenuTitle"
+                            android:text="Theme" />
+
+                        <TextView
+                            style="@style/MoreMenuSubtitle"
+                            android:text="Change app appearance" />
+                    </LinearLayout>
+
+                    <ImageView
+                        style="@style/MoreMenuArrow"
+                        android:src="@drawable/ic_arrow_right"
+                        app:tint="#A4A8AD" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
