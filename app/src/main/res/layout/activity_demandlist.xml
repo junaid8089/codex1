@@ -1,158 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/rl_main"
-    android:background="@drawable/bg"
+    android:background="@drawable/defaulter_screen_bg"
+    android:orientation="vertical"
     tools:context=".Activity.DemandListActivity">
+
+    <!-- Toolbar -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="60dp"
+        android:background="@drawable/defaulter_toolbar_bg"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/headertoolbar">
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
         <ImageView
             android:id="@+id/imback"
-            android:src="@drawable/backarrow"
-            android:layout_weight="3"
-            android:layout_gravity="left|center_vertical"
-            android:layout_margin="10dp"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/backarrowblack" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
             android:orientation="horizontal"
-            android:layout_weight="1.8">
+            android:gravity="center_vertical">
 
             <TextView
+                android:id="@+id/tvScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Demand List"
-                android:textSize="18dp"
+                android:textColor="@color/defaulter_text"
+                android:textSize="17sp"
                 android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center|right"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"/>
+                android:ellipsize="end"
+                android:singleLine="true" />
+
             <TextView
                 android:id="@+id/tvTitle"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:textSize="12dp"
-                android:textStyle="bold"
-                android:padding="1dp"
-                android:layout_gravity="center|left"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/defaulter_count_badge_bg"
                 android:gravity="center"
-                android:background="@drawable/ic_circle"
-                android:textColor="@color/redDark"/>
+                android:minWidth="28dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:textColor="@color/colorWhite"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="25" />
         </LinearLayout>
 
         <ImageView
             android:id="@+id/imSort"
-            android:src="@drawable/sort"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"
-            android:visibility="visible"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/sortblack"
+            android:visibility="visible" />
 
         <ImageView
             android:id="@+id/imFilter"
-            android:src="@drawable/demand_filter"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"
-            android:visibility="visible"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/filterblack"
+            android:visibility="visible" />
 
         <ImageView
             android:id="@+id/imHome"
-            android:src="@drawable/ic_menu_home"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/homeblack" />
     </LinearLayout>
 
-
-
-    <LinearLayout
+    <!-- Module selector + search card -->
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@color/colorWhite">
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="14dp"
+        android:layout_marginRight="14dp"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@color/defaulter_card"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="10dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/TextInputLayoutStyle"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tv_demandmodules"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
                 android:layout_weight="1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginRight="5dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tv_demandmodules"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:drawableRight="@drawable/ic_arrowdown"
-                    android:hint="Module"
-                    android:inputType="textPersonName"
-                    android:padding="10dp"
-                    android:textColorHint="@color/colorPrimaryDark"
-                    android:layout_weight="1"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                android:background="@drawable/defaulter_filter_panel_bg"
+                android:drawableRight="@drawable/ic_arrowdown"
+                android:hint="Select Module"
+                android:inputType="textPersonName"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textColorHint="@color/defaulter_text_muted"
+                android:textColor="@color/defaulter_text"
+                android:textSize="13sp" />
 
             <ImageView
                 android:id="@+id/imgSearch"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:layout_gravity="center"
-                android:layout_marginRight="5dp"
-                android:layout_marginTop="5dp"
-                android:layout_weight="4"
-                android:src="@drawable/search_graph"/>
-
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/defaulter_intimation_button_bg"
+                android:padding="10dp"
+                android:src="@drawable/ic_search" />
 
         </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
-
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvOverduelist"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_below="@+id/layoutTop" />
-
-
-    </LinearLayout>
-
-
+    <!-- List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvOverduelist"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
 
 </LinearLayout>

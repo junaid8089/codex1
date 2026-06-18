@@ -34,6 +34,7 @@
     android:orientation="horizontal">
 
     <TextView
+        android:id="@+id/tvScreenTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
@@ -41,7 +42,6 @@
         android:singleLine="true"
         android:text="Defaulters List"
         android:textColor="@color/defaulter_text"
-
         android:textSize="17sp"
         android:textStyle="bold" />
 

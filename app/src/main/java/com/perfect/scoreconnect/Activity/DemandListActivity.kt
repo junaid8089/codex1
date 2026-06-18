@@ -106,9 +106,100 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
         setContentView(R.layout.activity_demandlist)
+        applyColorTheme()
         setRegViews()
         getModuleList()
         getDemandList(strMobNo!!,strSubModule,strDemandDate)
+    }
+
+    private fun applyColorTheme() {
+        val tm = com.perfect.scoreconnect.Helper.ThemeManager
+        val c  = tm.resolve(this)
+        val dp = resources.displayMetrics.density
+
+        val isDark = c.isDark
+        val screenBg     = if (isDark) "#0D1B2E" else "#F0F4F8"
+        val toolbarBg    = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr   = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg        = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr       = if (isDark) "#2A4060" else "#DDE4EE"
+        val cardBg       = if (isDark) "#142233" else "#FFFFFF"
+        val filterPanelBg = if (isDark) "#1A2E45" else "#EBF0F7"
+        val inputBg      = if (isDark) "#1A2E45" else "#EBF0F7"
+        val inputText    = if (isDark) "#FFFFFF" else "#1F2933"
+        val inputHint    = if (isDark) "#6B84A0" else "#7B8794"
+        val searchBtnBg  = if (isDark) "#1B4070" else "#145C8A"
+        val badgeBg      = if (isDark) "#1B4070" else "#145C8A"
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)
+            .setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+
+        // Toolbar
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        (findViewById<android.view.View?>(R.id.header) as? android.widget.LinearLayout)
+            ?.background = toolbarShape
+
+        // Toolbar icon buttons — background + tint
+        val iconTint = if (isDark) android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
+        listOf(R.id.imback, R.id.imSort, R.id.imFilter, R.id.imHome).forEach { id ->
+            val v = findViewById<android.view.View?>(id)
+            val btnShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(android.graphics.Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+            }
+            v?.background = btnShape
+            (v as? android.widget.ImageView)?.imageTintList = iconTint
+        }
+
+        // Toolbar title
+        (findViewById<android.view.View?>(R.id.tvScreenTitle) as? android.widget.TextView)
+            ?.setTextColor(android.graphics.Color.parseColor(inputText))
+
+        // Count badge
+        val badgeShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(android.graphics.Color.parseColor(badgeBg))
+        }
+        (findViewById<android.view.View?>(R.id.tvTitle) as? android.widget.TextView)?.apply {
+            background = badgeShape
+            setTextColor(android.graphics.Color.WHITE)
+        }
+
+        // Module selector card background
+        val moduleCard = (findViewById<android.view.View?>(R.id.tv_demandmodules))?.parent?.parent
+        if (moduleCard is androidx.cardview.widget.CardView) {
+            moduleCard.setCardBackgroundColor(android.graphics.Color.parseColor(cardBg))
+        }
+
+        // Module dropdown input
+        (findViewById<android.view.View?>(R.id.tv_demandmodules) as? android.widget.EditText)?.apply {
+            val inputShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(android.graphics.Color.parseColor(inputBg))
+            }
+            background = inputShape
+            setTextColor(android.graphics.Color.parseColor(inputText))
+            setHintTextColor(android.graphics.Color.parseColor(inputHint))
+        }
+
+        // Search button
+        (findViewById<android.view.View?>(R.id.imgSearch))?.apply {
+            val searchShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(android.graphics.Color.parseColor(searchBtnBg))
+            }
+            background = searchShape
+        }
     }
 
     private fun setRegViews() {
@@ -251,7 +342,7 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                                                     jsonObject.getString("MemberNumber")
                                                 ) )
                                         }
-                                    adapter = DemandListAdapter(this@DemandListActivity,DemandArrayList)
+                                    adapter = DemandListAdapter(this@DemandListActivity, DemandArrayList, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity))
                                         rvOverduelist!!.setHasFixedSize(true)
                                         // rvOverduelist!!.addItemDecoration(DividerItemDecoration(this@LoanApplicationActivity))
 

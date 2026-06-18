@@ -97,6 +97,7 @@
 
         <!-- Divider -->
         <View
+            android:id="@+id/divider1"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="10dp"
@@ -125,7 +126,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Member Number"
-                        android:textColor="#242B2F"
+                        android:textColor="@color/defaulter_text_muted"
                         android:textSize="11sp" />
 
                     <TextView
@@ -149,7 +150,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Account Number"
-                        android:textColor="#242B2F"
+                        android:textColor="@color/defaulter_text_muted"
                         android:textSize="11sp" />
 
                     <TextView
@@ -180,7 +181,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Pending installments"
-                        android:textColor="#242B2F"
+                        android:textColor="@color/defaulter_text_muted"
                         android:textSize="11sp" />
 
                     <TextView
@@ -205,7 +206,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Due amount"
-                        android:textColor="#242B2F"
+                        android:textColor="@color/defaulter_text_muted"
                         android:textSize="11sp" />
 
                     <TextView
@@ -226,7 +227,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="#242B2F"
+                android:textColor="@color/defaulter_text_muted"
                 android:textSize="11sp"
                 tools:text="Last call: " />
 
@@ -235,7 +236,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#242B2F"
+                android:textColor="@color/defaulter_text_muted"
                 android:textSize="11sp"
                 android:visibility="gone"
                 tools:text="Last Site visited On: "
@@ -244,6 +245,7 @@
 
         <!-- Divider -->
         <View
+            android:id="@+id/divider2"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="10dp"
