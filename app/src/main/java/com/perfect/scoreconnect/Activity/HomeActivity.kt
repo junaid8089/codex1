@@ -1284,6 +1284,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
             R.id.lldefaulters, R.id.llfooter_defaulters -> {
                 val intent = Intent(this, FilterActivity::class.java)
+                intent.putExtra("source", "defaulters")
                 startActivity(intent)
             }
 
