@@ -3326,7 +3326,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         R.id.filter_panel_mobile
     )
 
-    private var selectedCatIndex = 0
+    private var selectedCatIndex = -1
 
     private fun setupFilterPanel() {
         // Cache inline assignee views
@@ -3373,8 +3373,8 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                 }
             }
         }
-        // Default: first panel visible
-        highlightCategory(0)
+        // Default: first panel visible, no nav item pre-highlighted
+        highlightCategory(-1)
         showFilterPanel(0)
         setupInlineFilterLists()
         setupInlineDueDatePanel()
