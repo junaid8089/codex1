@@ -19,6 +19,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnTouchListener
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -206,6 +207,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
     private var strMemberNo:String?=""
     private var AdminFilterType:String?="1"
     private var DueDateMode:String?=""  // 0 = date , 1 = day
+    private var selectedDateChipId: Int? = null  // tracks which quick-date chip is highlighted
 
 
 
@@ -225,6 +227,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
         applyColorTheme()
         setupFilterPanel()
+        applyColorTheme() // re-apply after inline panels are wired
         checkLocationPermission()
         try {
             setRegViews()
@@ -1556,7 +1559,6 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
         // edt_txt_assignedto is a hidden field; selection shown via tvAssigneeSelected
         edt_txt_assignedto = findViewById<EditText>(R.id.edt_txt_assignedto)
-        etxt_duedate!!.setOnClickListener(this)
         etxt_duedate!!.keyListener=null
         edt_txt_branch.setOnClickListener(this)
         edt_txt_branch.keyListener=null
@@ -1762,10 +1764,6 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                 getBranchType()
 
             }
-           R.id.etxt_duedate -> {
-               Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
-               dateSelectorPopup()
-            }
             // edt_txt_assignedto no longer clickable — assignee is selected from inline list
             R.id.edt_txt_cheked -> {
                 //headerData()
@@ -1907,6 +1905,150 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             }
 
 
+        }
+    }
+
+    /** Apply green-selected / normal-unselected style to the 4 quick date chips. */
+    private fun applyDateChipStyle(chipId: Int?) {
+        selectedDateChipId = chipId
+        val isDark = ThemeManager.isDarkMode(this)
+        val density = resources.displayMetrics.density
+        val normalBg    = if (isDark) android.graphics.Color.parseColor("#1D3147") else android.graphics.Color.parseColor("#EDF0F5")
+        val normalStroke = if (isDark) android.graphics.Color.parseColor("#1E3A52") else android.graphics.Color.parseColor("#D5DCE6")
+        val normalText  = if (isDark) android.graphics.Color.parseColor("#B8D4E8") else android.graphics.Color.parseColor("#17212B")
+        val selBg   = android.graphics.Color.parseColor("#0F7250")
+        val selText = android.graphics.Color.WHITE
+        listOf(R.id.txtv_txtv_date1, R.id.txtv_txtv_date2, R.id.txtv_txtv_date3, R.id.txtv_txtv_date4).forEach { id ->
+            val tv = findViewById<android.widget.TextView>(id) ?: return@forEach
+            val selected = id == chipId
+            val bg = android.graphics.drawable.GradientDrawable()
+            bg.shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            bg.cornerRadius = 8f * density
+            bg.setColor(if (selected) selBg else normalBg)
+            if (!selected) bg.setStroke((1f * density).toInt(), normalStroke)
+            tv.background = bg
+            tv.setTextColor(if (selected) selText else normalText)
+        }
+    }
+
+    private fun setupInlineDueDatePanel() {
+        try {
+            val list_of_days = arrayOf(
+                "01","02","03","04","05","06","07","08","09","10",
+                "11","12","13","14","15","16","17","18","19","20",
+                "21","22","23","24","25","26","27","28","29","30","31"
+            )
+            val daySpinner = findViewById<Spinner>(R.id.daySpinner)
+            val txtv_date1 = findViewById<TextView>(R.id.txtv_txtv_date1)
+            val txtv_date2 = findViewById<TextView>(R.id.txtv_txtv_date2)
+            val txtv_date3 = findViewById<TextView>(R.id.txtv_txtv_date3)
+            val txtv_date4 = findViewById<TextView>(R.id.txtv_txtv_date4)
+            val datePicker = findViewById<DatePicker>(R.id.datePicker)
+            val datePickerDark = findViewById<DatePicker>(R.id.datePicker_dark)
+            val btn_ok = findViewById<Button>(R.id.btn_ok)
+            val btn_day = findViewById<Button>(R.id.btn_day)
+
+            if (daySpinner != null) {
+                val isDarkSetup = ThemeManager.isDarkMode(this)
+                val setupTextColor = android.graphics.Color.parseColor(if (isDarkSetup) "#D9EAF5" else "#17212B")
+                val array_adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, list_of_days) {
+                    override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                        val v = super.getView(position, convertView, parent)
+                        (v as? TextView)?.setTextColor(setupTextColor)
+                        return v
+                    }
+                    override fun getDropDownView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                        val v = super.getDropDownView(position, convertView, parent)
+                        val ddItemBg = android.graphics.Color.parseColor(if (isDarkSetup) "#152130" else "#FFFFFF")
+                        val ddText = android.graphics.Color.parseColor(if (isDarkSetup) "#D9EAF5" else "#17212B")
+                        v.setBackgroundColor(ddItemBg)
+                        (v as? TextView)?.setTextColor(ddText)
+                        return v
+                    }
+                }
+                array_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                daySpinner.adapter = array_adapter
+                if (isDarkSetup) {
+                    daySpinner.setPopupBackgroundResource(R.drawable.spinner_popup_bg_dark)
+                } else {
+                    daySpinner.setPopupBackgroundResource(android.R.color.white)
+                }
+            }
+
+            val sDate = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.getDefault()).format(java.util.Date())
+            val dateFormat = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.getDefault())
+            val date = dateFormat.parse(sDate)
+            val calendar = java.util.Calendar.getInstance()
+            calendar.time = date
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday4 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday3 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday2 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday1 = dateFormat.format(calendar.time)
+
+            txtv_date1?.text = yesterday1
+            txtv_date2?.text = yesterday2
+            txtv_date3?.text = yesterday3
+            txtv_date4?.text = yesterday4
+
+            txtv_date1?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday1)
+                applyDateChipStyle(R.id.txtv_txtv_date1)
+            }
+            txtv_date2?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday2)
+                applyDateChipStyle(R.id.txtv_txtv_date2)
+            }
+            txtv_date3?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday3)
+                applyDateChipStyle(R.id.txtv_txtv_date3)
+            }
+            txtv_date4?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday4)
+                applyDateChipStyle(R.id.txtv_txtv_date4)
+            }
+
+            // Hide OK button — date is applied immediately on calendar tap
+            btn_ok?.visibility = android.view.View.GONE
+
+            // Wire both pickers — selecting any date auto-fills the field and clears chip selection
+            val todayCal = java.util.Calendar.getInstance()
+            val onDatePicked = DatePicker.OnDateChangedListener { _, year, month, day ->
+                val days = if (day < 10) "0$day" else "$day"
+                val months = if (month + 1 < 10) "0${month + 1}" else "${month + 1}"
+                DueDateMode = "0"
+                etxt_duedate.setText("$days-$months-$year")
+                applyDateChipStyle(null)
+            }
+            datePicker?.maxDate = todayCal.timeInMillis
+            datePicker?.init(
+                todayCal.get(java.util.Calendar.YEAR),
+                todayCal.get(java.util.Calendar.MONTH),
+                todayCal.get(java.util.Calendar.DAY_OF_MONTH),
+                onDatePicked
+            )
+            datePickerDark?.maxDate = todayCal.timeInMillis
+            datePickerDark?.init(
+                todayCal.get(java.util.Calendar.YEAR),
+                todayCal.get(java.util.Calendar.MONTH),
+                todayCal.get(java.util.Calendar.DAY_OF_MONTH),
+                onDatePicked
+            )
+
+            btn_day?.setOnClickListener {
+                DueDateMode = "1"
+                etxt_duedate.setText(daySpinner?.selectedItem.toString())
+                applyDateChipStyle(null)  // clear chip highlight — spinner took over
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "setupInlineDueDatePanel error: $e")
         }
     }
 
@@ -2629,6 +2771,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         etxt_duedate.setText("")
         img_clear.visibility = android.view.View.GONE
         img_exclamation.visibility = android.view.View.VISIBLE
+        applyDateChipStyle(null)  // clear date chip selection
 
         /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
             edt_txt_module.text=null
@@ -2891,6 +3034,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         highlightCategory(0)
         showFilterPanel(0)
         setupInlineFilterLists()
+        setupInlineDueDatePanel()
     }
 
     private fun setupInlineFilterLists() {
@@ -3385,6 +3529,91 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         findViewById<android.view.View>(R.id.rl_duedate_input)?.setBackgroundResource(inputBg)
         etxt_duedate.setTextColor(android.graphics.Color.parseColor(inputTextColor))
         etxt_duedate.setHintTextColor(android.graphics.Color.parseColor(hintColor))
+
+        // Theme Due Date inline panel
+        val dueSectionText = if (isDark) "#D9EAF5" else "#17212B"
+        val dueOrColor = if (isDark) "#537A96" else "#9AA3AE"
+
+        // Panel label
+        findViewById<android.widget.TextView>(R.id.tv_duedate_panel_label)
+            ?.setTextColor(android.graphics.Color.parseColor(dueSectionText))
+
+        // Section headers
+        listOf(R.id.tv_duedate_day_header, R.id.tv_duedate_date_header, R.id.tv_duedate_picker_header).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(android.graphics.Color.parseColor(dueSectionText))
+        }
+
+        // OR dividers
+        listOf(R.id.tv_duedate_or1, R.id.tv_duedate_or2).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(android.graphics.Color.parseColor(dueOrColor))
+        }
+
+        // Day spinner container background
+        findViewById<android.view.View>(R.id.rl_day_spinner_container)
+            ?.setBackgroundResource(if (isDark) R.drawable.filter_day_spinner_dark else R.drawable.rounded_shapes)
+
+        // Day spinner — rebuild adapter with full dark/light popup theming
+        val daySpinnerView = findViewById<android.widget.Spinner>(R.id.daySpinner)
+        val spinnerTextColor = android.graphics.Color.parseColor(if (isDark) "#D9EAF5" else "#17212B")
+        val dropdownTextColor = android.graphics.Color.parseColor(if (isDark) "#D9EAF5" else "#17212B")
+        val dropdownItemBg = android.graphics.Color.parseColor(if (isDark) "#152130" else "#FFFFFF")
+        val dropdownItemBgSelected = android.graphics.Color.parseColor(if (isDark) "#1D3147" else "#EDF0F5")
+        val dayItems = arrayOf("01","02","03","04","05","06","07","08","09","10",
+            "11","12","13","14","15","16","17","18","19","20",
+            "21","22","23","24","25","26","27","28","29","30","31")
+        val selectedPos = daySpinnerView?.selectedItemPosition ?: 0
+        val dayAdapter = object : android.widget.ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, dayItems) {
+            override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                val v = super.getView(position, convertView, parent)
+                (v as? android.widget.TextView)?.setTextColor(spinnerTextColor)
+                return v
+            }
+            override fun getDropDownView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                val v = super.getDropDownView(position, convertView, parent)
+                v.setBackgroundColor(if (position == selectedPos) dropdownItemBgSelected else dropdownItemBg)
+                (v as? android.widget.TextView)?.apply {
+                    setTextColor(dropdownTextColor)
+                    setPadding(
+                        (16f * resources.displayMetrics.density).toInt(),
+                        (12f * resources.displayMetrics.density).toInt(),
+                        (16f * resources.displayMetrics.density).toInt(),
+                        (12f * resources.displayMetrics.density).toInt()
+                    )
+                }
+                return v
+            }
+        }
+        dayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        daySpinnerView?.adapter = dayAdapter
+        // Restore selected position
+        if (selectedPos < dayItems.size) daySpinnerView?.setSelection(selectedPos)
+        // Theme the popup container background
+        if (isDark) {
+            daySpinnerView?.setPopupBackgroundResource(R.drawable.spinner_popup_bg_dark)
+        } else {
+            daySpinnerView?.setPopupBackgroundResource(android.R.color.white)
+        }
+
+        // Date chips — delegate to applyDateChipStyle() which respects current selection
+        applyDateChipStyle(selectedDateChipId)
+
+        // Toggle themed DatePickers — each was inflated with its own theme overlay, so colours are baked in
+        val dpLight = findViewById<android.widget.DatePicker>(R.id.datePicker)
+        val dpDark  = findViewById<android.widget.DatePicker>(R.id.datePicker_dark)
+        dpLight?.visibility = if (isDark) android.view.View.GONE else android.view.View.VISIBLE
+        dpDark?.visibility  = if (isDark) android.view.View.VISIBLE else android.view.View.GONE
+
+        // Calendar wrapper card — matches active picker background
+        val calWrapper = findViewById<android.view.View>(R.id.ll_datepicker_wrapper)
+        val calBg = android.graphics.drawable.GradientDrawable()
+        calBg.shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+        calBg.cornerRadius = 10f * resources.displayMetrics.density
+        calBg.setColor(android.graphics.Color.parseColor(if (isDark) "#0F1C2A" else "#FFFFFF"))
+        calBg.setStroke(
+            (1.5f * resources.displayMetrics.density).toInt(),
+            android.graphics.Color.parseColor(if (isDark) "#0F7250" else "#D5DCE6")
+        )
+        calWrapper?.background = calBg
 
         // Theme Call Days, Customer Name, Mobile input boxes
         listOf(R.id.ll_calldays_input_box, R.id.ll_custname_input_box, R.id.ll_mobile_input_box).forEach { id ->
