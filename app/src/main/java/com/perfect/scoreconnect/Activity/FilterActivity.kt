@@ -181,6 +181,18 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
     private var lvAssigneeInline: ListView? = null
     private var tvAssigneeSelected: android.widget.TextView? = null
 
+    // Branch panel inline views
+    private var lvBranchList: ListView? = null
+    private var lvBranchAssigneeList: ListView? = null
+    private var tvBranchAssigneeSelected: android.widget.TextView? = null
+    private var adapterBranchList: FilterOptionAdapter? = null
+    private var adapterBranchAssigneeInline: UserAdapter? = null
+    private var searchBranchArrayFull = java.util.ArrayList<BranchtypeModel>()
+    private var searchBranchAssigneeArrayFull = java.util.ArrayList<UserlistModel>()
+    private var branchListLoaded = false
+    private var branchAssigneeListLoaded = false
+    private var selectedBranchCode: String = ""
+
     // Inline filter list views + adapters (Module, AccType, CallStatus, SiteVisit, RiskType, Area)
     private var lvModuleList: ListView? = null
     private var lvAcctypeList: ListView? = null
@@ -282,18 +294,40 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
 
             val rb_staff = findViewById<RadioButton>(R.id.rb_staff)
-            rb_staff.setOnClickListener{
+            rb_staff.setOnClickListener {
                 AdminFilterType = "2"
-                llbranch.visibility= View.GONE
-                edt_txt_assignedto!!.setText("")
+                llbranch.visibility = View.GONE
+                // Hide branch list section for Staff Wise
+                findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.GONE
+                // Clear branch selection
+                selectedBranchCode = ""
+                strBranchTypecode = ""
+                strBranchtype = ""
+                edt_txt_branch.setText("")
+                adapterBranchList?.selectedId = null
+                adapterBranchList?.notifyDataSetChanged()
+                // Clear assignee selection
+                edt_txt_assignedto?.setText("")
+                tvBranchAssigneeSelected?.text = ""
                 strUserId = ""
                 strUserName = ""
+                // Staff-wise: no branch needed, show assignee section immediately
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.VISIBLE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.VISIBLE
+                branchAssigneeListLoaded = false
+                loadBranchAssigneeListInline()
             }
             val rb_branch = findViewById<RadioButton>(R.id.rb_branch)
-            rb_branch.setOnClickListener{
+            rb_branch.setOnClickListener {
                 AdminFilterType = "1"
-                llbranch.visibility= View.VISIBLE
-                edt_txt_assignedto!!.setText("")
+                llbranch.visibility = View.GONE
+                // Show branch list section for Branch Wise
+                findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.VISIBLE
+                // Hide assignee section until a branch is selected
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+                edt_txt_assignedto?.setText("")
+                tvBranchAssigneeSelected?.text = ""
                 strUserId = ""
                 strUserName = ""
                 hideAdminMode()
@@ -1591,6 +1625,12 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
             Log.i("CHECK 12312 ==",strAdminMode+"\n"+strUserId)
+            // Branch-wise is default: hide assignee section until a branch is picked
+            if (selectedBranchCode.isEmpty()) {
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+            }
+            if (!branchListLoaded) loadBranchListInline()
 //            edt_txt_assignedto!!.setText("ALL")
 //            strUserName = "ALL"
 //            strUserId = "0"
@@ -1605,6 +1645,12 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
             rb_staff!!.visibility=View.VISIBLE
             rb_branch!!.visibility=View.VISIBLE
+            // Branch-wise is default: hide assignee section until a branch is picked
+            if (selectedBranchCode.isEmpty()) {
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+            }
+            if (!branchListLoaded) loadBranchListInline()
 
 //            edt_txt_assignedto!!.setText("ALL")
 //            strUserName = "ALL"
@@ -1621,6 +1667,10 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             getModuleList()
             rb_staff!!.visibility=View.GONE
             rb_branch!!.visibility=View.GONE
+            // Non-admin: hide branch list section (branch is fixed), show only assignee
+            findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.GONE
+            // Load assignee list for their fixed branch
+            if (!branchAssigneeListLoaded) loadBranchAssigneeListInline()
 
         }
 
@@ -2049,6 +2099,286 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             }
         } catch (e: Exception) {
             Log.e(TAG, "setupInlineDueDatePanel error: $e")
+        }
+    }
+
+    // ── Inline branch panel setup ─────────────────────────────────────────────
+
+    private fun setupInlineBranchPanel() {
+        lvBranchList = findViewById(R.id.lv_branch_list)
+        lvBranchAssigneeList = findViewById(R.id.lv_branch_assignee_list)
+        tvBranchAssigneeSelected = null
+
+        // Branch search watcher
+        findViewById<EditText>(R.id.edt_search_branch)?.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun afterTextChanged(s: android.text.Editable?) {}
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    val query = s?.toString()?.trim()?.lowercase() ?: ""
+                    val filtered = searchBranchArrayFull.filter {
+                        it.BranchName?.lowercase()?.contains(query) == true
+                    }
+                    val options = ArrayList(filtered.map { FilterOptionModel(it.BranchCode ?: "", it.BranchName ?: "") })
+                    adapterBranchList = FilterOptionAdapter(this@FilterActivity, options, ThemeManager.isDarkMode(this@FilterActivity))
+                    adapterBranchList?.selectedId = selectedBranchCode.takeIf { it.isNotEmpty() }
+                    lvBranchList?.adapter = adapterBranchList
+                }
+            }
+        )
+
+        // Assignee search watcher (branch panel)
+        findViewById<EditText>(R.id.edt_branch_assignee_search)?.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun afterTextChanged(s: android.text.Editable?) {}
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    val query = s?.toString()?.trim()?.lowercase() ?: ""
+                    val filtered = searchBranchAssigneeArrayFull.filter {
+                        it.UserName?.lowercase()?.contains(query) == true
+                    }
+                    adapterBranchAssigneeInline = UserAdapter(this@FilterActivity, ArrayList(filtered), ThemeManager.isDarkMode(this@FilterActivity))
+                    adapterBranchAssigneeInline?.selectedUserId = strUserId.takeIf { !it.isNullOrEmpty() }
+                    lvBranchAssigneeList?.adapter = adapterBranchAssigneeInline
+                }
+            }
+        )
+    }
+
+    private fun loadBranchListInline() {
+        if (!ConnectivityUtils.isConnected(this)) {
+            Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        val CommonAPI = applicationContext.getSharedPreferences(Config.SHARED_PREF32, 0).getString("CommonAPI", null)
+        val CommonAPIURL = applicationContext.getSharedPreferences(Config.SHARED_PREF33, 0).getString("CommonAPIURL", null)
+        val commonCode = applicationContext.getSharedPreferences(Config.SHARED_PREF30, 0).getString("commonappcode", null)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+        val token1 = TokenSP.getString("Token", null) ?: ""
+        val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
+        val usertypesp = getSharedPreferences(Config.SHARED_PREF16, 0)
+        val BranchCodesp = getSharedPreferences(Config.SHARED_PREF17, 0)
+
+        // Use a local dialog so we don't clobber the shared progressDialog used by other API calls
+        val localDialog = ProgressDialog(this, R.style.Progress)
+        localDialog.setProgressStyle(android.R.style.Widget_ProgressBar)
+        localDialog.setCancelable(false)
+        localDialog.setIndeterminate(true)
+        localDialog.setIndeterminateDrawable(resources.getDrawable(R.drawable.progress))
+        localDialog.show()
+
+        try {
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(GsonBuilder().setLenient().create()))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject().apply {
+                put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                put("Token", token1)
+                put("Reqmode", "8")
+                put("BankKey", commonCode)
+                put("CommonAPIURL", CommonAPIURL)
+                put("CommonAPI", CommonAPI)
+                put("UserType", usertypesp.getString("UserType", null))
+                put("BranchCode", BranchCodesp.getString("BranchCode", null))
+            }
+
+            val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+            val call = retrofit.create(com.perfect.bizcorelite.Api.ApiInterface::class.java)
+                .getBranchDetails("perfect_url", token1, body)
+
+            call.enqueue(object : retrofit2.Callback<String> {
+                @android.annotation.SuppressLint("NewApi")
+                override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
+                    localDialog.dismiss()
+                    try {
+                        val jObject = JSONObject(response.body())
+                        val jobj = jObject.getJSONObject("BranchDetails")
+
+                        if (jObject.getInt("StatusCode") == 0) {
+                            val jarray = if (jobj.getString("BranchDetailsLists") != "null")
+                                jobj.getJSONArray("BranchDetailsLists") else null
+
+                            array_sort3 = java.util.ArrayList()
+                            searchBranchArrayFull = java.util.ArrayList()
+
+                            jarray?.let {
+                                for (k in 0 until it.length()) {
+                                    val jo = it.getJSONObject(k)
+                                    val item = BranchtypeModel(jo.getString("BranchCode"), jo.getString("BranchName"))
+                                    array_sort3.add(item)
+                                    searchBranchArrayFull.add(item)
+                                }
+                            }
+
+                            branchListLoaded = true
+                            val options = ArrayList(array_sort3.map { FilterOptionModel(it.BranchCode ?: "", it.BranchName ?: "") })
+                            adapterBranchList = FilterOptionAdapter(this@FilterActivity, options, ThemeManager.isDarkMode(this@FilterActivity))
+                            adapterBranchList?.selectedId = selectedBranchCode.takeIf { it.isNotEmpty() }
+                            lvBranchList?.adapter = adapterBranchList
+
+                            val emptyView = findViewById<android.view.View>(R.id.empty_branch_list)
+                            if (array_sort3.isEmpty()) {
+                                lvBranchList?.visibility = android.view.View.GONE
+                                emptyView?.visibility = android.view.View.VISIBLE
+                            } else {
+                                lvBranchList?.visibility = android.view.View.VISIBLE
+                                emptyView?.visibility = android.view.View.GONE
+                            }
+
+                            lvBranchList?.setOnItemClickListener { _, view, position, _ ->
+                                Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+                                val branch = array_sort3[position]
+                                selectedBranchCode = branch.BranchCode ?: ""
+                                edt_txt_branch.setText(branch.BranchName)
+                                strBranchtype = branch.BranchName
+                                strBranchTypecode = branch.BranchCode
+                                adapterBranchList?.selectedId = selectedBranchCode
+                                adapterBranchList?.notifyDataSetChanged()
+                                // Show assignee section now that a branch is selected
+                                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.VISIBLE
+                                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.VISIBLE
+                                // Clear and reload assignee list for this branch
+                                edt_txt_assignedto?.setText("")
+                                tvBranchAssigneeSelected?.text = ""
+                                strUserId = ""
+                                strUserName = ""
+                                branchAssigneeListLoaded = false
+                                loadBranchAssigneeListInline()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                    localDialog.dismiss()
+                    Snackbar.make(findViewById(R.id.rl_main), "Some technical issues.", Snackbar.LENGTH_SHORT).show()
+                }
+            })
+        } catch (e: Exception) {
+            localDialog.dismiss()
+            e.printStackTrace()
+        }
+    }
+
+    private fun loadBranchAssigneeListInline() {
+        if (!ConnectivityUtils.isConnected(this)) {
+            Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        val CommonAPI = applicationContext.getSharedPreferences(Config.SHARED_PREF32, 0).getString("CommonAPI", null)
+        val CommonAPIURL = applicationContext.getSharedPreferences(Config.SHARED_PREF33, 0).getString("CommonAPIURL", null)
+        val commonCode = applicationContext.getSharedPreferences(Config.SHARED_PREF30, 0).getString("commonappcode", null)
+        val odmonuser = getSharedPreferences(Config.SHARED_PREF1, 0).getString("FK_OdMonUsers", null)
+        val usertypesp = getSharedPreferences(Config.SHARED_PREF16, 0)
+
+        val localDialog = ProgressDialog(this, R.style.Progress)
+        localDialog.setProgressStyle(android.R.style.Widget_ProgressBar)
+        localDialog.setCancelable(false)
+        localDialog.setIndeterminate(true)
+        localDialog.setIndeterminateDrawable(resources.getDrawable(R.drawable.progress))
+        localDialog.show()
+
+        try {
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(GsonBuilder().setLenient().create()))
+                .client(client)
+                .build()
+
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: ""
+            val requestObject1 = JSONObject().apply {
+                put("Token", token1)
+                put("FK_OdMonUsers", odmonuser)
+                put("Reqmode", "10")
+                put("BankKey", commonCode)
+                put("CommonAPIURL", CommonAPIURL)
+                put("CommonAPI", CommonAPI)
+                put("UserType", usertypesp.getString("UserType", null))
+                put("BranchCode", strBranchTypecode)
+                put("AdminFilterType", AdminFilterType)
+            }
+
+            val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+            val call = retrofit.create(com.perfect.bizcorelite.Api.ApiInterface::class.java)
+                .getUserDetailst("perfect_url", token1, body)
+
+            call.enqueue(object : retrofit2.Callback<String> {
+                @android.annotation.SuppressLint("NewApi")
+                override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
+                    localDialog.dismiss()
+                    try {
+                        val jObject = JSONObject(response.body())
+                        val jobj = jObject.getJSONObject("UserDetailsInfo")
+
+                        if (jObject.getInt("StatusCode") == 0) {
+                            val jarray = if (jobj.getString("UserDetailsList") != "null")
+                                jobj.getJSONArray("UserDetailsList") else null
+
+                            val assigneeArr = java.util.ArrayList<UserlistModel>()
+                            searchBranchAssigneeArrayFull = java.util.ArrayList()
+
+                            jarray?.let {
+                                for (k in 0 until it.length()) {
+                                    val jo = it.getJSONObject(k)
+                                    val u = UserlistModel(
+                                        jo.getString("User_ID"),
+                                        jo.getString("BranchCode"),
+                                        jo.getString("Branch"),
+                                        jo.getString("UserName"),
+                                        jo.getString("UsrPower")
+                                    )
+                                    assigneeArr.add(u)
+                                    searchBranchAssigneeArrayFull.add(u)
+                                }
+                            }
+
+                            adapterBranchAssigneeInline = UserAdapter(this@FilterActivity, assigneeArr, ThemeManager.isDarkMode(this@FilterActivity))
+                            adapterBranchAssigneeInline?.selectedUserId = strUserId.takeIf { !it.isNullOrEmpty() }
+                            lvBranchAssigneeList?.adapter = adapterBranchAssigneeInline
+                            branchAssigneeListLoaded = true
+
+                            lvBranchAssigneeList?.setOnItemClickListener { _, view, position, _ ->
+                                Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+                                val user = assigneeArr[position]
+                                edt_txt_assignedto?.setText(user.UserName)
+                                tvBranchAssigneeSelected?.text = user.UserName
+                                strUserName = user.UserName
+                                strUserId = user.User_ID
+                                if (AdminFilterType == "2") strBranchTypecode = user.BranchCode
+                                adapterBranchAssigneeInline?.selectedUserId = user.User_ID
+                                adapterBranchAssigneeInline?.notifyDataSetChanged()
+                                getModuleList()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                    localDialog.dismiss()
+                    Snackbar.make(findViewById(R.id.rl_main), "Some technical issues.", Snackbar.LENGTH_SHORT).show()
+                }
+            })
+        } catch (e: Exception) {
+            localDialog.dismiss()
+            e.printStackTrace()
         }
     }
 
@@ -2772,6 +3102,15 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         img_clear.visibility = android.view.View.GONE
         img_exclamation.visibility = android.view.View.VISIBLE
         applyDateChipStyle(null)  // clear date chip selection
+        // Clear branch panel selection
+        selectedBranchCode = ""
+        strBranchtype = ""
+        strBranchTypecode = ""
+        edt_txt_branch.setText("")
+        adapterBranchList?.selectedId = null; adapterBranchList?.notifyDataSetChanged()
+        tvBranchAssigneeSelected?.text = ""
+        adapterBranchAssigneeInline?.selectedUserId = null; adapterBranchAssigneeInline?.notifyDataSetChanged()
+        branchAssigneeListLoaded = false
 
         /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
             edt_txt_module.text=null
@@ -3024,9 +3363,13 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                 selectedCatIndex = index
                 highlightCategory(index)
                 showFilterPanel(index)
-                // Load assignee list when that tab is opened
+                // Load assignee list when Assignee tab is opened
                 if (catId == R.id.filter_cat_assignee && !assigneeListLoaded) {
                     loadAssigneeList()
+                }
+                // Load branch list when Branch tab is opened (admin users only)
+                if (catId == R.id.filter_cat_branch && !branchListLoaded && !strAdminMode.isNullOrEmpty()) {
+                    loadBranchListInline()
                 }
             }
         }
@@ -3035,6 +3378,8 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         showFilterPanel(0)
         setupInlineFilterLists()
         setupInlineDueDatePanel()
+        setupInlineBranchPanel()
+        // Branch list is loaded from hideAdminMode() for admin users only
     }
 
     private fun setupInlineFilterLists() {
@@ -3503,6 +3848,76 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             android.graphics.Color.parseColor(listDividerColor))
         lvAssigneeInline?.divider = divDrawable
         lvAssigneeInline?.dividerHeight = 1
+
+        // ── Branch panel theming ──────────────────────────────────────────────
+        val branchTitleColor = if (isDark) "#D9EAF5" else "#17212B"
+        val branchInputBg = if (isDark) R.drawable.filter_input_bg_dark else R.drawable.filter_input_bg
+
+        // Admin/Manager badge (edt_txt_cheked)
+        edt_txt_cheked.setBackgroundResource(branchInputBg)
+        edt_txt_cheked.setTextColor(android.graphics.Color.parseColor(branchTitleColor))
+
+
+
+        // Branch section label
+        findViewById<android.widget.TextView>(R.id.tv_branch_list_label)
+            ?.setTextColor(android.graphics.Color.parseColor(branchTitleColor))
+
+        // Branch search box
+        findViewById<android.view.View>(R.id.ll_branch_search_box)?.setBackgroundResource(branchInputBg)
+        findViewById<android.widget.EditText>(R.id.edt_search_branch)?.apply {
+            setTextColor(android.graphics.Color.parseColor(inputTextColor))
+            setHintTextColor(android.graphics.Color.parseColor(hintColor))
+        }
+        findViewById<android.widget.ImageView>(R.id.iv_branch_search_icon)?.imageTintList =
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(searchIconTint))
+
+        // Branch list divider
+        lvBranchList?.divider = android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor(listDividerColor))
+        lvBranchList?.dividerHeight = 1
+
+        // Branch divider line
+        val branchDivColor = if (isDark) "#1A3050" else "#EDF0F5"
+        findViewById<android.view.View>(R.id.view_branch_divider)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(branchDivColor))
+
+        // Assignee section (in branch panel)
+        val branchAssigneeColor = if (isDark) "#D9EAF5" else "#17212B"
+        findViewById<android.widget.TextView>(R.id.tv_branch_assignee_label)
+            ?.setTextColor(android.graphics.Color.parseColor(branchAssigneeColor))
+
+        // Assignee search in branch panel
+        findViewById<android.view.View>(R.id.ll_branch_assignee_search)?.setBackgroundResource(branchInputBg)
+        findViewById<android.widget.EditText>(R.id.edt_branch_assignee_search)?.apply {
+            setTextColor(android.graphics.Color.parseColor(inputTextColor))
+            setHintTextColor(android.graphics.Color.parseColor(hintColor))
+        }
+        findViewById<android.widget.ImageView>(R.id.iv_branch_assignee_search_icon)?.imageTintList =
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(searchIconTint))
+
+        // Branch assignee list divider + refresh adapter
+        lvBranchAssigneeList?.divider = android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor(listDividerColor))
+        lvBranchAssigneeList?.dividerHeight = 1
+        adapterBranchList?.isDark = isDark
+        adapterBranchList?.notifyDataSetChanged()
+        adapterBranchAssigneeInline?.isDark = isDark
+        adapterBranchAssigneeInline?.notifyDataSetChanged()
+
+        // Radio tab group background + per-item selector
+        val tabBg = if (isDark) R.drawable.filter_tab_bg_dark else R.drawable.filter_tab_bg
+        val tabItemSelector = if (isDark) R.drawable.rb_tab_item_selector_dark else R.drawable.rb_tab_item_selector
+        val radioGroup = findViewById<android.widget.RadioGroup>(R.id.rvfiltertype)
+        radioGroup?.setBackgroundResource(tabBg)
+        val rbBranchView = radioGroup?.findViewById<android.widget.RadioButton>(R.id.rb_branch)
+        val rbStaffView  = radioGroup?.findViewById<android.widget.RadioButton>(R.id.rb_staff)
+        rbBranchView?.setBackgroundResource(tabItemSelector)
+        rbStaffView?.setBackgroundResource(tabItemSelector)
+        // Text color: active tab white/accent, inactive muted
+        val activeColor   = if (isDark) "#D9EAF5" else "#17212B"
+        val inactiveColor = if (isDark) "#537A96" else "#687483"
+        val rbBranchActive = AdminFilterType != "2"
+        rbBranchView?.setTextColor(android.graphics.Color.parseColor(if (rbBranchActive) activeColor else inactiveColor))
+        rbStaffView?.setTextColor(android.graphics.Color.parseColor(if (!rbBranchActive) activeColor else inactiveColor))
 
         // Refresh all 6 inline option list adapters
         listOf(adapterModule, adapterAcctype, adapterCallstatus, adapterSitevisit, adapterRisktype, adapterArea, adapterMembertype, adapterPendinginst).forEach { adapter ->

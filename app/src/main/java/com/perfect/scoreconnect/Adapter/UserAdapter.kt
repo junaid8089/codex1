@@ -49,12 +49,13 @@ class UserAdapter(
             holder = view.tag as ViewHolder
         }
 
-        // Theme colours
-        val cardBg        = if (isDark) "#182B3C" else "#FFFFFF"
+        // Theme colours — dark card uses a clearly lighter shade than panel bg (#152130)
+        val cardBg        = if (isDark) "#1E3A52" else "#FFFFFF"
         val textColor     = if (isDark) "#D9EAF5" else "#17212B"
-        val subtitleColor = if (isDark) "#6A95B5" else "#687483"
+        val subtitleColor = if (isDark) "#7EB8D4" else "#687483"
 
         holder.card?.setCardBackgroundColor(Color.parseColor(cardBg))
+        holder.card?.cardElevation = if (isDark) 0f else 2f
         holder.tvAreaName?.setTextColor(Color.parseColor(textColor))
 
         val item = arraylist[position]
