@@ -389,29 +389,25 @@
             android:layout_weight="1"
             android:background="#FFFFFF">
 
-            <!-- PANEL: Branch -->
-            <ScrollView
+            <!-- PANEL: Branch (redesigned: inline branch list + radio + inline assignee) -->
+            <LinearLayout
                 android:id="@+id/filter_panel_branch"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scrollbars="none"
+                android:orientation="vertical"
                 android:visibility="visible">
+
+                <!-- Admin section (visible for admin/manager only) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingBottom="14dp"
-                        android:text="Branch"
-                        android:textColor="#17212B"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <!-- admin_info_detail: visibility controlled by Kotlin (VISIBLE for admin, GONE otherwise) -->
+                    <!-- admin_info_detail: visibility controlled by Kotlin -->
                     <LinearLayout
                         android:id="@+id/admin_info_detail"
                         android:layout_width="match_parent"
@@ -419,7 +415,6 @@
                         android:orientation="vertical"
                         android:visibility="gone">
 
-                        <!-- Admin badge / checked label -->
                         <TextView
                             android:id="@+id/edt_txt_cheked"
                             android:layout_width="match_parent"
@@ -429,12 +424,11 @@
                             android:gravity="center_vertical"
                             android:paddingLeft="14dp"
                             android:paddingRight="14dp"
-                            android:text="ADMIN"
+                            android:text=""
                             android:textColor="#1B3060"
                             android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <!-- Hidden name field (visibility set by Kotlin) -->
                         <EditText
                             android:id="@+id/edt_txt_name"
                             android:layout_width="match_parent"
@@ -446,12 +440,12 @@
                             android:padding="10dp"
                             android:visibility="gone" />
 
-                        <!-- Branch / Staff tab group -->
+                        <!-- Branch Wise / Staff Wise tab toggle -->
                         <RadioGroup
                             android:id="@+id/rvfiltertype"
                             android:layout_width="match_parent"
                             android:layout_height="44dp"
-                            android:layout_marginBottom="10dp"
+                            android:layout_marginBottom="8dp"
                             android:background="@drawable/filter_tab_bg"
                             android:orientation="horizontal"
                             android:padding="4dp">
@@ -464,8 +458,9 @@
                                 android:button="@null"
                                 android:checked="true"
                                 android:gravity="center"
+                                android:background="@drawable/rb_tab_item_selector"
                                 android:text="Branch Wise"
-                                android:textColor="#1B3060"
+                                android:textColor="#17212B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
 
@@ -476,42 +471,187 @@
                                 android:layout_weight="1"
                                 android:button="@null"
                                 android:gravity="center"
+                                android:background="@drawable/rb_tab_item_selector"
                                 android:text="Staff Wise"
                                 android:textColor="#687483"
                                 android:textSize="12sp" />
                         </RadioGroup>
 
-                        <!-- Branch selector row (shown for Branch Wise) -->
+                        <!-- Hidden compat field for edt_txt_branch (synthetic binding) -->
                         <LinearLayout
                             android:id="@+id/llbranch"
-                            android:layout_width="match_parent"
-                            android:layout_height="50dp"
-                            android:background="@drawable/filter_input_bg"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingLeft="14dp"
-                            android:paddingRight="12dp">
-
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:visibility="gone">
                             <EditText
                                 android:id="@+id/edt_txt_branch"
-                                android:layout_width="0dp"
+                                android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:layout_weight="1"
                                 android:background="@null"
-                                android:hint="Select Branch"
-                                android:inputType="textPersonName"
-                                android:textSize="13sp" />
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:src="@drawable/ic_arrowdown"
-                                app:tint="#687483" />
+                                android:inputType="textPersonName" />
                         </LinearLayout>
 
                     </LinearLayout>
                 </LinearLayout>
-            </ScrollView>
+
+                <!-- Branch list section (shown for Branch Wise, hidden for Staff Wise) -->
+                <LinearLayout
+                    android:id="@+id/ll_branch_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:layout_weight="0"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_branch_list_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Select Branch"
+                        android:textColor="#17212B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <!-- Branch search box -->
+                    <LinearLayout
+                        android:id="@+id/ll_branch_search_box"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/filter_input_bg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp">
+
+                        <ImageView
+                            android:id="@+id/iv_branch_search_icon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginRight="8dp"
+                            android:src="@drawable/ic_search"
+                            app:tint="#687483" />
+
+                        <EditText
+                            android:id="@+id/edt_search_branch"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:hint="Search branch..."
+                            android:inputType="textPersonName"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <!-- Branch list + empty state -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <ListView
+                            android:id="@+id/lv_branch_list"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:divider="#EDF0F5"
+                            android:dividerHeight="1dp"
+                            android:scrollbars="none" />
+
+                        <LinearLayout
+                            android:id="@+id/empty_branch_list"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:alpha="0.5"
+                                android:text="No branches found"
+                                android:textColor="#9AA3AE"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Divider between branch and assignee sections -->
+                <View
+                    android:id="@+id/view_branch_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EDF0F5" />
+
+                <!-- Assignee section -->
+                <LinearLayout
+                    android:id="@+id/ll_branch_assignee_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="6dp">
+
+                        <TextView
+                            android:id="@+id/tv_branch_assignee_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="6dp"
+                            android:text="Select Assignee"
+                            android:textColor="#17212B"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <!-- Assignee search in branch panel -->
+                        <LinearLayout
+                            android:id="@+id/ll_branch_assignee_search"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@drawable/filter_input_bg"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp">
+
+                            <ImageView
+                                android:id="@+id/iv_branch_assignee_search_icon"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginRight="8dp"
+                                android:src="@drawable/ic_search"
+                                app:tint="#687483" />
+
+                            <EditText
+                                android:id="@+id/edt_branch_assignee_search"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@null"
+                                android:hint="Search assignee..."
+                                android:inputType="textPersonName"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Assignee list -->
+                    <ListView
+                        android:id="@+id/lv_branch_assignee_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:divider="#EDF0F5"
+                        android:dividerHeight="1dp"
+                        android:scrollbars="none" />
+                </LinearLayout>
+
+            </LinearLayout>
 
             <!-- PANEL: Assignee (inline list, no popup) -->
             <LinearLayout
