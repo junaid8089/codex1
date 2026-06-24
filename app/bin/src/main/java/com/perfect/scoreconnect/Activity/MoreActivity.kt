@@ -11,6 +11,8 @@ import com.perfect.scoreconnect.session.SessionDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.text.method.PasswordTransformationMethod
@@ -337,9 +339,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun showChangeMpinDialog() {
-        val dialog = Dialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
+        val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.activity_changempin)
 
         val chngempinBtn = dialog.findViewById(R.id.btnChangempin) as Button
@@ -349,6 +349,11 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         val imgvPin1 = dialog.findViewById(R.id.imgv_pin1) as ImageView
         val imgvPin2 = dialog.findViewById(R.id.imgv_pin2) as ImageView
         val imgvPin3 = dialog.findViewById(R.id.imgv_pin3) as ImageView
+        val btnClose = dialog.findViewById<View>(R.id.btn_close)
+
+        btnClose?.setOnClickListener {
+            dialog.dismiss()
+        }
 
         etxtOldPin.transformationMethod = PasswordTransformationMethod()
         etxtNewPin.transformationMethod = PasswordTransformationMethod()
@@ -386,16 +391,17 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             }
         }
         dialog.show()
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundColor(Color.TRANSPARENT)
     }
 
     private fun togglePinVisibility(editText: EditText, imageView: ImageView) {
-        if (!showPin) {
+        if (editText.transformationMethod is PasswordTransformationMethod) {
             editText.transformationMethod = null
-            showPin = true
             imageView.setBackgroundResource(R.drawable.ic_visibility)
         } else {
             editText.transformationMethod = PasswordTransformationMethod()
-            showPin = false
             imageView.setBackgroundResource(R.drawable.ic_visibility_off)
         }
         editText.setSelection(editText.text.length)

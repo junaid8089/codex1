@@ -215,7 +215,6 @@
                             android:layout_height="48dp"
                             android:layout_marginTop="18dp"
                             android:background="@drawable/bg_contact_send_button"
-                            android:drawableEnd="@drawable/ic_contact_arrow_right"
                             android:drawablePadding="8dp"
                             android:gravity="center"
                             android:paddingLeft="20dp"
@@ -248,7 +247,7 @@
                             android:textColor="#17213A"
                             android:textSize="12sp"
                             android:textStyle="bold"
-                            tools:text="PERFECT SCORE BANK HEAD OFFICE" />
+                            tools:text="" />
 
                         <TextView
                             android:id="@+id/tvaddress"
@@ -260,7 +259,7 @@
                             android:gravity="center_vertical"
                             android:textColor="#17213A"
                             android:textSize="12sp"
-                            tools:text="Chattamangalam" />
+                            tools:text="" />
 
                         <TextView
                             android:id="@+id/tvPhone"
@@ -272,7 +271,7 @@
                             android:gravity="center_vertical"
                             android:textColor="#17213A"
                             android:textSize="12sp"
-                            tools:text="+91 9526 0026 29, 7012010010" />
+                            tools:text="" />
 
                         <TextView
                             android:id="@+id/tvemail"
@@ -284,7 +283,7 @@
                             android:gravity="center_vertical"
                             android:textColor="#17213A"
                             android:textSize="12sp"
-                            tools:text="info@psbank.com" />
+                            tools:text="" />
 
                         <TextView
                             android:id="@+id/tvWrkinghrs"
@@ -296,7 +295,7 @@
                             android:gravity="center_vertical"
                             android:textColor="#17213A"
                             android:textSize="12sp"
-                            tools:text="Working Hours : 10:00AM - 5:30PM" />
+                            tools:text="" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
