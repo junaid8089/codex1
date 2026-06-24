@@ -1426,12 +1426,41 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
+                    <!-- Panel label row: "Due Date" + info icon on right -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tv_duedate_panel_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Due Date"
+                            android:textColor="#17212B"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/img_exclamation"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/exclam"
+                            android:visibility="visible" />
+                    </LinearLayout>
+
+                    <!-- Result display field -->
                     <RelativeLayout
                         android:id="@+id/rl_duedate_input"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
+                        android:layout_marginBottom="14dp"
                         android:background="@drawable/filter_input_bg">
 
                         <EditText
@@ -1442,24 +1471,13 @@
                             android:hint="Due on particular Date / Day"
                             android:inputType="text"
                             android:paddingLeft="14dp"
-                            android:paddingRight="50dp"
+                            android:paddingRight="46dp"
                             android:textSize="13sp" />
 
                         <ImageView
-                            android:id="@+id/img_exclamation"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_alignParentRight="true"
-                            android:layout_centerVertical="true"
-                            android:layout_marginRight="12dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/exclam"
-                            android:visibility="visible" />
-
-                        <ImageView
                             android:id="@+id/img_clear"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
                             android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:layout_marginRight="12dp"
@@ -1467,6 +1485,221 @@
                             android:src="@drawable/icon_cancel"
                             android:visibility="gone" />
                     </RelativeLayout>
+
+                    <!-- Section 1: Select specific Day -->
+                    <TextView
+                        android:id="@+id/tv_duedate_day_header"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="Select specific Day"
+                        android:textColor="#17212B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/rl_day_spinner_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/rounded_shapes">
+
+                        <Spinner
+                            android:id="@+id/daySpinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_toLeftOf="@+id/btn_day"
+                            android:paddingLeft="16dp" />
+
+                        <Button
+                            android:id="@+id/btn_day"
+                            android:layout_width="72dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentRight="true"
+                            android:background="@drawable/rounded_shapes1"
+                            android:gravity="center"
+                            android:text="OK"
+                            android:textColor="@color/White"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+
+                    <!-- OR divider -->
+                    <TextView
+                        android:id="@+id/tv_duedate_or1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center"
+                        android:text="-----------  OR  -----------"
+                        android:textColor="#9AA3AE"
+                        android:textSize="12sp" />
+
+                    <!-- Section 2: Quick date chips -->
+                    <TextView
+                        android:id="@+id/tv_duedate_date_header"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="Select specific date"
+                        android:textColor="#17212B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtv_txtv_date1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text=""
+                            android:textColor="#17212B"
+                            android:background="@drawable/rounded_shape"
+                            android:textSize="13sp" />
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="match_parent" />
+
+                        <TextView
+                            android:id="@+id/txtv_txtv_date2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text=""
+                            android:textColor="#17212B"
+                            android:background="@drawable/rounded_shape"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtv_txtv_date3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text=""
+                            android:textColor="#17212B"
+                            android:background="@drawable/rounded_shape"
+                            android:textSize="13sp" />
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="match_parent" />
+
+                        <TextView
+                            android:id="@+id/txtv_txtv_date4"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text=""
+                            android:textColor="#17212B"
+                            android:background="@drawable/rounded_shape"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <!-- OR divider -->
+                    <TextView
+                        android:id="@+id/tv_duedate_or2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center"
+                        android:text="-----------  OR  -----------"
+                        android:textColor="#9AA3AE"
+                        android:textSize="12sp" />
+
+                    <!-- Section 3: DatePicker -->
+                    <TextView
+                        android:id="@+id/tv_duedate_picker_header"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:text="Select date"
+                        android:textColor="#17212B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/ll_datepicker_wrapper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:orientation="vertical"
+                        android:padding="4dp">
+
+                        <!-- Light-theme picker — shown in light mode -->
+                        <DatePicker
+                            android:id="@+id/datePicker"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:theme="@style/DatePickerLightTheme"
+                            android:calendarViewShown="true"
+                            android:datePickerMode="calendar"
+                            android:visibility="visible" />
+
+                        <!-- Dark-theme picker — shown in dark mode -->
+                        <DatePicker
+                            android:id="@+id/datePicker_dark"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:theme="@style/DatePickerDarkTheme"
+                            android:calendarViewShown="true"
+                            android:datePickerMode="calendar"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_ok"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="16dp"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="OK"
+                        android:textColor="@color/White"
+                        android:background="@drawable/rounded_shape1"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
                 </LinearLayout>
             </ScrollView>
 
