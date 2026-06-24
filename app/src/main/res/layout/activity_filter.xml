@@ -75,7 +75,7 @@
                     android:id="@+id/filter_cat_branch"
                     android:layout_width="match_parent"
                     android:layout_height="58dp"
-                    android:background="@drawable/filter_cat_selected_bg"
+                    android:background="?android:attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="horizontal">

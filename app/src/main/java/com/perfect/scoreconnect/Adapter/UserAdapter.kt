@@ -49,8 +49,12 @@ class UserAdapter(
             holder = view.tag as ViewHolder
         }
 
+        val item = arraylist[position]
+
         // Theme colours — dark card uses a clearly lighter shade than panel bg (#152130)
-        val cardBg        = if (isDark) "#1E3A52" else "#FFFFFF"
+        val isSelected = !selectedUserId.isNullOrEmpty() && item.User_ID == selectedUserId
+
+        val cardBg = if (isDark) "#1E3A52" else "#FFFFFF"
         val textColor     = if (isDark) "#D9EAF5" else "#17212B"
         val subtitleColor = if (isDark) "#7EB8D4" else "#687483"
 
@@ -58,7 +62,6 @@ class UserAdapter(
         holder.card?.cardElevation = if (isDark) 0f else 2f
         holder.tvAreaName?.setTextColor(Color.parseColor(textColor))
 
-        val item = arraylist[position]
         holder.tvAreaName?.text = item.UserName
 
         // Subtitle: "Role, Branch"
@@ -78,7 +81,6 @@ class UserAdapter(
         }
 
         // Tick for selected item
-        val isSelected = !selectedUserId.isNullOrEmpty() && item.User_ID == selectedUserId
         holder.ivTick?.visibility = if (isSelected) View.VISIBLE else View.GONE
 
         return view

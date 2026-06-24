@@ -47,17 +47,18 @@ class FilterOptionAdapter(
             holder = view.tag as ViewHolder
         }
 
+        val item = displayList[position]
+        val isSelected = !selectedId.isNullOrEmpty() && item.id == selectedId
+
         val cardBg    = if (isDark) "#182B3C" else "#FFFFFF"
         val textColor = if (isDark) "#D9EAF5" else "#17212B"
 
         holder.card?.setCardBackgroundColor(Color.parseColor(cardBg))
 
-        val item = displayList[position]
         holder.tvName?.text = item.label
         holder.tvName?.setTextColor(Color.parseColor(textColor))
 
-        holder.ivTick?.visibility =
-            if (!selectedId.isNullOrEmpty() && item.id == selectedId) View.VISIBLE else View.GONE
+        holder.ivTick?.visibility = if (isSelected) View.VISIBLE else View.GONE
 
         return view!!
     }
