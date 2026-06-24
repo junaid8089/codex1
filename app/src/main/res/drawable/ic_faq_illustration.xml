@@ -1,0 +1,65 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Coin 1 (top) -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M38,18 a18,6 0 1,0 36,0 a18,6 0 1,0 -36,0"/>
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M38,18 L38,26 a18,6 0 1,0 36,0 L74,18"/>
+
+    <!-- Coin 2 (middle) -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M34,32 a20,7 0 1,0 40,0 a20,7 0 1,0 -40,0"/>
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M34,32 L34,41 a20,7 0 1,0 40,0 L74,32"/>
+
+    <!-- Coin 3 (bottom) -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M30,48 a22,7.5 0 1,0 44,0 a22,7.5 0 1,0 -44,0"/>
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M30,48 L30,58 a22,7.5 0 1,0 44,0 L74,48"/>
+
+    <!-- Gear body (circle) -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M52,82 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"/>
+
+    <!-- Gear inner circle -->
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M52,82 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+
+    <!-- Gear teeth -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#B0BBD5"
+        android:fillColor="#00000000"
+        android:pathData="M52,64 L52,68 M52,96 L52,100 M34,82 L38,82 M66,82 L70,82
+                          M37,67 L40,70 M64,94 L67,97 M37,97 L40,94 M64,70 L67,67"/>
+
+</vector>

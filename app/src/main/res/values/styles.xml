@@ -278,4 +278,9 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="RatingBarBlue" parent="Theme.AppCompat">
+        <item name="colorControlNormal">#DEE2E6</item>
+        <item name="colorControlActivated">#3B5BDB</item>
+    </style>
+
 </resources>

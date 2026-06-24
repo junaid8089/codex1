@@ -700,14 +700,13 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun doLogout() {
-        val dialog = Dialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(false)
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
         dialog.setContentView(R.layout.logout_popup)
-        val btnYes = dialog.findViewById(R.id.btnYes) as Button
-        val btnNo = dialog.findViewById(R.id.btnNo) as Button
-        btnNo.setOnClickListener { dialog.dismiss() }
-        btnYes.setOnClickListener {
+        dialog.setCancelable(true)
+        val btnYes = dialog.findViewById<Button>(R.id.btnYes)
+        val btnNo  = dialog.findViewById<Button>(R.id.btnNo)
+        btnNo?.setOnClickListener { dialog.dismiss() }
+        btnYes?.setOnClickListener {
             dialog.dismiss()
             Config.dologoutchanges(this@MoreActivity)
             val intent = Intent(this, LoginActivity::class.java)
@@ -997,61 +996,129 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         intent.setType("message/rfc822")
         startActivity(Intent.createChooser(intent, "Send Email using:"))
     }
-    private fun showFeedBack()
-    {
-        val dialog = SessionDialog(this)
-        dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog .setCancelable(false)
-        dialog .setContentView(R.layout.feed_back)
-        val msg = dialog .findViewById(R.id.etMSG) as EditText
-        val rb_compl = dialog .findViewById(R.id.rb_complaints) as RadioButton
-        rb_compl.setOnClickListener{
-            mailSubject = "Complaints"
-        }
-        val rb_sugg = dialog .findViewById(R.id.rb_suggetions) as RadioButton
-        rb_sugg.setOnClickListener{
-            mailSubject = "Suggetions"
-        }
-        val rb_oth = dialog .findViewById(R.id.rb_others) as RadioButton
-        rb_oth.setOnClickListener{
-            mailSubject = "Others"
+    private fun showFeedBack() {
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
+        dialog.setContentView(R.layout.feed_back)
+        dialog.setCancelable(true)
+
+        val msg       = dialog.findViewById<EditText>(R.id.etMSG)
+        val tvCount   = dialog.findViewById<android.widget.TextView>(R.id.tvCharCount)
+        val cardSugg  = dialog.findViewById<android.view.View>(R.id.cardSuggestion)
+        val cardCompl = dialog.findViewById<android.view.View>(R.id.cardComplaint)
+        val cardOth   = dialog.findViewById<android.view.View>(R.id.cardOthers)
+        val rbSugg    = dialog.findViewById<RadioButton>(R.id.rb_suggetions)
+        val rbCompl   = dialog.findViewById<RadioButton>(R.id.rb_complaints)
+        val rbOth     = dialog.findViewById<RadioButton>(R.id.rb_others)
+
+        mailSubject = "Suggestions"
+
+        fun selectCard(selected: Int) {
+            val normalBg   = resources.getDrawable(R.drawable.bg_feedback_card_normal, theme)
+            val selectedBg = resources.getDrawable(R.drawable.bg_feedback_card_selected, theme)
+            cardSugg?.background  = if (selected == 0) selectedBg else normalBg.constantState?.newDrawable()
+            cardCompl?.background = if (selected == 1) selectedBg else normalBg.constantState?.newDrawable()
+            cardOth?.background   = if (selected == 2) selectedBg else normalBg.constantState?.newDrawable()
+            rbSugg?.isChecked  = selected == 0
+            rbCompl?.isChecked = selected == 1
+            rbOth?.isChecked   = selected == 2
+            mailSubject = when (selected) { 1 -> "Complaints"; 2 -> "Others"; else -> "Suggestions" }
         }
 
-        val yesBtn = dialog .findViewById(R.id.btnOk) as Button
-        yesBtn.setOnClickListener {
+        cardSugg?.setOnClickListener  { selectCard(0) }
+        cardCompl?.setOnClickListener { selectCard(1) }
+        cardOth?.setOnClickListener   { selectCard(2) }
+        rbSugg?.setOnClickListener    { selectCard(0) }
+        rbCompl?.setOnClickListener   { selectCard(1) }
+        rbOth?.setOnClickListener     { selectCard(2) }
 
-            Config.Utils.hideSoftKeyBoard(this@MoreActivity,it)
-            if (msg.text.toString().equals("")){
-                msg.setError("Please type your feedback here" )
+        msg?.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                tvCount?.text = "${s?.length ?: 0}/500"
             }
-            else{
-                sendMail(getString(R.string.app_name) + " - "+ mailSubject,msg.text.toString())
-                dialog .dismiss()
+        })
+
+        dialog.findViewById<Button>(R.id.btnOk)?.setOnClickListener {
+            Config.Utils.hideSoftKeyBoard(this@MoreActivity, it)
+            if (msg?.text.toString().isEmpty()) {
+                msg?.error = "Please type your feedback here"
+            } else {
+                sendMail(getString(R.string.app_name) + " - " + mailSubject, msg?.text.toString() ?: "")
+                dialog.dismiss()
             }
         }
-        val closeBtn = dialog .findViewById(R.id.btn_close) as Button
-        closeBtn.setOnClickListener {
-            dialog .dismiss()
+
+        dialog.findViewById<android.widget.ImageView>(R.id.btn_close)?.setOnClickListener {
+            dialog.dismiss()
         }
-        dialog .show()
+
+        dialog.show()
     }
 
-    private fun showRateUsk()
-    {
-        val dialog = SessionDialog(this)
-        dialog .requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog .setCancelable(false)
-        dialog .setContentView(R.layout.rate_us)
-        val rateStar = dialog .findViewById(R.id.ratingBar) as RatingBar
-        val yesBtn = dialog .findViewById(R.id.btnOk) as Button
-        yesBtn.setOnClickListener {
-            sendMail("Rating","Rating for "+ getString(R.string.app_name) +" app is "+rateStar.rating.toString() + " stars")
-            dialog .dismiss()
+    private fun showRateUsk() {
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
+        dialog.setContentView(R.layout.rate_us)
+        dialog.setCancelable(true)
+
+        // Apply light / dark theme
+        val c      = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark = c.isDark
+        val sheetBg    = android.graphics.Color.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val textMain   = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#17212B")
+        val textMuted  = android.graphics.Color.parseColor(if (isDark) "#7A9AB8" else "#687483")
+        val dividerCol = android.graphics.Color.parseColor(if (isDark) "#1E3248" else "#EDF1F6")
+        val handleCol  = android.graphics.Color.parseColor(if (isDark) "#2E4460" else "#DEE2E6")
+        val btnBg      = android.graphics.Color.parseColor(if (isDark) "#3B5BDB" else "#3B5BDB")
+
+        // Root sheet background
+        dialog.findViewById<android.view.View>(R.id.rl_main)
+            ?.setBackgroundColor(sheetBg)
+
+        // Handle bar
+        dialog.findViewById<android.view.View>(R.id.rateHandleBar)
+            ?.setBackgroundColor(handleCol)
+
+        // Divider
+        dialog.findViewById<android.view.View>(R.id.rateDivider)
+            ?.setBackgroundColor(dividerCol)
+
+        // Title
+        dialog.findViewById<android.widget.TextView>(R.id.tvRateTitle)
+            ?.setTextColor(textMain)
+
+        // Subtitle
+        dialog.findViewById<android.widget.TextView>(R.id.tvRateSubtitle)
+            ?.setTextColor(textMuted)
+
+        // Question
+        dialog.findViewById<android.widget.TextView>(R.id.tvRateQuestion)
+            ?.setTextColor(textMain)
+
+        // We value your feedback
+        dialog.findViewById<android.widget.TextView>(R.id.tvRateFooter)
+            ?.setTextColor(textMuted)
+
+        // Shield icon tint
+        dialog.findViewById<android.widget.ImageView>(R.id.ivRateShield)
+            ?.setColorFilter(textMuted)
+
+        // Submit button
+        dialog.findViewById<Button>(R.id.btnOk)
+            ?.setBackgroundColor(btnBg)
+
+        val rateStar = dialog.findViewById<RatingBar>(R.id.ratingBar)
+        val yesBtn   = dialog.findViewById<Button>(R.id.btnOk)
+        val closeBtn = dialog.findViewById<android.widget.ImageView>(R.id.btn_close)
+
+        yesBtn?.setOnClickListener {
+            val rating = rateStar?.rating?.toString() ?: "0"
+            sendMail("Rating", "Rating for " + getString(R.string.app_name) + " app is " + rating + " stars")
+            dialog.dismiss()
         }
-        val closeBtn = dialog .findViewById(R.id.btn_close) as Button
-        closeBtn.setOnClickListener {
-            dialog .dismiss()
+        closeBtn?.setOnClickListener {
+            dialog.dismiss()
         }
-        dialog .show()
+        dialog.show()
     }
 }
