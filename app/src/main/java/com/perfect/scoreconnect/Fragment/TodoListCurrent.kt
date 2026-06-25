@@ -50,6 +50,7 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserlistModel
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -151,6 +152,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
         strUserId = strUserIds.getString("strUserId", null)
 
         setRegViews(rootView)
+        applyFragmentTheme(rootView)
         hideAdminMode()
         Log.e(TAG,"12341")
         getcurrentList(strUserId, strUserName, strBranchTypecode)
@@ -504,6 +506,28 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
         val sslContext = SSLContext.getInstance("TLS")
         sslContext.init(null, wrappedTrustManagers, null)
         return sslContext.socketFactory
+    }
+
+    private fun applyFragmentTheme(rootView: View) {
+        val isDark = ThemeManager.isDarkMode(requireContext())
+        val dp = resources.displayMetrics.density
+        val screenBg = if (isDark) "#0D1B2E" else "#F0F4F8"
+        val btnBg    = if (isDark) "#1E3A52" else "#FFFFFF"
+        val btnBdr   = if (isDark) "#2A4060" else "#DDE4EE"
+        val btnText  = if (isDark) "#D9EAF5" else "#1F2933"
+        rootView.setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+        val btnShape: () -> android.graphics.drawable.GradientDrawable = {
+            android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(android.graphics.Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+            }
+        }
+        tvAdminMode?.background = btnShape()
+        tvAdminMode?.setTextColor(android.graphics.Color.parseColor(btnText))
+        tvReminder?.background = btnShape()
+        tvReminder?.setTextColor(android.graphics.Color.parseColor(btnText))
     }
 
     override fun onClick(v: View?) {
