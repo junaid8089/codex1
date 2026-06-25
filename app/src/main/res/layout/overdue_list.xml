@@ -84,7 +84,6 @@
                 android:layout_height="30dp"
                 android:layout_marginLeft="8dp"
                 android:background="@drawable/defaulter_status_green_bg"
-                android:drawablePadding="4dp"
                 android:gravity="center"
                 android:minWidth="88dp"
                 android:paddingLeft="9dp"
@@ -252,7 +251,17 @@
             android:layout_marginBottom="10dp"
             android:background="@color/defaulter_border" />
 
-        <!-- Row 3: Site visit tag + Set Intimation pill + hidden notification icon -->
+        <!-- Hidden date view (populated by Future adapter) -->
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:textColor="@color/defaulter_text_muted"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <!-- Row 3: Site visit tag + Set Reminder pill + hidden notification icon -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -313,13 +322,13 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:layout_marginEnd="5dp"
-                    android:src="@drawable/ic_clock_outline" />
+                    android:src="@drawable/addreminder" />
 
                 <TextView
                     android:id="@+id/tvIntimationLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Set Intimation"
+                    android:text="Set Reminder"
                     android:textColor="#888888"
                     android:textSize="12sp"
                     android:textStyle="bold" />
