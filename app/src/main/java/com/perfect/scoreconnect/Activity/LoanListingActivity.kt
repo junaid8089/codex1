@@ -735,7 +735,10 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                     )
 
                 })
+                com.perfect.scoreconnect.Helper.PopupThemeHelper.applySortPopup(layout1, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
+                layout1.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialogSort.dismiss() }
                 alertDialogSort.show()
+                alertDialogSort.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
 
             }catch (e: Exception){
 
@@ -798,7 +801,10 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
 
             })
 
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyFilterPopup(layout, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
+            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }

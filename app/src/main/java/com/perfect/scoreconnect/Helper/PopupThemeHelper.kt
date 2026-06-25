@@ -1,5 +1,6 @@
 package com.perfect.scoreconnect.Helper
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
@@ -11,6 +12,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.google.android.material.textfield.TextInputLayout
 import com.perfect.scoreconnect.R
 
 object PopupThemeHelper {
@@ -219,6 +221,98 @@ object PopupThemeHelper {
                 setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
             }
             (cancel.getChildAt(0) as? TextView)?.setTextColor(Color.parseColor("#8E99A8"))
+        }
+    }
+
+    /**
+     * Apply dark/light theme to demand_filter_popup (Filter dialog).
+     * Used in DemandListActivity and LoanListingActivity.
+     */
+    fun applyFilterPopup(rootView: View, isDark: Boolean) {
+        if (!isDark) return
+        val dp = rootView.resources.displayMetrics.density
+
+        // rl_main wrapper → first child is the card
+        val card = (rootView as? ViewGroup)?.getChildAt(0) ?: rootView
+        card.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 14f * dp
+            setColor(Color.parseColor("#111D2E"))
+        }
+
+        val inputBg: () -> GradientDrawable = {
+            GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(Color.parseColor("#1E2D42"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
+            }
+        }
+        val hintColor = ColorStateList.valueOf(Color.parseColor("#5A6A7A"))
+        listOf(R.id.tv_demandCustName, R.id.tv_demandphone, R.id.tv_demandmodule).forEach { id ->
+            rootView.findViewById<EditText>(id)?.let { et ->
+                et.background = inputBg()
+                et.setTextColor(Color.parseColor("#E8EDF5"))
+                et.setHintTextColor(Color.parseColor("#5A6A7A"))
+                // Compound drawable tints
+                et.compoundDrawables.forEach { d -> d?.setTint(Color.parseColor("#5A6A7A")) }
+                // TextInputLayout controls the floating hint — set it there too
+                // TextInputEditText → FrameLayout (internal) → TextInputLayout
+                (et.parent?.parent as? TextInputLayout)?.let { til ->
+                    til.defaultHintTextColor = hintColor
+                }
+            }
+        }
+    }
+
+    /**
+     * Apply dark/light theme to defaulter_sort_popup and demand_sort_popup.
+     * Used in LoanListingActivity and DemandListActivity.
+     */
+    fun applySortPopup(rootView: View, isDark: Boolean) {
+        if (!isDark) return
+        val dp = rootView.resources.displayMetrics.density
+
+        // rl_main wrapper → first child is the card
+        val card = (rootView as? ViewGroup)?.getChildAt(0) ?: rootView
+        card.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 14f * dp
+            setColor(Color.parseColor("#111D2E"))
+        }
+
+        // Asc/Desc toggle container
+        rootView.findViewById<LinearLayout>(R.id.ll_sort_direction)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(Color.parseColor("#1A2C3D"))
+            }
+
+        // Sort criteria card
+        rootView.findViewById<LinearLayout>(R.id.ll_sort_criteria)?.let { criteria ->
+            criteria.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(Color.parseColor("#1A2C3D"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#2A3650"))
+            }
+            // Theme each child: rows (LinearLayout) and dividers (View)
+            for (i in 0 until criteria.childCount) {
+                when (val child = criteria.getChildAt(i)) {
+                    is LinearLayout -> {
+                        // Row — find the label TextView and tint it
+                        for (j in 0 until child.childCount) {
+                            (child.getChildAt(j) as? TextView)
+                                ?.setTextColor(Color.parseColor("#E8EDF5"))
+                        }
+                    }
+                    is View -> {
+                        // Divider line
+                        child.setBackgroundColor(Color.parseColor("#2A3650"))
+                    }
+                }
+            }
         }
     }
 }

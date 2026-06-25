@@ -1,80 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="1dp"
-    android:id="@+id/rl_main"
-    android:orientation="vertical">
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffffff"
-        android:orientation="vertical"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true">
+        android:background="@drawable/bg_reminder_dialog"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_popuptitle"
+        <!-- Gradient header -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:gravity="center"
-            android:background="@drawable/headertoolbar"
-            android:text="Select Module"
-            android:textColor="#ffffff"
-            android:textSize="22sp" />
+            android:layout_height="72dp"
+            android:background="@drawable/bg_user_popup_header"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
-        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-            android:id="@+id/activity_search"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/grey"
-            android:orientation="vertical">
             <LinearLayout
-                android:id="@+id/llsearch"
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:visibility="gone"
-                android:background="@drawable/headertoolbar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
+
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginLeft="5dp"
-                    android:layout_marginRight="5dp"
-                    android:background="@drawable/searchbg"
-                    android:layout_weight="0.2">
-                    <EditText
-                        android:id="@+id/etsearch"
-                        android:layout_width="match_parent"
-                        android:layout_height="35dp"
-                        android:hint="Search for Module.."
-                        android:lines="1"
-                        android:scrollHorizontally="true"
-                        android:ellipsize="end"
-                        android:inputType="text"
-                        android:textColorHint="@color/grey"
-                        android:paddingLeft="10dp"
-                        android:background="@drawable/searchbg"
-                        android:drawableLeft="@drawable/ic_search"
-                        android:layout_weight="1"
-                        android:drawablePadding="10dp"
-                        android:paddingRight="10dp"/>
+                    android:id="@+id/bgIconCircle"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_user_header_icon"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_filter_24"
+                        android:tint="#FFFFFF" />
+
                 </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_popuptitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Select Module"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Choose from the list"
+                        android:textColor="#CCE8FF"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
             </LinearLayout>
-            <ListView
-                android:id="@+id/list_view"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="5dp"
-                android:layout_marginRight="5dp"
-                android:layout_marginBottom="5dp"
-                android:divider="#ffffff"
-                android:layout_below="@+id/lv_storeList"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content" />
+
+            <ImageView
+                android:id="@+id/ivClose"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_user_header_close"
+                android:src="@drawable/ic_close"
+                android:tint="#FFFFFF"
+                android:padding="8dp" />
+
+        </RelativeLayout>
+
+        <!-- Search bar -->
+        <LinearLayout
+            android:id="@+id/llsearch"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_search_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_search"
+                android:tint="#9AA3AE" />
+
+            <EditText
+                android:id="@+id/etsearch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:background="@null"
+                android:hint="Search module..."
+                android:inputType="text"
+                android:lines="1"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="#17212B"
+                android:textColorHint="#A0AAB4"
+                android:textSize="14sp" />
+
         </LinearLayout>
 
-    </LinearLayout>
-</RelativeLayout>
+        <!-- Section label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp"
+            android:letterSpacing="0.1"
+            android:text="MODULES"
+            android:textColor="#9AA3AE"
+            android:textSize="10sp"
+            android:textStyle="bold" />
 
+        <!-- Module list -->
+        <ListView
+            android:id="@+id/list_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="14dp"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:scrollbars="none" />
+
+    </LinearLayout>
+
+</RelativeLayout>
