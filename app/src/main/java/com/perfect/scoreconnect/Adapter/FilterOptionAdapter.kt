@@ -6,9 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
+import android.graphics.drawable.GradientDrawable
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.cardview.widget.CardView
 import com.perfect.scoreconnect.Model.FilterOptionModel
 import com.perfect.scoreconnect.R
 
@@ -22,7 +23,7 @@ class FilterOptionAdapter(
     var selectedId: String? = null
 
     inner class ViewHolder {
-        var card: CardView? = null
+        var card: LinearLayout? = null
         var tvName: TextView? = null
         var ivTick: ImageView? = null
     }
@@ -50,10 +51,17 @@ class FilterOptionAdapter(
         val item = displayList[position]
         val isSelected = !selectedId.isNullOrEmpty() && item.id == selectedId
 
-        val cardBg    = if (isDark) "#182B3C" else "#FFFFFF"
-        val textColor = if (isDark) "#D9EAF5" else "#17212B"
+        val cardBg     = if (isDark) "#1A2C3D" else "#FFFFFF"
+        val cardStroke = if (isDark) "#2E3A4E" else "#D0D7E2"
+        val textColor  = if (isDark) "#D9EAF5" else "#17212B"
+        val dp = context.resources.displayMetrics.density
 
-        holder.card?.setCardBackgroundColor(Color.parseColor(cardBg))
+        holder.card?.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 6f * dp
+            setColor(Color.parseColor(cardBg))
+            setStroke((1f * dp).toInt(), Color.parseColor(cardStroke))
+        }
 
         holder.tvName?.text = item.label
         holder.tvName?.setTextColor(Color.parseColor(textColor))

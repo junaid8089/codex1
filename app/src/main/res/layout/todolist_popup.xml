@@ -1,210 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_margin="1dp"
     android:id="@+id/rl_main"
-    android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#ffffff"
-        android:orientation="vertical"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true">
+        android:background="@drawable/bg_reminder_dialog"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_popuptitle"
+        <!-- ── Gradient Header ── -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:gravity="center"
-            android:background="@drawable/headertoolbar"
-            android:text="Select"
-            android:textColor="#ffffff"
-            android:textSize="22sp"
-            android:visibility="visible"/>
+            android:layout_height="72dp"
+            android:background="@drawable/bg_todolist_popup_header"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
-        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-            android:id="@+id/activity_search"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/colorWhite"
-            android:orientation="vertical">
-
-
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_user_header_icon"
+                    android:gravity="center"
                     android:orientation="vertical">
 
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="22dp"
-                            android:layout_marginTop="10dp"
-                            android:text="ADMIN"
-                            android:gravity="center"
-                            android:textColor="@color/colorPrimaryDark"
-                            android:layout_weight="1"
-                            android:visibility="gone"/>
-                        <RadioGroup
-                            android:id="@+id/rvfiltertype"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:paddingTop="13dp"
-                            android:paddingLeft="13dp"
-                            android:paddingRight="13dp"
-                            android:paddingBottom="3dp">
-                            <RadioButton
-                                android:id="@+id/rb_branch"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:checked="true"
-                                android:text="Branch Wise"/>
-                            <RadioButton
-                                android:id="@+id/rb_staff"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:text="Staff Wise"/>
-
-                        </RadioGroup>
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_weight="1">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edt_txt_name"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:enabled="false"
-                                android:inputType="textPersonName"
-                                android:textColor="@color/black"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.textfield.TextInputLayout
-                           android:id="@+id/llbranch"
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_weight="1">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edt_txt_branch"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Select Branch"
-                                android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:layout_weight="1">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edt_txt_assignedto"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
-                                android:hint="Select Assignee"
-                                android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="10dp"
-                        android:background="@color/colorPrimaryDark"
-                        android:orientation="horizontal"
-                        android:weightSum="1">
-
-                        <LinearLayout
-                            android:id="@+id/ll_cancel"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight=".5"
-                            android:background="@color/colorPrimaryDark"
-                            android:gravity="center">
-
-                            <TextView
-                                android:drawablePadding="10dp"
-                                android:textColor="@color/colorWhite"
-                                android:text="Cancel"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginBottom="7dp"
-                            android:layout_marginTop="7dp"
-                            android:layout_weight=".005"
-                            android:background="#fff" />
-
-                        <LinearLayout
-                            android:id="@+id/ll_ok"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight=".5"
-                            android:background="@color/colorPrimaryDark"
-                            android:gravity="center">
-
-
-                            <TextView
-                                android:id="@+id/edit"
-                                android:drawablePadding="10dp"
-                                android:textColor="@color/colorWhite"
-                                android:text="Submit"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
-                    </LinearLayout>
-
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_task_summary"
+                        android:tint="#FFFFFF" />
 
                 </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
 
+                    <TextView
+                        android:id="@+id/tv_popuptitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Select"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Select branch and assignee"
+                        android:textColor="#CCE8FF"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivClose"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_user_header_close"
+                android:src="@drawable/ic_close"
+                android:tint="#FFFFFF"
+                android:padding="8dp" />
+
+        </RelativeLayout>
+
+        <!-- ── Logged-in User Info Card ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_todo_info_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_person_user"
+                android:tint="#0277BD" />
+
+            <EditText
+                android:id="@+id/edt_txt_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:background="@null"
+                android:enabled="false"
+                android:inputType="textPersonName"
+                android:textColor="#17212B"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:padding="0dp" />
+
+        </LinearLayout>
+
+        <!-- ── Filter Type Selector (Branch / Staff) ── -->
+        <RadioGroup
+            android:id="@+id/rvfiltertype"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_radio_group"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <RadioButton
+                android:id="@+id/rb_branch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_radio_tab_selector"
+                android:button="@null"
+                android:checked="true"
+                android:gravity="center"
+                android:text="Branch Wise"
+                android:textColor="@color/color_radio_tab_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <RadioButton
+                android:id="@+id/rb_staff"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_radio_tab_selector"
+                android:button="@null"
+                android:gravity="center"
+                android:text="Staff Wise"
+                android:textColor="@color/color_radio_tab_text"
+                android:textSize="13sp" />
+
+        </RadioGroup>
+
+        <!-- ── Branch Field ── -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/llbranch"
+            style="@style/TextInputLayoutStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="12dp"
+            app:hintEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edt_txt_branch"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_reminder_input"
+                android:drawableEnd="@drawable/ic_arrowdown"
+                android:drawablePadding="8dp"
+                android:hint="Select Branch"
+                android:inputType="textPersonName"
+                android:padding="14dp"
+                android:textColor="#17212B"
+                android:textColorHint="#9AA3AE"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ── Assignee Field ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_reminder_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <EditText
+                android:id="@+id/edt_txt_assignedto"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Select Assignee"
+                android:inputType="textPersonName"
+                android:textColor="#17212B"
+                android:textColorHint="#9AA3AE"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_arrowdown"
+                android:tint="#9AA3AE" />
+
+        </LinearLayout>
+
+        <!-- ── Buttons ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/ll_cancel"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/rounded_border_button"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cancel"
+                    android:textColor="#687483"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_ok"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_reminder_primary_button"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Submit"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
     </LinearLayout>
+
 </RelativeLayout>
