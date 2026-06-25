@@ -1,119 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/rl_main"
-    android:layout_margin="1dp"
-    android:orientation="vertical">
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorWhite"
-        android:orientation="vertical"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true">
+        android:background="@drawable/bg_reminder_dialog"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_popuptitle"
+        <!-- Gradient Header -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:gravity="center"
-            android:background="@drawable/headertoolbar"
-            android:text="Filter"
-            android:textColor="@color/colorWhite"
-            android:textSize="22sp" />
+            android:layout_height="72dp"
+            android:background="@drawable/bg_todolist_popup_header"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
-        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-            android:id="@+id/activity_search"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_user_header_icon"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_filter_24"
+                        android:tint="#FFFFFF" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_popuptitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Filter"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Search by name or phone"
+                        android:textColor="#CCE8FF"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivClose"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_user_header_close"
+                android:src="@drawable/ic_close"
+                android:tint="#FFFFFF"
+                android:padding="8dp" />
+
+        </RelativeLayout>
+
+        <!-- Customer Name -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/TextInputLayoutStyle"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/colorWhite"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="16dp"
+            app:hintEnabled="true">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/TextInputLayoutStyle"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tv_demandCustName"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="5dp"
-                android:layout_weight="1">
+                android:layout_height="52dp"
+                android:background="@drawable/bg_reminder_input"
+                android:hint="Customer Name"
+                android:inputType="textPersonName"
+                android:padding="14dp"
+                android:textColor="#17212B"
+                android:textColorHint="#9AA3AE"
+                android:textSize="14sp" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tv_demandCustName"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:hint="Customer Name"
-                    android:inputType="textPersonName"
-                    android:padding="10dp"
-                    android:textColorHint="@color/colorPrimaryDark" />
-            </com.google.android.material.textfield.TextInputLayout>
+        </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/TextInputLayoutStyle"
-                android:layout_weight="1"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="20dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
+        <!-- Phone -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/TextInputLayoutStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="10dp"
+            app:hintEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tv_demandphone"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="52dp"
+                android:background="@drawable/bg_reminder_input"
+                android:drawableEnd="@drawable/ic_contact_phone"
+                android:drawablePadding="8dp"
+                android:hint="Phone Number"
+                android:inputType="number"
+                android:maxLength="10"
+                android:padding="14dp"
+                android:textColor="#17212B"
+                android:textColorHint="#9AA3AE"
+                android:textSize="14sp" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tv_demandphone"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:maxLength="10"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:hint="Phone"
-                    android:inputType="number"
-                    android:padding="10dp"
-                    android:textColorHint="@color/colorPrimaryDark" />
-            </com.google.android.material.textfield.TextInputLayout>
+        </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/TextInputLayoutStyle"
+        <!-- Module (hidden) -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/TextInputLayoutStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="10dp"
+            android:visibility="gone"
+            app:hintEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tv_demandmodule"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1"
-                android:visibility="gone">
+                android:layout_height="52dp"
+                android:background="@drawable/bg_reminder_input"
+                android:drawableEnd="@drawable/ic_arrowdown"
+                android:drawablePadding="8dp"
+                android:hint="Module"
+                android:inputType="textPersonName"
+                android:padding="14dp"
+                android:textColor="#17212B"
+                android:textColorHint="#9AA3AE"
+                android:textSize="14sp" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tv_demandmodule"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/custom_edt_txt_account_border"
-                    android:drawableRight="@drawable/ic_arrowdown"
-                    android:hint="Module"
-                    android:inputType="textPersonName"
-                    android:padding="10dp"
-                    android:textColorHint="@color/colorPrimaryDark" />
-            </com.google.android.material.textfield.TextInputLayout>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Submit Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnOk"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:textSize="15dp"
-                android:padding="2dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_reminder_primary_button"
+                android:text="Apply Filter"
                 android:textAllCaps="false"
-                android:background="@drawable/popupblue"
-                android:text="OK"
-                android:textColor="@color/colorWhite" />
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
     </LinearLayout>
-</RelativeLayout>
 
+</RelativeLayout>

@@ -751,7 +751,8 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                     )
                 )
             }
-            sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2)
+            val isDarkModule = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
+            sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2, isDarkModule)
             list_view!!.setAdapter(sadapter2)
             list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -771,9 +772,10 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
 
             })
 
-
-
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog1.dismiss() }
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkModule)
             alertDialog1.show()
+            alertDialog1.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -965,7 +967,10 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                 Log.e("SORT_DATA   ","SORT_DATA    "+strDemandDate+"  "+strMode+"  "+strCriteria)
 
             })
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySortPopup(layout1, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
+            layout1.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialogSort.dismiss() }
             alertDialogSort.show()
+            alertDialogSort.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
 
         }catch (e: Exception){
 
@@ -1024,7 +1029,8 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                             )
                         )
                     }
-                    sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2)
+                    val isDarkModule2 = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
+                    sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2, isDarkModule2)
                     list_view!!.setAdapter(sadapter2)
                     list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -1043,9 +1049,10 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                         alertDialog1.dismiss()
                     })
 
-
-
+                    layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog1.dismiss() }
+                    com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkModule2)
                     alertDialog1.show()
+                    alertDialog1.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -1088,7 +1095,10 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
 
             })
 
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyFilterPopup(layout, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
+            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
