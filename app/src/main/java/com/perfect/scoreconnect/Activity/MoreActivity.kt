@@ -40,6 +40,7 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
 import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
@@ -704,6 +705,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.logout_popup)
+        PopupThemeHelper.applyQuitLogout(dialog.findViewById(R.id.rl_main), ThemeManager.isDarkMode(this), dialog.window)
         val btnYes = dialog.findViewById(R.id.btnYes) as Button
         val btnNo = dialog.findViewById(R.id.btnNo) as Button
         btnNo.setOnClickListener { dialog.dismiss() }
@@ -723,6 +725,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
         dialog.setContentView(R.layout.quit_popup)
+        PopupThemeHelper.applyQuitLogout(dialog.findViewById(R.id.rl_main), ThemeManager.isDarkMode(this), dialog.window)
         val btnYes = dialog.findViewById(R.id.btn_Yes) as Button
         val btnNo = dialog.findViewById(R.id.btn_No) as Button
         btnNo.setOnClickListener { dialog.dismiss() }

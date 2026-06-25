@@ -15,6 +15,7 @@
         android:src="@drawable/ic_quit_red" />
 
     <TextView
+        android:id="@+id/tvDialogTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/quitacc"
@@ -26,12 +27,14 @@
         android:layout_marginBottom="16dp" />
 
     <View
+        android:id="@+id/viewDivider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="#E0E0E0"
         android:layout_marginBottom="16dp" />
 
     <TextView
+        android:id="@+id/tvDialogMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/quitAccntMsg"
