@@ -701,11 +701,11 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun doLogout() {
-        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
         dialog.setContentView(R.layout.logout_popup)
-        PopupThemeHelper.applyQuitLogout(dialog.findViewById(R.id.rl_main), ThemeManager.isDarkMode(this), dialog.window)
-        val btnYes = dialog.findViewById(R.id.btnYes) as Button
-        val btnNo = dialog.findViewById(R.id.btnNo) as Button
+        PopupThemeHelper.applyQuitLogout(dialog.findViewById<View>(R.id.rl_main)!!, ThemeManager.isDarkMode(this), dialog.window)
+        val btnYes = dialog.findViewById<Button>(R.id.btnYes)!!
+        val btnNo = dialog.findViewById<Button>(R.id.btnNo)!!
         btnNo.setOnClickListener { dialog.dismiss() }
         btnYes.setOnClickListener {
             dialog.dismiss()
@@ -719,13 +719,12 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun quit() {
-        val dialog = Dialog(this)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(false)
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
         dialog.setContentView(R.layout.quit_popup)
-        PopupThemeHelper.applyQuitLogout(dialog.findViewById(R.id.rl_main), ThemeManager.isDarkMode(this), dialog.window)
-        val btnYes = dialog.findViewById(R.id.btn_Yes) as Button
-        val btnNo = dialog.findViewById(R.id.btn_No) as Button
+        dialog.setCancelable(false)
+        PopupThemeHelper.applyQuitLogout(dialog.findViewById<View>(R.id.rl_main)!!, ThemeManager.isDarkMode(this), dialog.window)
+        val btnYes = dialog.findViewById<Button>(R.id.btn_Yes)!!
+        val btnNo  = dialog.findViewById<Button>(R.id.btn_No)!!
         btnNo.setOnClickListener { dialog.dismiss() }
         btnYes.setOnClickListener {
             dialog.dismiss()
