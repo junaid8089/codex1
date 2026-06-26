@@ -3,73 +3,87 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/rl_main"
-    android:background="@drawable/bg"
-    tools:context=".Activity.LoanListingActivity">
+    android:background="@drawable/defaulter_screen_bg"
+    android:orientation="vertical"
+    tools:context=".Activity.LoanApplicationActivity">
+
+    <!-- Toolbar -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="60dp"
+        android:background="@drawable/defaulter_toolbar_bg"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/headertoolbar">
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
         <ImageView
             android:id="@+id/imback"
-            android:src="@drawable/backarrow"
-            android:layout_weight="3"
-            android:layout_gravity="left|center_vertical"
-            android:layout_margin="10dp"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/backarrowblack" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
             android:orientation="horizontal"
-            android:layout_weight="1">
+            android:gravity="center_vertical">
 
             <TextView
+                android:id="@+id/tvScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Site Verification List"
-                android:textSize="18dp"
+                android:textColor="@color/defaulter_text"
+                android:textSize="17sp"
                 android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center|right"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"/>
+                android:ellipsize="end"
+                android:singleLine="true" />
+
             <TextView
                 android:id="@+id/tvTitle"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:textSize="12dp"
-                android:textStyle="bold"
-                android:padding="1dp"
-                android:layout_gravity="center|left"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/defaulter_count_badge_bg"
                 android:gravity="center"
-                android:background="@drawable/ic_circle"
-                android:textColor="@color/redDark"/>
+                android:minWidth="28dp"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:textColor="@color/colorWhite"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="12" />
+
         </LinearLayout>
+
         <ImageView
             android:id="@+id/imHome"
-            android:src="@drawable/ic_menu_home"
-            android:layout_margin="10dp"
-            android:layout_gravity="right|center_vertical"
-            android:layout_alignParentLeft="true"
-            android:layout_width="match_parent"
-            android:layout_weight="3"
-            android:layout_height="match_parent"/>
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/homeblack" />
+
     </LinearLayout>
+
+    <!-- List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvOverduelist"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
 </LinearLayout>

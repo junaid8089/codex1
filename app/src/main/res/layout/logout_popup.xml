@@ -1,138 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/rl_main"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_rate_us_sheet"
     android:orientation="vertical"
-    android:paddingBottom="28dp">
+    android:background="@drawable/rounded_dialog_bg"
+    android:padding="40dp"
+    android:gravity="center_horizontal">
 
-    <!-- Handle bar -->
+    <ImageView
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_menu_logout" />
+
+    <TextView
+        android:id="@+id/tvDialogTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/logoutAccnt"
+        android:textColor="#212121"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp" />
+
     <View
-        android:layout_width="40dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:background="#DEE2E6" />
-
-    <!-- Trash icon with decorative elements -->
-    <RelativeLayout
+        android:id="@+id/viewDivider"
         android:layout_width="match_parent"
-        android:layout_height="130dp"
-        android:layout_marginTop="16dp">
+        android:layout_height="1dp"
+        android:background="#E0E0E0"
+        android:layout_marginBottom="16dp" />
 
-        <!-- Decorative symbols -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="48dp"
-            android:layout_marginTop="20dp"
-            android:text="○"
-            android:textColor="#3B5BDB"
-            android:textSize="10sp"
-            android:alpha="0.5" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="60dp"
-            android:layout_marginTop="16dp"
-            android:text="×"
-            android:textColor="#3B5BDB"
-            android:textSize="14sp"
-            android:alpha="0.5" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="36dp"
-            android:layout_marginTop="72dp"
-            android:text="≪"
-            android:textColor="#3B5BDB"
-            android:textSize="10sp"
-            android:alpha="0.4" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="44dp"
-            android:layout_marginTop="70dp"
-            android:text="≫"
-            android:textColor="#3B5BDB"
-            android:textSize="10sp"
-            android:alpha="0.4" />
-
-        <!-- Soft blue circle with trash icon -->
-        <FrameLayout
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:layout_centerInParent="true"
-            android:background="@drawable/bg_logout_icon_circle">
-
-            <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_menu_quit"
-                />
-        </FrameLayout>
-    </RelativeLayout>
-
-    <!-- Title -->
     <TextView
-        android:id="@+id/tvLogoutTitle"
-        android:layout_width="match_parent"
+        android:id="@+id/tvDialogMessage"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="Logout Account"
-        android:textColor="#17212B"
-        android:textSize="22sp"
-        android:textStyle="bold" />
-
-    <!-- Subtitle -->
-    <TextView
-        android:id="@+id/tvLogoutMsg"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="32dp"
-        android:gravity="center"
         android:text="@string/logoutAccntMsg"
-        android:textColor="#687483"
-        android:textSize="14sp" />
+        android:textColor="#616161"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginBottom="32dp" />
 
-    <!-- Yes button -->
+    <!-- Yes, Logout button -->
     <Button
         android:id="@+id/btnYes"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="20dp"
-        android:background="@drawable/bg_logout_yes_btn"
-        android:text="Yes, logout"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
+        android:layout_height="wrap_content"
+        android:text="Yes, Logout"
+        android:textColor="#E53935"
         android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:background="@drawable/btn_outline_red"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp" />
 
-    <!-- No button -->
+    <!-- Cancel button -->
     <Button
         android:id="@+id/btnNo"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="20dp"
-        android:background="@drawable/bg_logout_no_btn"
-        android:text="No, cancel please"
-        android:textAllCaps="false"
-        android:textColor="#17212B"
+        android:layout_height="wrap_content"
+        android:text="Cancel"
+        android:textColor="#212121"
         android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:background="@drawable/rounded_border_button"
+        android:padding="12dp" />
 
 </LinearLayout>
