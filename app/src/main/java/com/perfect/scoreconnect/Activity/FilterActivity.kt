@@ -19,6 +19,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnTouchListener
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -180,6 +181,18 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
     private var lvAssigneeInline: ListView? = null
     private var tvAssigneeSelected: android.widget.TextView? = null
 
+    // Branch panel inline views
+    private var lvBranchList: ListView? = null
+    private var lvBranchAssigneeList: ListView? = null
+    private var tvBranchAssigneeSelected: android.widget.TextView? = null
+    private var adapterBranchList: FilterOptionAdapter? = null
+    private var adapterBranchAssigneeInline: UserAdapter? = null
+    private var searchBranchArrayFull = java.util.ArrayList<BranchtypeModel>()
+    private var searchBranchAssigneeArrayFull = java.util.ArrayList<UserlistModel>()
+    private var branchListLoaded = false
+    private var branchAssigneeListLoaded = false
+    private var selectedBranchCode: String = ""
+
     // Inline filter list views + adapters (Module, AccType, CallStatus, SiteVisit, RiskType, Area)
     private var lvModuleList: ListView? = null
     private var lvAcctypeList: ListView? = null
@@ -206,6 +219,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
     private var strMemberNo:String?=""
     private var AdminFilterType:String?="1"
     private var DueDateMode:String?=""  // 0 = date , 1 = day
+    private var selectedDateChipId: Int? = null  // tracks which quick-date chip is highlighted
 
 
 
@@ -225,6 +239,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
         applyColorTheme()
         setupFilterPanel()
+        applyColorTheme() // re-apply after inline panels are wired
         checkLocationPermission()
         try {
             setRegViews()
@@ -279,18 +294,40 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
 
             val rb_staff = findViewById<RadioButton>(R.id.rb_staff)
-            rb_staff.setOnClickListener{
+            rb_staff.setOnClickListener {
                 AdminFilterType = "2"
-                llbranch.visibility= View.GONE
-                edt_txt_assignedto!!.setText("")
+                llbranch.visibility = View.GONE
+                // Hide branch list section for Staff Wise
+                findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.GONE
+                // Clear branch selection
+                selectedBranchCode = ""
+                strBranchTypecode = ""
+                strBranchtype = ""
+                edt_txt_branch.setText("")
+                adapterBranchList?.selectedId = null
+                adapterBranchList?.notifyDataSetChanged()
+                // Clear assignee selection
+                edt_txt_assignedto?.setText("")
+                tvBranchAssigneeSelected?.text = ""
                 strUserId = ""
                 strUserName = ""
+                // Staff-wise: no branch needed, show assignee section immediately
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.VISIBLE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.VISIBLE
+                branchAssigneeListLoaded = false
+                loadBranchAssigneeListInline()
             }
             val rb_branch = findViewById<RadioButton>(R.id.rb_branch)
-            rb_branch.setOnClickListener{
+            rb_branch.setOnClickListener {
                 AdminFilterType = "1"
-                llbranch.visibility= View.VISIBLE
-                edt_txt_assignedto!!.setText("")
+                llbranch.visibility = View.GONE
+                // Show branch list section for Branch Wise
+                findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.VISIBLE
+                // Hide assignee section until a branch is selected
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+                edt_txt_assignedto?.setText("")
+                tvBranchAssigneeSelected?.text = ""
                 strUserId = ""
                 strUserName = ""
                 hideAdminMode()
@@ -1556,7 +1593,6 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         admin_info_detail.findViewById<CardView>(R.id.admin_info_detail)
         // edt_txt_assignedto is a hidden field; selection shown via tvAssigneeSelected
         edt_txt_assignedto = findViewById<EditText>(R.id.edt_txt_assignedto)
-        etxt_duedate!!.setOnClickListener(this)
         etxt_duedate!!.keyListener=null
         edt_txt_branch.setOnClickListener(this)
         edt_txt_branch.keyListener=null
@@ -1589,6 +1625,12 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             edt_txt_cheked.setText("" + strAdminMode)
             headerData()
             Log.i("CHECK 12312 ==",strAdminMode+"\n"+strUserId)
+            // Branch-wise is default: hide assignee section until a branch is picked
+            if (selectedBranchCode.isEmpty()) {
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+            }
+            if (!branchListLoaded) loadBranchListInline()
 //            edt_txt_assignedto!!.setText("ALL")
 //            strUserName = "ALL"
 //            strUserId = "0"
@@ -1603,6 +1645,12 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
             rb_staff!!.visibility=View.VISIBLE
             rb_branch!!.visibility=View.VISIBLE
+            // Branch-wise is default: hide assignee section until a branch is picked
+            if (selectedBranchCode.isEmpty()) {
+                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.GONE
+                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.GONE
+            }
+            if (!branchListLoaded) loadBranchListInline()
 
 //            edt_txt_assignedto!!.setText("ALL")
 //            strUserName = "ALL"
@@ -1619,6 +1667,10 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             getModuleList()
             rb_staff!!.visibility=View.GONE
             rb_branch!!.visibility=View.GONE
+            // Non-admin: hide branch list section (branch is fixed), show only assignee
+            findViewById<android.view.View>(R.id.ll_branch_section)?.visibility = View.GONE
+            // Load assignee list for their fixed branch
+            if (!branchAssigneeListLoaded) loadBranchAssigneeListInline()
 
         }
 
@@ -1762,10 +1814,6 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                 getBranchType()
 
             }
-           R.id.etxt_duedate -> {
-               Config.Utils.hideSoftKeyBoard(this@FilterActivity, v)
-               dateSelectorPopup()
-            }
             // edt_txt_assignedto no longer clickable — assignee is selected from inline list
             R.id.edt_txt_cheked -> {
                 //headerData()
@@ -1907,6 +1955,430 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             }
 
 
+        }
+    }
+
+    /** Apply green-selected / normal-unselected style to the 4 quick date chips. */
+    private fun applyDateChipStyle(chipId: Int?) {
+        selectedDateChipId = chipId
+        val isDark = ThemeManager.isDarkMode(this)
+        val density = resources.displayMetrics.density
+        val normalBg    = if (isDark) android.graphics.Color.parseColor("#1D3147") else android.graphics.Color.parseColor("#EDF0F5")
+        val normalStroke = if (isDark) android.graphics.Color.parseColor("#1E3A52") else android.graphics.Color.parseColor("#D5DCE6")
+        val normalText  = if (isDark) android.graphics.Color.parseColor("#B8D4E8") else android.graphics.Color.parseColor("#17212B")
+        val selBg   = android.graphics.Color.parseColor("#0F7250")
+        val selText = android.graphics.Color.WHITE
+        listOf(R.id.txtv_txtv_date1, R.id.txtv_txtv_date2, R.id.txtv_txtv_date3, R.id.txtv_txtv_date4).forEach { id ->
+            val tv = findViewById<android.widget.TextView>(id) ?: return@forEach
+            val selected = id == chipId
+            val bg = android.graphics.drawable.GradientDrawable()
+            bg.shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            bg.cornerRadius = 8f * density
+            bg.setColor(if (selected) selBg else normalBg)
+            if (!selected) bg.setStroke((1f * density).toInt(), normalStroke)
+            tv.background = bg
+            tv.setTextColor(if (selected) selText else normalText)
+        }
+    }
+
+    private fun setupInlineDueDatePanel() {
+        try {
+            val list_of_days = arrayOf(
+                "01","02","03","04","05","06","07","08","09","10",
+                "11","12","13","14","15","16","17","18","19","20",
+                "21","22","23","24","25","26","27","28","29","30","31"
+            )
+            val daySpinner = findViewById<Spinner>(R.id.daySpinner)
+            val txtv_date1 = findViewById<TextView>(R.id.txtv_txtv_date1)
+            val txtv_date2 = findViewById<TextView>(R.id.txtv_txtv_date2)
+            val txtv_date3 = findViewById<TextView>(R.id.txtv_txtv_date3)
+            val txtv_date4 = findViewById<TextView>(R.id.txtv_txtv_date4)
+            val datePicker = findViewById<DatePicker>(R.id.datePicker)
+            val datePickerDark = findViewById<DatePicker>(R.id.datePicker_dark)
+            val btn_ok = findViewById<Button>(R.id.btn_ok)
+            val btn_day = findViewById<Button>(R.id.btn_day)
+
+            if (daySpinner != null) {
+                val isDarkSetup = ThemeManager.isDarkMode(this)
+                val setupTextColor = android.graphics.Color.parseColor(if (isDarkSetup) "#D9EAF5" else "#17212B")
+                val array_adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, list_of_days) {
+                    override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                        val v = super.getView(position, convertView, parent)
+                        (v as? TextView)?.setTextColor(setupTextColor)
+                        return v
+                    }
+                    override fun getDropDownView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                        val v = super.getDropDownView(position, convertView, parent)
+                        val ddItemBg = android.graphics.Color.parseColor(if (isDarkSetup) "#152130" else "#FFFFFF")
+                        val ddText = android.graphics.Color.parseColor(if (isDarkSetup) "#D9EAF5" else "#17212B")
+                        v.setBackgroundColor(ddItemBg)
+                        (v as? TextView)?.setTextColor(ddText)
+                        return v
+                    }
+                }
+                array_adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                daySpinner.adapter = array_adapter
+                if (isDarkSetup) {
+                    daySpinner.setPopupBackgroundResource(R.drawable.spinner_popup_bg_dark)
+                } else {
+                    daySpinner.setPopupBackgroundResource(android.R.color.white)
+                }
+            }
+
+            val sDate = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.getDefault()).format(java.util.Date())
+            val dateFormat = java.text.SimpleDateFormat("dd-MM-yyyy", java.util.Locale.getDefault())
+            val date = dateFormat.parse(sDate)
+            val calendar = java.util.Calendar.getInstance()
+            calendar.time = date
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday4 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday3 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday2 = dateFormat.format(calendar.time)
+            calendar.add(java.util.Calendar.DATE, -1)
+            val yesterday1 = dateFormat.format(calendar.time)
+
+            txtv_date1?.text = yesterday1
+            txtv_date2?.text = yesterday2
+            txtv_date3?.text = yesterday3
+            txtv_date4?.text = yesterday4
+
+            txtv_date1?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday1)
+                applyDateChipStyle(R.id.txtv_txtv_date1)
+            }
+            txtv_date2?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday2)
+                applyDateChipStyle(R.id.txtv_txtv_date2)
+            }
+            txtv_date3?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday3)
+                applyDateChipStyle(R.id.txtv_txtv_date3)
+            }
+            txtv_date4?.setOnClickListener {
+                DueDateMode = "0"
+                etxt_duedate.setText(yesterday4)
+                applyDateChipStyle(R.id.txtv_txtv_date4)
+            }
+
+            // Hide OK button — date is applied immediately on calendar tap
+            btn_ok?.visibility = android.view.View.GONE
+
+            // Wire both pickers — selecting any date auto-fills the field and clears chip selection
+            val todayCal = java.util.Calendar.getInstance()
+            val onDatePicked = DatePicker.OnDateChangedListener { _, year, month, day ->
+                val days = if (day < 10) "0$day" else "$day"
+                val months = if (month + 1 < 10) "0${month + 1}" else "${month + 1}"
+                DueDateMode = "0"
+                etxt_duedate.setText("$days-$months-$year")
+                applyDateChipStyle(null)
+            }
+            datePicker?.maxDate = todayCal.timeInMillis
+            datePicker?.init(
+                todayCal.get(java.util.Calendar.YEAR),
+                todayCal.get(java.util.Calendar.MONTH),
+                todayCal.get(java.util.Calendar.DAY_OF_MONTH),
+                onDatePicked
+            )
+            datePickerDark?.maxDate = todayCal.timeInMillis
+            datePickerDark?.init(
+                todayCal.get(java.util.Calendar.YEAR),
+                todayCal.get(java.util.Calendar.MONTH),
+                todayCal.get(java.util.Calendar.DAY_OF_MONTH),
+                onDatePicked
+            )
+
+            btn_day?.setOnClickListener {
+                DueDateMode = "1"
+                etxt_duedate.setText(daySpinner?.selectedItem.toString())
+                applyDateChipStyle(null)  // clear chip highlight — spinner took over
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "setupInlineDueDatePanel error: $e")
+        }
+    }
+
+    // ── Inline branch panel setup ─────────────────────────────────────────────
+
+    private fun setupInlineBranchPanel() {
+        lvBranchList = findViewById(R.id.lv_branch_list)
+        lvBranchAssigneeList = findViewById(R.id.lv_branch_assignee_list)
+        tvBranchAssigneeSelected = null
+
+        // Branch search watcher
+        findViewById<EditText>(R.id.edt_search_branch)?.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun afterTextChanged(s: android.text.Editable?) {}
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    val query = s?.toString()?.trim()?.lowercase() ?: ""
+                    val filtered = searchBranchArrayFull.filter {
+                        it.BranchName?.lowercase()?.contains(query) == true
+                    }
+                    val options = ArrayList(filtered.map { FilterOptionModel(it.BranchCode ?: "", it.BranchName ?: "") })
+                    adapterBranchList = FilterOptionAdapter(this@FilterActivity, options, ThemeManager.isDarkMode(this@FilterActivity))
+                    adapterBranchList?.selectedId = selectedBranchCode.takeIf { it.isNotEmpty() }
+                    lvBranchList?.adapter = adapterBranchList
+                }
+            }
+        )
+
+        // Assignee search watcher (branch panel)
+        findViewById<EditText>(R.id.edt_branch_assignee_search)?.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun afterTextChanged(s: android.text.Editable?) {}
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    val query = s?.toString()?.trim()?.lowercase() ?: ""
+                    val filtered = searchBranchAssigneeArrayFull.filter {
+                        it.UserName?.lowercase()?.contains(query) == true
+                    }
+                    adapterBranchAssigneeInline = UserAdapter(this@FilterActivity, ArrayList(filtered), ThemeManager.isDarkMode(this@FilterActivity))
+                    adapterBranchAssigneeInline?.selectedUserId = strUserId.takeIf { !it.isNullOrEmpty() }
+                    lvBranchAssigneeList?.adapter = adapterBranchAssigneeInline
+                }
+            }
+        )
+    }
+
+    private fun loadBranchListInline() {
+        if (!ConnectivityUtils.isConnected(this)) {
+            Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        val CommonAPI = applicationContext.getSharedPreferences(Config.SHARED_PREF32, 0).getString("CommonAPI", null)
+        val CommonAPIURL = applicationContext.getSharedPreferences(Config.SHARED_PREF33, 0).getString("CommonAPIURL", null)
+        val commonCode = applicationContext.getSharedPreferences(Config.SHARED_PREF30, 0).getString("commonappcode", null)
+        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+        val token1 = TokenSP.getString("Token", null) ?: ""
+        val sharedPref = getSharedPreferences(Config.SHARED_PREF1, 0)
+        val usertypesp = getSharedPreferences(Config.SHARED_PREF16, 0)
+        val BranchCodesp = getSharedPreferences(Config.SHARED_PREF17, 0)
+
+        // Use a local dialog so we don't clobber the shared progressDialog used by other API calls
+        val localDialog = ProgressDialog(this, R.style.Progress)
+        localDialog.setProgressStyle(android.R.style.Widget_ProgressBar)
+        localDialog.setCancelable(false)
+        localDialog.setIndeterminate(true)
+        localDialog.setIndeterminateDrawable(resources.getDrawable(R.drawable.progress))
+        localDialog.show()
+
+        try {
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(GsonBuilder().setLenient().create()))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject().apply {
+                put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
+                put("Token", token1)
+                put("Reqmode", "8")
+                put("BankKey", commonCode)
+                put("CommonAPIURL", CommonAPIURL)
+                put("CommonAPI", CommonAPI)
+                put("UserType", usertypesp.getString("UserType", null))
+                put("BranchCode", BranchCodesp.getString("BranchCode", null))
+            }
+
+            val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+            val call = retrofit.create(com.perfect.bizcorelite.Api.ApiInterface::class.java)
+                .getBranchDetails("perfect_url", token1, body)
+
+            call.enqueue(object : retrofit2.Callback<String> {
+                @android.annotation.SuppressLint("NewApi")
+                override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
+                    localDialog.dismiss()
+                    try {
+                        val jObject = JSONObject(response.body())
+                        val jobj = jObject.getJSONObject("BranchDetails")
+
+                        if (jObject.getInt("StatusCode") == 0) {
+                            val jarray = if (jobj.getString("BranchDetailsLists") != "null")
+                                jobj.getJSONArray("BranchDetailsLists") else null
+
+                            array_sort3 = java.util.ArrayList()
+                            searchBranchArrayFull = java.util.ArrayList()
+
+                            jarray?.let {
+                                for (k in 0 until it.length()) {
+                                    val jo = it.getJSONObject(k)
+                                    val item = BranchtypeModel(jo.getString("BranchCode"), jo.getString("BranchName"))
+                                    array_sort3.add(item)
+                                    searchBranchArrayFull.add(item)
+                                }
+                            }
+
+                            branchListLoaded = true
+                            val options = ArrayList(array_sort3.map { FilterOptionModel(it.BranchCode ?: "", it.BranchName ?: "") })
+                            adapterBranchList = FilterOptionAdapter(this@FilterActivity, options, ThemeManager.isDarkMode(this@FilterActivity))
+                            adapterBranchList?.selectedId = selectedBranchCode.takeIf { it.isNotEmpty() }
+                            lvBranchList?.adapter = adapterBranchList
+
+                            val emptyView = findViewById<android.view.View>(R.id.empty_branch_list)
+                            if (array_sort3.isEmpty()) {
+                                lvBranchList?.visibility = android.view.View.GONE
+                                emptyView?.visibility = android.view.View.VISIBLE
+                            } else {
+                                lvBranchList?.visibility = android.view.View.VISIBLE
+                                emptyView?.visibility = android.view.View.GONE
+                            }
+
+                            lvBranchList?.setOnItemClickListener { _, view, position, _ ->
+                                Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+                                val branch = array_sort3[position]
+                                selectedBranchCode = branch.BranchCode ?: ""
+                                edt_txt_branch.setText(branch.BranchName)
+                                strBranchtype = branch.BranchName
+                                strBranchTypecode = branch.BranchCode
+                                adapterBranchList?.selectedId = selectedBranchCode
+                                adapterBranchList?.notifyDataSetChanged()
+                                // Show assignee section now that a branch is selected
+                                findViewById<android.view.View>(R.id.ll_branch_assignee_section)?.visibility = View.VISIBLE
+                                findViewById<android.view.View>(R.id.view_branch_divider)?.visibility = View.VISIBLE
+                                // Clear and reload assignee list for this branch
+                                edt_txt_assignedto?.setText("")
+                                tvBranchAssigneeSelected?.text = ""
+                                strUserId = ""
+                                strUserName = ""
+                                branchAssigneeListLoaded = false
+                                loadBranchAssigneeListInline()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                    localDialog.dismiss()
+                    Snackbar.make(findViewById(R.id.rl_main), "Some technical issues.", Snackbar.LENGTH_SHORT).show()
+                }
+            })
+        } catch (e: Exception) {
+            localDialog.dismiss()
+            e.printStackTrace()
+        }
+    }
+
+    private fun loadBranchAssigneeListInline() {
+        if (!ConnectivityUtils.isConnected(this)) {
+            Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        val CommonAPI = applicationContext.getSharedPreferences(Config.SHARED_PREF32, 0).getString("CommonAPI", null)
+        val CommonAPIURL = applicationContext.getSharedPreferences(Config.SHARED_PREF33, 0).getString("CommonAPIURL", null)
+        val commonCode = applicationContext.getSharedPreferences(Config.SHARED_PREF30, 0).getString("commonappcode", null)
+        val odmonuser = getSharedPreferences(Config.SHARED_PREF1, 0).getString("FK_OdMonUsers", null)
+        val usertypesp = getSharedPreferences(Config.SHARED_PREF16, 0)
+
+        val localDialog = ProgressDialog(this, R.style.Progress)
+        localDialog.setProgressStyle(android.R.style.Widget_ProgressBar)
+        localDialog.setCancelable(false)
+        localDialog.setIndeterminate(true)
+        localDialog.setIndeterminateDrawable(resources.getDrawable(R.drawable.progress))
+        localDialog.show()
+
+        try {
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(GsonBuilder().setLenient().create()))
+                .client(client)
+                .build()
+
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: ""
+            val requestObject1 = JSONObject().apply {
+                put("Token", token1)
+                put("FK_OdMonUsers", odmonuser)
+                put("Reqmode", "10")
+                put("BankKey", commonCode)
+                put("CommonAPIURL", CommonAPIURL)
+                put("CommonAPI", CommonAPI)
+                put("UserType", usertypesp.getString("UserType", null))
+                put("BranchCode", strBranchTypecode)
+                put("AdminFilterType", AdminFilterType)
+            }
+
+            val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+            val call = retrofit.create(com.perfect.bizcorelite.Api.ApiInterface::class.java)
+                .getUserDetailst("perfect_url", token1, body)
+
+            call.enqueue(object : retrofit2.Callback<String> {
+                @android.annotation.SuppressLint("NewApi")
+                override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
+                    localDialog.dismiss()
+                    try {
+                        val jObject = JSONObject(response.body())
+                        val jobj = jObject.getJSONObject("UserDetailsInfo")
+
+                        if (jObject.getInt("StatusCode") == 0) {
+                            val jarray = if (jobj.getString("UserDetailsList") != "null")
+                                jobj.getJSONArray("UserDetailsList") else null
+
+                            val assigneeArr = java.util.ArrayList<UserlistModel>()
+                            searchBranchAssigneeArrayFull = java.util.ArrayList()
+
+                            jarray?.let {
+                                for (k in 0 until it.length()) {
+                                    val jo = it.getJSONObject(k)
+                                    val u = UserlistModel(
+                                        jo.getString("User_ID"),
+                                        jo.getString("BranchCode"),
+                                        jo.getString("Branch"),
+                                        jo.getString("UserName"),
+                                        jo.getString("UsrPower")
+                                    )
+                                    assigneeArr.add(u)
+                                    searchBranchAssigneeArrayFull.add(u)
+                                }
+                            }
+
+                            adapterBranchAssigneeInline = UserAdapter(this@FilterActivity, assigneeArr, ThemeManager.isDarkMode(this@FilterActivity))
+                            adapterBranchAssigneeInline?.selectedUserId = strUserId.takeIf { !it.isNullOrEmpty() }
+                            lvBranchAssigneeList?.adapter = adapterBranchAssigneeInline
+                            branchAssigneeListLoaded = true
+
+                            lvBranchAssigneeList?.setOnItemClickListener { _, view, position, _ ->
+                                Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
+                                val user = assigneeArr[position]
+                                edt_txt_assignedto?.setText(user.UserName)
+                                tvBranchAssigneeSelected?.text = user.UserName
+                                strUserName = user.UserName
+                                strUserId = user.User_ID
+                                if (AdminFilterType == "2") strBranchTypecode = user.BranchCode
+                                adapterBranchAssigneeInline?.selectedUserId = user.User_ID
+                                adapterBranchAssigneeInline?.notifyDataSetChanged()
+                                getModuleList()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                    localDialog.dismiss()
+                    Snackbar.make(findViewById(R.id.rl_main), "Some technical issues.", Snackbar.LENGTH_SHORT).show()
+                }
+            })
+        } catch (e: Exception) {
+            localDialog.dismiss()
+            e.printStackTrace()
         }
     }
 
@@ -2629,6 +3101,16 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         etxt_duedate.setText("")
         img_clear.visibility = android.view.View.GONE
         img_exclamation.visibility = android.view.View.VISIBLE
+        applyDateChipStyle(null)  // clear date chip selection
+        // Clear branch panel selection
+        selectedBranchCode = ""
+        strBranchtype = ""
+        strBranchTypecode = ""
+        edt_txt_branch.setText("")
+        adapterBranchList?.selectedId = null; adapterBranchList?.notifyDataSetChanged()
+        tvBranchAssigneeSelected?.text = ""
+        adapterBranchAssigneeInline?.selectedUserId = null; adapterBranchAssigneeInline?.notifyDataSetChanged()
+        branchAssigneeListLoaded = false
 
         /*if(applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).getString("SubModule", null).equals("null")) {
             edt_txt_module.text=null
@@ -2844,7 +3326,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         R.id.filter_panel_mobile
     )
 
-    private var selectedCatIndex = 0
+    private var selectedCatIndex = -1
 
     private fun setupFilterPanel() {
         // Cache inline assignee views
@@ -2881,16 +3363,23 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                 selectedCatIndex = index
                 highlightCategory(index)
                 showFilterPanel(index)
-                // Load assignee list when that tab is opened
+                // Load assignee list when Assignee tab is opened
                 if (catId == R.id.filter_cat_assignee && !assigneeListLoaded) {
                     loadAssigneeList()
                 }
+                // Load branch list when Branch tab is opened (admin users only)
+                if (catId == R.id.filter_cat_branch && !branchListLoaded && !strAdminMode.isNullOrEmpty()) {
+                    loadBranchListInline()
+                }
             }
         }
-        // Default: first panel visible
-        highlightCategory(0)
+        // Default: first panel visible, no nav item pre-highlighted
+        highlightCategory(-1)
         showFilterPanel(0)
         setupInlineFilterLists()
+        setupInlineDueDatePanel()
+        setupInlineBranchPanel()
+        // Branch list is loaded from hideAdminMode() for admin users only
     }
 
     private fun setupInlineFilterLists() {
@@ -3360,6 +3849,76 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         lvAssigneeInline?.divider = divDrawable
         lvAssigneeInline?.dividerHeight = 1
 
+        // ── Branch panel theming ──────────────────────────────────────────────
+        val branchTitleColor = if (isDark) "#D9EAF5" else "#17212B"
+        val branchInputBg = if (isDark) R.drawable.filter_input_bg_dark else R.drawable.filter_input_bg
+
+        // Admin/Manager badge (edt_txt_cheked)
+        edt_txt_cheked.setBackgroundResource(branchInputBg)
+        edt_txt_cheked.setTextColor(android.graphics.Color.parseColor(branchTitleColor))
+
+
+
+        // Branch section label
+        findViewById<android.widget.TextView>(R.id.tv_branch_list_label)
+            ?.setTextColor(android.graphics.Color.parseColor(branchTitleColor))
+
+        // Branch search box
+        findViewById<android.view.View>(R.id.ll_branch_search_box)?.setBackgroundResource(branchInputBg)
+        findViewById<android.widget.EditText>(R.id.edt_search_branch)?.apply {
+            setTextColor(android.graphics.Color.parseColor(inputTextColor))
+            setHintTextColor(android.graphics.Color.parseColor(hintColor))
+        }
+        findViewById<android.widget.ImageView>(R.id.iv_branch_search_icon)?.imageTintList =
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(searchIconTint))
+
+        // Branch list divider
+        lvBranchList?.divider = android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor(listDividerColor))
+        lvBranchList?.dividerHeight = 1
+
+        // Branch divider line
+        val branchDivColor = if (isDark) "#1A3050" else "#EDF0F5"
+        findViewById<android.view.View>(R.id.view_branch_divider)
+            ?.setBackgroundColor(android.graphics.Color.parseColor(branchDivColor))
+
+        // Assignee section (in branch panel)
+        val branchAssigneeColor = if (isDark) "#D9EAF5" else "#17212B"
+        findViewById<android.widget.TextView>(R.id.tv_branch_assignee_label)
+            ?.setTextColor(android.graphics.Color.parseColor(branchAssigneeColor))
+
+        // Assignee search in branch panel
+        findViewById<android.view.View>(R.id.ll_branch_assignee_search)?.setBackgroundResource(branchInputBg)
+        findViewById<android.widget.EditText>(R.id.edt_branch_assignee_search)?.apply {
+            setTextColor(android.graphics.Color.parseColor(inputTextColor))
+            setHintTextColor(android.graphics.Color.parseColor(hintColor))
+        }
+        findViewById<android.widget.ImageView>(R.id.iv_branch_assignee_search_icon)?.imageTintList =
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor(searchIconTint))
+
+        // Branch assignee list divider + refresh adapter
+        lvBranchAssigneeList?.divider = android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor(listDividerColor))
+        lvBranchAssigneeList?.dividerHeight = 1
+        adapterBranchList?.isDark = isDark
+        adapterBranchList?.notifyDataSetChanged()
+        adapterBranchAssigneeInline?.isDark = isDark
+        adapterBranchAssigneeInline?.notifyDataSetChanged()
+
+        // Radio tab group background + per-item selector
+        val tabBg = if (isDark) R.drawable.filter_tab_bg_dark else R.drawable.filter_tab_bg
+        val tabItemSelector = if (isDark) R.drawable.rb_tab_item_selector_dark else R.drawable.rb_tab_item_selector
+        val radioGroup = findViewById<android.widget.RadioGroup>(R.id.rvfiltertype)
+        radioGroup?.setBackgroundResource(tabBg)
+        val rbBranchView = radioGroup?.findViewById<android.widget.RadioButton>(R.id.rb_branch)
+        val rbStaffView  = radioGroup?.findViewById<android.widget.RadioButton>(R.id.rb_staff)
+        rbBranchView?.setBackgroundResource(tabItemSelector)
+        rbStaffView?.setBackgroundResource(tabItemSelector)
+        // Text color: active tab white/accent, inactive muted
+        val activeColor   = if (isDark) "#D9EAF5" else "#17212B"
+        val inactiveColor = if (isDark) "#537A96" else "#687483"
+        val rbBranchActive = AdminFilterType != "2"
+        rbBranchView?.setTextColor(android.graphics.Color.parseColor(if (rbBranchActive) activeColor else inactiveColor))
+        rbStaffView?.setTextColor(android.graphics.Color.parseColor(if (!rbBranchActive) activeColor else inactiveColor))
+
         // Refresh all 6 inline option list adapters
         listOf(adapterModule, adapterAcctype, adapterCallstatus, adapterSitevisit, adapterRisktype, adapterArea, adapterMembertype, adapterPendinginst).forEach { adapter ->
             adapter?.isDark = isDark
@@ -3385,6 +3944,91 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
         findViewById<android.view.View>(R.id.rl_duedate_input)?.setBackgroundResource(inputBg)
         etxt_duedate.setTextColor(android.graphics.Color.parseColor(inputTextColor))
         etxt_duedate.setHintTextColor(android.graphics.Color.parseColor(hintColor))
+
+        // Theme Due Date inline panel
+        val dueSectionText = if (isDark) "#D9EAF5" else "#17212B"
+        val dueOrColor = if (isDark) "#537A96" else "#9AA3AE"
+
+        // Panel label
+        findViewById<android.widget.TextView>(R.id.tv_duedate_panel_label)
+            ?.setTextColor(android.graphics.Color.parseColor(dueSectionText))
+
+        // Section headers
+        listOf(R.id.tv_duedate_day_header, R.id.tv_duedate_date_header, R.id.tv_duedate_picker_header).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(android.graphics.Color.parseColor(dueSectionText))
+        }
+
+        // OR dividers
+        listOf(R.id.tv_duedate_or1, R.id.tv_duedate_or2).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(android.graphics.Color.parseColor(dueOrColor))
+        }
+
+        // Day spinner container background
+        findViewById<android.view.View>(R.id.rl_day_spinner_container)
+            ?.setBackgroundResource(if (isDark) R.drawable.filter_day_spinner_dark else R.drawable.rounded_shapes)
+
+        // Day spinner — rebuild adapter with full dark/light popup theming
+        val daySpinnerView = findViewById<android.widget.Spinner>(R.id.daySpinner)
+        val spinnerTextColor = android.graphics.Color.parseColor(if (isDark) "#D9EAF5" else "#17212B")
+        val dropdownTextColor = android.graphics.Color.parseColor(if (isDark) "#D9EAF5" else "#17212B")
+        val dropdownItemBg = android.graphics.Color.parseColor(if (isDark) "#152130" else "#FFFFFF")
+        val dropdownItemBgSelected = android.graphics.Color.parseColor(if (isDark) "#1D3147" else "#EDF0F5")
+        val dayItems = arrayOf("01","02","03","04","05","06","07","08","09","10",
+            "11","12","13","14","15","16","17","18","19","20",
+            "21","22","23","24","25","26","27","28","29","30","31")
+        val selectedPos = daySpinnerView?.selectedItemPosition ?: 0
+        val dayAdapter = object : android.widget.ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, dayItems) {
+            override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                val v = super.getView(position, convertView, parent)
+                (v as? android.widget.TextView)?.setTextColor(spinnerTextColor)
+                return v
+            }
+            override fun getDropDownView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                val v = super.getDropDownView(position, convertView, parent)
+                v.setBackgroundColor(if (position == selectedPos) dropdownItemBgSelected else dropdownItemBg)
+                (v as? android.widget.TextView)?.apply {
+                    setTextColor(dropdownTextColor)
+                    setPadding(
+                        (16f * resources.displayMetrics.density).toInt(),
+                        (12f * resources.displayMetrics.density).toInt(),
+                        (16f * resources.displayMetrics.density).toInt(),
+                        (12f * resources.displayMetrics.density).toInt()
+                    )
+                }
+                return v
+            }
+        }
+        dayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        daySpinnerView?.adapter = dayAdapter
+        // Restore selected position
+        if (selectedPos < dayItems.size) daySpinnerView?.setSelection(selectedPos)
+        // Theme the popup container background
+        if (isDark) {
+            daySpinnerView?.setPopupBackgroundResource(R.drawable.spinner_popup_bg_dark)
+        } else {
+            daySpinnerView?.setPopupBackgroundResource(android.R.color.white)
+        }
+
+        // Date chips — delegate to applyDateChipStyle() which respects current selection
+        applyDateChipStyle(selectedDateChipId)
+
+        // Toggle themed DatePickers — each was inflated with its own theme overlay, so colours are baked in
+        val dpLight = findViewById<android.widget.DatePicker>(R.id.datePicker)
+        val dpDark  = findViewById<android.widget.DatePicker>(R.id.datePicker_dark)
+        dpLight?.visibility = if (isDark) android.view.View.GONE else android.view.View.VISIBLE
+        dpDark?.visibility  = if (isDark) android.view.View.VISIBLE else android.view.View.GONE
+
+        // Calendar wrapper card — matches active picker background
+        val calWrapper = findViewById<android.view.View>(R.id.ll_datepicker_wrapper)
+        val calBg = android.graphics.drawable.GradientDrawable()
+        calBg.shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+        calBg.cornerRadius = 10f * resources.displayMetrics.density
+        calBg.setColor(android.graphics.Color.parseColor(if (isDark) "#0F1C2A" else "#FFFFFF"))
+        calBg.setStroke(
+            (1.5f * resources.displayMetrics.density).toInt(),
+            android.graphics.Color.parseColor(if (isDark) "#0F7250" else "#D5DCE6")
+        )
+        calWrapper?.background = calBg
 
         // Theme Call Days, Customer Name, Mobile input boxes
         listOf(R.id.ll_calldays_input_box, R.id.ll_custname_input_box, R.id.ll_mobile_input_box).forEach { id ->

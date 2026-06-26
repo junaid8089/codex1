@@ -173,6 +173,11 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.logout_popup)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
+                dialog1.findViewById(R.id.rl_main),
+                com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
+                dialog1.window
+            )
             val btn_Yes = dialog1.findViewById(R.id.btnYes) as Button
             val btn_No = dialog1.findViewById(R.id.btnNo) as Button
             btn_No.setOnClickListener {
@@ -937,6 +942,11 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
             dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog1.setCancelable(false)
             dialog1.setContentView(R.layout.quit_popup)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
+                dialog1.findViewById(R.id.rl_main),
+                com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
+                dialog1.window
+            )
             val btn_Yes = dialog1.findViewById(R.id.btn_Yes) as Button
             val btn_No = dialog1.findViewById(R.id.btn_No) as Button
             btn_No.setOnClickListener {

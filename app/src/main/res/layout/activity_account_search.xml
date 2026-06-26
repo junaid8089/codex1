@@ -1,352 +1,332 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="@drawable/bg"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rl_main"
-        tools:context=".Activity.FilterActivity">
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-        <LinearLayout
-                android:id="@+id/header"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:orientation="horizontal"
-                android:layout_alignParentTop="true"
-                android:background="@drawable/headertoolbar">
-            <ImageView
-                    android:id="@+id/imback"
-                    android:src="@drawable/backarrow"
-                    android:layout_weight="3"
-                    android:layout_gravity="left|center_vertical"
-                    android:layout_margin="10dp"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:text="Account Search"
-                    android:textSize="18dp"
-                    android:textStyle="bold"
-                    android:padding="5dp"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:textColor="@color/colorWhite"
-                    android:layout_weight="1"/>
-            <ImageView
-                    android:id="@+id/imHome"
-                    android:src="@drawable/ic_menu_home"
-                    android:layout_margin="10dp"
-                    android:layout_gravity="right|center_vertical"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="match_parent"
-                    android:layout_weight="3"
-                    android:layout_height="match_parent"/>
-        </LinearLayout>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/defaulter_surface"
+    android:orientation="vertical"
+    tools:context=".Activity.AccountSearchActivity">
 
-        <ScrollView
+    <!-- Toolbar -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@drawable/defaulter_toolbar_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/imback"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/backarrowblack" />
+
+        <TextView
+            android:id="@+id/tvScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="Account Search"
+            android:textColor="@color/defaulter_text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/imHome"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/homeblack" />
+
+    </LinearLayout>
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Filter Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cvFilterCard"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
-            <LinearLayout
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/defaulter_card">
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="5dp"
-                    android:orientation="vertical">
-                <androidx.cardview.widget.CardView
-                        app:cardCornerRadius="4dp"
-                        app:cardElevation="4dp"
-                        android:layout_margin="10dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- Section label -->
+                    <TextView
+                        android:id="@+id/tvFilterLabel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        tools:ignore="MissingConstraints">
+                        android:layout_marginBottom="12dp"
+                        android:letterSpacing="0.1"
+                        android:text="SEARCH FILTERS"
+                        android:textColor="@color/defaulter_text_muted"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
 
+                    <!-- Module + Branch (horizontal row) -->
                     <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:orientation="horizontal">
-                        <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_weight="1"
-                                android:layout_marginLeft="5dp"
-                                android:layout_marginRight="2.5dp"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-                            <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/edt_txt_module"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:padding="10dp"
-                                    android:drawableRight="@drawable/ic_arrowdown"
-                                    android:hint="Module *"
-                                    android:textColorHint="@color/colorPrimaryDark"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:inputType="textPersonName"/>
-                        </com.google.android.material.textfield.TextInputLayout>
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/TextInputLayoutStyle"
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginLeft="2.5dp"
-                            android:layout_marginRight="5dp"
-                            android:layout_weight="1">
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edt_txt_module"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
+                                android:drawableEnd="@drawable/ic_arrowdown"
+                                android:drawablePadding="8dp"
+                                android:hint="Module *"
+                                android:inputType="textPersonName"
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/edt_txt_branch"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:drawableRight="@drawable/ic_arrowdown"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
+                                android:drawableEnd="@drawable/ic_arrowdown"
+                                android:drawablePadding="8dp"
                                 android:hint="Branch"
                                 android:inputType="textPersonName"
-                                android:padding="10dp"
-                                android:textColorHint="@color/colorPrimaryDark" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                        </LinearLayout>
-                    <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-                        <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_marginLeft="5dp"
-                                android:layout_marginRight="5dp"
-                                android:layout_weight="1"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/edt_txt_cus_name"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:padding="10dp"
-                                android:maxLength="20"
-                                android:hint="Customer Name"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:inputType="text"/>
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
 
-                        <LinearLayout
+                    <!-- Customer Name -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/TextInputLayoutStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edt_txt_cus_name"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="5dp"
-                            android:layout_marginRight="5dp"
-                            android:orientation="horizontal">
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_reminder_input"
+                            android:hint="Customer Name"
+                            android:inputType="text"
+                            android:maxLength="20"
+                            android:padding="14dp"
+                            android:textColor="@color/defaulter_text"
+                            android:textColorHint="@color/defaulter_text_muted"
+                            android:textSize="14sp" />
 
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginRight="5dp"
-                                android:layout_weight="1">
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/edt_txt_memberno_pop"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:layout_weight=".6"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:drawableRight="@drawable/ic_arrowdown"
-                                    android:hint="Share Type"
-                                    android:inputType="number"
-                                    android:padding="10dp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1">
-
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/edt_txt_memberno"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:hint="Member Number"
-                                    android:inputType="number"
-                                    android:maxLength="12"
-                                    android:padding="10dp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-
-                        </LinearLayout>
+                    <!-- Share Type + Member Number -->
                     <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_marginLeft="5dp"
-                                android:layout_marginRight="5dp"
-                                android:layout_weight="1"
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edt_txt_memberno_pop"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
+                                android:drawableEnd="@drawable/ic_arrowdown"
+                                android:drawablePadding="8dp"
+                                android:hint="Share Type"
+                                android:inputType="number"
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edt_txt_memberno"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
+                                android:hint="Member Number"
+                                android:inputType="number"
+                                android:maxLength="12"
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                    </LinearLayout>
+
+                    <!-- Mobile + Account No -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/edt_txt_mobile"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:padding="10dp"
-                                android:maxLength="10"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
                                 android:hint="Mobile No"
-                                android:background="@drawable/custom_edt_txt_account_border"
-                                android:inputType="number"/>
+                                android:inputType="number"
+                                android:maxLength="10"
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
                         </com.google.android.material.textfield.TextInputLayout>
+
                         <com.google.android.material.textfield.TextInputLayout
-                                style="@style/TextInputLayoutStyle"
-                                android:layout_marginRight="5dp"
-                                android:layout_weight="1"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content">
+                            style="@style/TextInputLayoutStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            app:hintEnabled="false">
+
                             <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/edt_txt_acc_num"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:padding="10dp"
-                                    android:maxLength="12"
-                                    android:hint="Account No"
-                                    android:background="@drawable/custom_edt_txt_account_border"
-                                    android:inputType="number"/>
+                                android:id="@+id/edt_txt_acc_num"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_reminder_input"
+                                android:hint="Account No"
+                                android:inputType="number"
+                                android:maxLength="12"
+                                android:padding="14dp"
+                                android:textColor="@color/defaulter_text"
+                                android:textColorHint="@color/defaulter_text_muted"
+                                android:textSize="14sp" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
-                        <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginLeft="15dp"
-                                android:layout_marginRight="15dp"
-                                android:orientation="horizontal"
-                            android:layout_marginBottom="10dp">
 
-                            <Button
-                                    android:id="@+id/btnReset"
-                                    style="?android:textAppearanceSmall"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="40dp"
-                                    android:layout_gravity="center"
-                                    android:layout_weight="1"
-                                    android:layout_margin="5dp"
-                                    android:background="@drawable/button_bg3"
-                                    android:text="Reset"
-                                    android:textColor="@color/colorWhite"
-                                    android:layout_marginBottom="20dp"
-                                    android:textSize="15sp"
-                                    android:textStyle="bold"/>
-<!--                            android:background="@drawable/bhnpressed"-->
-
-                            <Button
-                                    android:id="@+id/btnSearch"
-                                    style="?android:textAppearanceSmall"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="40dp"
-                                    android:layout_gravity="center"
-                                    android:layout_weight="1"
-                                    android:layout_margin="5dp"
-                                    android:background="@drawable/button_bg3"
-                                    android:text="Search"
-                                    android:textColor="@color/colorWhite"
-                                    android:layout_marginBottom="20dp"
-                                    android:textSize="15sp"
-                                    android:textStyle="bold"/>
-<!--                            android:background="@drawable/bhnpressed"-->
-                        </LinearLayout>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvSearchlist"
+                    <!-- Buttons -->
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
 
-            </LinearLayout>
+                        <Button
+                            android:id="@+id/btnReset"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_reminder_input"
+                            android:text="Reset"
+                            android:textAllCaps="false"
+                            android:textColor="@color/defaulter_text_muted"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
 
+                        <Button
+                            android:id="@+id/btnSearch"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_reminder_primary_button"
+                            android:text="Search"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
 
-        </ScrollView>
+                    </LinearLayout>
 
-    </LinearLayout>
+                </LinearLayout>
 
-    <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:visibility="gone"
-            android:background="@color/colorPrimaryDark"
-            android:layout_alignParentBottom="true"
-            android:orientation="horizontal">
-        <LinearLayout
-                android:id="@+id/llReset"
+            </androidx.cardview.widget.CardView>
+
+            <!-- Search results -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSearchlist"
                 android:layout_width="match_parent"
-                android:gravity="center"
-                android:layout_weight="1"
-                android:layout_gravity="center"
-                android:orientation="horizontal"
-                android:layout_height="match_parent">
-            <TextView
-                    android:text="Reset"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    android:textColor="@color/colorWhite"
-                    android:textStyle="bold"
-                    android:padding="10dp"
-                    android:textSize="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="58dp"/>
-            <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="25dp"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    android:src="@drawable/icreset"/>
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
         </LinearLayout>
 
-        <LinearLayout
-                android:layout_width="2dp"
-                android:gravity="center"
-                android:layout_gravity="center"
-                android:orientation="horizontal"
-                android:background="@color/grey"
-                android:layout_height="match_parent">
-        </LinearLayout>
+    </ScrollView>
 
-        <LinearLayout
-                android:id="@+id/llProceed"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:layout_weight="1"
-                android:layout_gravity="center"
-                android:orientation="horizontal">
-            <TextView
-                    android:text="Proceed"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    android:textColor="@color/colorWhite"
-                    android:textStyle="bold"
-                    android:padding="10dp"
-                    android:textSize="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="58dp"/>
-            <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="25dp"
-                    android:gravity="center"
-                    android:layout_gravity="center"
-                    android:src="@drawable/proceed"/>
-        </LinearLayout>
-
-    </LinearLayout>
-
-</RelativeLayout>
-
+</LinearLayout>

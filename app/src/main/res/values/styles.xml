@@ -255,6 +255,23 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- DatePicker inline panel — light/dark theme overlays applied at inflation time -->
+    <style name="DatePickerLightTheme" parent="Theme.AppCompat.Light">
+        <item name="colorPrimary">#0F7250</item>
+        <item name="colorAccent">#0F7250</item>
+        <item name="android:textColorPrimary">#17212B</item>
+        <item name="android:textColorSecondary">#5A6472</item>
+        <item name="android:background">@android:color/white</item>
+    </style>
+
+    <style name="DatePickerDarkTheme" parent="Theme.AppCompat">
+        <item name="colorPrimary">#0F7250</item>
+        <item name="colorAccent">#0F7250</item>
+        <item name="android:textColorPrimary">#D9EAF5</item>
+        <item name="android:textColorSecondary">#7A99B3</item>
+        <item name="android:background">#0F1C2A</item>
+    </style>
+
     <style name="PinDotStyle">
         <item name="android:layout_width">42dp</item>
         <item name="android:layout_height">42dp</item>

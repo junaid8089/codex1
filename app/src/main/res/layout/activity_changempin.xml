@@ -53,6 +53,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvMpinSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -81,6 +82,7 @@
 
     <!-- Old PIN Card -->
     <RelativeLayout
+        android:id="@+id/cardOldPin"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginStart="20dp"
@@ -111,6 +113,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvLabelOld"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Old PIN"
@@ -144,6 +147,7 @@
 
     <!-- New PIN Card -->
     <RelativeLayout
+        android:id="@+id/cardNewPin"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginStart="20dp"
@@ -174,6 +178,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvLabelNew"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="New PIN"
@@ -207,6 +212,7 @@
 
     <!-- Confirm New PIN Card -->
     <RelativeLayout
+        android:id="@+id/cardConfirmPin"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:layout_marginStart="20dp"
@@ -237,6 +243,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvLabelConfirm"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Confirm New PIN"
@@ -289,6 +296,7 @@
 
     <!-- Security Tip Container -->
     <LinearLayout
+        android:id="@+id/securityTipContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -312,6 +320,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvSecurityTipTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Security tip"
@@ -320,6 +329,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvSecurityTipBody"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"

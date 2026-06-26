@@ -1,7 +1,7 @@
 package com.perfect.scoreconnect.Activity
 
-import com.perfect.scoreconnect.session.SessionDialog
 import android.app.ProgressDialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
@@ -9,14 +9,27 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
-import com.perfect.scoreconnect.session.BaseActivity
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.cardview.widget.CardView
+import android.graphics.drawable.GradientDrawable
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
+import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
 import com.perfect.bizcorelite.Api.ApiInterface
+import com.perfect.scoreconnect.Adapter.OfflineLoanListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -24,15 +37,11 @@ import com.perfect.scoreconnect.Model.AccountModel
 import com.perfect.scoreconnect.Model.NoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
-import kotlinx.android.synthetic.main.activity_offline_mode.imHome
-import kotlinx.android.synthetic.main.activity_offline_mode.imback
-import kotlinx.android.synthetic.main.activity_offline_mode.llarchives
-import kotlinx.android.synthetic.main.activity_offline_mode.lnrDataSync
-import kotlinx.android.synthetic.main.activity_offline_mode.lnrLoanListing
-import kotlinx.android.synthetic.main.activity_offline_mode.offline_actions
-import kotlinx.android.synthetic.main.activity_offline_mode.tvLastsync
+import com.perfect.scoreconnect.session.BaseActivity
+import com.perfect.scoreconnect.session.SessionDialog
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -57,12 +66,23 @@ import javax.net.ssl.X509TrustManager
 
 class OfflineModeActivity : BaseActivity(), View.OnClickListener {
 
-    public var TAG : String = "OfflineModeActivity"
+    public var TAG: String = "OfflineModeActivity"
     private var progressDialog: ProgressDialog? = null
-    lateinit var dbHelper : DBHandler
-    private var result:Boolean? = null
+    lateinit var dbHelper: DBHandler
+    private var result: Boolean? = null
     internal var transactionlist = ArrayList<AccountModel>()
     internal var sitevisitlist = ArrayList<SiteVisitModel>()
+
+    // Filter state (same as OfflineLoanListingActivity)
+    var strModule: String? = ""
+    var strSubModule: String? = ""
+    var strPendingInst: String? = ""
+    var strPendingInstname: String? = ""
+    var PendingInstcriteria: String? = ">="
+    var spinner: Spinner? = null
+
+    // View refs
+    private lateinit var tvLastsync: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,205 +90,394 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
         setContentView(R.layout.activity_offline_mode)
         dbHelper = DBHandler(this)
 
+        tvLastsync = findViewById(R.id.tvLastsync)
 
-        lnrDataSync.setOnClickListener(this)
-        lnrLoanListing.setOnClickListener(this)
-        offline_actions.setOnClickListener(this)
-        llarchives.setOnClickListener(this)
-        imback.setOnClickListener(this)
-        imHome.setOnClickListener(this)
+        // Top-bar click listeners (original)
+        findViewById<View>(R.id.offline_actions).setOnClickListener(this)
+        findViewById<View>(R.id.llarchives).setOnClickListener(this)
+        findViewById<View>(R.id.lnrLoanListing).setOnClickListener(this)
+        findViewById<View>(R.id.imback).setOnClickListener(this)
+        findViewById<View>(R.id.imHome).setOnClickListener(this)
 
+        // Refresh button → sync confirmation dialog (original condition)
+        findViewById<View>(R.id.btnSyncRefresh).setOnClickListener {
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+            dialogBuilder.setMessage("Please do data synchronization while online, to get data for accessing in offline mode.")
+                .setCancelable(false)
+                .setPositiveButton("SYNC", DialogInterface.OnClickListener { dialog, id ->
+                    dataSync()
+                    dialog.dismiss()
+                })
+            val alert = dialogBuilder.create()
+            alert.show()
+            alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+        }
+
+        // Back/home visibility (original logic)
         val from = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
-        if (!from.getString("From", null).equals("HOME")){
-            imback.visibility=View.GONE
-            imHome.visibility=View.GONE
+        if (!from.getString("From", null).equals("HOME")) {
+            findViewById<View>(R.id.imback).visibility = View.GONE
+            findViewById<View>(R.id.imHome).visibility = View.GONE
+        } else {
+            findViewById<View>(R.id.imback).visibility = View.VISIBLE
+            findViewById<View>(R.id.imHome).visibility = View.VISIBLE
         }
-        else{
-            imback.visibility=View.VISIBLE
-            imHome.visibility=View.VISIBLE
-        }
 
-
-    //    tvLastsync.setText("Last Synced On : " +applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0).getString("LastSync",null))
-
-        var s ="Last Synced On : " +applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0).getString("LastSync",null)
-        if(s.contains("null"))
-        {
+        // Last sync date (original logic)
+        val s = "Last Synced On : " + applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0).getString("LastSync", null)
+        if (s.contains("null")) {
             tvLastsync.visibility = View.GONE
-        }
-        else
-        {
-            tvLastsync.setText(s)
-
+        } else {
+            tvLastsync.text = s
             tvLastsync.visibility = View.VISIBLE
         }
 
+        // Status picker (EditText popup — hidden spPending kept for reference)
+        spinner = findViewById(R.id.spPending)
+        val etStatus = findViewById<EditText>(R.id.edt_txt_status)
+        etStatus.keyListener = null
+        etStatus.setOnClickListener { getStatusCriteria() }
 
+        // Module dropdown (same as OfflineLoanListingActivity)
+        val etModule = findViewById<EditText>(R.id.edt_txt_module)
+        etModule.keyListener = null
+        etModule.setOnClickListener { getModule() }
 
+        // Pending installment dropdown (same as OfflineLoanListingActivity)
+        val etPendingInst = findViewById<EditText>(R.id.edt_txt_pendingInstallment)
+        etPendingInst.keyListener = null
+        etPendingInst.setOnClickListener { getPendingInstallment() }
+
+        // Overdue criteria spinner (inside llOverdue — shown when Installment OD selected)
+        val spOverdue = findViewById<Spinner>(R.id.spPendingOverdue)
+        val overdueOptions = arrayListOf(">=", "<=", "=", "<", ">")
+        spOverdue.adapter = ArrayAdapter(this, R.layout.spinner_item1, overdueOptions)
+        spOverdue.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                PendingInstcriteria = when (position) {
+                    0 -> ">="
+                    1 -> "<="
+                    2 -> "="
+                    3 -> "<"
+                    else -> ">"
+                }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        // Reset + Search buttons
+        findViewById<View>(R.id.btnReset).setOnClickListener(this)
+        findViewById<View>(R.id.btnSearch).setOnClickListener(this)
+
+        applyTheme()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyTheme()
     }
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.lnrDataSync->{
-                val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
-                    dialogBuilder.setMessage("Please do data synchronization while online, to get data for accessing in offline mode.")
-                        .setCancelable(false)
-                        .setPositiveButton(
-                            "SYNC",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dataSync()
-                                dialog.dismiss()
-                            })
-                val alert = dialogBuilder.create()
-                    alert.show()
-                val pbutton =
-                    alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.RED)
-            }
-//            R.id.lnrLoanListing->{
-//
-//                val i = Intent(this, OfflineLoanListingActivity::class.java)
-//                startActivity(i)
-//
-//
-//            }
 
-            R.id.lnrLoanListing->{
+            // ── Original conditions unchanged ──────────────────────────────
 
-                when(ConnectivityUtils.isConnected(this)) {
+            R.id.lnrLoanListing -> {
+                when (ConnectivityUtils.isConnected(this)) {
                     true -> {
                         val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                         dialogBuilder.setMessage("You are in online mode, so you can't access it")
                             .setCancelable(false)
-                            .setPositiveButton(
-                                "OK",
-                                DialogInterface.OnClickListener { dialog, id ->
-                                    dialog.dismiss()
-                                })
-                        val alert= dialogBuilder.create()
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                        val alert = dialogBuilder.create()
                         alert.show()
-                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                        pbutton.setTextColor(Color.BLUE)
+                        alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
                     }
                     false -> {
-                        if (ArrayList(dbHelper.readAllUsers()).size != 0){
+                        if (ArrayList(dbHelper.readAllUsers()).size != 0) {
                             val i = Intent(this, OfflineLoanListingActivity::class.java)
                             startActivity(i)
-                        }
-                        else{
+                        } else {
                             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                             dialogBuilder.setMessage("No data to display.")
                                 .setCancelable(false)
-                                .setPositiveButton(
-                                    "OK",
-                                    DialogInterface.OnClickListener { dialog, id ->
-                                        dialog.dismiss()
-                                    })
-                            val alert= dialogBuilder.create()
+                                .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                            val alert = dialogBuilder.create()
                             alert.show()
-                            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                            pbutton.setTextColor(Color.BLUE)
+                            alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
                         }
                     }
                 }
-
-
             }
-            R.id.offline_actions->{
+
+            R.id.offline_actions -> {
                 offlineSearch()
-            /*    when(ConnectivityUtils.isConnected(this)) {
-                    true -> {
-                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
-                        dialogBuilder.setMessage("You are in online mode, so you can't access it")
-                            .setCancelable(false)
-                            .setPositiveButton(
-                                "OK",
-                                DialogInterface.OnClickListener { dialog, id ->
-                                    dialog.dismiss()
-                                })
-                        val alert= dialogBuilder.create()
-                        alert.show()
-                        val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                        pbutton.setTextColor(Color.BLUE)
-                    }
-                    false -> {
-                        offlineSearch()
-                    }
-                }*/
             }
-            R.id.llarchives->{
 
+            R.id.llarchives -> {
                 val archsitevisitlist = ArrayList(dbHelper.readAllArchData())
-
-                if (archsitevisitlist.size != 0){
-
+                if (archsitevisitlist.size != 0) {
                     val i = Intent(this, OfflineArchActionSummaryActivity::class.java)
                     startActivity(i)
-                }
-                else {
+                } else {
                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
                     dialogBuilder.setMessage("No data to display.")
                         .setCancelable(false)
-                        .setPositiveButton(
-                            "OK",
-                            DialogInterface.OnClickListener { dialog, id ->
-                                dialog.dismiss()
-                            })
-                    val alert= dialogBuilder.create()
+                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                    val alert = dialogBuilder.create()
                     alert.show()
-                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                    pbutton.setTextColor(Color.BLUE)
+                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
                 }
-
             }
 
-            R.id.imHome->{
+            R.id.imHome -> {
                 intent = Intent(applicationContext, HomeActivity::class.java)
                 startActivity(intent)
             }
-            R.id.imback->{
+
+            R.id.imback -> {
                 onBackPressed()
+            }
+
+            // ── Filter conditions (from OfflineLoanListingActivity) ────────
+
+            R.id.btnSearch -> {
+                Config.Utils.hideSoftKeyBoard(this@OfflineModeActivity, v)
+                if (!strModule!!.isEmpty()) {
+                    if (strPendingInst.equals("1")) {
+                        transactionlist = ArrayList(dbHelper.getFitlerFullODData(strSubModule!!, strPendingInst!!))
+                    } else if (strPendingInst.equals("0")) {
+                        transactionlist = ArrayList(dbHelper.getFitlerInstODData(
+                            strSubModule!!, strPendingInst!!,
+                            findViewById<EditText>(R.id.edt_txt_pending).text.toString(),
+                            PendingInstcriteria!!
+                        ))
+                    } else {
+                        transactionlist = ArrayList(dbHelper.getFitlerOnlyModule(strSubModule!!))
+                    }
+                    val rv = findViewById<RecyclerView>(R.id.offline_data_list)
+                    if (transactionlist.size != 0) {
+                        rv.visibility = View.VISIBLE
+                        val gson = Gson()
+                        val listString = gson.toJson(transactionlist, object : TypeToken<ArrayList<AccountModel>>() {}.type)
+                        val jsnarray = JSONArray(listString)
+                        rv.layoutManager = GridLayoutManager(this@OfflineModeActivity, 1)
+                        rv.setHasFixedSize(true)
+                        rv.adapter = OfflineLoanListAdapter(this@OfflineModeActivity, jsnarray)
+                        resetAll()
+                    } else {
+                        rv.visibility = View.GONE
+                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                        dialogBuilder.setMessage("No data found.")
+                            .setCancelable(false)
+                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                        val alert = dialogBuilder.create()
+                        alert.show()
+                        alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
+                    }
+                } else {
+                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                    dialogBuilder.setMessage("Please Select Module.")
+                        .setCancelable(false)
+                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                    val alert = dialogBuilder.create()
+                    alert.show()
+                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+                }
+            }
+
+            R.id.btnReset -> {
+                Config.Utils.hideSoftKeyBoard(this@OfflineModeActivity, v)
+                resetAll()
             }
         }
     }
 
-    fun offlineSearch(){
+    // ── Filter helpers (from OfflineLoanListingActivity) ────────────────────
 
+    private fun getModule() {
+        if (ConnectivityUtils.isConnected(this)) {
+            val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+            dialogBuilder.setMessage("Internet is on, please switch to offline mode to use this feature.")
+                .setCancelable(false)
+                .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            val alert = dialogBuilder.create()
+            alert.show()
+            alert.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setTextColor(android.graphics.Color.BLUE)
+            return
+        }
+        try {
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.module_popup, null)
+            val listView = layout.findViewById<ListView>(R.id.listView)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            val listItem = resources.getStringArray(R.array.module)
+            val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem)
+            listView.adapter = adapter
+            listView.setOnItemClickListener { _, _, position, _ ->
+                val value = adapter.getItem(position)
+                findViewById<EditText>(R.id.edt_txt_module).setText(value)
+                if (position == 0) { strModule = "Member Loan";          strSubModule = "TLML" }
+                if (position == 1) { strModule = "Cash Credit Loan";     strSubModule = "TLOD" }
+                if (position == 2) { strModule = "Group Deposit Scheme"; strSubModule = "ODGD" }
+                alertDialog.dismiss()
+            }
+            alertDialog.show()
+        } catch (e: Exception) { e.printStackTrace() }
+    }
+
+    private fun getStatusCriteria() {
+        try {
+            val options = arrayOf(">=", "<=", "=", "<", ">")
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
+            builder.setTitle("Select Status")
+            builder.setItems(options) { dialog, which ->
+                val selected = options[which]
+                PendingInstcriteria = selected
+                spinner?.setSelection(which)
+                findViewById<EditText>(R.id.edt_txt_status).setText(selected)
+                dialog.dismiss()
+            }
+            builder.create().show()
+        } catch (e: Exception) { e.printStackTrace() }
+    }
+
+    private fun getPendingInstallment() {
+        try {
+            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
+            val listView = layout.findViewById<ListView>(R.id.listView)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            val listItem = resources.getStringArray(R.array.pending_inst)
+            val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem)
+            listView.adapter = adapter
+            listView.setOnItemClickListener { _, _, position, _ ->
+                val value = adapter.getItem(position)
+                findViewById<EditText>(R.id.edt_txt_pendingInstallment).setText(value)
+                if (position == 0) {
+                    strPendingInst = "1"
+                    strPendingInstname = "Full OD"
+                    findViewById<View>(R.id.llStatusBox).visibility = View.GONE
+                }
+                if (position == 1) {
+                    strPendingInst = "0"
+                    strPendingInstname = "Installment OD"
+                    findViewById<View>(R.id.llStatusBox).visibility = View.VISIBLE
+                }
+                alertDialog.dismiss()
+            }
+            alertDialog.show()
+        } catch (e: Exception) { e.printStackTrace() }
+    }
+
+    private fun resetAll() {
+        findViewById<EditText>(R.id.edt_txt_module).text = null
+        findViewById<EditText>(R.id.edt_txt_pendingInstallment).text = null
+        findViewById<EditText>(R.id.edt_txt_pending).text = null
+        findViewById<EditText>(R.id.edt_txt_status).text = null
+        findViewById<View>(R.id.llStatusBox).visibility = View.GONE
+        strModule = ""
+        strSubModule = ""
+        strPendingInst = ""
+        PendingInstcriteria = ">="
+        spinner?.setSelection(0)
+        findViewById<Spinner>(R.id.spPendingOverdue).setSelection(0)
+    }
+
+    // ── Original functions unchanged ─────────────────────────────────────────
+
+    private fun applyTheme() {
+        val c = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark = c.isDark
+
+        val rootBg       = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#0D1B2E" else "#F3F4F6")
+        val topBarBg     = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val cardBg       = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val boxBg        = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#1E2D42" else "#FFFFFF")
+        val boxBorder    = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#2A3F5C" else "#E5E7EB")
+        val textPrimary  = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(c.textPrimary)
+        val textHint     = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(c.inputHintColor)
+        val dp = resources.displayMetrics.density
+
+        fun boxDrawable(): GradientDrawable = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(boxBg)
+            setStroke((1f * dp).toInt(), boxBorder)
+        }
+
+        // Root + top bar
+        findViewById<View>(R.id.rl_main)?.setBackgroundColor(rootBg)
+        findViewById<View>(R.id.offlineTopBar)?.setBackgroundColor(topBarBg)
+        findViewById<android.widget.TextView>(R.id.tvOfflineTitle)?.setTextColor(textPrimary)
+
+        // Top bar icon buttons
+        listOf(R.id.offline_actions, R.id.llarchives).forEach {
+            findViewById<View>(it)?.background = boxDrawable()
+        }
+
+        // Last synced card
+        findViewById<CardView>(R.id.cardLastSynced)?.setCardBackgroundColor(cardBg)
+        findViewById<android.widget.TextView>(R.id.tvLastSyncedLabel)?.setTextColor(textPrimary)
+        findViewById<android.widget.TextView>(R.id.tvLastsync)?.setTextColor(textHint)
+
+        // Filter boxes
+        listOf(R.id.llModuleBox, R.id.llStatusBox, R.id.llPendingInstBox).forEach {
+            findViewById<View>(it)?.background = boxDrawable()
+        }
+
+        // Filter label hints
+        listOf(R.id.tvModuleLabel, R.id.tvStatusLabel, R.id.tvPendingInstLabel).forEach {
+            findViewById<android.widget.TextView>(it)?.setTextColor(textHint)
+        }
+
+        // Filter EditTexts
+        listOf(R.id.edt_txt_module, R.id.edt_txt_status, R.id.edt_txt_pendingInstallment).forEach {
+            val et = findViewById<EditText>(it)
+            et?.setTextColor(textPrimary)
+            et?.setHintTextColor(textHint)
+        }
+
+        // Reset button box
+        findViewById<View>(R.id.btnReset)?.background = boxDrawable()
+
+        // Overdue row
+        findViewById<View>(R.id.llOverdue)?.background = boxDrawable()
+        findViewById<EditText>(R.id.edt_txt_pending)?.setTextColor(textPrimary)
+        findViewById<EditText>(R.id.edt_txt_pending)?.setHintTextColor(textHint)
+
+        // Loan list card
+        findViewById<CardView>(R.id.cardLoanList)?.setCardBackgroundColor(cardBg)
+    }
+
+    fun offlineSearch() {
         sitevisitlist = ArrayList(dbHelper.readAllData())
-
-        if (sitevisitlist.size != 0){
-
+        if (sitevisitlist.size != 0) {
             val i = Intent(this, OfflineActionSummaryActivity::class.java)
             startActivity(i)
-        }
-        else {
+        } else {
             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
             dialogBuilder.setMessage("No data to display.")
                 .setCancelable(false)
-                .setPositiveButton(
-                    "OK",
-                    DialogInterface.OnClickListener { dialog, id ->
-                        dialog.dismiss()
-                    })
-            val alert= dialogBuilder.create()
+                .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+            val alert = dialogBuilder.create()
             alert.show()
-            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-            pbutton.setTextColor(Color.BLUE)
+            alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
         }
     }
-
 
     private fun dataSync() {
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
-                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
                 val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
-                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
                 val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@OfflineModeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -277,223 +486,120 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try {
-                    val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
-                    val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
-                    val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
+                    val client = OkHttpClient.Builder().sslSocketFactory(getSSLSocketFactory()).hostnameVerifier(getHostnameVerifier()).build()
+                    val gson = GsonBuilder().setLenient().create()
+                    val retrofit = Retrofit.Builder().baseUrl(Config.BASE_URL)
                         .addConverterFactory(ScalarsConverterFactory.create())
                         .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
-                    val sharedPref1: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                        .client(client).build()
+                    val sharedPref1: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
-
-                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val apiService = retrofit.create(ApiInterface::class.java)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
                         requestObject1.put("FK_OdMonUsers", odmonuser)
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)!!
+                        token1 = TokenSP.getString("Token", null)!!
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
-
-                        Log.e(TAG,"requestObject1   293   "+requestObject1)
-                    }
-                    catch (e: Exception) {
+                        Log.e(TAG, "requestObject1   293   $requestObject1")
+                    } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT)
-                        mySnackbar.show()
+                        Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                     }
-                    val body = RequestBody.create(
-                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                        requestObject1.toString()
-                    )
-                    val call = apiService.getOffLineProcessDataDetails("perfect_url",token1,body)
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getOffLineProcessDataDetails("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>)
-                        {
+                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                             try {
-                                Log.e(TAG,"response   293   "+response.body())
+                                Log.e(TAG, "response   293   " + response.body())
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
-
                                 if (jObject.getString("StatusCode") == "0") {
                                     dbHelper.deleteOfflineData()
                                     val jobjt = jObject.getJSONObject("OffLineProcessDataDetails")
                                     val jobjtArray = jobjt.getJSONArray("OffLineProcessDataDetailsList")
-
-                                    for (i in 0..jobjtArray.length()-1) {
-                                        val jsonObject=jobjtArray.getJSONObject(i)
-                                        result =  dbHelper.insertCustomer(
-                                            AccountModel(branchcode = jsonObject.getString("BranchCode"),
-                                            branchname      = jsonObject.getString("BraName"),
-                                            cusname         = jsonObject.getString("CusName"),
-                                            cusaddress      = jsonObject.getString("ParentName") + "\n"+
-                                                                jsonObject.getString("CusAddress1") + "\n"+
-                                                                jsonObject.getString("Place") + "\n"+
-                                                                jsonObject.getString("Post")+ "\n"+
-                                                                jsonObject.getString("District"),
-                                            mobilenumber    = jsonObject.getString("CusMobile"),
-                                            email           = jsonObject.getString("Email"),
-                                            submodule       = jsonObject.getString("SubModule"),
-                                            fkaccountno     = jsonObject.getString("Fk_AccountNo"),
-                                            loannumber      = jsonObject.getString("AccountNo"),
-                                            startdate       = jsonObject.getString("StartDate"),
-                                            duedate         = jsonObject.getString("DueDate"),
-                                            period          = jsonObject.getString("Period"),
-                                            sanctionamount  = jsonObject.getString("SanctionAmount"),
-                                            balance         = jsonObject.getString("Balance"),
-                                            prndueamount    = jsonObject.getString("PrnDueAmount"),
-                                            pendinginst     = jsonObject.getString("PendingInst"),
-                                            interest        = jsonObject.getString("Interest"),
-                                            penalinterest   = jsonObject.getString("PenalInterest"),
-                                            totalexp        = jsonObject.getString("TotalExp"),
-                                            taxamount       = jsonObject.getString("TaxAmount"),
-                                            totaldue        = jsonObject.getString("TotalDue"),
-                                            typename        = jsonObject.getString("TypeName"),
-                                            typecode        = jsonObject.getString("TypeCode"),
-                                            odstatus        = jsonObject.getString("ODStatus"),
-                                                    membernumb = jsonObject.getString("ShareNumber")
-                                        )
-                                        )
+                                    for (i in 0..jobjtArray.length() - 1) {
+                                        val jsonObject = jobjtArray.getJSONObject(i)
+                                        result = dbHelper.insertCustomer(AccountModel(
+                                            branchcode = jsonObject.getString("BranchCode"),
+                                            branchname = jsonObject.getString("BraName"),
+                                            cusname = jsonObject.getString("CusName"),
+                                            cusaddress = jsonObject.getString("ParentName") + "\n" + jsonObject.getString("CusAddress1") + "\n" + jsonObject.getString("Place") + "\n" + jsonObject.getString("Post") + "\n" + jsonObject.getString("District"),
+                                            mobilenumber = jsonObject.getString("CusMobile"),
+                                            email = jsonObject.getString("Email"),
+                                            submodule = jsonObject.getString("SubModule"),
+                                            fkaccountno = jsonObject.getString("Fk_AccountNo"),
+                                            loannumber = jsonObject.getString("AccountNo"),
+                                            startdate = jsonObject.getString("StartDate"),
+                                            duedate = jsonObject.getString("DueDate"),
+                                            period = jsonObject.getString("Period"),
+                                            sanctionamount = jsonObject.getString("SanctionAmount"),
+                                            balance = jsonObject.getString("Balance"),
+                                            prndueamount = jsonObject.getString("PrnDueAmount"),
+                                            pendinginst = jsonObject.getString("PendingInst"),
+                                            interest = jsonObject.getString("Interest"),
+                                            penalinterest = jsonObject.getString("PenalInterest"),
+                                            totalexp = jsonObject.getString("TotalExp"),
+                                            taxamount = jsonObject.getString("TaxAmount"),
+                                            totaldue = jsonObject.getString("TotalDue"),
+                                            typename = jsonObject.getString("TypeName"),
+                                            typecode = jsonObject.getString("TypeCode"),
+                                            odstatus = jsonObject.getString("ODStatus"),
+                                            membernumb = jsonObject.getString("ShareNumber")
+                                        ))
                                     }
-
                                     NoteSync()
-
-//                                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm a")
-//                                    val currentDate = sdf.format(Date())
-//                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
-//                                    val currentDateEditer = currentDateSP.edit()
-//                                    currentDateEditer.putString("LastSync", currentDate)
-//                                    currentDateEditer.commit()
-//
-//                                    tvLastsync.setText("Last Synced On : " + currentDate)
-//
-//
-//                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-//                                        this@OfflineModeActivity,
-//                                        R.style.MyDialogTheme
-//                                    )
-//                                    dialogBuilder.setMessage("Data synchronized Successfully.")
-//                                        .setCancelable(false)
-//                                        .setPositiveButton(
-//                                            "OK",
-//                                            DialogInterface.OnClickListener { dialog, id ->
-//                                                dialog.dismiss()
-//                                            })
-//                                    val alert = dialogBuilder.create()
-//                                    alert.show()
-//                                    val pbutton =
-//                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
-//                                    pbutton.setTextColor(Color.RED)
-
-
-                                }
-
-                               else if(jObject.getString("StatusCode") == "1") {
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    Log.e(TAG,"response   2931   ")
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage("Token Mismatch")
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java))
-
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-                                }
-
-                                else {
+                                    dialogBuilder.setMessage("Token Mismatch").setCancelable(false)
+                                        .setPositiveButton("OK") { dialog, _ -> dialog.dismiss(); dologoutchanges(); startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java)) }
+                                    val alert = dialogBuilder.create(); alert.show()
+                                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+                                } else {
                                     progressDialog!!.dismiss()
-                                    Log.e(TAG,"response   2931   ")
-                                    /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                        " Some technical issues.", Snackbar.LENGTH_SHORT)
-                                    mySnackbar.show()*/
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                        this@OfflineModeActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage("Data synchronization failed.")
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Data synchronization failed.").setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                                    val alert = dialogBuilder.create(); alert.show()
+                                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT)
-                                mySnackbar.show()
+                                Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                                 e.printStackTrace()
                             }
                         }
-
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(
-                                findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
-                            )
-                            mySnackbar.show()
+                            Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                         }
                     })
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(
-                        findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
-                    )
-                    mySnackbar.show()
+                    Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                 }
-
             }
             false -> {
-                val mySnackbar = Snackbar.make(
-                    findViewById(R.id.rl_main),
-                    "No Internet Connection!!",
-                    Snackbar.LENGTH_SHORT
-                )
-                mySnackbar.show()
+                Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun NoteSync() {
-
         when (ConnectivityUtils.isConnected(this)) {
             true -> {
-                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF32, 0)
+                val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF32, 0)
                 val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
-                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF33, 0)
+                val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF33, 0)
                 val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
-                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
-                    .getSharedPreferences(Config.SHARED_PREF30, 0)
+                val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext().getSharedPreferences(Config.SHARED_PREF30, 0)
                 val commonCode = CommonCodepref.getString("commonappcode", null)
                 progressDialog = ProgressDialog(this@OfflineModeActivity, R.style.Progress)
                 progressDialog!!.setProgressStyle(android.R.style.Widget_ProgressBar)
@@ -502,196 +608,105 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                 progressDialog!!.setIndeterminateDrawable(this.resources.getDrawable(R.drawable.progress))
                 progressDialog!!.show()
                 try {
-                    val client = OkHttpClient.Builder()
-                        .sslSocketFactory(getSSLSocketFactory())
-                        .hostnameVerifier(getHostnameVerifier())
-                        .build()
-                    val gson = GsonBuilder()
-                        .setLenient()
-                        .create()
-                    val retrofit = Retrofit.Builder()
-                        .baseUrl(Config.BASE_URL)
+                    val client = OkHttpClient.Builder().sslSocketFactory(getSSLSocketFactory()).hostnameVerifier(getHostnameVerifier()).build()
+                    val gson = GsonBuilder().setLenient().create()
+                    val retrofit = Retrofit.Builder().baseUrl(Config.BASE_URL)
                         .addConverterFactory(ScalarsConverterFactory.create())
                         .addConverterFactory(GsonConverterFactory.create(gson))
-                        .client(client)
-                        .build()
-                    val sharedPref1: SharedPreferences =
-                        getSharedPreferences(Config.SHARED_PREF1, 0)
+                        .client(client).build()
+                    val sharedPref1: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                     var odmonuser = sharedPref1.getString("FK_OdMonUsers", null)
-
-                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val apiService = retrofit.create(ApiInterface::class.java)
                     val requestObject1 = JSONObject()
-                    var token1:String=""
+                    var token1: String = ""
                     try {
-
                         val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
-                        token1=TokenSP.getString("Token", null)!!
+                        token1 = TokenSP.getString("Token", null)!!
                         val sharedPref: SharedPreferences = getSharedPreferences(Config.SHARED_PREF1, 0)
                         requestObject1.put("FK_OdMonUsers", sharedPref.getString("FK_OdMonUsers", null))
                         requestObject1.put("Token", TokenSP.getString("Token", null))
                         requestObject1.put("Reqmode", "25")
                         requestObject1.put("BankKey", commonCode)
-                        requestObject1.put("CommonAPIURL",CommonAPIURL)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
-                        // requestObject1.put("RemarksType", RemarksType)
-
-//                        {"FK_OdMonUsers":"13","Token":"56B6FADE-BB32-477F-A9CC-90016806AA04",
-//                            "Reqmode":"25","BankKey":"-500"}
-
-                        Log.e(TAG, "requestObject1  506   " + requestObject1)
-                    }
-                    catch (e: Exception) {
+                        Log.e(TAG, "requestObject1  506   $requestObject1")
+                    } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()
-                        val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                            " Some technical issues.", Snackbar.LENGTH_SHORT)
-                        mySnackbar.show()
+                        Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                     }
-                    val body = RequestBody.create(
-                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
-                        requestObject1.toString()
-                    )
-                    val call = apiService.getAgentNoteHistoryDetailedList("perfect_url",token1,body)
+                    val body = RequestBody.create(okhttp3.MediaType.parse("application/json; charset=utf-8"), requestObject1.toString())
+                    val call = apiService.getAgentNoteHistoryDetailedList("perfect_url", token1, body)
                     call.enqueue(object : retrofit2.Callback<String> {
-                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>)
-                        {
+                        override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
                             try {
                                 progressDialog!!.dismiss()
                                 Log.e(TAG, "response  5062   " + response.body())
                                 val jObject = JSONObject(response.body())
-
                                 if (jObject.getString("StatusCode") == "0") {
                                     dbHelper.deleteNoteHistoryData()
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetailedList")
                                     val jobjtArray = jobjt.getJSONArray("AgentNoteHistoryList")
-
-                                    Log.e(TAG,"jobjtArray  5063 "+jobjtArray)
-
-                                    for (i in 0..jobjtArray.length()-1) {
-                                        val jsonObject=jobjtArray.getJSONObject(i)
-                                        result =  dbHelper.insertNote(
-                                            NoteModel(agentnote    = jsonObject.getString("AgentNote"),
-                                                customernote       = jsonObject.getString("CustomerNote"),
-                                                agentnotetype      = jsonObject.getString("AgentNoteType"),
-                                                customernotetype   = jsonObject.getString("CustomerType")
-                                            )
-                                        )
+                                    Log.e(TAG, "jobjtArray  5063 $jobjtArray")
+                                    for (i in 0..jobjtArray.length() - 1) {
+                                        val jsonObject = jobjtArray.getJSONObject(i)
+                                        result = dbHelper.insertNote(NoteModel(
+                                            agentnote = jsonObject.getString("AgentNote"),
+                                            customernote = jsonObject.getString("CustomerNote"),
+                                            agentnotetype = jsonObject.getString("AgentNoteType"),
+                                            customernotetype = jsonObject.getString("CustomerType")
+                                        ))
                                     }
-
-
-
-
                                     val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm a")
                                     val currentDate = sdf.format(Date())
-                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
+                                    val currentDateSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0)
                                     val currentDateEditer = currentDateSP.edit()
                                     currentDateEditer.putString("LastSync", currentDate)
                                     currentDateEditer.commit()
-
-                                    tvLastsync.setText("Last Synced On : " + currentDate)
-
-
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                        this@OfflineModeActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage("Data synchronized Successfully.")
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-
-
-                                }
-
-                                else if(jObject.getString("StatusCode") == "1") {
-                                    progressDialog!!.dismiss()
-
+                                    tvLastsync.text = "Last Synced On : $currentDate"
+                                    tvLastsync.visibility = View.VISIBLE
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setMessage("Token Mismatch")
-                                        .setCancelable(false)
-                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
-                                                dialog, id -> dialog.dismiss()
-                                            dologoutchanges()
-                                            startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java))
-
-                                        })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
-                                }
-
-                                else {
+                                    dialogBuilder.setMessage("Data synchronized Successfully.").setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                                    val alert = dialogBuilder.create(); alert.show()
+                                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+                                } else if (jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
-                                    /*val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                        " Some technical issues.", Snackbar.LENGTH_SHORT)
-                                    mySnackbar.show()*/
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                        this@OfflineModeActivity,
-                                        R.style.MyDialogTheme
-                                    )
-                                    dialogBuilder.setMessage("Data synchronization failed.")
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                dialog.dismiss()
-                                            })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton =
-                                        alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Token Mismatch").setCancelable(false)
+                                        .setPositiveButton("OK") { dialog, _ -> dialog.dismiss(); dologoutchanges(); startActivity(Intent(this@OfflineModeActivity, SplashActivity::class.java)) }
+                                    val alert = dialogBuilder.create(); alert.show()
+                                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+                                } else {
+                                    progressDialog!!.dismiss()
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Data synchronization failed.").setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                                    val alert = dialogBuilder.create(); alert.show()
+                                    alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
                                 }
                             } catch (e: Exception) {
                                 progressDialog!!.dismiss()
-                                val mySnackbar = Snackbar.make(findViewById(R.id.rl_main),
-                                    " Some technical issues.", Snackbar.LENGTH_SHORT)
-                                mySnackbar.show()
+                                Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                                 e.printStackTrace()
                             }
                         }
-
                         override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
                             progressDialog!!.dismiss()
-                            val mySnackbar = Snackbar.make(
-                                findViewById(R.id.rl_main),
-                                " Some technical issues.", Snackbar.LENGTH_SHORT
-                            )
-                            mySnackbar.show()
+                            Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                         }
                     })
                 } catch (e: Exception) {
                     progressDialog!!.dismiss()
                     e.printStackTrace()
-                    val mySnackbar = Snackbar.make(
-                        findViewById(R.id.rl_main),
-                        " Some technical issues.", Snackbar.LENGTH_SHORT
-                    )
-                    mySnackbar.show()
+                    Snackbar.make(findViewById(R.id.rl_main), " Some technical issues.", Snackbar.LENGTH_SHORT).show()
                 }
-
             }
             false -> {
-                val mySnackbar = Snackbar.make(
-                    findViewById(R.id.rl_main),
-                    "No Internet Connection!!",
-                    Snackbar.LENGTH_SHORT
-                )
-                mySnackbar.show()
+                Snackbar.make(findViewById(R.id.rl_main), "No Internet Connection!!", Snackbar.LENGTH_SHORT).show()
             }
         }
-
     }
-
 
     private fun getHostnameVerifier(): HostnameVerifier {
         return HostnameVerifier { hostname, session -> true }
@@ -700,144 +715,50 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
     private fun getWrappedTrustManagers(trustManagers: Array<TrustManager>): Array<TrustManager> {
         val originalTrustManager = trustManagers[0] as X509TrustManager
         return arrayOf(object : X509TrustManager {
-            override fun getAcceptedIssuers(): Array<X509Certificate> {
-                return originalTrustManager.acceptedIssuers
-            }
+            override fun getAcceptedIssuers(): Array<X509Certificate> = originalTrustManager.acceptedIssuers
             override fun checkClientTrusted(certs: Array<X509Certificate>?, authType: String) {
-                try {
-                    if (certs != null && certs.size > 0) {
-                        certs[0].checkValidity()
-                    } else {
-                        originalTrustManager.checkClientTrusted(certs, authType)
-                    }
-                } catch (e: CertificateException) {
-                    Log.w("checkClientTrusted", e.toString())
-                }
+                try { if (certs != null && certs.isNotEmpty()) certs[0].checkValidity() else originalTrustManager.checkClientTrusted(certs, authType) } catch (e: CertificateException) { Log.w("checkClientTrusted", e.toString()) }
             }
             override fun checkServerTrusted(certs: Array<X509Certificate>?, authType: String) {
-                try {
-                    if (certs != null && certs.size > 0) {
-                        certs[0].checkValidity()
-                    } else {
-                        originalTrustManager.checkServerTrusted(certs, authType)
-                    }
-                } catch (e: CertificateException) {
-                    Log.w("checkServerTrusted", e.toString())
-                }
+                try { if (certs != null && certs.isNotEmpty()) certs[0].checkValidity() else originalTrustManager.checkServerTrusted(certs, authType) } catch (e: CertificateException) { Log.w("checkServerTrusted", e.toString()) }
             }
         })
     }
-    @Throws(
-        CertificateException::class,
-        KeyStoreException::class,
-        IOException::class,
-        NoSuchAlgorithmException::class,
-        KeyManagementException::class
-    )
 
+    @Throws(CertificateException::class, KeyStoreException::class, IOException::class, NoSuchAlgorithmException::class, KeyManagementException::class)
     private fun getSSLSocketFactory(): SSLSocketFactory {
         val cf = CertificateFactory.getInstance("X.509")
-        val caInput =
-            applicationContext.assets.open(Config.CERT_NAME)
+        val caInput = applicationContext.assets.open(Config.CERT_NAME)
         val ca = cf.generateCertificate(caInput)
         caInput.close()
         val keyStore = KeyStore.getInstance("BKS")
         keyStore.load(null, null)
         keyStore.setCertificateEntry("ca", ca)
-        val tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm()
-        val tmf = TrustManagerFactory.getInstance(tmfAlgorithm)
+        val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
         tmf.init(keyStore)
-        val wrappedTrustManagers = getWrappedTrustManagers(tmf.trustManagers)
         val sslContext = SSLContext.getInstance("TLS")
-        sslContext.init(null, wrappedTrustManagers, null)
+        sslContext.init(null, getWrappedTrustManagers(tmf.trustManagers), null)
         return sslContext.socketFactory
     }
 
-
     private fun dologoutchanges() {
-
-
-        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-        val loginEditer = loginSP.edit()
-        loginEditer.putString("loginsession", "No")
-        loginEditer.commit()
-
-        val FK_OdMonUsersSP = applicationContext.getSharedPreferences(Config.SHARED_PREF1,0)
-        val FK_OdMonUsersEditer = FK_OdMonUsersSP.edit()
-        FK_OdMonUsersEditer.putString("FK_OdMonUsersEditer", "")
-        FK_OdMonUsersEditer.commit()
-
-        val FK_CustomerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF2,0)
-        val FK_CustomerEditer = FK_CustomerSP.edit()
-        FK_CustomerEditer.putString("FK_Customer", "")
-        FK_CustomerEditer.commit()
-
-        val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3,0)
-        val TokenEditer = TokenSP.edit()
-        TokenEditer.putString("Token", "")
-        TokenEditer.commit()
-
-        val CustomerNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF4,0)
-        val CustomerNameEditer = CustomerNameSP.edit()
-        CustomerNameEditer.putString("CustomerName", "")
-        CustomerNameEditer.commit()
-
-        val ID_AreaSP = applicationContext.getSharedPreferences(Config.SHARED_PREF5,0)
-        val ID_AreaEditer = ID_AreaSP.edit()
-        ID_AreaEditer.putString("ID_Area", "")
-        ID_AreaEditer.commit()
-
-        val AreaNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF6,0)
-        val AreaNameEditer = AreaNameSP.edit()
-        AreaNameEditer.putString("AreaName", "")
-        AreaNameEditer.commit()
-
-        val TypeCodeSP = applicationContext.getSharedPreferences(Config.SHARED_PREF7,0)
-        val TypeCodeEditer = TypeCodeSP.edit()
-        TypeCodeEditer.putString("TypeCode", "")
-        TypeCodeEditer.commit()
-
-        val TypeNameSP = applicationContext.getSharedPreferences(Config.SHARED_PREF8,0)
-        val TypeNameEditer = TypeNameSP.edit()
-        TypeNameEditer.putString("TypeName", "")
-        TypeNameEditer.commit()
-
-        val SubModuleSP = applicationContext.getSharedPreferences(Config.SHARED_PREF9,0)
-        val SubModuleEditer = SubModuleSP.edit()
-        SubModuleEditer.putString("SubModule", "")
-        SubModuleEditer.commit()
-
-        val BranchSP = applicationContext.getSharedPreferences(Config.SHARED_PREF10,0)
-        val BranchEditer = BranchSP.edit()
-        BranchEditer.putString("Branch", "")
-        BranchEditer.commit()
-
-        val DesignationEditerSP = applicationContext.getSharedPreferences(Config.SHARED_PREF11,0)
-        val DesignationEditer = DesignationEditerSP.edit()
-        DesignationEditer.putString("Designation", "")
-        DesignationEditer.commit()
-
-
-        val CusImageSP = applicationContext.getSharedPreferences(Config.SHARED_PREF,0)
-        val CusImageEditer = CusImageSP.edit()
-        CusImageEditer.putString("CusImage", "")
-        CusImageEditer.commit()
-
-        val MpinSP = applicationContext.getSharedPreferences(Config.SHARED_PREF13,0)
-        val MpinEditer = MpinSP.edit()
-        MpinEditer.putString("Mpin", "")
-        MpinEditer.commit()
-
-        val FromSP = applicationContext.getSharedPreferences(Config.SHARED_PREF14,0)
-        val FromEditer = FromSP.edit()
-        FromEditer.putString("From", "")
-        FromEditer.commit()
-
-        val LastSyncSP = applicationContext.getSharedPreferences(Config.SHARED_PREF15,0)
-        val LastSyncEditer = LastSyncSP.edit()
-        LastSyncEditer.putString("LastSync", "")
-        LastSyncEditer.commit()
-
+        val loginSP = applicationContext.getSharedPreferences(Config.SHARED_PREF, 0)
+        loginSP.edit().putString("loginsession", "No").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0).edit().putString("FK_OdMonUsersEditer", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF2, 0).edit().putString("FK_Customer", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0).edit().putString("Token", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF4, 0).edit().putString("CustomerName", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF5, 0).edit().putString("ID_Area", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF6, 0).edit().putString("AreaName", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF7, 0).edit().putString("TypeCode", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF8, 0).edit().putString("TypeName", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF9, 0).edit().putString("SubModule", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF10, 0).edit().putString("Branch", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF11, 0).edit().putString("Designation", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF, 0).edit().putString("CusImage", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF13, 0).edit().putString("Mpin", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0).edit().putString("From", "").commit()
+        applicationContext.getSharedPreferences(Config.SHARED_PREF15, 0).edit().putString("LastSync", "").commit()
         dbHelper = DBHandler(this)
         dbHelper.deleteOfflineData()
         dbHelper.deleteSiteVisitData()
@@ -846,29 +767,30 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
 
     override fun onBackPressed() {
         val from = applicationContext.getSharedPreferences(Config.SHARED_PREF14, 0)
-        if (from.getString("From", null) == "HOME"){
+        if (from.getString("From", null) == "HOME") {
             val i = Intent(this, HomeActivity::class.java)
             startActivity(i)
             finish()
-        }
-        else{
+        } else {
             quit()
         }
-
     }
 
     private fun quit() {
         try {
             val dialog1 = SessionDialog(this)
-            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1 .setCancelable(false)
-            dialog1 .setContentView(R.layout.quit_popup)
-            val btn_Yes = dialog1 .findViewById(R.id.btn_Yes) as Button
-            val btn_No = dialog1 .findViewById(R.id.btn_No) as Button
-            btn_No.setOnClickListener {
-                dialog1 .dismiss()
-            }
-            btn_Yes.setOnClickListener {
+            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog1.setCancelable(false)
+            dialog1.setContentView(R.layout.quit_popup)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
+                dialog1.findViewById(R.id.rl_main),
+                com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
+                dialog1.window
+            )
+            val btn_Yes = dialog1.findViewById<Button>(R.id.btn_Yes)
+            val btn_No = dialog1.findViewById<Button>(R.id.btn_No)
+            btn_No?.setOnClickListener { dialog1.dismiss() }
+            btn_Yes?.setOnClickListener {
                 dialog1.dismiss()
                 finish()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
@@ -880,6 +802,4 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
             e.printStackTrace()
         }
     }
-
 }
-

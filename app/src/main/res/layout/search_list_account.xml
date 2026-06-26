@@ -1,138 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-    <androidx.cardview.widget.CardView
-            xmlns:android="http://schemas.android.com/apk/res/android"
-            xmlns:app="http://schemas.android.com/apk/res-auto"
-            xmlns:tools="http://schemas.android.com/tools"
-            app:cardCornerRadius="4dp"
-    android:id="@+id/rl_main"
-            app:cardElevation="4dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:layout_marginTop="2.5dp"
-            android:layout_marginBottom="2.5dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:ignore="MissingConstraints">
-        <LinearLayout
-                android:orientation="horizontal"
-                android:padding="5dp"
-                android:id="@+id/lnLayout"
-                android:layout_width="match_parent"
-               android:layout_height="wrap_content"
-                tools:ignore="MissingConstraints">
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/defaulter_card">
 
     <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            tools:ignore="MissingConstraints">
-            <LinearLayout
-                android:orientation="horizontal"
-                android:gravity="right"
-                android:layout_gravity="right"
-                android:textStyle="bold"
-                android:layout_weight="1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <TextView
-                        android:id="@+id/tvName"
-                        android:text=" "
-                        android:maxLines="1"
-                        android:textColor="@color/black"
-                        android:textSize="17dp"
-                        android:layout_gravity="center"
-                        android:gravity="left"
-                        android:layout_weight="1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
+        android:id="@+id/lnLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <!-- Avatar circle -->
+        <LinearLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_user_avatar"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_contact_user"
+                android:tint="#1565C0" />
 
         </LinearLayout>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <LinearLayout
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:textStyle="bold"
-                        android:layout_weight="1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                    <TextView
-                            android:id="@+id/tvAddress"
-                            android:textColor="@color/black"
-                            android:textSize="12dp"
-                            android:layout_weight="1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                </LinearLayout>
 
-             </LinearLayout>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <LinearLayout
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:textStyle="bold"
-                        android:layout_weight="1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                    <TextView
-                            android:id="@+id/tvLoanNum"
-                            android:text="Loan Account:  "
-                            android:textColor="@color/black"
-                            android:textSize="12dp"
-                            android:layout_weight="1"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                </LinearLayout>
+        <!-- Text content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-             </LinearLayout>
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="@color/defaulter_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:textColor="@color/defaulter_text_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvLoanNum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#075FE4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Action icons -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imaddremark"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/defaulter_icon_button_bg"
+                android:padding="8dp"
+                android:src="@drawable/ic_remark"
+                android:tint="#1565C0" />
+
+            <ImageView
+                android:id="@+id/imsitevisit"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/defaulter_icon_button_bg"
+                android:padding="8dp"
+                android:src="@drawable/ic_contact_location"
+                android:tint="#1565C0" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:src="@drawable/ic_arrow_right"
+                android:tint="#C0C8D4" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:layout_weight="1.5">
-
-                <ImageView
-                    android:id="@+id/imaddremark"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:layout_weight="2.5"
-                    android:gravity="right"
-                    android:padding="10dp"
-                    android:src="@drawable/addremarkadpt" />
-                <ImageView
-                    android:id="@+id/imsitevisit"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:layout_weight="2.5"
-                    android:gravity="right"
-                    android:padding="10dp"
-                    android:src="@drawable/sitevisit" />
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="right"
-                    android:layout_weight="2.5"
-                    android:gravity="right"
-                    android:padding="10dp"
-                    android:src="@drawable/arrowright" />
-
-
-            </LinearLayout>
-
-
-
-
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+</androidx.cardview.widget.CardView>

@@ -48,6 +48,7 @@ import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.Model.UserlistModel
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
@@ -143,6 +144,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
         val strUserIds = getActivity()!!.applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
         strUserId = strUserIds.getString("strUserId", null)
         setRegViews(rootView)
+        applyFragmentTheme(rootView)
         hideAdminMode()
         Log.e(TAG,"12341")
         getNextTodueList(strUserId,strUserName,strBranchTypecode)
@@ -490,6 +492,35 @@ class TodoListNext: Fragment(), View.OnClickListener {
         return sslContext.socketFactory
     }
 
+    private fun applyFragmentTheme(rootView: View) {
+        val isDark = ThemeManager.isDarkMode(requireContext())
+        val dp = resources.displayMetrics.density
+
+        val screenBg = if (isDark) "#0D1B2E" else "#F0F4F8"
+        val btnBg    = if (isDark) "#1E3A52" else "#FFFFFF"
+        val btnBdr   = if (isDark) "#2A4060" else "#DDE4EE"
+        val btnText  = if (isDark) "#D9EAF5" else "#1F2933"
+
+        rootView.setBackgroundColor(android.graphics.Color.parseColor(screenBg))
+
+        // Theme Select User and Set Reminder buttons
+        val btnShape: () -> android.graphics.drawable.GradientDrawable = {
+            android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(android.graphics.Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+            }
+        }
+        tvAdminMode?.background = btnShape()
+        tvAdminMode?.setTextColor(android.graphics.Color.parseColor(btnText))
+        tvReminder?.background = btnShape()
+        tvReminder?.setTextColor(android.graphics.Color.parseColor(btnText))
+        val iconColor = android.graphics.Color.parseColor(btnText)
+        tvAdminMode?.compoundDrawables?.filterNotNull()?.forEach { it.mutate().setTint(iconColor) }
+        tvReminder?.compoundDrawables?.filterNotNull()?.forEach { it.mutate().setTint(iconColor) }
+    }
+
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.tvReminder -> {
@@ -554,6 +585,9 @@ class TodoListNext: Fragment(), View.OnClickListener {
             val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
             val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.reminder_popup, null)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyReminder(
+                layout, ThemeManager.isDarkMode(requireContext())
+            )
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
             val ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
             etdate = layout.findViewById(R.id.etdate) as EditText
@@ -598,6 +632,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                 alertDialog.dismiss()
             }
             alertDialog.show()
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         }
         catch (e:Exception) {
             e.printStackTrace()
@@ -750,6 +785,9 @@ class TodoListNext: Fragment(), View.OnClickListener {
             strUserName=""
             headerData()
         })
+        layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener {
+            alertDialog.dismiss()
+        }
         ll_cancel!!.setOnClickListener(View.OnClickListener {
             alertDialog.dismiss()
         })
@@ -777,7 +815,10 @@ class TodoListNext: Fragment(), View.OnClickListener {
 
         })
 
+        val isDarkPopup = ThemeManager.isDarkMode(requireContext())
+        com.perfect.scoreconnect.Helper.PopupThemeHelper.applyTodolistPopup(layout, isDarkPopup)
         alertDialog.show()
+        com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
     }
 
     private fun headerData() {
@@ -815,14 +856,20 @@ class TodoListNext: Fragment(), View.OnClickListener {
             //  etxtsearch!!.visibility=View.GONE
             llsearchs!!.visibility=View.GONE
             val alertDialog = builder.create()
-            getBranchList(alertDialog)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener {
+                alertDialog.dismiss()
+            }
+            val isDarkBranch = ThemeManager.isDarkMode(requireContext())
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
+            getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog) {
+    private fun getBranchList(dialog: AlertDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
 
@@ -927,7 +974,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                     }
 
                                     Log.e(TAG,"array_sort3   "+array_sort3)
-                                    sadapter3 = BranchtypeListAdapter(context!!, array_sort3)
+                                    sadapter3 = BranchtypeListAdapter(context!!, array_sort3, isDark)
                                     list_view3!!.setAdapter(sadapter3)
                                     list_view3!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
                                         Config.Utils.hideSoftKeyBoard(context!!,view)
@@ -964,7 +1011,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                 }
                                             }
                                         }
-                                        sadapter3 = BranchtypeListAdapter(context!!, array_sort3)
+                                        sadapter3 = BranchtypeListAdapter(context!!, array_sort3, isDark)
                                         list_view3!!.adapter = sadapter3
 
 
@@ -1038,16 +1085,21 @@ class TodoListNext: Fragment(), View.OnClickListener {
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Select Assignee")
             builder.setView(layout)
-            llsearchs!!.visibility=View.GONE
             val alertDialog = builder.create()
-            getUserList(alertDialog)
+            val isDarkUser = ThemeManager.isDarkMode(requireContext())
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkUser)
+            getUserList(alertDialog, isDarkUser)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener {
+                alertDialog.dismiss()
+            }
             alertDialog.show()
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getUserList(dialog: AlertDialog) {
+    private fun getUserList(dialog: AlertDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
@@ -1157,7 +1209,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                 )
                                             )
                                         }
-                                        sadapter4 = UserAdapter(context!!, array_sort4)
+                                        sadapter4 = UserAdapter(context!!, array_sort4, isDark)
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -1211,7 +1263,7 @@ class TodoListNext: Fragment(), View.OnClickListener {
                                                     }
                                                 }
                                             }
-                                            sadapter4 = UserAdapter(context!!, array_sort4)
+                                            sadapter4 = UserAdapter(context!!, array_sort4, isDark)
                                             list_view4!!.adapter = sadapter4
                                         }
                                     })

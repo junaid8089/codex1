@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/defaulter_screen_bg"
+    android:orientation="vertical">
+
+    <!-- Toolbar -->
+    <LinearLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
-        android:id="@+id/rl_main"
-        android:layout_height="match_parent">
+        android:layout_height="60dp"
+        android:background="@drawable/defaulter_toolbar_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
 
+        <ImageView
+            android:id="@+id/imback"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/backarrowblack" />
 
-    <com.google.android.material.appbar.AppBarLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tvScreenTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-        <LinearLayout
-                android:id="@+id/header"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:orientation="horizontal"
-                android:layout_alignParentTop="true"
-                android:background="@drawable/headertoolbar">
-            <ImageView
-                    android:id="@+id/imback"
-                    android:src="@drawable/backarrow"
-                    android:layout_weight="3"
-                    android:layout_gravity="left|center_vertical"
-                    android:layout_margin="10dp"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
-            <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:text="To Do List"
-                    android:textSize="18dp"
-                    android:textStyle="bold"
-                    android:padding="5dp"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:textColor="@color/colorWhite"
-                    android:layout_weight="1"/>
+            android:layout_weight="1"
+            android:layout_marginLeft="10dp"
+            android:text="To Do List"
+            android:textColor="@color/defaulter_text"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:ellipsize="end"
+            android:singleLine="true" />
 
+        <ImageView
+            android:id="@+id/imHome"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/homeblack" />
 
-            <ImageView
-                    android:id="@+id/imHome"
-                    android:src="@drawable/ic_menu_home"
-                    android:layout_margin="10dp"
-                    android:layout_gravity="right|center_vertical"
-                    android:layout_alignParentLeft="true"
-                    android:layout_width="match_parent"
-                    android:layout_weight="3"
-                    android:layout_height="match_parent"/>
-        </LinearLayout>
+    </LinearLayout>
 
-        <com.google.android.material.tabs.TabLayout
-                android:id="@+id/tabs"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:tabMode="fixed"
-                app:tabIndicatorColor="@color/red"
-                app:tabSelectedTextColor="@color/colorPrimary"
-                app:tabTextColor="@color/black"
-                android:background="@color/grey"
-                app:tabGravity="fill"/>
-    </com.google.android.material.appbar.AppBarLayout>
+    <!-- Tab strip -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="#145C8A"
+        app:tabIndicatorHeight="3dp"
+        app:tabSelectedTextColor="#145C8A"
+        app:tabTextColor="#687483"
+        android:background="@color/defaulter_card" />
 
-
+    <!-- Pager -->
     <androidx.viewpager.widget.ViewPager
-            android:id="@+id/viewpager"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"  />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        android:id="@+id/viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
+</LinearLayout>
