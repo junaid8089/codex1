@@ -1,128 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="horizontal"
+    android:id="@+id/lnLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/lnLayout"
     android:background="@color/White"
-    android:gravity="center">
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
-    <androidx.cardview.widget.CardView
-        app:cardCornerRadius="4dp"
-        app:cardElevation="2dp"
-        android:layout_marginTop="1dp"
-        android:layout_marginBottom="1dp"
-        android:layout_width="match_parent"
-        android:background="@color/White"
-        android:layout_height="wrap_content">
+    <!-- Avatar initial circle -->
+    <TextView
+        android:id="@+id/tvInitialStatus"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_notif_avatar"
+        android:gravity="center"
+        android:text="A"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 
+    <!-- Name + read status + date/time -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Row 1: name + read icon -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:layout_marginLeft="5dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <de.hdodenhof.circleimageview.CircleImageView
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/profile_image"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/icon_avatar"
-                app:civ_border_width="2dp"
-                app:civ_border_color="#5D5C5C" />
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Receiver Name"
+                android:textColor="#1F2933"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:gravity="center"
-                android:padding="5dp"
-                android:orientation="vertical">
-
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="left|center"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:paddingLeft="5dp"
-                        android:text="Ranjith"
-                        android:textSize="11dp"
-                        android:textStyle="bold"
-                        android:textColor="@color/black" />
-
-                    <ImageView
-                        android:id="@+id/imgStatus"
-                        android:layout_width="13dp"
-                        android:layout_height="13dp"
-                        android:layout_marginLeft="5dp"
-                        android:src="@drawable/icon_read"/>
-
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvDate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp"
-                        android:text="02-05-2025"
-                        android:textSize="11dp"
-                        android:textStyle="normal"
-                        android:ellipsize="end"
-                        android:justificationMode="none"
-                        android:maxLines="2"
-                        android:textColor="@color/black"
-                        android:visibility="gone"/>
-
-                    <TextView
-                        android:id="@+id/tvTime"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp"
-                        android:text="12:12:00"
-                        android:textSize="11dp"
-                        android:textStyle="normal"
-                        android:ellipsize="end"
-                        android:justificationMode="none"
-                        android:maxLines="2"
-                        android:textColor="@color/black"
-                        android:visibility="gone"/>
-
-
-
-                </LinearLayout>
-
-
-
-
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/imgStatus"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="6dp"
+                android:src="@drawable/icon_read" />
 
         </LinearLayout>
 
+        <!-- Row 2: read date + time -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#9AA3AE"
+                android:textSize="11sp"
+                android:visibility="gone" />
 
-    </androidx.cardview.widget.CardView>
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text=""
+                android:textColor="#9AA3AE"
+                android:textSize="11sp"
+                android:visibility="gone" />
 
+        </LinearLayout>
 
-
-
+    </LinearLayout>
 
 </LinearLayout>

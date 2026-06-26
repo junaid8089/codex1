@@ -146,6 +146,16 @@
         <item name="android:layout_height">match_parent</item>
     </style>
 
+    <style name="CompactBottomSheetDialog" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CompactBottomSheet</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="CompactBottomSheet" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
     <style name="MoreMenuItem">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">54dp</item>

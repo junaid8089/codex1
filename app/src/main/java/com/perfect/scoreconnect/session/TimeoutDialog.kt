@@ -1,11 +1,12 @@
 package com.perfect.scoreconnect.session
 
 import android.app.Activity
-import android.content.DialogInterface
-import android.graphics.Color
 import android.view.KeyEvent
 import android.view.MotionEvent
-import androidx.appcompat.app.AlertDialog
+import android.widget.Button
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 
 object TimeoutDialog {
@@ -17,15 +18,16 @@ object TimeoutDialog {
 
         SessionManager.setTimeoutDialogShowing(true)
 
-        val dialog = com.perfect.scoreconnect.session.SessionDialog(activity)
-        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        val dialog = BottomSheetDialog(activity, R.style.CompactBottomSheetDialog)
         dialog.setContentView(R.layout.dialog_session_expired)
         dialog.setCancelable(false)
-        dialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
 
-        val btnOk = dialog.findViewById<android.widget.LinearLayout>(R.id.dialog_quit_button)
-        
-        btnOk.setOnClickListener {
+        val rootView = dialog.findViewById<android.view.View>(R.id.session_expired_layout)!!
+        val isDark = ThemeManager.isDarkMode(activity)
+        PopupThemeHelper.applySessionTimeout(rootView, isDark)
+
+        val btnQuit = dialog.findViewById<Button>(R.id.dialog_quit_button)!!
+        btnQuit.setOnClickListener {
             dialog.dismiss()
             SessionManager.clearSessionAndExit(activity)
         }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- White fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+    <!-- Blue 3dp bottom indicator -->
+    <item
+        android:gravity="bottom"
+        android:height="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#1976D2" />
+        </shape>
+    </item>
+</layer-list>
