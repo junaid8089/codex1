@@ -35,26 +35,91 @@ object PopupThemeHelper {
         if (!isDark) return
         val dp = rootView.resources.displayMetrics.density
 
-        // Card background
+        // Bottom-sheet card — rounded top corners only
         rootView.background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = 24f * dp
+            cornerRadii = floatArrayOf(
+                20f * dp, 20f * dp,   // top-left
+                20f * dp, 20f * dp,   // top-right
+                0f, 0f,               // bottom-right
+                0f, 0f                // bottom-left
+            )
             setColor(Color.parseColor("#1A2535"))
         }
+        // Drag handle
+        rootView.findViewById<View>(R.id.viewDivider)
+            ?.setBackgroundColor(Color.parseColor("#2A3650"))
+        // Icon circle (logout_popup only)
+        rootView.findViewById<LinearLayout>(R.id.ivIconWrapper)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor("#2A1515"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#4A2020"))
+            }
         // Title
         rootView.findViewById<TextView>(R.id.tvDialogTitle)
             ?.setTextColor(Color.parseColor("#E8EDF5"))
-        // Divider
-        rootView.findViewById<View>(R.id.viewDivider)
-            ?.setBackgroundColor(Color.parseColor("#2A3650"))
         // Message
         rootView.findViewById<TextView>(R.id.tvDialogMessage)
             ?.setTextColor(Color.parseColor("#8E99A8"))
         // Cancel — quit_popup uses btn_No, logout_popup uses btnNo
-        rootView.findViewById<Button>(R.id.btn_No)
-            ?.setTextColor(Color.parseColor("#9AA3AE"))
-        rootView.findViewById<Button>(R.id.btnNo)
-            ?.setTextColor(Color.parseColor("#9AA3AE"))
+        rootView.findViewById<Button>(R.id.btn_No)?.apply {
+            setTextColor(Color.parseColor("#9AA3AE"))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(Color.parseColor("#1E2D42"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
+            }
+        }
+        rootView.findViewById<Button>(R.id.btnNo)?.apply {
+            setTextColor(Color.parseColor("#9AA3AE"))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(Color.parseColor("#1E2D42"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
+            }
+        }
+    }
+
+    /**
+     * Apply dark/light theme to the session-expired bottom sheet.
+     */
+    fun applySessionTimeout(rootView: View, isDark: Boolean) {
+        val dp = rootView.resources.displayMetrics.density
+
+        // Bottom sheet background — top-only rounded corners
+        rootView.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadii = floatArrayOf(
+                20f * dp, 20f * dp,
+                20f * dp, 20f * dp,
+                0f, 0f,
+                0f, 0f
+            )
+            setColor(if (isDark) Color.parseColor("#1A2535") else Color.WHITE)
+        }
+
+        // Drag handle
+        rootView.findViewById<View>(R.id.viewDivider)
+            ?.setBackgroundColor(Color.parseColor(if (isDark) "#2A3650" else "#E8ECF0"))
+
+        // Icon circle
+        rootView.findViewById<LinearLayout>(R.id.ivIconWrapper)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(if (isDark) Color.parseColor("#2A2010") else Color.parseColor("#FFF8E1"))
+                setStroke((1f * dp).toInt(), Color.parseColor(if (isDark) "#5A4010" else "#FFE082"))
+            }
+
+        // Title
+        rootView.findViewById<TextView>(R.id.dialog_title)
+            ?.setTextColor(Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933"))
+
+        // Message
+        rootView.findViewById<TextView>(R.id.dialog_message)
+            ?.setTextColor(Color.parseColor(if (isDark) "#8E99A8" else "#7B8794"))
     }
 
     /**
