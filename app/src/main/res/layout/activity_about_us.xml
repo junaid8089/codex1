@@ -1,1 +1,484 @@
-<?xml version="1.0" encoding="utf-8"?><LinearLayout    xmlns:android="http://schemas.android.com/apk/res/android"    xmlns:app="http://schemas.android.com/apk/res-auto"    xmlns:tools="http://schemas.android.com/tools"    android:layout_width="match_parent"    android:layout_height="match_parent"    android:id="@+id/rl_main"    android:background="@drawable/morebdnew"    tools:context=".Activity.MoreActivity">    <LinearLayout        android:layout_width="match_parent"        android:layout_height="match_parent"        android:orientation="vertical">        <LinearLayout            android:layout_width="match_parent"            android:layout_height="150dp"            android:gravity="left"            android:background="@drawable/moreheader"            android:orientation="vertical">            <TextView                android:layout_width="200dp"                android:layout_height="100dp"                android:layout_gravity="center|left"                android:gravity="center"                android:contentDescription="@string/app_logo"                android:text="ABOUT US"                android:textColor="@color/colorWhite"                android:textSize="28sp"                android:textStyle="bold"/>        </LinearLayout>        <RelativeLayout            android:layout_width="match_parent"            android:layout_height="match_parent" >            <ScrollView                android:layout_width="match_parent"                android:layout_height="match_parent" android:layout_alignBottom="@+id/ll_orderconfirm"                android:layout_alignParentStart="true" android:layout_alignParentLeft="true"                android:layout_alignParentTop="true" android:layout_alignParentEnd="true"                android:layout_alignParentRight="true" android:layout_marginStart="0dp"                android:layout_marginLeft="0dp" android:layout_marginTop="0dp"                android:layout_marginEnd="0dp" android:layout_marginRight="0dp"                android:layout_marginBottom="10dp">                <LinearLayout                    android:layout_width="match_parent"                    android:layout_height="match_parent"                    android:layout_marginTop="20dp"                    android:gravity="center"                    android:orientation="vertical">                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:padding="5dp"                        android:layout_margin="10dp"                        android:text="@string/about_us"                        android:textColor="@color/black"                        android:textSize="15sp"/>                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:padding="5dp"                        android:layout_margin="5dp"                        android:textColor="@color/black"                        android:textSize="18sp"                        android:textStyle="bold"                        android:text="OBJECTIVES :"/>                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:layout_marginLeft="5dp"                        android:textColor="@color/black"                        android:textSize="15sp"                        android:text="Hike in Loan Repayment"/>                    <LinearLayout                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:paddingRight="8dp"                        android:layout_marginLeft="5dp"                        android:layout_marginRight="8dp"                        android:orientation="horizontal"                        android:layout_gravity="center"                        android:gravity="center">                        <ProgressBar                            android:id="@+id/ProgressLoanHike"                            style="@style/ProgressBarLoanHike"                            android:layout_width="match_parent"                            android:layout_weight="1"                            android:layout_height="12dp"/>                        <TextView                            android:layout_width="match_parent"                            android:layout_height="wrap_content"                            android:text="80%"                            android:textColor="#AF3C0E"                            android:layout_gravity="center"                            android:gravity="center"                            android:textStyle="bold"                            android:textSize="18sp"                            android:layout_weight="5"/>                    </LinearLayout>                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:layout_marginLeft="5dp"                        android:textColor="@color/black"                        android:textSize="15sp"                        android:text="Tracking the Loan Status"/>                    <LinearLayout                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:paddingRight="8dp"                        android:layout_marginLeft="5dp"                        android:layout_marginRight="8dp"                        android:orientation="horizontal"                        android:layout_gravity="center"                        android:gravity="center">                        <ProgressBar                            android:id="@+id/ProgressLoanStatus"                            style="@style/ProgressBarLoanStatus"                            android:layout_width="match_parent"                            android:layout_weight="1"                            android:layout_height="12dp"/>                        <TextView                            android:layout_width="match_parent"                            android:layout_height="wrap_content"                            android:text="100%"                            android:textColor="#ff0e75af"                            android:layout_gravity="center"                            android:gravity="center"                            android:textStyle="bold"                            android:textSize="18sp"                            android:layout_weight="5"/>                    </LinearLayout>                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:layout_marginLeft="5dp"                        android:textColor="@color/black"                        android:textSize="15sp"                        android:text="Guaranteed Cash-Flow"/>                    <LinearLayout                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:paddingRight="8dp"                        android:layout_marginLeft="5dp"                        android:layout_marginRight="8dp"                        android:orientation="horizontal"                        android:layout_gravity="center"                        android:gravity="center">                        <ProgressBar                            android:id="@+id/ProgressLoanGuaranteedCashFlow"                            style="@style/ProgressBarLoanCashFlow"                            android:layout_width="match_parent"                            android:layout_weight="1"                            android:layout_height="12dp"/>                        <TextView                            android:layout_width="match_parent"                            android:layout_height="wrap_content"                            android:text="50%"                            android:textColor="#AF0E74"                            android:layout_gravity="center"                            android:gravity="center"                            android:textStyle="bold"                            android:textSize="18sp"                            android:layout_weight="5"/>                    </LinearLayout>                    <TextView                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:layout_marginLeft="5dp"                        android:textColor="@color/black"                        android:textSize="15sp"                        android:text="Decrease in Time"/>                    <LinearLayout                        android:layout_width="match_parent"                        android:layout_height="wrap_content"                        android:paddingLeft="10dp"                        android:paddingRight="8dp"                        android:layout_marginLeft="5dp"                        android:layout_marginRight="8dp"                        android:orientation="horizontal"                        android:layout_gravity="center"                        android:gravity="center">                        <ProgressBar                            android:id="@+id/ProgressDecreaseTime"                            style="@style/ProgressBarDecreaseInTime"                            android:layout_width="match_parent"                            android:layout_weight="1"                            android:layout_height="12dp"/>                        <TextView                            android:layout_width="match_parent"                            android:layout_height="wrap_content"                            android:text="75%"                            android:textColor="#AF940E"                            android:layout_gravity="center"                            android:gravity="center"                            android:textStyle="bold"                            android:textSize="18sp"                            android:layout_weight="5"/>                    </LinearLayout>                </LinearLayout>            </ScrollView>            <!--<LinearLayout-->            <!--android:id="@+id/ll_orderconfirm"-->            <!--android:layout_width="match_parent"-->            <!--android:layout_height="60dp"-->            <!--android:layout_alignParentBottom="true"-->            <!--android:layout_centerHorizontal="true"-->            <!--android:orientation="vertical">-->            <!--<RelativeLayout-->            <!--android:id="@+id/relative_footer"-->            <!--android:layout_width="match_parent"-->            <!--android:layout_height="50dp"-->            <!--android:layout_alignParentBottom="true"-->            <!--android:layout_marginBottom="20dp"-->            <!--android:gravity="center">-->            <!--<ImageView-->            <!--android:layout_width="wrap_content"-->            <!--android:layout_height="wrap_content"-->            <!--android:background="@drawable/companylogo"-->            <!--/>-->            <!--</RelativeLayout>-->            <!--</LinearLayout>-->        </RelativeLayout>    </LinearLayout></LinearLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF1F8"
+    android:orientation="vertical"
+    tools:context=".Activity.AboutUsActivity">
+
+    <!-- TOP BAR WITH BACK ARROW -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#EEF1F8"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/imback"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/backarrowblack"
+            android:scaleType="fitCenter" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== ABOUT SECTION ===== -->
+            <RelativeLayout
+                android:id="@+id/aboutSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#EEF1F8"
+                android:paddingStart="24dp"
+                android:paddingTop="36dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="32dp">
+
+                <!-- Dot grid top-right decoration -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:orientation="vertical"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="0dp">
+
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                        <View android:layout_width="5dp" android:layout_height="5dp" android:background="#BFCBF0" android:layout_margin="3dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Left content column -->
+                <LinearLayout
+                    android:id="@+id/leftContent"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_toStartOf="@+id/aboutIllustration"
+                    android:layout_alignParentStart="true"
+                    android:orientation="vertical">
+
+                    <!-- Top accent line -->
+                    <View
+                        android:layout_width="36dp"
+                        android:layout_height="4dp"
+                        android:background="#3B5BDB"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- ABOUT US title -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ABOUT "
+                            android:textColor="#17212B"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="US"
+                            android:textColor="#3B5BDB"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Bottom accent line -->
+                    <View
+                        android:layout_width="36dp"
+                        android:layout_height="4dp"
+                        android:background="#3B5BDB"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="18dp" />
+
+                    <!-- Description text -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/about_us"
+                        android:textColor="#3A4550"
+                        android:textSize="13sp"
+                        android:lineSpacingMultiplier="1.5" />
+                </LinearLayout>
+
+                <!-- Right illustration -->
+                <LinearLayout
+                    android:id="@+id/aboutIllustration"
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="40dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"
+                        android:src="@drawable/ic_shield_check"
+                        android:scaleType="fitCenter" />
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <!-- ===== OBJECTIVES SECTION ===== -->
+            <LinearLayout
+                android:id="@+id/objectivesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorWhite"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="24dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="32dp">
+
+                <!-- Section header -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="20dp">
+
+                    <FrameLayout
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/home_tile_icon_blue"
+                        android:layout_marginEnd="14dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_menu_about_us"
+                            android:tint="#3B5BDB" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="OBJECTIVES"
+                            android:textColor="#17212B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="60dp"
+                            android:layout_height="3dp"
+                            android:background="#3B5BDB"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- CARD 1: Hike in Loan Repayment -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardHike"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardBackgroundColor="@color/colorWhite"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/home_tile_icon_blue">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_sync"
+                                android:tint="#3B82F6" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvHike"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Hike in Loan Repayment"
+                                android:textColor="#17212B"
+                                android:textSize="13sp"
+                                android:layout_marginBottom="8dp" />
+
+                            <ProgressBar
+                                android:id="@+id/ProgressLoanHike"
+                                style="@style/ProgressBarLoanHike"
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:progress="80"
+                                android:max="100" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="80%"
+                            android:textColor="#3B82F6"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CARD 2: Tracking the Loan Status -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardTracking"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardBackgroundColor="@color/colorWhite"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/home_tile_icon_green">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_check"
+                                android:tint="#059669" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/tvTracking"
+                                android:text="Tracking the Loan Status"
+                                android:textColor="#17212B"
+                                android:textSize="13sp"
+                                android:layout_marginBottom="8dp" />
+
+                            <ProgressBar
+                                android:id="@+id/ProgressLoanStatus"
+                                style="@style/ProgressBarLoanStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:progress="100"
+                                android:max="100" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="100%"
+                            android:textColor="#059669"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CARD 3: Guaranteed Cash-Flow -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardCashFlow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardBackgroundColor="@color/colorWhite"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/home_tile_icon_violet">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_restore"
+                                android:tint="#7C3AED" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/tvCashFlow"
+                                android:text="Guaranteed Cash-Flow"
+                                android:textColor="#17212B"
+                                android:textSize="13sp"
+                                android:layout_marginBottom="8dp" />
+
+                            <ProgressBar
+                                android:id="@+id/ProgressLoanGuaranteedCashFlow"
+                                style="@style/ProgressBarLoanCashFlow"
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:progress="50"
+                                android:max="100" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="50%"
+                            android:textColor="#7C3AED"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- CARD 4: Decrease in Time -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardDecrease"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/colorWhite"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="3dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/home_tile_icon_orange">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_clock_outline"
+                                android:tint="#F59E0B" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/tvDecrease"
+                                android:text="Decrease in Time"
+                                android:textColor="#17212B"
+                                android:textSize="13sp"
+                                android:layout_marginBottom="8dp" />
+
+                            <ProgressBar
+                                android:id="@+id/ProgressDecreaseTime"
+                                style="@style/ProgressBarDecreaseInTime"
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:progress="75"
+                                android:max="100" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="75%"
+                            android:textColor="#F59E0B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
