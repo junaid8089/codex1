@@ -12,6 +12,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.text.Editable
@@ -32,6 +33,7 @@ import android.widget.RatingBar
 import com.perfect.scoreconnect.session.BaseActivity
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.multidex.BuildConfig
@@ -40,7 +42,6 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.Config
-import com.perfect.scoreconnect.Helper.PopupThemeHelper
 import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
@@ -108,6 +109,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     private var mHour = 0
     private var mMinute = 0
 
+    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
@@ -118,10 +120,12 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         setRegViews()
     }
 
+    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     override fun onResume() {
         super.onResume()
         applyColorTheme()
     }
+    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     private fun applyColorTheme() {
         val c = ThemeManager.resolve(this)
         val isDark = c.isDark
@@ -245,6 +249,7 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             }
     }
 
+    @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     override fun onClick(v: View?) {
         when(v?.id){
             R.id.img_more_back -> finish()
@@ -737,13 +742,66 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.activity_changempin)
 
-        val chngempinBtn = dialog.findViewById<Button>(R.id.btnChangempin)!!
-        val etxtOldPin = dialog.findViewById<EditText>(R.id.etxt_OldPin)!!
-        val etxtConfirmPin = dialog.findViewById<EditText>(R.id.etxt_ConfirmPin)!!
-        val etxtNewPin = dialog.findViewById<EditText>(R.id.etxt_NewPin)!!
-        val imgvPin1 = dialog.findViewById<ImageView>(R.id.imgv_pin1)!!
-        val imgvPin2 = dialog.findViewById<ImageView>(R.id.imgv_pin2)!!
-        val imgvPin3 = dialog.findViewById<ImageView>(R.id.imgv_pin3)!!
+        // ── Light / Dark theme ──────────────────────────────────────────
+        val tc      = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark  = tc.isDark
+        val sheetBg   = android.graphics.Color.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val textMain  = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1F2937")
+        val textMuted = android.graphics.Color.parseColor(if (isDark) "#7A9AB8" else "#6B7280")
+        val labelCol  = android.graphics.Color.parseColor(if (isDark) "#7A9AB8" else "#4A5568")
+        val cardBg    = android.graphics.Color.parseColor(if (isDark) "#1E3248" else "#FFFFFF")
+        val cardBorder= android.graphics.Color.parseColor(if (isDark) "#2E4460" else "#E2E8F0")
+        val tipBg     = android.graphics.Color.parseColor(if (isDark) "#112240" else "#F0F4FF")
+        val etTextCol = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1A202C")
+        val etHintCol = android.graphics.Color.parseColor(if (isDark) "#4A6A8A" else "#A0AEC0")
+
+        // Root background
+        dialog.findViewById<android.view.View>(R.id.rl_main)?.setBackgroundColor(sheetBg)
+
+        // Header text
+        dialog.findViewById<android.widget.TextView>(R.id.tvtitle)?.setTextColor(textMain)
+        dialog.findViewById<android.widget.TextView>(R.id.tvMpinSubtitle)?.setTextColor(textMuted)
+
+        // Input card backgrounds (programmatic rounded rect)
+        val cardShape = { v: android.view.View ->
+            val d = android.graphics.drawable.GradientDrawable()
+            d.setColor(cardBg)
+            d.setStroke(2, cardBorder)
+            d.cornerRadius = 12 * resources.displayMetrics.density
+            v.background = d
+        }
+        listOf(R.id.cardOldPin, R.id.cardNewPin, R.id.cardConfirmPin).forEach {
+            dialog.findViewById<android.view.View>(it)?.let { v -> cardShape(v) }
+        }
+
+        // PIN field labels
+        listOf(R.id.tvLabelOld, R.id.tvLabelNew, R.id.tvLabelConfirm).forEach {
+            dialog.findViewById<android.widget.TextView>(it)?.setTextColor(labelCol)
+        }
+
+        // EditText colours
+        listOf(R.id.etxt_OldPin, R.id.etxt_NewPin, R.id.etxt_ConfirmPin).forEach {
+            val et = dialog.findViewById<android.widget.EditText>(it)
+            et?.setTextColor(etTextCol)
+            et?.setHintTextColor(etHintCol)
+        }
+
+        // Security tip box
+        val tipShape = android.graphics.drawable.GradientDrawable()
+        tipShape.setColor(tipBg)
+        tipShape.cornerRadius = 12 * resources.displayMetrics.density
+        dialog.findViewById<android.view.View>(R.id.securityTipContainer)?.background = tipShape
+        dialog.findViewById<android.widget.TextView>(R.id.tvSecurityTipTitle)?.setTextColor(textMain)
+        dialog.findViewById<android.widget.TextView>(R.id.tvSecurityTipBody)?.setTextColor(textMuted)
+        // ───────────────────────────────────────────────────────────────
+
+        val chngempinBtn = dialog.findViewById<Button>(R.id.btnChangempin)   ?: run { dialog.dismiss(); return }
+        val etxtOldPin    = dialog.findViewById<EditText>(R.id.etxt_OldPin)     ?: run { dialog.dismiss(); return }
+        val etxtConfirmPin= dialog.findViewById<EditText>(R.id.etxt_ConfirmPin) ?: run { dialog.dismiss(); return }
+        val etxtNewPin    = dialog.findViewById<EditText>(R.id.etxt_NewPin)     ?: run { dialog.dismiss(); return }
+        val imgvPin1 = dialog.findViewById<ImageView>(R.id.imgv_pin1)
+        val imgvPin2 = dialog.findViewById<ImageView>(R.id.imgv_pin2)
+        val imgvPin3 = dialog.findViewById<ImageView>(R.id.imgv_pin3)
         val btnClose = dialog.findViewById<View>(R.id.btn_close)
 
         btnClose?.setOnClickListener {
@@ -753,17 +811,17 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         etxtOldPin.transformationMethod = PasswordTransformationMethod()
         etxtNewPin.transformationMethod = PasswordTransformationMethod()
         etxtConfirmPin.transformationMethod = PasswordTransformationMethod()
-        imgvPin1.setBackgroundResource(R.drawable.ic_visibility_off)
-        imgvPin2.setBackgroundResource(R.drawable.ic_visibility_off)
-        imgvPin3.setBackgroundResource(R.drawable.ic_visibility_off)
+        imgvPin1?.setImageResource(R.drawable.ic_visibility_off)
+        imgvPin2?.setImageResource(R.drawable.ic_visibility_off)
+        imgvPin3?.setImageResource(R.drawable.ic_visibility_off)
 
-        imgvPin1.setOnClickListener {
+        imgvPin1?.setOnClickListener {
             togglePinVisibility(etxtOldPin, imgvPin1)
         }
-        imgvPin2.setOnClickListener {
+        imgvPin2?.setOnClickListener {
             togglePinVisibility(etxtNewPin, imgvPin2)
         }
-        imgvPin3.setOnClickListener {
+        imgvPin3?.setOnClickListener {
             togglePinVisibility(etxtConfirmPin, imgvPin3)
         }
 
@@ -795,10 +853,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     private fun togglePinVisibility(editText: EditText, imageView: ImageView) {
         if (editText.transformationMethod is PasswordTransformationMethod) {
             editText.transformationMethod = null
-            imageView.setBackgroundResource(R.drawable.ic_visibility)
+            imageView.setImageResource(R.drawable.ic_visibility)
         } else {
             editText.transformationMethod = PasswordTransformationMethod()
-            imageView.setBackgroundResource(R.drawable.ic_visibility_off)
+            imageView.setImageResource(R.drawable.ic_visibility_off)
         }
         editText.setSelection(editText.text.length)
     }
@@ -1085,41 +1143,62 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             ?.setBackgroundColor(dividerCol)
 
         // Title
+
+        // Text colours
         dialog.findViewById<android.widget.TextView>(R.id.tvRateTitle)
             ?.setTextColor(textMain)
-
-        // Subtitle
         dialog.findViewById<android.widget.TextView>(R.id.tvRateSubtitle)
             ?.setTextColor(textMuted)
-
-        // Question
         dialog.findViewById<android.widget.TextView>(R.id.tvRateQuestion)
             ?.setTextColor(textMain)
-
-        // We value your feedback
         dialog.findViewById<android.widget.TextView>(R.id.tvRateFooter)
             ?.setTextColor(textMuted)
 
-        // Shield icon tint
-        dialog.findViewById<android.widget.ImageView>(R.id.ivRateShield)
-            ?.setColorFilter(textMuted)
+        // Submit button colour (always blue)
+        val btnOkShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(btnBg)
+            cornerRadius = 12f * resources.displayMetrics.density
+        }
+        dialog.findViewById<android.widget.Button>(R.id.btnOk)
+            ?.background = btnOkShape
+
+        // Close button
+        dialog.findViewById<android.view.View>(R.id.btn_close)
+            ?.setOnClickListener { dialog.dismiss() }
 
         // Submit button
-        dialog.findViewById<Button>(R.id.btnOk)
-            ?.setBackgroundColor(btnBg)
+        dialog.findViewById<android.widget.Button>(R.id.btnOk)
+            ?.setOnClickListener {
+                val rating = dialog.findViewById<android.widget.RatingBar>(R.id.ratingBar)
+                    ?.rating ?: 0f
+                if (rating == 0f) {
+                    android.widget.Toast.makeText(
+                        applicationContext,
+                        "Please select a rating",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    try {
+                        val marketIntent = Intent(
+                            Intent.ACTION_VIEW,
+                            android.net.Uri.parse("market://details?id=$packageName")
+                        )
+                        startActivity(marketIntent)
+                    } catch (e: android.content.ActivityNotFoundException) {
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                android.net.Uri.parse(
+                                    "https://play.google.com/store/apps/details?id=$packageName"
+                                )
+                            )
+                        )
+                    }
+                    dialog.dismiss()
+                }
+            }
 
-        val rateStar = dialog.findViewById<RatingBar>(R.id.ratingBar)
-        val yesBtn   = dialog.findViewById<Button>(R.id.btnOk)
-        val closeBtn = dialog.findViewById<android.widget.ImageView>(R.id.btn_close)
-
-        yesBtn?.setOnClickListener {
-            val rating = rateStar?.rating?.toString() ?: "0"
-            sendMail("Rating", "Rating for " + getString(R.string.app_name) + " app is " + rating + " stars")
-            dialog.dismiss()
-        }
-        closeBtn?.setOnClickListener {
-            dialog.dismiss()
-        }
         dialog.show()
     }
 }

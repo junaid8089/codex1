@@ -16,8 +16,11 @@ import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import androidx.cardview.widget.CardView
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_contact_us.btnOk
+import kotlinx.android.synthetic.main.activity_contact_us.imback
 import kotlinx.android.synthetic.main.activity_contact_us.et_from
 import kotlinx.android.synthetic.main.activity_contact_us.et_msg
 import kotlinx.android.synthetic.main.activity_contact_us.et_subject
@@ -59,9 +62,89 @@ class ContactUsActivity : BaseActivity(),View.OnClickListener {
         setContentView(R.layout.activity_contact_us)
         setRegViews()
         getConsolatedList()
+        applyTheme()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyTheme()
+    }
+
+    private fun applyTheme() {
+        val c       = ThemeManager.resolve(this)
+        val isDark  = c.isDark
+        val bgPage    = ThemeManager.parseColor(if (isDark) "#0D1B2E" else "#F4F6FA")
+        val cardBg    = ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val textMain  = ThemeManager.parseColor(if (isDark) "#FFFFFF" else "#17213A")
+        val textMuted = ThemeManager.parseColor(if (isDark) "#7A9AB8" else "#6D7584")
+        val fieldBg   = ThemeManager.parseColor(if (isDark) "#1E3248" else "#FFFFFF")
+        val fieldBorder = ThemeManager.parseColor(if (isDark) "#2E4460" else "#D8DEE8")
+        val iconBg    = ThemeManager.parseColor(if (isDark) "#162233" else "#EEF3FF")
+        val divider   = ThemeManager.parseColor(if (isDark) "#1E3248" else "#E6EAF0")
+
+        // Root background
+        findViewById<android.view.View>(R.id.rl_main)?.setBackgroundColor(bgPage)
+
+        // Top bar + back arrow
+        findViewById<android.view.View>(R.id.topBar)?.setBackgroundColor(bgPage)
+        findViewById<android.widget.ImageView>(R.id.imback)
+            ?.imageTintList = android.content.res.ColorStateList.valueOf(
+                ThemeManager.parseColor(if (isDark) "#FFFFFF" else "#17213A"))
+
+        // Card
+        findViewById<CardView>(R.id.contactCard)?.setCardBackgroundColor(cardBg)
+
+        // Header text
+        findViewById<android.widget.TextView>(R.id.tvContactTitle)?.setTextColor(textMain)
+        findViewById<android.widget.TextView>(R.id.tvContactSubtitle)?.setTextColor(textMuted)
+
+        // Info text rows
+        listOf(R.id.tvheader, R.id.tvaddress, R.id.tvPhone, R.id.tvemail, R.id.tvWrkinghrs).forEach {
+            findViewById<android.widget.TextView>(it)?.setTextColor(textMain)
+        }
+
+        // Divider
+        findViewById<android.view.View>(R.id.contactDivider)?.setBackgroundColor(divider)
+
+        // EditText colours
+        listOf(R.id.et_from, R.id.et_subject, R.id.et_msg).forEach {
+            val et = findViewById<android.widget.EditText>(it)
+            et?.setTextColor(textMain)
+            et?.setHintTextColor(textMuted)
+        }
+
+        // Field row backgrounds (border + fill)
+        val fieldShape = { v: android.view.View ->
+            val d = android.graphics.drawable.GradientDrawable()
+            d.setColor(fieldBg)
+            d.setStroke(2, fieldBorder)
+            d.cornerRadius = 5 * resources.displayMetrics.density
+            v.background = d
+        }
+        listOf(R.id.fieldFrom, R.id.fieldSubject, R.id.fieldMsg).forEach {
+            findViewById<android.view.View>(it)?.let { v -> fieldShape(v) }
+        }
+
+        // Field icon backgrounds
+        val iconShape = { v: android.view.View ->
+            val d = android.graphics.drawable.GradientDrawable()
+            d.setColor(iconBg)
+            d.cornerRadii = floatArrayOf(5f, 5f, 0f, 0f, 0f, 0f, 5f, 5f)
+                .map { it * resources.displayMetrics.density }.toFloatArray()
+            v.background = d
+        }
+        listOf(R.id.iconFrom, R.id.iconSubject, R.id.iconMsg).forEach {
+            findViewById<android.view.View>(it)?.let { v -> iconShape(v) }
+        }
     }
     private fun setRegViews() {
         btnOk.setOnClickListener(this)
+        imback.setOnClickListener {
+            val intent = Intent(this, MoreActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+            finish()
+        }
     }
 
     override fun onClick(v: View?) {

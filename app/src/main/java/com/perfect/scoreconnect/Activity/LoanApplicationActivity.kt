@@ -115,6 +115,9 @@ class LoanApplicationActivity: BaseActivity(),View.OnClickListener{
                         requestObject1.put("BankKey", commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
+
+                        Log.e("checkClientTrusted"," requestObject1 is "+requestObject1.toString())
+
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()

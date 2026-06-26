@@ -1,299 +1,443 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/greylight"
+    android:background="#F3F4F6"
+    android:orientation="vertical"
     tools:context=".Activity.OfflineModeActivity">
 
+    <!-- TOP BAR -->
     <LinearLayout
-        android:id="@+id/header"
+        android:id="@+id/offlineTopBar"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_alignParentTop="true"
-        android:background="@drawable/headertoolbar"
+        android:layout_height="64dp"
+        android:background="#FFFFFF"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        tools:ignore="MissingConstraints">
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp"
+        android:elevation="2dp">
 
         <ImageView
             android:id="@+id/imback"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentLeft="true"
-            android:layout_gravity="left|center_vertical"
-            android:layout_margin="10dp"
-            android:layout_weight="3"
-            android:src="@drawable/backarrow" />
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/backarrowblack"
+            android:scaleType="fitCenter"
+            android:visibility="gone"/>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:padding="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:id="@+id/tvOfflineTitle"
             android:text="Offline Mode"
-            android:textColor="@color/colorWhite"
-            android:textSize="18dp"
-            android:textStyle="bold" />
+            android:textColor="#111827"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
 
-        <ImageView
-            android:id="@+id/imHome"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentLeft="true"
-            android:layout_gravity="right|center_vertical"
-            android:layout_margin="10dp"
-            android:layout_weight="3"
-            android:src="@drawable/ic_menu_home" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+
+        <!-- Icon 1: offline_actions (wifi-off) -->
+        <FrameLayout
+            android:id="@+id/offline_actions"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_offline_icon_btn"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_menu_offline"
+                android:scaleType="fitCenter"/>
+        </FrameLayout>
+
+        <!-- Icon 2: llarchives (archive) -->
+        <FrameLayout
+            android:id="@+id/llarchives"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_offline_icon_btn"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_archive_box"
+                android:scaleType="fitCenter"/>
+        </FrameLayout>
+
+        <!-- Hidden: preserved IDs used by original conditions -->
+        <ImageView android:id="@+id/imHome"         android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+        <View      android:id="@+id/lnrLoanListing" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+
     </LinearLayout>
 
-    <LinearLayout
+    <!-- BODY -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="60dp"
-        android:background="@color/colorWhite"
-        android:orientation="vertical">
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:layout_gravity="center"
-            android:layout_marginLeft="20dp"
-            android:layout_marginRight="20dp"
-            android:background="@drawable/offlinewihtebg"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="80dp"
-                android:layout_gravity="center"
-                android:layout_marginLeft="59dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="59dp"
-                android:background="@drawable/logo"
-                android:gravity="center" />
-
-
-            <blink
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="gone">
-
-                <TextView
-                    android:id="@+id/usage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="45dip"
-                    android:layout_marginTop="220dip"
-                    android:layout_marginRight="15dip"
-                    android:text="Google "
-                    android:textColor="#030900"
-                    android:typeface="serif" />
-
-            </blink>
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvLastsync"
-            android:layout_width="match_parent"
-            android:layout_height="30dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="25dp"
-            android:gravity="center"
-            android:text="Last Updated on:"
-            android:textColor="@color/red"
-            android:textSize="15sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginLeft="20dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginRight="20dp"
-            android:layout_marginBottom="50dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <LinearLayout
+            <!-- LAST SYNCED CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardLastSynced"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="1dp">
 
-                <androidx.cardview.widget.CardView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2.5dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
 
+                    <!-- Green info circle -->
+                    <FrameLayout
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_offline_info_circle">
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_info_green"
+                            android:scaleType="fitCenter"/>
+                    </FrameLayout>
+
+                    <!-- Label + date -->
                     <LinearLayout
-                        android:id="@+id/lnrDataSync"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:background="@color/colorWhite"
-                        android:gravity="center"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
                         android:orientation="vertical">
 
-                        <ImageView
+                        <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/offlinedatasync" />
+                            android:id="@+id/tvLastSyncedLabel"
+                            android:text="Last Synced On"
+                            android:textColor="#111827"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
 
                         <TextView
-                            android:layout_width="match_parent"
+                            android:id="@+id/tvLastsync"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="DATA SYNC"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
-
-
+                            android:layout_marginTop="4dp"
+                            android:textColor="#6B7280"
+                            android:textSize="13sp"
+                            android:visibility="gone"/>
                     </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2.5dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
-
-                    <LinearLayout
-                        android:id="@+id/lnrLoanListing"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:background="@color/colorWhite"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
+                    <!-- Green refresh button → dataSync -->
+                    <FrameLayout
+                        android:id="@+id/btnSyncRefresh"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_offline_green_btn"
+                        android:clickable="true"
+                        android:focusable="true">
                         <ImageView
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:layout_gravity="center"
-                            android:gravity="center"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/offlinedefaultlist" />
+                            android:src="@drawable/ic_refresh_white"
+                            android:scaleType="fitCenter"/>
+                    </FrameLayout>
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="DEFAULTERS LIST"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-            </LinearLayout>
-
+            <!-- FILTER ROW 1: Select Module | Status -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
                 android:orientation="horizontal">
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2.5dp"
+                <!-- Select Module -->
+                <LinearLayout
+                    android:id="@+id/llModuleBox"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
+                    android:background="@drawable/bg_offline_icon_btn"
+                    android:clickable="false"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tvModuleLabel"
+                        android:text="Select Module"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"/>
 
                     <LinearLayout
-                        android:id="@+id/offline_actions"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:background="@color/colorWhite"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        tools:ignore="InvalidId">
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/edt_txt_module"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="All Modules"
+                            android:textColorHint="#9CA3AF"
+                            android:textColor="#111827"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:inputType="none"
+                            android:singleLine="true"
+                            android:ellipsize="end"/>
 
                         <ImageView
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/offlinesymbol" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="OFFLINE ACTIONS"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
-
-
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_arrowdown"
+                            android:scaleType="fitCenter"/>
                     </LinearLayout>
+                </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
+                <View android:layout_width="10dp" android:layout_height="1dp"/>
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2.5dp"
+                <!-- Status (EditText picker — Spinner kept hidden for Kotlin ref) -->
+                <LinearLayout
+                    android:id="@+id/llStatusBox"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="4dp"
-                    app:cardElevation="4dp">
+                    android:background="@drawable/bg_offline_icon_btn"
+                    android:clickable="false"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tvStatusLabel"
+                        android:text="Status"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"/>
 
                     <LinearLayout
-                        android:id="@+id/llarchives"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:background="@color/colorWhite"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/edt_txt_status"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint=">="
+                            android:textColorHint="#9CA3AF"
+                            android:textColor="#111827"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:inputType="none"
+                            android:singleLine="true"
+                            android:ellipsize="end"/>
 
                         <ImageView
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/offlinearchivelist" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="ARCHIVES"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
-
-
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_arrowdown"
+                            android:scaleType="fitCenter"/>
                     </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
+                    <!-- Hidden spinner kept for Kotlin reference -->
+                    <Spinner
+                        android:id="@+id/spPending"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone"/>
+                </LinearLayout>
             </LinearLayout>
+
+            <!-- FILTER ROW 2: Pending Installment | Reset | Search -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Pending Installment -->
+                <LinearLayout
+                    android:id="@+id/llPendingInstBox"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_offline_icon_btn"
+                    android:clickable="false"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/tvPendingInstLabel"
+                        android:text="Pending Installment"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/edt_txt_pendingInstallment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="All"
+                            android:textColorHint="#9CA3AF"
+                            android:textColor="#111827"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:inputType="none"
+                            android:singleLine="true"/>
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_arrowdown"
+                            android:scaleType="fitCenter"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Reset button -->
+                <FrameLayout
+                    android:id="@+id/btnReset"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_offline_icon_btn"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_filter_reset"
+                        android:scaleType="fitCenter"/>
+                </FrameLayout>
+
+                <!-- Search button (green) -->
+                <FrameLayout
+                    android:id="@+id/btnSearch"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_offline_green_btn"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_search"
+                        android:scaleType="fitCenter"
+                        android:tint="@color/White"/>
+                </FrameLayout>
+
+            </LinearLayout>
+
+            <!-- Hidden overdue row (shown when Installment OD selected) -->
+            <LinearLayout
+                android:id="@+id/llOverdue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_offline_icon_btn"
+                android:padding="12dp">
+
+                <Spinner
+                    android:id="@+id/spPendingOverdue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:background="@null"/>
+
+                <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#DEE2E6"/>
+
+                <EditText
+                    android:id="@+id/edt_txt_pending"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:inputType="number"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- Loan list (shown after search) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardLoanList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="1dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/offline_data_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone"/>
+
+            </androidx.cardview.widget.CardView>
+
         </LinearLayout>
+    </ScrollView>
 
-    </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
