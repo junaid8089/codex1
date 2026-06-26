@@ -11,7 +11,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import androidx.fragment.app.Fragment
+import com.perfect.scoreconnect.Helper.ThemeManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -57,6 +59,7 @@ private const val ARG_PARAM2 = "param2"
 class HigherAuthFragment : Fragment() {
 
     val TAG : String = "HigherAuthFragment"
+    private var isDark = false
     private var progressDialog: ProgressDialog? = null
     lateinit var dbHelper : DBHandler
     var jsArray = JSONArray()
@@ -67,6 +70,11 @@ class HigherAuthFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val rootView = inflater.inflate(R.layout.fragment_higher_auth, container, false)
+        isDark = ThemeManager.isDarkMode(requireContext())
+        // Apply fragment root background
+        rootView.findViewById<RelativeLayout>(R.id.rlFragRoot)?.setBackgroundColor(
+            if (isDark) Color.parseColor("#0D1B2E") else Color.parseColor("#F5F7FA")
+        )
         getHoghetAuthList()
         return rootView
     }
@@ -365,7 +373,7 @@ class HigherAuthFragment : Fragment() {
                                                         Log.e("ListData", "ListData   348    " + jsData);
                                                     }
 
-                                                })
+                                                }, isDark)
                                         rv_recycler_view.adapter = Useradapter
 
                                     }
