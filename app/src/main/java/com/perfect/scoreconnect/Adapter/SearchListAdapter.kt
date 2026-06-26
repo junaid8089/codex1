@@ -1,12 +1,15 @@
 package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
@@ -21,8 +24,11 @@ import com.perfect.scoreconnect.Activity.AddRemarkAdminActivity
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 
-class SearchListAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
-    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class SearchListAdapter(
+    internal var context: Context,
+    internal var jsonArray: JSONArray,
+    private val isDark: Boolean = false
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     internal var jsonObject: JSONObject? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -105,6 +111,39 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
                     context.startActivity(i)
                 })
 
+                // Dark / light theming
+                val dp = context.resources.displayMetrics.density
+                if (isDark) {
+                    holder.cardRoot.setCardBackgroundColor(Color.parseColor("#142233"))
+                    holder.tvName.setTextColor(Color.parseColor("#E8EDF5"))
+                    holder.tvAddress.setTextColor(Color.parseColor("#6B84A0"))
+                    holder.tvLoanNum.setTextColor(Color.parseColor("#6EC6F5"))
+                    val iconBg = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        cornerRadius = 8f * dp
+                        setColor(Color.parseColor("#1A2E45"))
+                        setStroke((1f * dp).toInt(), Color.parseColor("#2A4060"))
+                    }
+                    holder.imaddremark.background = iconBg
+                    holder.imsitevisit.background = GradientDrawable().apply {
+                        shape = GradientDrawable.RECTANGLE
+                        cornerRadius = 8f * dp
+                        setColor(Color.parseColor("#1A2E45"))
+                        setStroke((1f * dp).toInt(), Color.parseColor("#2A4060"))
+                    }
+                    holder.imaddremark.setColorFilter(Color.parseColor("#7EB3E0"))
+                    holder.imsitevisit.setColorFilter(Color.parseColor("#7EB3E0"))
+                } else {
+                    holder.cardRoot.setCardBackgroundColor(Color.parseColor("#FFFFFF"))
+                    holder.tvName.setTextColor(Color.parseColor("#1F2933"))
+                    holder.tvAddress.setTextColor(Color.parseColor("#7B8794"))
+                    holder.tvLoanNum.setTextColor(Color.parseColor("#075FE4"))
+                    holder.imaddremark.setBackgroundResource(R.drawable.defaulter_icon_button_bg)
+                    holder.imsitevisit.setBackgroundResource(R.drawable.defaulter_icon_button_bg)
+                    holder.imaddremark.setColorFilter(Color.parseColor("#1565C0"))
+                    holder.imsitevisit.setColorFilter(Color.parseColor("#1565C0"))
+                }
+
             }
         } catch (e: JSONException) {
             e.printStackTrace()
@@ -129,15 +168,17 @@ class SearchListAdapter(internal var context: Context, internal var jsonArray: J
         internal var tvName: TextView
         internal var tvAddress: TextView
         internal var lnLayout: LinearLayout
-        internal  var imsitevisit: ImageView
-        internal  var imaddremark: ImageView
+        internal var imsitevisit: ImageView
+        internal var imaddremark: ImageView
+        internal var cardRoot: CardView
         init {
-            tvAddress = v.findViewById<View>(R.id.tvAddress) as TextView
-            tvLoanNum = v.findViewById<View>(R.id.tvLoanNum) as TextView
-            tvName = v.findViewById<View>(R.id.tvName) as TextView
-            lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
-            imsitevisit = v.findViewById<View>(R.id.imsitevisit) as ImageView
-            imaddremark = v.findViewById<View>(R.id.imaddremark) as ImageView
+            tvAddress  = v.findViewById<View>(R.id.tvAddress) as TextView
+            tvLoanNum  = v.findViewById<View>(R.id.tvLoanNum) as TextView
+            tvName     = v.findViewById<View>(R.id.tvName) as TextView
+            lnLayout   = v.findViewById<View>(R.id.lnLayout) as LinearLayout
+            imsitevisit= v.findViewById<View>(R.id.imsitevisit) as ImageView
+            imaddremark= v.findViewById<View>(R.id.imaddremark) as ImageView
+            cardRoot   = v as CardView
         }
     }
 

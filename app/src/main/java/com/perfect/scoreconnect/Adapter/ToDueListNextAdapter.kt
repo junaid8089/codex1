@@ -11,6 +11,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.provider.CalendarContract
 import android.util.Log
 import android.view.LayoutInflater
@@ -20,12 +22,14 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import com.perfect.scoreconnect.Activity.SitevisitRemarkActivity
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
 import org.json.JSONException
@@ -70,11 +74,12 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         try {
-            val editor = sharedPreferences!!.edit()
-            editor.clear()
-            editor.commit()
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
+
+                // Apply theme
+                applyTheme(holder)
+                val isDark = ThemeManager.isDarkMode(context)
 
                 if(strUsername.equals("ALL")) {
                     holder.tvAssignee.text ="Assign To: "+jsonObject!!.getString("AgentName")
@@ -97,8 +102,15 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     holder.tvLastvisit.text =
                         "Last Site visited On: " + jsonObject!!.getString("LastSiteVisitDate")
                 }
-                holder.tvLoanid.text = "Loan Account : "+jsonObject!!.getString("AccountNo")
-                holder.tvName.text = jsonObject!!.getString("Custname")
+                holder.tvLoanid.text = jsonObject!!.getString("AccountNo")
+                val custName = jsonObject!!.getString("Custname")
+                holder.tvName.text = custName
+                // Avatar initials
+                val initials = custName.trim().split("\\s+".toRegex())
+                    .filter { it.isNotEmpty() }
+                    .take(2)
+                    .joinToString("") { it.first().uppercaseChar().toString() }
+                holder.tvAvatar.text = initials.ifEmpty { "?" }
 
                /* holder.tvAgentnote.text = "Agent Note: "+jsonObject!!.getString("RemarksByUser")
                 holder.tvCustnote.text = "Customer Note: "+jsonObject!!.getString("RemarksByParty")*/
@@ -148,32 +160,28 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
 
                 holder.txtv_Amt.text = "Amount: ₹ "+jsonObject!!.getString("DemandPrn")
 
+                holder.tvStatus.visibility = View.GONE
+                holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
                 if(jsonObject!!.getString("Status").equals("2")){
+                    applyStatusBadge(holder.tvStatus, isDark, "sitevisited")
                     holder.tvStatus.text = "SiteVisited"
                     holder.tvStatus.visibility=View.VISIBLE
-                   // holder.tvStatus.setBackgroundResource(R.drawable.bg2)
-                    holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_site_visited, 0, 0, 0)
                 }else if(jsonObject!!.getString("Status").equals("1")){
                      if(jsonObject!!.getString("CallStatus").equals("3")){
+                        applyStatusBadge(holder.tvStatus, isDark, "notattended")
                         holder.tvStatus.text = "Not Attended"
-                       // holder.tvStatus.setBackgroundResource(R.drawable.bg1)
-                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_attend, 0, 0, 0)
-                         holder.tvStatus.visibility=View.VISIBLE
+                        holder.tvStatus.visibility=View.VISIBLE
                     }else if(jsonObject!!.getString("CallStatus").equals("1")){
+                        applyStatusBadge(holder.tvStatus, isDark, "attended")
                         holder.tvStatus.text = "Attended"
-                         holder.tvStatus.visibility=View.VISIBLE
-                       // holder.tvStatus.setBackgroundResource(R.drawable.bg3)
-                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_attended, 0, 0, 0)
+                        holder.tvStatus.visibility=View.VISIBLE
                     }else if(jsonObject!!.getString("CallStatus").equals("2")){
+                        applyStatusBadge(holder.tvStatus, isDark, "notconnected")
                         holder.tvStatus.text = "Not Connected"
-                         holder.tvStatus.visibility=View.VISIBLE
-                       // holder.tvStatus.setBackgroundResource(R.drawable.bg4)
-                         holder.tvStatus.setCompoundDrawablesWithIntrinsicBounds(R.drawable.loan_not_connected, 0, 0, 0)
+                        holder.tvStatus.visibility=View.VISIBLE
                     }
                      else if(jsonObject!!.getString("CallStatus").equals("0")){
                          holder.tvStatus.visibility = View.GONE
-                         // holder.tvStatus.setBackgroundResource(R.drawable.bg4)
-
                      }
                 }
                 holder.tvAmount.visibility = View.INVISIBLE
@@ -207,34 +215,32 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                 })
 
 
-                holder.checkbox.setTag(position)
-                holder.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
-                    if (isChecked) {
-                        jsonObject = jsonArray.getJSONObject(position)
-                        lstChk.add(jsonObject!!.getString("AccountNo"))
-                        val gson = Gson()
-                        val json = gson.toJson(lstChk)
-                        val editor = sharedPreferences!!.edit()
-                        editor.putString("Set", json);
-                        editor.commit();
-                        Log.e(TAG, "lstChk_size  " + lstChk.size)
+                // Restore pill + checkbox selection state (correct for RecyclerView recycling)
+                val acctNo = jsonObject!!.getString("AccountNo")
+                val reminderPill = holder.tvReminder as LinearLayout
+                val isItemSelected = lstChk.contains(acctNo)
+                reminderPill.isSelected = isItemSelected
+                holder.tvReminderLabel.setTextColor(
+                    if (isItemSelected) android.graphics.Color.WHITE
+                    else android.graphics.Color.parseColor("#888888")
+                )
+                holder.checkbox.setOnCheckedChangeListener(null)
+                holder.checkbox.isChecked = isItemSelected
 
-                    }
-                    else
-                    {
-                        jsonObject = jsonArray.getJSONObject(position)
-                        lstChk.remove(jsonObject!!.getString("AccountNo"))
-                        val gson = Gson()
-                        val json = gson.toJson(lstChk)
-                        val editor = sharedPreferences!!.edit()
-                        editor.putString("Set", json);
-                        editor.commit();
+                // Checkbox is the single source of truth for selection state
+                holder.checkbox.setOnCheckedChangeListener { _, isChecked ->
+                    reminderPill.isSelected = isChecked
+                    holder.tvReminderLabel.setTextColor(
+                        if (isChecked) android.graphics.Color.WHITE
+                        else android.graphics.Color.parseColor("#888888")
+                    )
+                    try {
+                        val acct = jsonArray.getJSONObject(position).getString("AccountNo")
+                        if (isChecked) { if (!lstChk.contains(acct)) lstChk.add(acct) }
+                        else lstChk.remove(acct)
+                        sharedPreferences!!.edit().putString("Set", Gson().toJson(lstChk)).apply()
                         Log.e(TAG, "lstChk_size  " + lstChk.size)
-                    }
-
-                    /*if(lstChk.size!=0) {
-                            holder.tvReminder.visibility = View.VISIBLE
-                    }*/
+                    } catch (e: JSONException) { e.printStackTrace() }
                 }
 
                 /*    if (position == 0) {
@@ -262,18 +268,11 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
                     }
                 })
 
-                holder.tvReminder.setTag(position)
-                holder.tvReminder.setOnClickListener(View.OnClickListener {
-                    try {
-                        jsonObject = jsonArray.getJSONObject(position)
-
-                        setReminder("You have set reminder for following defaulters accounts " + lstChk.toString())
-//                        lstChk.clear()
-                        // holder.checkbox.isChecked = false
-                    } catch (e: JSONException) {
-                        e.printStackTrace()
-                    }
-                })
+                // Per-item Set Reminder pill — acts as selector (like Set Intimation in defaulters)
+                // Clicking it toggles the checkbox, which drives all selection state
+                holder.tvReminder.setOnClickListener {
+                    holder.checkbox.isChecked = !holder.checkbox.isChecked
+                }
             }
         } catch (e: JSONException) {
             e.printStackTrace()
@@ -438,43 +437,90 @@ class ToDueListNextAdapter(internal var context: Context, internal var jsonArray
     }
 
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
-        internal var tvLoanid: TextView
-        internal var tvName: TextView
-        internal var tvAmount: TextView
-        internal var tvCustnote: TextView
-        internal var tvAgentnote: TextView
-        internal var tvLastcall: TextView
-        internal var tvLastvisit: TextView
-        internal var tvStatus: TextView
-        internal var llValues: LinearLayout
-        internal var lnLayout: LinearLayout
-        internal var llNeedsitevisit: LinearLayout
-        internal var tvReminder: TextView
-        internal var checkbox: CheckBox
-        internal var tvDate: TextView
-        internal var txtv_Amt: TextView
-        internal var tvAssignee: TextView
+        val cardView: CardView         = v as CardView
+        val lnLayout: LinearLayout     = v.findViewById(R.id.lnLayout)
+        val llValues: LinearLayout     = v.findViewById(R.id.llValues)
+        val llNeedsitevisit: LinearLayout = v.findViewById(R.id.llNeedsitevisit)
+        val tvReminder: View           = v.findViewById(R.id.tvReminder)
+        val tvReminderLabel: TextView  = v.findViewById(R.id.tvReminderLabel)
+        val tvName: TextView           = v.findViewById(R.id.tvName)
+        val tvLoanid: TextView         = v.findViewById(R.id.tvLoanid)
+        val tvAmount: TextView         = v.findViewById(R.id.tvAmount)
+        val tvLastcall: TextView       = v.findViewById(R.id.tvLastcall)
+        val tvLastvisit: TextView      = v.findViewById(R.id.tvLastvisit)
+        val tvStatus: TextView         = v.findViewById(R.id.tvStatus)
+        val tvAvatar: TextView         = v.findViewById(R.id.tvAvatar)
+        val tvAssignee: TextView       = v.findViewById(R.id.tvAssignee)
+        val tvDate: TextView           = v.findViewById(R.id.tvDate)
+        val txtv_Amt: TextView         = v.findViewById(R.id.txtv_Amt)
+        val tvAgentnote: TextView      = v.findViewById(R.id.tvAgentnote)
+        val tvCustnote: TextView       = v.findViewById(R.id.tvCustnote)
+        val checkbox: CheckBox         = v.findViewById(R.id.checkbox)
+        val divider1: View             = v.findViewById(R.id.divider1)
+        val divider2: View             = v.findViewById(R.id.divider2)
+    }
 
+    private fun applyTheme(holder: MainViewHolder) {
+        val isDark = ThemeManager.isDarkMode(context)
+        val dp = context.resources.displayMetrics.density
 
-        init {
-            tvAssignee = v.findViewById<View>(R.id.tvAssignee) as TextView
-            tvDate = v.findViewById<View>(R.id.tvDate) as TextView
-            txtv_Amt = v.findViewById<View>(R.id.txtv_Amt) as TextView
+        val cardBg     = if (isDark) "#142233" else "#FFFFFF"
+        val cardBorder = if (isDark) "#1E3A52" else "#DDE4EE"
+        val textColor  = if (isDark) "#D9EAF5" else "#1F2933"
+        val mutedColor = if (isDark) "#7A9BB5" else "#7B8794"
+        val divColor   = if (isDark) "#1E3A52" else "#DDE4EE"
+        val avatarText = if (isDark) "#6EC6F5" else "#145C8A"
+        val avatarBg   = if (isDark) "#0E2233" else "#E8F3FB"
 
-            tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
-            tvName = v.findViewById<View>(R.id.tvName) as TextView
-            tvAmount = v.findViewById<View>(R.id.tvAmount) as TextView
-            tvLastcall = v.findViewById<View>(R.id.tvLastcall) as TextView
-            tvLastvisit = v.findViewById<View>(R.id.tvLastvisit) as TextView
-            tvStatus = v.findViewById<View>(R.id.tvStatus) as TextView
-            llValues = v.findViewById<View>(R.id.llValues) as LinearLayout
-            lnLayout = v.findViewById<View>(R.id.lnLayout) as LinearLayout
-            tvReminder = v.findViewById<View>(R.id.tvReminder) as TextView
-            tvAgentnote = v.findViewById<View>(R.id.tvAgentnote) as TextView
-            tvCustnote = v.findViewById<View>(R.id.tvCustnote) as TextView
-            checkbox = v.findViewById<View>(R.id.checkbox) as CheckBox
-            llNeedsitevisit = v.findViewById<View>(R.id.llNeedsitevisit) as LinearLayout
+        // CardView background
+        holder.cardView.setCardBackgroundColor(Color.parseColor(cardBg))
+
+        // Inner layout
+        holder.lnLayout.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(Color.parseColor(cardBg))
+            setStroke((1f * dp).toInt(), Color.parseColor(cardBorder))
         }
+
+        // Text colors
+        holder.tvName.setTextColor(Color.parseColor(textColor))
+        holder.tvLoanid.setTextColor(Color.parseColor(textColor))
+        holder.txtv_Amt.setTextColor(Color.parseColor(if (isDark) "#F97066" else "#D92D20"))
+        holder.tvLastcall.setTextColor(Color.parseColor(mutedColor))
+        holder.tvLastvisit.setTextColor(Color.parseColor(mutedColor))
+        holder.tvAgentnote.setTextColor(Color.parseColor(mutedColor))
+        holder.tvCustnote.setTextColor(Color.parseColor(mutedColor))
+        holder.tvDate.setTextColor(Color.parseColor(mutedColor))
+        holder.tvAssignee.setTextColor(Color.parseColor(mutedColor))
+
+        // Dividers
+        val divParsed = Color.parseColor(divColor)
+        holder.divider1.setBackgroundColor(divParsed)
+        holder.divider2.setBackgroundColor(divParsed)
+
+        // Avatar
+        holder.tvAvatar.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(Color.parseColor(avatarBg))
+        }
+        holder.tvAvatar.setTextColor(Color.parseColor(avatarText))
+    }
+
+    private fun applyStatusBadge(tv: TextView, isDark: Boolean, statusType: String) {
+        val dp = context.resources.displayMetrics.density
+        val (bgHex, txtHex) = when (statusType) {
+            "attended"     -> if (isDark) "#0D2B1E" to "#3DD68C" else "#E6F6EF" to "#11845B"
+            "sitevisited"  -> if (isDark) "#0E2233" to "#6EC6F5" else "#E8F3FB" to "#145C8A"
+            "notconnected" -> if (isDark) "#2A1900" to "#FF9F43" else "#FFF0DF" to "#B85C00"
+            else           -> if (isDark) "#2D1117" to "#F97066" else "#FDECEC" to "#D92D20"
+        }
+        tv.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(Color.parseColor(bgHex))
+        }
+        tv.setTextColor(Color.parseColor(txtHex))
     }
 
     /*Add comma to a amount string ex: 10024 converted to 10,024*/
