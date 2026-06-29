@@ -49,42 +49,76 @@ class AboutUsActivity : BaseActivity() {
     }
 
     private fun applyTheme() {
-        val c = ThemeManager.resolve(this)
+        val c      = ThemeManager.resolve(this)
         val isDark = c.isDark
+        val dp     = resources.displayMetrics.density
 
-        val bgColor      = ThemeManager.parseColor(if (isDark) "#0D1B2E" else "#EEF1F8")
-        val cardBg       = ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
-        val cardBorder   = ThemeManager.parseColor(if (isDark) "#1E3248" else "#FFFFFF")
-        val textMain     = ThemeManager.parseColor(c.textPrimary)
-        val textMuted    = ThemeManager.parseColor(c.textSecondary)
-        val sectionBg    = ThemeManager.parseColor(if (isDark) "#111D2C" else "#FFFFFF")
+        val bgColor   = ThemeManager.parseColor(if (isDark) "#0D1B2E" else "#EEF1F8")
+        val cardBg    = ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val textMain  = ThemeManager.parseColor(c.textPrimary)
+        val textMuted = ThemeManager.parseColor(c.textSecondary)
+        val sectionBg = ThemeManager.parseColor(if (isDark) "#111D2C" else "#FFFFFF")
+        val toolbarBg  = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg      = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr     = if (isDark) "#2A4060" else "#DDE4EE"
 
-        // Root background
+        // Root + hero background
         findViewById<View>(R.id.rl_main)?.setBackgroundColor(bgColor)
-
-        // Top bar
-        findViewById<View>(R.id.topBar)?.setBackgroundColor(bgColor)
-
-        // About section background
         findViewById<View>(R.id.aboutSection)?.setBackgroundColor(bgColor)
 
-        // About text colors
+        // Toolbar — styled shape matching other screens
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        findViewById<android.widget.LinearLayout>(R.id.topBar)?.background = toolbarShape
+
+        // Toolbar title
+        findViewById<android.widget.TextView>(R.id.tvAboutTitle)?.setTextColor(textMain)
+
+        // Back button — same shape + tint as other screens
+        val btnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(android.graphics.Color.parseColor(btnBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+        }
+        imback.background = btnShape
+        imback.imageTintList = if (isDark)
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
+
+        // Description card text colors
         findViewById<View>(R.id.leftContent)?.let { ll ->
             applyTextColors(ll, textMain, textMuted)
         }
 
-        // Objectives section background
-//        findViewById<View>(R.id.objectivesSection)?.setBackgroundColor(sectionBg)
+        // Justified text — requires API 26+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            findViewById<android.widget.TextView>(R.id.tvAboutDesc)
+                ?.justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+        }
 
-        // Objective cards
-        listOf(R.id.cardTracking, R.id.cardCashFlow, R.id.cardDecrease).forEach { cardId ->
-            findViewById<CardView>(cardId)?.setCardBackgroundColor(cardBg)
+        // Description card background (leftContent sits inside an unnamed CardView)
+        (findViewById<View>(R.id.leftContent)?.parent as? CardView)
+            ?.setCardBackgroundColor(cardBg)
+
+        // Objectives section background
+        findViewById<View>(R.id.objectivesSection)?.setBackgroundColor(sectionBg)
+
+        // Objectives header text
+        findViewById<android.widget.TextView>(R.id.tvObjHeader)?.setTextColor(textMain)
+
+        // Objective cards (all 4)
+        listOf(R.id.cardHike, R.id.cardTracking, R.id.cardCashFlow, R.id.cardDecrease).forEach { id ->
+            findViewById<CardView>(id)?.setCardBackgroundColor(cardBg)
         }
 
         // Objective title text colors
-//        listOf(R.id.tvHike, R.id.tvTracking, R.id.tvCashFlow, R.id.tvDecrease).forEach { tvId ->
-//            findViewById<android.widget.TextView>(tvId)?.setTextColor(textMain)
-//        }
+        listOf(R.id.tvHike, R.id.tvTracking, R.id.tvCashFlow, R.id.tvDecrease).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(textMain)
+        }
     }
 
     /** Recursively tint all TextViews in a ViewGroup */

@@ -36,10 +36,12 @@
         <LinearLayout
             android:id="@+id/topBarFaq"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="60dp"
+            android:background="@drawable/defaulter_toolbar_bg"
             android:gravity="center_vertical"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp">
 
             <ImageView
                 android:id="@+id/imback"

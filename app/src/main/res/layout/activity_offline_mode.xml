@@ -9,70 +9,62 @@
     android:orientation="vertical"
     tools:context=".Activity.OfflineModeActivity">
 
-    <!-- TOP BAR -->
+    <!-- TOP BAR — same design as DemandList/LoanListing -->
     <LinearLayout
         android:id="@+id/offlineTopBar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:background="#FFFFFF"
+        android:layout_height="60dp"
+        android:background="@drawable/defaulter_toolbar_bg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="12dp"
-        android:elevation="2dp">
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
 
         <ImageView
             android:id="@+id/imback"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
             android:src="@drawable/backarrowblack"
             android:scaleType="fitCenter"
             android:visibility="gone"/>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:id="@+id/tvOfflineTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
             android:text="Offline Mode"
             android:textColor="#111827"
-            android:textSize="20sp"
+            android:textSize="17sp"
             android:textStyle="bold"/>
 
-        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
-
         <!-- Icon 1: offline_actions (wifi-off) -->
-        <FrameLayout
+        <ImageView
             android:id="@+id/offline_actions"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_offline_icon_btn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/ic_menu_offline"
+            android:scaleType="fitCenter"
             android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_menu_offline"
-                android:scaleType="fitCenter"/>
-        </FrameLayout>
+            android:focusable="true"/>
 
         <!-- Icon 2: llarchives (archive) -->
-        <FrameLayout
+        <ImageView
             android:id="@+id/llarchives"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_offline_icon_btn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/ic_archive_box"
+            android:scaleType="fitCenter"
             android:clickable="true"
-            android:focusable="true">
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_archive_box"
-                android:scaleType="fitCenter"/>
-        </FrameLayout>
+            android:focusable="true"/>
 
         <!-- Hidden: preserved IDs used by original conditions -->
         <ImageView android:id="@+id/imHome"         android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>

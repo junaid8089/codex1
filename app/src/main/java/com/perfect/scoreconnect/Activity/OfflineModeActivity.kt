@@ -410,14 +410,51 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
             setStroke((1f * dp).toInt(), boxBorder)
         }
 
-        // Root + top bar
+        val toolbarBg  = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg      = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr     = if (isDark) "#2A4060" else "#DDE4EE"
+
+        // Root background
         findViewById<View>(R.id.rl_main)?.setBackgroundColor(rootBg)
-        findViewById<View>(R.id.offlineTopBar)?.setBackgroundColor(topBarBg)
+
+        // Top bar — styled shape matching other screens
+        val toolbarShape = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        findViewById<android.widget.LinearLayout>(R.id.offlineTopBar)?.background = toolbarShape
+
+        // Title
         findViewById<android.widget.TextView>(R.id.tvOfflineTitle)?.setTextColor(textPrimary)
 
-        // Top bar icon buttons
-        listOf(R.id.offline_actions, R.id.llarchives).forEach {
-            findViewById<View>(it)?.background = boxDrawable()
+        // Back button — same styled shape + tint as other screens
+        val btnShape = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(android.graphics.Color.parseColor(btnBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+        }
+        findViewById<android.widget.ImageView>(R.id.imback)?.apply {
+            background = btnShape
+            imageTintList = if (isDark)
+                android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
+        }
+
+        // Top bar icon buttons — same shape + tint as back button
+        listOf(R.id.offline_actions, R.id.llarchives).forEach { id ->
+            val btnShape2 = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(android.graphics.Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+            }
+            findViewById<android.widget.ImageView>(id)?.apply {
+                background = btnShape2
+                imageTintList = if (isDark)
+                    android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
+            }
         }
 
         // Last synced card
