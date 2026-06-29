@@ -42,6 +42,7 @@ import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
 import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import okhttp3.OkHttpClient
@@ -388,7 +389,9 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             timeOk.setOnClickListener {
                 applyTypedReminderTime()
                 reminderTimePicker?.visibility = View.GONE
-                ettime?.setBackgroundResource(R.drawable.bg_reminder_input)
+                val dp = resources.displayMetrics.density
+                val dark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@MoreActivity)
+                ettime?.background = com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(dark, dp)
             }
             timeReset.setOnClickListener {
                 displayHour = initialDisplayHour
@@ -414,6 +417,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
                 addEvent(yr, month, day, hr, min, etdis.text.toString(), " Reminder")
                 bottomSheetDialog.dismiss()
             }
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyReminderSetter(
+                layout,
+                com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            )
             bottomSheetDialog.show()
             bottomSheetDialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             bottomSheetDialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
@@ -463,31 +470,31 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun timeSelector() {
+        val dp   = resources.displayMetrics.density
+        val dark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
         reminderCalendar?.visibility = View.GONE
-        etdate?.setBackgroundResource(R.drawable.bg_reminder_input)
+        etdate?.background = com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(dark, dp)
         reminderTimePicker?.visibility =
             if (reminderTimePicker?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-        ettime?.setBackgroundResource(
-            if (reminderTimePicker?.visibility == View.VISIBLE) {
-                R.drawable.bg_reminder_input_active
-            } else {
-                R.drawable.bg_reminder_input
-            }
-        )
+        ettime?.background =
+            if (reminderTimePicker?.visibility == View.VISIBLE)
+                com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputActiveBg(dark, dp)
+            else
+                com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(dark, dp)
     }
 
     private fun dateSelector() {
+        val dp   = resources.displayMetrics.density
+        val dark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
         reminderTimePicker?.visibility = View.GONE
-        ettime?.setBackgroundResource(R.drawable.bg_reminder_input)
+        ettime?.background = com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(dark, dp)
         reminderCalendar?.visibility =
             if (reminderCalendar?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-        etdate?.setBackgroundResource(
-            if (reminderCalendar?.visibility == View.VISIBLE) {
-                R.drawable.bg_reminder_input_active
-            } else {
-                R.drawable.bg_reminder_input
-            }
-        )
+        etdate?.background =
+            if (reminderCalendar?.visibility == View.VISIBLE)
+                com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputActiveBg(dark, dp)
+            else
+                com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(dark, dp)
     }
 
     private fun renderReminderCalendar() {
@@ -561,7 +568,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         day = selectedReminderDate.get(Calendar.DAY_OF_MONTH)
         etdate?.text = SimpleDateFormat("dd MMM yyyy", Locale.US).format(selectedReminderDate.time)
         reminderCalendar?.visibility = View.GONE
-        etdate?.setBackgroundResource(R.drawable.bg_reminder_input)
+        etdate?.background = com.perfect.scoreconnect.Helper.PopupThemeHelper.reminderInputBg(
+            com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
+            resources.displayMetrics.density
+        )
         renderReminderCalendar()
     }
 
@@ -1060,6 +1070,58 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         dialog.setContentView(R.layout.feed_back)
         dialog.setCancelable(true)
 
+        // Theme values
+        val c      = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark = c.isDark
+        val dp     = resources.displayMetrics.density
+        val sheetBg     = android.graphics.Color.parseColor(if (isDark) "#162233" else "#FFFFFF")
+        val textMain    = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#17212B")
+        val textMuted   = android.graphics.Color.parseColor(if (isDark) "#7A9AB8" else "#687483")
+        val handleCol   = android.graphics.Color.parseColor(if (isDark) "#2E4460" else "#DEE2E6")
+        val inputBg     = if (isDark) "#1A2E45" else "#F8F9FA"
+        val inputBdr    = if (isDark) "#2A4060" else "#DDE4EE"
+        val cardNormBg  = if (isDark) "#1A2E45" else "#F8F9FA"
+        val cardNormBdr = if (isDark) "#2A4060" else "#DDE4EE"
+        val cardSelBg   = if (isDark) "#1B3A5C" else "#EEF2FF"
+        val cardSelBdr  = if (isDark) "#3B5BDB" else "#3B5BDB"
+        val hintCol     = android.graphics.Color.parseColor(if (isDark) "#4A6A8A" else "#AAAAAA")
+
+        // Root sheet background
+        dialog.findViewById<android.view.View>(R.id.rl_main)?.setBackgroundColor(sheetBg)
+
+        // Handle bar
+        dialog.findViewById<android.view.View>(R.id.fbHandleBar)?.setBackgroundColor(handleCol)
+
+        // Texts
+        dialog.findViewById<android.widget.TextView>(R.id.tvFbTitle)?.setTextColor(textMain)
+        dialog.findViewById<android.widget.TextView>(R.id.tvFbSubtitle)?.setTextColor(textMuted)
+        dialog.findViewById<android.widget.TextView>(R.id.tvFbCatLabel)?.setTextColor(textMain)
+        dialog.findViewById<android.widget.TextView>(R.id.tvFbOpinion)?.setTextColor(textMain)
+
+        // EditText background + text colours
+        val etShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(android.graphics.Color.parseColor(inputBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(inputBdr))
+        }
+        dialog.findViewById<android.widget.EditText>(R.id.etMSG)?.apply {
+            background = etShape
+            setTextColor(textMain)
+            setHintTextColor(hintCol)
+        }
+
+        // Char counter
+        dialog.findViewById<android.widget.TextView>(R.id.tvCharCount)?.setTextColor(hintCol)
+
+        // Submit button (always blue)
+        val btnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 12f * dp
+            setColor(android.graphics.Color.parseColor("#3B5BDB"))
+        }
+        dialog.findViewById<android.widget.Button>(R.id.btnOk)?.background = btnShape
+
         val msg       = dialog.findViewById<EditText>(R.id.etMSG)
         val tvCount   = dialog.findViewById<android.widget.TextView>(R.id.tvCharCount)
         val cardSugg  = dialog.findViewById<android.view.View>(R.id.cardSuggestion)
@@ -1071,17 +1133,29 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
 
         mailSubject = "Suggestions"
 
+        fun cardBg(isSelected: Boolean): android.graphics.drawable.GradientDrawable {
+            val bg  = if (isSelected) cardSelBg  else cardNormBg
+            val bdr = if (isSelected) cardSelBdr else cardNormBdr
+            return android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(android.graphics.Color.parseColor(bg))
+                setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(bdr))
+            }
+        }
+
         fun selectCard(selected: Int) {
-            val normalBg   = resources.getDrawable(R.drawable.bg_feedback_card_normal, theme)
-            val selectedBg = resources.getDrawable(R.drawable.bg_feedback_card_selected, theme)
-            cardSugg?.background  = if (selected == 0) selectedBg else normalBg.constantState?.newDrawable()
-            cardCompl?.background = if (selected == 1) selectedBg else normalBg.constantState?.newDrawable()
-            cardOth?.background   = if (selected == 2) selectedBg else normalBg.constantState?.newDrawable()
+            cardSugg?.background  = cardBg(selected == 0)
+            cardCompl?.background = cardBg(selected == 1)
+            cardOth?.background   = cardBg(selected == 2)
             rbSugg?.isChecked  = selected == 0
             rbCompl?.isChecked = selected == 1
             rbOth?.isChecked   = selected == 2
             mailSubject = when (selected) { 1 -> "Complaints"; 2 -> "Others"; else -> "Suggestions" }
         }
+
+        // Set initial card states
+        selectCard(0)
 
         cardSugg?.setOnClickListener  { selectCard(0) }
         cardCompl?.setOnClickListener { selectCard(1) }

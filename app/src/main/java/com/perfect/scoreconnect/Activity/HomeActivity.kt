@@ -2126,6 +2126,10 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 addEvent(yr, month, day, hr, min, etdis.text.toString(), " Reminder")
                 alertDialog.dismiss()
             }
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyReminderSetter(
+                layout,
+                com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            )
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
