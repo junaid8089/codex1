@@ -3246,14 +3246,6 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                         tvfooterdemandcount?.visibility = GONE
                                         tvHomeDashDemand?.text = "0"
                                     }
-                                    val loanApplicationCount = jobjt.optString("LoanApplicationCount")
-                                    if (loanApplicationCount.isNotEmpty()) {
-                                        tvfooterloancount?.visibility = VISIBLE
-                                        tvfooterloancount?.text = loanApplicationCount
-                                    } else {
-                                        tvfooterloancount?.visibility = VISIBLE
-                                        tvfooterloancount?.text = "0"
-                                    }
                                     Log.v("sdfsdfsdfds", "in3")
                                     if (jobjt.getString("TodoListCount").length > 0) {
                                         summaryTodo = getCountValue(jobjt.getString("TodoListCount"))
@@ -3266,13 +3258,18 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                     }
                                     Log.v("sdfsdfsdfds", "in4")
                                     if (jobjt.getString("SiteVisitCout").length > 0) {
-                                        summarySiteVisit = getCountValue(jobjt.getString("SiteVisitCout"))
+                                        val siteVisitCount = jobjt.getString("SiteVisitCout")
+                                        summarySiteVisit = getCountValue(siteVisitCount)
                                         tvsiteverificationcount?.visibility = VISIBLE
-                                        tvsiteverificationcount?.text = jobjt.getString("SiteVisitCout")
-                                        tvHomeDashSiteVisit?.text = jobjt.getString("SiteVisitCout")
+                                        tvsiteverificationcount?.text = siteVisitCount
+                                        tvHomeDashSiteVisit?.text = siteVisitCount
+                                        // Footer loan apply badge uses the same count as the Loan Application tile
+                                        tvfooterloancount?.visibility = VISIBLE
+                                        tvfooterloancount?.text = siteVisitCount
                                     } else {
                                         tvsiteverificationcount?.visibility = INVISIBLE
                                         tvHomeDashSiteVisit?.text = "0"
+                                        tvfooterloancount?.visibility = GONE
                                     }
 //                                    if(jobjt.getString("ReportCount").length>0){
 //                                        tvreportcount!!.visibility = VISIBLE
