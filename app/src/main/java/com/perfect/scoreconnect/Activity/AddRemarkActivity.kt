@@ -112,6 +112,9 @@ import kotlin.Throws
 import kotlin.arrayOf
 import kotlin.plus
 import kotlin.toString
+import android.graphics.drawable.GradientDrawable
+import androidx.cardview.widget.CardView
+import com.perfect.scoreconnect.Helper.ThemeManager
 
 class AddRemarkActivity : BaseActivity(), View.OnClickListener {
 
@@ -279,6 +282,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             getCallDetails()
         }
         setRegViews()
+        applyColorTheme()
         ChecknGoOffLine()
         tv_agentnote.addTextChangedListener(object : TextWatcher {
 
@@ -1950,6 +1954,19 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
         tv_callStatus.keyListener = null
         tv_risk.keyListener = null
         tv_custdate.keyListener = null
+
+        // Language bar tap zones
+        findViewById<android.view.View>(R.id.llTapEnglish)?.setOnClickListener {
+            agentswitchlang?.isChecked = false
+            customerswitchlang?.isChecked = false
+            updateLangBar(false)
+        }
+        findViewById<android.view.View>(R.id.llTapMalayalam)?.setOnClickListener {
+            agentswitchlang?.isChecked = true
+            customerswitchlang?.isChecked = true
+            updateLangBar(true)
+        }
+        updateLangBar(false) // default: English active
     }
 
     private fun dateSelector1() {
@@ -3153,6 +3170,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             getCallDetails()
         }
         //  getCallDetails()
+        applyColorTheme()
     }
 
     override fun onRestart() {
@@ -3185,5 +3203,207 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
         }
         // getCallDetails()
     }
-}
 
+    private fun updateLangBar(isMalayalam: Boolean) {
+        val accent   = android.graphics.Color.parseColor("#15A3FF")
+        val inactive = if (ThemeManager.resolve(this).isDark)
+            android.graphics.Color.WHITE
+        else
+            android.graphics.Color.parseColor("#7B8794")
+
+        val tvEn = findViewById<android.widget.TextView>(R.id.tvLangEnglish)
+        val tvMl = findViewById<android.widget.TextView>(R.id.tvLangMalayalam)
+        tvEn?.setTextColor(if (isMalayalam) inactive else accent)
+        tvMl?.setTextColor(if (isMalayalam) accent else inactive)
+
+        // Draw a subtle pill/underline behind the active side
+        val pillEn = findViewById<android.view.View>(R.id.frmLangEnPill)
+        val pillMl = findViewById<android.view.View>(R.id.frmLangMlPill)
+        val activeBg = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 20f
+            setColor(android.graphics.Color.parseColor("#1A3A5C"))
+        }
+        val clearBg = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.TRANSPARENT)
+        }
+        pillEn?.background = if (isMalayalam) clearBg else activeBg
+        pillMl?.background = if (isMalayalam) activeBg else clearBg
+    }
+
+    private fun applyColorTheme() {
+        val c    = ThemeManager.resolve(this)
+        val dp   = resources.displayMetrics.density
+        val dark = c.isDark
+
+        // ── Palette ──────────────────────────────────────────────────
+        val bgScreen    = if (dark) "#0D1B2E" else "#F0F4F8"
+        val bgToolbar   = if (dark) "#0A1623" else "#FFFFFF"
+        val bdrToolbar  = if (dark) "#1A2E45" else "#E5E9EE"
+        val bgCard      = if (dark) "#142233" else "#FFFFFF"
+        val bgInput     = if (dark) "#1E2D42" else "#F0F4F8"
+        val bdrInput    = if (dark) "#2A3F5A" else "#DDE4EE"
+        val colDivider  = if (dark) "#2A3F5A" else "#DDE4EE"
+        val colText     = if (dark) "#FFFFFF"  else "#1F2933"
+        val colMuted    = if (dark) "#8899AA"  else "#7B8794"
+        val colIcon     = if (dark) "#FFFFFF"  else "#1F2933"
+        val colIconMuted= if (dark) "#7B9BB5"  else "#9CA3AF"
+        val bgIconBtn   = if (dark) "#1E3450"  else "#FFFFFF"
+        val bdrIconBtn  = if (dark) "#2A4060"  else "#DDE4EE"
+
+        fun color(hex: String) = android.graphics.Color.parseColor(hex)
+        fun dp(v: Float) = (v * dp).toInt()
+
+        fun shapeRect(bg: String, bdr: String, r: Float = 0f) =
+            GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = r * dp
+                setColor(color(bg))
+                setStroke(dp(1f), color(bdr))
+            }
+
+        fun shapeOval(bg: String) =
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(color(bg))
+            }
+
+        // ── Root ─────────────────────────────────────────────────────
+        findViewById<android.view.View>(R.id.rl_main)
+            ?.setBackgroundColor(color(bgScreen))
+
+        // ── Toolbar ──────────────────────────────────────────────────
+        findViewById<android.view.View>(R.id.header)
+            ?.background = shapeRect(bgToolbar, bdrToolbar)
+        findViewById<android.widget.TextView>(R.id.tvToolbarTitle)
+            ?.setTextColor(color(colText))
+
+        val iconBg = shapeRect(bgIconBtn, bdrIconBtn, 8f)
+        listOf(R.id.imback, R.id.imHome, R.id.imgHeaderSort, R.id.imgHeaderFilter).forEach { id ->
+            findViewById<ImageView>(id)?.apply {
+                background = shapeRect(bgIconBtn, bdrIconBtn, 8f)
+                setColorFilter(color(colIcon))
+            }
+        }
+
+        // ── Profile card ─────────────────────────────────────────────
+        // Always dark gradient — no change between themes needed for inner gradient.
+        // Card shadow color adapts:
+        findViewById<androidx.cardview.widget.CardView>(R.id.cardProfile)
+            ?.setCardBackgroundColor(color(bgCard))
+
+        // ── Call Info card ───────────────────────────────────────────
+        val cardColor = color(bgCard)
+        listOf(R.id.cardCallInfo, R.id.cardNotes, R.id.cardActions).forEach { id ->
+            findViewById<androidx.cardview.widget.CardView>(id)
+                ?.setCardBackgroundColor(cardColor)
+        }
+
+        // Labels in call info
+        val mutedColor = color(colMuted)
+        val textColor  = color(colText)
+        listOf(R.id.tvLabelDate, R.id.tvLabelTime, R.id.tvLabelCallStatus,
+               R.id.tvLabelCallDuration, R.id.tvLabelRisk).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(mutedColor)
+        }
+
+        // Underline dividers in call info
+        val divColor = color(colDivider)
+        listOf(R.id.divDate, R.id.divTime, R.id.divCallStatus,
+               R.id.divCallDuration, R.id.divRisk).forEach { id ->
+            findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
+        }
+
+        // Input fields in call info (transparent bg, just tint text/hint/drawable)
+        val calendarTint = android.content.res.ColorStateList.valueOf(color(colIconMuted))
+        listOf(tv_date, tv_time, tv_callStatus, tv_CallDuration, tv_risk).forEach { et ->
+            et?.setTextColor(textColor)
+            et?.setHintTextColor(mutedColor)
+            et?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
+                d.setTint(color(colIconMuted))
+            }
+        }
+
+        // ── Notes card ───────────────────────────────────────────────
+        // Language bar
+        val inputBg = shapeRect(bgInput, bdrInput, 10f)
+        findViewById<android.view.View>(R.id.llLangBar)?.background = shapeRect(bgInput, bdrInput, 10f)
+        listOf(R.id.tvLangEnglish, R.id.tvLangMalayalam).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(textColor)
+        }
+        // imgLangEnArrow / imgLangMlArrow removed from layout; only swap icon remains
+        findViewById<ImageView>(R.id.imgLangSwap)?.setColorFilter(color(colIconMuted))
+
+        // Note section labels
+        listOf(R.id.tvLabelAgentNote, R.id.tvLabelCustNote, R.id.tvLabelCustDate).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(mutedColor)
+        }
+
+        // Note textareas
+        val taShape = shapeRect(bgInput, bdrInput, 8f)
+        listOf(tv_agentnote, tv_custnote).forEach { et ->
+            et?.setTextColor(textColor)
+            et?.setHintTextColor(mutedColor)
+            et?.background = shapeRect(bgInput, bdrInput, 8f)
+            et?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
+                d.setTint(color(colIconMuted))
+            }
+        }
+        tv_adminReview?.setTextColor(textColor)
+        tv_adminReview?.setHintTextColor(mutedColor)
+        tv_adminReview?.background = shapeRect(bgInput, bdrInput, 8f)
+
+        // Note action icons
+        listOf(R.id.imagentsave, R.id.imgAgentCopy, R.id.imagentnote,
+               R.id.immaster, R.id.imcustsave, R.id.imacustnote).forEach { id ->
+            findViewById<ImageView>(id)?.apply {
+                background = shapeRect(bgInput, bdrInput, 8f)
+                setColorFilter(color(colIcon))
+            }
+        }
+
+        // Note section divider + cust date underline
+        listOf(R.id.divNoteSection, R.id.divCustDate).forEach { id ->
+            findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
+        }
+
+        // Customer date field
+        tv_custdate?.setTextColor(textColor)
+        tv_custdate?.setHintTextColor(mutedColor)
+        tv_custdate?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
+            d.setTint(color(colIconMuted))
+        }
+
+        // ── Actions card ─────────────────────────────────────────────
+        // Clock icon frames
+        listOf(R.id.frameClockVisit, R.id.frameClockNotice, R.id.frameClockReview).forEach { id ->
+            findViewById<android.view.View>(id)?.background = shapeRect(bgInput, bdrInput, 8f)
+        }
+        listOf(R.id.imgClockVisit, R.id.imgClockNotice, R.id.imgClockReview).forEach { id ->
+            findViewById<ImageView>(id)?.setColorFilter(color(colIcon))
+        }
+        // Row labels
+        listOf(R.id.tvLabelSiteVisit, R.id.tvLabelNotice, R.id.tvLabelAdminReview).forEach { id ->
+            findViewById<android.widget.TextView>(id)?.setTextColor(textColor)
+        }
+        // Row dividers
+        listOf(R.id.divSiteNotice, R.id.divNoticeReview).forEach { id ->
+            findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
+        }
+
+        // ── Acknowledgement ──────────────────────────────────────────
+        findViewById<android.widget.CheckBox>(R.id.chkAcknowledgement)
+            ?.setTextColor(textColor)
+
+        // ── Bottom bar ───────────────────────────────────────────────
+        findViewById<android.view.View>(R.id.llBottomBar)
+            ?.background = shapeRect(bgToolbar, bdrToolbar)
+        findViewById<android.widget.Button>(R.id.btnCancel)?.apply {
+            background = shapeRect(bgInput, bdrInput, 8f)
+            setTextColor(color(colText))
+        }
+        // btnSubmit keeps its blue drawable
+    }
+
+}
