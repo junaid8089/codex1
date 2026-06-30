@@ -713,33 +713,27 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun doLogout() {
         try {
-            val dialog1 = SessionDialog(this)
-            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1 .setCancelable(false)
-            dialog1 .setContentView(R.layout.logout_popup)
+            val dialog1 = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            dialog1.setContentView(R.layout.logout_popup)
+            dialog1.setCancelable(false)
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
-                dialog1.findViewById(R.id.rl_main),
+                dialog1.findViewById<android.view.View>(R.id.rl_main)!!,
                 com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
                 dialog1.window
             )
-            val btn_Yes = dialog1 .findViewById(R.id.btnYes) as Button
-            val btn_No = dialog1 .findViewById(R.id.btnNo) as Button
-
-            btn_No.setOnClickListener {
-                dialog1 .dismiss()
-            }
+            val btn_Yes = dialog1.findViewById<Button>(R.id.btnYes)!!
+            val btn_No  = dialog1.findViewById<Button>(R.id.btnNo)!!
+            btn_No.setOnClickListener { dialog1.dismiss() }
             btn_Yes.setOnClickListener {
                 dialog1.dismiss()
                 Config.dologoutchanges(this@MpinActivity)
                 startActivity(Intent(this@MpinActivity, SplashActivity::class.java))
                 finish()
             }
-
             dialog1.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
-
     }
 
     private fun dologoutchanges() {
@@ -1241,20 +1235,17 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
 
     private fun quit() {
         try {
-            val dialog1 = SessionDialog(this)
-            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1.setCancelable(false)
+            val dialog1 = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
             dialog1.setContentView(R.layout.quit_popup)
+            dialog1.setCancelable(false)
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
-                dialog1.findViewById(R.id.rl_main),
+                dialog1.findViewById<android.view.View>(R.id.rl_main)!!,
                 com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
                 dialog1.window
             )
-            val btn_Yes = dialog1.findViewById(R.id.btn_Yes) as Button
-            val btn_No = dialog1.findViewById(R.id.btn_No) as Button
-            btn_No.setOnClickListener {
-                dialog1.dismiss()
-            }
+            val btn_Yes = dialog1.findViewById<Button>(R.id.btn_Yes)!!
+            val btn_No  = dialog1.findViewById<Button>(R.id.btn_No)!!
+            btn_No.setOnClickListener { dialog1.dismiss() }
             btn_Yes.setOnClickListener {
                 dialog1.dismiss()
                 finish()

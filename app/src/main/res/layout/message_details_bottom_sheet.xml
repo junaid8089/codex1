@@ -1,133 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@drawable/bottom_sheet_background">
+    android:paddingBottom="32dp">
 
     <!-- Drag handle -->
     <View
-        android:layout_width="40dp"
+        android:id="@+id/viewDragHandle"
+        android:layout_width="36dp"
         android:layout_height="4dp"
-        android:layout_gravity="center"
-        android:background="@drawable/handle_indicator"
-        android:layout_marginBottom="5dp"/>
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_drag_handle" />
 
-    <TextView
-        android:id="@+id/titleText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Message Details"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:textColor="@android:color/black"
-        android:paddingBottom="5dp"
-        android:visibility="visible"/>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0.32dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="15dp"
-        android:background="@color/redDark"/>
-
-
+    <!-- Sender row: avatar + name + date -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:layout_marginBottom="16dp">
 
+        <!-- Sender avatar initial -->
+        <TextView
+            android:id="@+id/tvSenderInitial"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_notif_avatar"
+            android:gravity="center"
+            android:text="A"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Name + date column -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="3.5"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <de.hdodenhof.circleimageview.CircleImageView
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/profile_image"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/icon_avatar"
-                app:civ_border_width="2dp"
-                app:civ_border_color="#5D5C5C" />
-            <TextView
-                android:id="@+id/senderLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sender"
-                android:textStyle="bold"
-                android:textColor="@android:color/darker_gray"
-                android:visibility="gone"/>
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/senderNameText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:layout_gravity="center_vertical"
-                android:text="AT02"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Sender Name"
+                android:textColor="#1F2933"
                 android:textSize="15sp"
-                android:textStyle="bold"
-                android:layout_marginLeft="10dp"
-                android:textColor="@android:color/black" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.5"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/dateLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Date"
-                android:textStyle="bold"
-                android:textColor="@android:color/darker_gray"
-                android:visibility="gone"/>
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/dateText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
                 android:text="24-08-2021"
-                android:textSize="12sp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/greydark" />
+                android:textColor="#9AA3AE"
+                android:textSize="12sp" />
 
         </LinearLayout>
 
     </LinearLayout>
 
+    <!-- Divider -->
+    <View
+        android:id="@+id/viewDetailDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="14dp"
+        android:background="#E8ECF0" />
 
-
-
-
-
-
-
+    <!-- Message label -->
     <TextView
-        android:id="@+id/loanLabel"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Message"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:layout_marginBottom="6dp"
+        android:text="MESSAGE"
+        android:textColor="#9AA3AE"
+        android:textSize="11sp"
         android:textStyle="bold"
-        android:textColor="@android:color/darker_gray"
-        android:visibility="gone"/>
+        android:letterSpacing="0.08" />
 
+    <!-- Message body -->
     <TextView
         android:id="@+id/messageText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:lineSpacingExtra="4dp"
         android:text=""
-        android:textColor="@android:color/black"
-        android:justificationMode="none"
-        android:paddingTop="10dp"
-        android:paddingBottom="8dp" />
+        android:textColor="#1F2933"
+        android:textSize="14sp" />
+
 </LinearLayout>

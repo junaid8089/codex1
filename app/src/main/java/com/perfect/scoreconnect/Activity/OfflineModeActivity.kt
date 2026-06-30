@@ -778,19 +778,19 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
 
     private fun quit() {
         try {
-            val dialog1 = SessionDialog(this)
-            dialog1.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1.setCancelable(false)
+            val dialog1 = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
             dialog1.setContentView(R.layout.quit_popup)
+            dialog1.setCancelable(false)
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applyQuitLogout(
-                dialog1.findViewById(R.id.rl_main),
+                dialog1.findViewById<android.view.View>(R.id.rl_main)!!,
                 com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this),
                 dialog1.window
             )
-            val btn_Yes = dialog1.findViewById<Button>(R.id.btn_Yes)
-            val btn_No = dialog1.findViewById<Button>(R.id.btn_No)
-            btn_No?.setOnClickListener { dialog1.dismiss() }
-            btn_Yes?.setOnClickListener {
+
+            val btn_Yes = dialog1.findViewById<Button>(R.id.btn_Yes)!!
+            val btn_No  = dialog1.findViewById<Button>(R.id.btn_No)!!
+            btn_No.setOnClickListener { dialog1.dismiss() }
+            btn_Yes.setOnClickListener {
                 dialog1.dismiss()
                 finish()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {

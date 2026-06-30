@@ -1,74 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/rl_main"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
     android:orientation="vertical"
-    android:background="@drawable/rounded_dialog_bg"
-    android:padding="40dp"
-    android:gravity="center_horizontal">
+    android:paddingBottom="24dp">
 
-    <ImageView
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:layout_gravity="center"
-        android:src="@drawable/ic_menu_logout" />
+    <!-- Drag handle -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_drag_handle" />
 
+    <!-- Icon circle -->
+    <LinearLayout
+        android:id="@+id/ivIconWrapper"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_logout_icon_circle"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/ic_menu_logout"
+            android:tint="#E53935" />
+
+    </LinearLayout>
+
+    <!-- Title -->
     <TextView
         android:id="@+id/tvDialogTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/logoutAccnt"
-        android:textColor="#212121"
-        android:textStyle="bold"
-        android:textSize="20sp"
+        android:layout_marginBottom="8dp"
         android:gravity="center"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp" />
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:text="@string/logoutAccnt"
+        android:textColor="#1F2933"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
+    <!-- Divider -->
     <View
         android:id="@+id/viewDivider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E0E0E0"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="#E8ECF0" />
 
+    <!-- Message -->
     <TextView
         android:id="@+id/tvDialogMessage"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/logoutAccntMsg"
-        android:textColor="#616161"
-        android:textSize="14sp"
+        android:layout_marginBottom="28dp"
         android:gravity="center"
         android:lineSpacingExtra="4dp"
-        android:layout_marginBottom="32dp" />
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:text="@string/logoutAccntMsg"
+        android:textColor="#7B8794"
+        android:textSize="14sp" />
 
-    <!-- Yes, Logout button -->
-    <Button
-        android:id="@+id/btnYes"
+    <!-- Buttons -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Yes, Logout"
-        android:textColor="#E53935"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:background="@drawable/btn_outline_red"
-        android:padding="12dp"
-        android:layout_marginBottom="12dp" />
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
 
-    <!-- Cancel button -->
-    <Button
-        android:id="@+id/btnNo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Cancel"
-        android:textColor="#212121"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textAllCaps="false"
-        android:background="@drawable/rounded_border_button"
-        android:padding="12dp" />
+        <!-- Cancel -->
+        <Button
+            android:id="@+id/btnNo"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_reminder_input"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#7B8794"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Yes, Logout -->
+        <Button
+            android:id="@+id/btnYes"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_logout_button"
+            android:text="Yes, Logout"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
 
 </LinearLayout>

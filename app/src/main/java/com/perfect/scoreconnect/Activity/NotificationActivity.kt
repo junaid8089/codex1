@@ -6,14 +6,20 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.textfield.TextInputLayout
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.session.BaseActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -66,6 +72,7 @@ import javax.net.ssl.X509TrustManager
 class NotificationActivity : BaseActivity() ,View.OnClickListener {
 
     val TAG : String ="NotificationActivity"
+    private var isDark = false
     private var mYear:Int = 0
     private var mMonth: Int = 0
     private var mDay: Int = 0
@@ -91,8 +98,86 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
         setContentView(R.layout.activity_notification)
 
         Log.e(TAG,"Start    82");
+        isDark = ThemeManager.isDarkMode(this)
         setRegView()
+        applyColorTheme()
         getTabData()
+    }
+
+    private fun applyColorTheme() {
+        val dp = resources.displayMetrics.density
+        val rlMain = findViewById<View>(R.id.rl_main)
+        val header = findViewById<LinearLayout>(R.id.header)
+        val tabLayout = tab_layout
+        val lnrNote = findViewById<LinearLayout>(R.id.lnrNote)
+        val lnrBottomBtn = findViewById<LinearLayout>(R.id.lnrBottomBtn)
+        val tvReset = tvSendNotification
+        val tvSubmitBtn = tvNotificationlist
+
+        if (isDark) {
+            rlMain?.setBackgroundColor(Color.parseColor("#0D1B2E"))
+            header?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                setColor(Color.parseColor("#0A1623"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#1A2D42"))
+            }
+            header?.findViewById<TextView>(R.id.txtHeader)?.setTextColor(Color.parseColor("#E8EDF5"))
+            header?.findViewById<ImageView>(R.id.imback)?.setColorFilter(Color.parseColor("#D0DBE6"))
+            header?.findViewById<ImageView>(R.id.imHome)?.setColorFilter(Color.parseColor("#D0DBE6"))
+
+            tabLayout.setBackgroundColor(Color.parseColor("#0A1623"))
+            tabLayout.setTabTextColors(
+                Color.parseColor("#4A5E6D"),
+                Color.parseColor("#7BB3F0")
+            )
+            tabLayout.setSelectedTabIndicatorColor(Color.parseColor("#1976D2"))
+
+            lnrNote?.setBackgroundColor(Color.parseColor("#0D1B2E"))
+            tv_agentnote?.setTextColor(Color.parseColor("#C8D5E8"))
+            tv_agentnote?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(Color.parseColor("#142233"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#2A4060"))
+            }
+            // Disable TIL hint management so EditText can own the hint color
+            val til = findViewById<TextInputLayout>(R.id.tilAgentNote)
+            til?.isHintEnabled = false
+            tv_agentnote?.hint = "Agent Note *"
+            tv_agentnote?.setHintTextColor(Color.parseColor("#6B84A0"))
+
+            lnrBottomBtn?.setBackgroundColor(Color.parseColor("#0A1623"))
+            tvReset?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(Color.TRANSPARENT)
+                setStroke((1.5f * dp).toInt(), Color.parseColor("#1E3A5A"))
+            }
+            tvReset?.setTextColor(Color.parseColor("#5B8DB8"))
+            tvSubmitBtn?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(Color.parseColor("#1565C0"))
+            }
+        } else {
+            rlMain?.setBackgroundColor(Color.parseColor("#F5F7FA"))
+            // header keeps defaulter_toolbar_bg from XML
+            header?.findViewById<TextView>(R.id.txtHeader)?.setTextColor(Color.parseColor("#1F2933"))
+            header?.findViewById<ImageView>(R.id.imback)?.setColorFilter(Color.parseColor("#1F2933"))
+            header?.findViewById<ImageView>(R.id.imHome)?.setColorFilter(Color.parseColor("#1F2933"))
+
+            tabLayout.setBackgroundColor(Color.WHITE)
+            tabLayout.setTabTextColors(
+                Color.parseColor("#6B7280"),
+                Color.parseColor("#1976D2")
+            )
+            tabLayout.setSelectedTabIndicatorColor(Color.parseColor("#1976D2"))
+
+            lnrNote?.setBackgroundColor(Color.WHITE)
+
+            lnrBottomBtn?.setBackgroundColor(Color.WHITE)
+            // tvReset and tvSubmitBtn keep XML drawables in light mode
+        }
     }
 
     private fun getTabData() {
@@ -106,7 +191,7 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
         // Iterate over all tabs and set the custom view
         for (i in 0 until tab_layout.getTabCount()) {
             val tab = tab_layout.getTabAt(i)
-            tab!!.setCustomView(pagerAdapter.getTabView(i))
+            tab!!.setCustomView(pagerAdapter.getTabView(i, isDark))
         }
 
 
@@ -236,21 +321,7 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
                                 val jObject = JSONObject(response!!.body())
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
-                                    //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
-
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationActivity, R.style.MyDialogTheme)
-                                    dialogBuilder.setIcon(R.drawable.logo)
-                                    dialogBuilder.setTitle(R.string.app_name)
-                                    dialogBuilder.setMessage(jsonObj.getString("Message"))
-                                        .setCancelable(false)
-                                        .setPositiveButton(
-                                            "OK",
-                                            DialogInterface.OnClickListener { dialog, id ->
-                                                onBackPressed()
-
-                                            })
-                                    val alert= dialogBuilder.create()
-                                    alert.show()
+                                    showSuccessSheet(jsonObj.getString("Message"))
 
 
                                 }else if(jObject.getString("StatusCode") == "1") {
@@ -532,6 +603,49 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
 
     }
 
+    private fun showSuccessSheet(message: String) {
+        val dialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_success_notification, null)
+        dialog.setContentView(view)
+        dialog.setCancelable(false)
+
+        val dp = resources.displayMetrics.density
+        val llRoot = view.findViewById<LinearLayout>(R.id.llSuccessRoot)
+        val tvTitle = view.findViewById<TextView>(R.id.tvSuccessTitle)
+        val tvMsg = view.findViewById<TextView>(R.id.tvSuccessMessage)
+        val divider = view.findViewById<View>(R.id.viewSuccessDivider)
+        val dragHandle = view.findViewById<View>(R.id.viewDragHandle)
+        val btnOk = view.findViewById<TextView>(R.id.btnSuccessOk)
+
+        tvMsg.text = message
+
+        // Apply dark / light theme
+        if (isDark) {
+            view.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadii = floatArrayOf(20f * dp, 20f * dp, 20f * dp, 20f * dp, 0f, 0f, 0f, 0f)
+                setColor(Color.parseColor("#1A2535"))
+            }
+            dragHandle?.setBackgroundColor(Color.parseColor("#2A3650"))
+            tvTitle?.setTextColor(Color.parseColor("#E8EDF5"))
+            tvMsg?.setTextColor(Color.parseColor("#6B84A0"))
+            divider?.setBackgroundColor(Color.parseColor("#2A3650"))
+        } else {
+            // bg_bottom_sheet from XML handles light mode background
+            dragHandle?.setBackgroundColor(Color.parseColor("#D0D7E0"))
+            tvTitle?.setTextColor(Color.parseColor("#1F2933"))
+            tvMsg?.setTextColor(Color.parseColor("#6B7280"))
+            divider?.setBackgroundColor(Color.parseColor("#E8ECF0"))
+        }
+
+        btnOk.setOnClickListener {
+            dialog.dismiss()
+            onBackPressed()
+        }
+
+        dialog.show()
+    }
+
     class PageAdapter(fm: FragmentManager?, var context: Context) : FragmentPagerAdapter(fm!!) {
         var tabTitles = arrayOf(/*"UserList", */"Higher Authority")
 
@@ -553,11 +667,14 @@ class NotificationActivity : BaseActivity() ,View.OnClickListener {
             return tabTitles[position]
         }
 
-        fun getTabView(position: Int): View {
-            val tab =
-                LayoutInflater.from(context).inflate(R.layout.custom_tab, null)
+        fun getTabView(position: Int, isDark: Boolean = false): View {
+            val tab = LayoutInflater.from(context).inflate(R.layout.custom_tab, null)
             val tv = tab.findViewById<View>(R.id.custom_text) as TextView
             tv.text = tabTitles[position]
+            tv.setTextColor(
+                if (isDark) Color.parseColor("#7BB3F0")
+                else Color.parseColor("#1976D2")
+            )
             return tab
         }
 

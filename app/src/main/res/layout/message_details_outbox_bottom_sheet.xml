@@ -5,111 +5,122 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:fillViewport="true"
-    android:background="@drawable/bottom_sheet_background">
+    android:background="@drawable/bg_bottom_sheet">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
 
         <!-- Drag handle -->
         <View
-            android:layout_width="40dp"
+            android:id="@+id/viewDragHandle"
+            android:layout_width="36dp"
             android:layout_height="4dp"
-            android:layout_gravity="center"
-            android:background="@drawable/handle_indicator"
-            android:layout_marginBottom="5dp"/>
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_drag_handle" />
 
-        <TextView
-            android:id="@+id/titleText"
+        <!-- Title row: title + date -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Message Details"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:textColor="@android:color/black"
-            android:paddingBottom="5dp"
-            android:visibility="visible"/>
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
 
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Outbox Message"
+                android:textColor="#1F2933"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dateOutText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="24-08-2021"
+                android:textColor="#9AA3AE"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!-- Divider -->
         <View
+            android:id="@+id/viewDetailDivider"
             android:layout_width="match_parent"
-            android:layout_height="0.32dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="15dp"
-            android:background="@color/redDark"/>
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="14dp"
+            android:background="#E8ECF0" />
 
+        <!-- Message label -->
         <TextView
-            android:id="@+id/loanLabel"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Message"
+            android:layout_marginBottom="6dp"
+            android:text="MESSAGE"
+            android:textColor="#9AA3AE"
+            android:textSize="11sp"
             android:textStyle="bold"
-            android:textColor="@android:color/darker_gray"
-            android:visibility="gone"/>
+            android:letterSpacing="0.08" />
 
+        <!-- Message body -->
         <TextView
             android:id="@+id/messageOutText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="20dp"
             android:text="..."
-            android:textColor="@android:color/black"
-            android:justificationMode="inter_word"
-            android:paddingTop="10dp"
-            android:paddingBottom="5dp" />
+            android:textColor="#1F2933"
+            android:textSize="14sp" />
 
+        <!-- Sent & Seen section header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvSentSeenLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1.5"
-                android:orientation="vertical">
+                android:layout_weight="1"
+                android:text="Sent &amp; Seen"
+                android:textColor="#1F2933"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/dateLabel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Date"
-                    android:textStyle="bold"
-                    android:textColor="@android:color/darker_gray"
-                    android:visibility="gone"/>
-
-                <TextView
-                    android:id="@+id/dateOutText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="24-08-2021"
-                    android:textSize="12sp"
-                    android:gravity="center|right"
-                    android:paddingBottom="8dp"
-                    android:paddingRight="2dp"
-                    android:textColor="@color/greydark" />
-            </LinearLayout>
         </LinearLayout>
 
-        <TextView
+        <!-- Section divider -->
+        <View
+            android:id="@+id/viewSentSeenDivider"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sent &amp; Seen"
-            android:textColor="@android:color/black"
-            android:justificationMode="none"
-            android:paddingTop="13dp"
-            android:textStyle="bold"
-            android:paddingBottom="5dp" />
+            android:layout_height="1dp"
+            android:layout_marginBottom="4dp"
+            android:background="#E8ECF0" />
 
+        <!-- Receiver list -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcyReceiver"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:paddingBottom="8dp"
             android:nestedScrollingEnabled="false"
-            android:background="@color/White"/>
+            android:background="@color/White" />
 
     </LinearLayout>
 
