@@ -4,15 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp">
+    android:layout_marginEnd="12dp"
+    android:background="@android:color/transparent">
 
     <LinearLayout
+        android:id="@+id/popup_body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_reminder_dialog"
         android:orientation="vertical">
 
-        <!-- Gradient header -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="72dp"
@@ -34,13 +35,11 @@
                     android:background="@drawable/bg_user_header_icon"
                     android:gravity="center"
                     android:orientation="vertical">
-
                     <ImageView
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_contact_user"
-                        android:tint="#FFFFFF" />
-
+                        android:tint="#FFFFFF"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -48,7 +47,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:orientation="vertical">
-
                     <TextView
                         android:id="@+id/tv_popuptitle"
                         android:layout_width="wrap_content"
@@ -56,18 +54,15 @@
                         android:text="Select Share Type"
                         android:textColor="#FFFFFF"
                         android:textSize="17sp"
-                        android:textStyle="bold" />
-
+                        android:textStyle="bold"/>
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="Choose member share type"
                         android:textColor="#CCE8FF"
-                        android:textSize="12sp" />
-
+                        android:textSize="12sp"/>
                 </LinearLayout>
-
             </LinearLayout>
 
             <ImageView
@@ -79,12 +74,11 @@
                 android:background="@drawable/bg_user_header_close"
                 android:padding="8dp"
                 android:src="@drawable/ic_close"
-                android:tint="#FFFFFF" />
-
+                android:tint="#FFFFFF"/>
         </RelativeLayout>
 
-        <!-- Section label -->
         <TextView
+            android:id="@+id/tv_section_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -95,9 +89,8 @@
             android:text="SHARE TYPES"
             android:textColor="#9AA3AE"
             android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
-        <!-- Share type list -->
         <ListView
             android:id="@+id/listView"
             android:layout_width="match_parent"
@@ -107,8 +100,6 @@
             android:layout_marginBottom="14dp"
             android:divider="@null"
             android:dividerHeight="0dp"
-            android:scrollbars="none" />
-
+            android:scrollbars="none"/>
     </LinearLayout>
-
 </RelativeLayout>

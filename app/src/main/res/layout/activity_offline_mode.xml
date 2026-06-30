@@ -8,77 +8,67 @@
     android:background="#F3F4F6"
     android:orientation="vertical"
     tools:context=".Activity.OfflineModeActivity">
-
-    <!-- TOP BAR — same design as DemandList/LoanListing -->
+    <!-- TOP BAR -->
     <LinearLayout
         android:id="@+id/offlineTopBar"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:background="@drawable/defaulter_toolbar_bg"
+        android:background="@color/colorWhite"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="12dp"
-        android:paddingRight="12dp">
-
+        android:paddingRight="12dp"
+        android:elevation="2dp">
         <ImageView
             android:id="@+id/imback"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:background="@drawable/defaulter_icon_button_bg"
-            android:padding="8dp"
-            android:src="@drawable/backarrowblack"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="6dp"
+            android:src="@drawable/ic_back1"
             android:scaleType="fitCenter"
-            android:visibility="gone"/>
-
+            android:clickable="true"
+            android:focusable="true"/>
         <TextView
             android:id="@+id/tvOfflineTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:text="Offline Mode"
             android:textColor="#111827"
-            android:textSize="17sp"
+            android:textSize="20sp"
             android:textStyle="bold"/>
-
-        <!-- Icon 1: offline_actions (wifi-off) -->
         <ImageView
             android:id="@+id/offline_actions"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/defaulter_icon_button_bg"
-            android:padding="8dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="6dp"
             android:src="@drawable/ic_menu_offline"
             android:scaleType="fitCenter"
             android:clickable="true"
             android:focusable="true"/>
-
-        <!-- Icon 2: llarchives (archive) -->
         <ImageView
             android:id="@+id/llarchives"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:background="@drawable/defaulter_icon_button_bg"
-            android:padding="8dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="6dp"
             android:src="@drawable/ic_archive_box"
             android:scaleType="fitCenter"
             android:clickable="true"
             android:focusable="true"/>
-
-        <!-- Hidden: preserved IDs used by original conditions -->
-        <ImageView android:id="@+id/imHome"         android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
-        <View      android:id="@+id/lnrLoanListing" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
-
+        <ImageView android:id="@+id/imHome" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+        <View android:id="@+id/lnrLoanListing" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
     </LinearLayout>
-
-    <!-- BODY -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:overScrollMode="never">
-
+        android:overScrollMode="never"
+        android:scrollbars="none">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,255 +77,129 @@
             android:paddingEnd="16dp"
             android:paddingTop="16dp"
             android:paddingBottom="24dp">
-
             <!-- LAST SYNCED CARD -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardLastSynced"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
+                android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="14dp"
-                app:cardElevation="1dp">
-
+                app:cardElevation="2dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="16dp">
-
-                    <!-- Green info circle -->
-                    <FrameLayout
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
-                        android:background="@drawable/bg_offline_info_circle">
-                        <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_info_green"
-                            android:scaleType="fitCenter"/>
-                    </FrameLayout>
-
-                    <!-- Label + date -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="14dp"
                         android:orientation="vertical">
-
                         <TextView
+                            android:id="@+id/tvLastSyncedLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:id="@+id/tvLastSyncedLabel"
                             android:text="Last Synced On"
                             android:textColor="#111827"
                             android:textSize="15sp"
                             android:textStyle="bold"/>
-
                         <TextView
                             android:id="@+id/tvLastsync"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="3dp"
+                            android:text="Not synced yet"
                             android:textColor="#6B7280"
-                            android:textSize="13sp"
-                            android:visibility="gone"/>
+                            android:textSize="13sp"/>
                     </LinearLayout>
-
-                    <!-- Green refresh button → dataSync -->
                     <FrameLayout
                         android:id="@+id/btnSyncRefresh"
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_offline_green_btn"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
                         android:clickable="true"
                         android:focusable="true">
                         <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_refresh_white"
-                            android:scaleType="fitCenter"/>
+                            android:src="@drawable/sync"
+                            android:scaleType="fitCenter"
+                            app:tint="#2563EB"/>
                     </FrameLayout>
-
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- FILTER ROW 1: Select Module | Status -->
+            <LinearLayout
+                android:id="@+id/llModuleBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_offline_icon_btn"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true">
+                <EditText
+                    android:id="@+id/edt_txt_module"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Select Module"
+                    android:textColorHint="#9CA3AF"
+                    android:textColor="#111827"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:inputType="none"
+                    android:singleLine="true"
+                    android:ellipsize="end"/>
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_arrowdown"
+                    android:scaleType="fitCenter"/>
+            </LinearLayout>
+            <!-- PENDING INSTALLMENT + STATUS row -->
+            <!-- llStatusColumn is GONE initially; shown only when Installment OD selected -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:orientation="horizontal">
-
-                <!-- Select Module -->
+                <!-- Pending Installment column (takes full width when status hidden) -->
                 <LinearLayout
-                    android:id="@+id/llModuleBox"
+                    android:id="@+id/llPendingInstColumn"
                     android:layout_width="0dp"
-                    android:layout_height="72dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_offline_icon_btn"
-                    android:clickable="false"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/tvModuleLabel"
-                        android:text="Select Module"
-                        android:textColor="#9CA3AF"
-                        android:textSize="11sp"/>
-
+                    android:orientation="vertical">
                     <LinearLayout
+                        android:id="@+id/llPendingInstBox"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <EditText
-                            android:id="@+id/edt_txt_module"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="@null"
-                            android:hint="All Modules"
-                            android:textColorHint="#9CA3AF"
-                            android:textColor="#111827"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:inputType="none"
-                            android:singleLine="true"
-                            android:ellipsize="end"/>
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrowdown"
-                            android:scaleType="fitCenter"/>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View android:layout_width="10dp" android:layout_height="1dp"/>
-
-                <!-- Status (EditText picker — Spinner kept hidden for Kotlin ref) -->
-                <LinearLayout
-                    android:id="@+id/llStatusBox"
-                    android:layout_width="0dp"
-                    android:layout_height="72dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_offline_icon_btn"
-                    android:clickable="false"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:id="@+id/tvStatusLabel"
-                        android:text="Status"
-                        android:textColor="#9CA3AF"
-                        android:textSize="11sp"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:background="@drawable/bg_offline_icon_btn"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <EditText
-                            android:id="@+id/edt_txt_status"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:background="@null"
-                            android:hint=">="
-                            android:textColorHint="#9CA3AF"
-                            android:textColor="#111827"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:inputType="none"
-                            android:singleLine="true"
-                            android:ellipsize="end"/>
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@drawable/ic_arrowdown"
-                            android:scaleType="fitCenter"/>
-                    </LinearLayout>
-
-                    <!-- Hidden spinner kept for Kotlin reference -->
-                    <Spinner
-                        android:id="@+id/spPending"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:visibility="gone"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- FILTER ROW 2: Pending Installment | Reset | Search -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <!-- Pending Installment -->
-                <LinearLayout
-                    android:id="@+id/llPendingInstBox"
-                    android:layout_width="0dp"
-                    android:layout_height="72dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_offline_icon_btn"
-                    android:clickable="false"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/tvPendingInstLabel"
-                        android:text="Pending Installment"
-                        android:textColor="#9CA3AF"
-                        android:textSize="11sp"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
+                        android:orientation="horizontal"
+                        android:padding="10dp"
+                        android:clickable="true"
+                        android:focusable="true">
                         <EditText
                             android:id="@+id/edt_txt_pendingInstallment"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:background="@null"
-                            android:hint="All"
+                            android:hint="Pending Installment"
                             android:textColorHint="#9CA3AF"
                             android:textColor="#111827"
-                            android:textSize="14sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             android:inputType="none"
-                            android:singleLine="true"/>
-
+                            android:singleLine="true"
+                            android:ellipsize="end"/>
                         <ImageView
                             android:layout_width="18dp"
                             android:layout_height="18dp"
@@ -343,45 +207,53 @@
                             android:scaleType="fitCenter"/>
                     </LinearLayout>
                 </LinearLayout>
-
-                <!-- Reset button -->
-                <FrameLayout
-                    android:id="@+id/btnReset"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                <!-- Status column: GONE by default, shown only for Installment OD -->
+                <LinearLayout
+                    android:id="@+id/llStatusColumn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_offline_icon_btn"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_filter_reset"
-                        android:scaleType="fitCenter"/>
-                </FrameLayout>
-
-                <!-- Search button (green) -->
-                <FrameLayout
-                    android:id="@+id/btnSearch"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_offline_green_btn"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_search"
-                        android:scaleType="fitCenter"
-                        android:tint="@color/White"/>
-                </FrameLayout>
-
+                    android:orientation="vertical"
+                    android:visibility="visible">
+                    <LinearLayout
+                        android:id="@+id/llStatusBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_offline_icon_btn"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="10dp"
+                        android:clickable="true"
+                        android:focusable="true">
+                        <EditText
+                            android:id="@+id/edt_txt_status"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="Select Status"
+                            android:textColorHint="#9CA3AF"
+                            android:textColor="#111827"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:inputType="none"
+                            android:singleLine="true"
+                            android:ellipsize="end"/>
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_arrowdown"
+                            android:scaleType="fitCenter"/>
+                        <Spinner
+                            android:id="@+id/spPending"
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:visibility="gone"/>
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
-
-            <!-- Hidden overdue row (shown when Installment OD selected) -->
+            <!-- OVERDUE hidden row -->
             <LinearLayout
                 android:id="@+id/llOverdue"
                 android:layout_width="match_parent"
@@ -391,16 +263,13 @@
                 android:orientation="horizontal"
                 android:background="@drawable/bg_offline_icon_btn"
                 android:padding="12dp">
-
                 <Spinner
                     android:id="@+id/spPendingOverdue"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:background="@null"/>
-
                 <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#DEE2E6"/>
-
                 <EditText
                     android:id="@+id/edt_txt_pending"
                     android:layout_width="0dp"
@@ -410,26 +279,110 @@
                     android:inputType="number"
                     android:padding="8dp"/>
             </LinearLayout>
+            <!-- RESET + SEARCH buttons (full width, side by side) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal">
+                <FrameLayout
+                    android:id="@+id/btnReset"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_offline_icon_btn"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
 
-            <!-- Loan list (shown after search) -->
+                        <TextView
+                            android:id="@+id/tvresetLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reset"
+                            android:textColor="#111827"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                </FrameLayout>
+                <FrameLayout
+                    android:id="@+id/btnSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_offline_green_btn"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Search"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+            <!-- NO DATA empty state -->
+            <LinearLayout
+                android:id="@+id/llNoData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="40dp"
+                android:paddingBottom="40dp"
+                android:visibility="gone">
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/offlinedatasync"
+                    android:scaleType="fitCenter"
+                    android:alpha="0.5"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="No Data Synced"
+                    android:textColor="#374151"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="No records found for the selected filters."
+                    android:textColor="#9CA3AF"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+            <!-- LOAN LIST (shown after search) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardLoanList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="14dp"
-                app:cardElevation="1dp">
-
+                app:cardElevation="2dp"
+                android:visibility="gone">
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/offline_data_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    android:visibility="gone"/>
-
+                    android:nestedScrollingEnabled="false"/>
             </androidx.cardview.widget.CardView>
-
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

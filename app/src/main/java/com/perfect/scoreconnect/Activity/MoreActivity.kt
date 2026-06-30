@@ -129,12 +129,33 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
             "Version  :  --"
         }
 
-        // Load logged-in user name into profile card
+        // Load logged-in user name, branch, role into profile card
         val nameSP = applicationContext.getSharedPreferences(com.perfect.scoreconnect.Helper.Config.SHARED_PREF4, 0)
         val userName = nameSP.getString("CustomerName", null)
         if (!userName.isNullOrBlank()) {
             findViewById<android.widget.TextView?>(R.id.tv_more_username)?.text = userName
         }
+
+        val desgSP = applicationContext.getSharedPreferences(com.perfect.scoreconnect.Helper.Config.SHARED_PREF11, 0)
+        val designation = desgSP.getString("Designation", null)
+        val tvRole = findViewById<android.widget.TextView?>(R.id.tv_more_role)
+        if (!designation.isNullOrBlank()) {
+            tvRole?.text = designation +","
+            tvRole?.visibility = android.view.View.VISIBLE
+        } else {
+            tvRole?.visibility = android.view.View.GONE
+        }
+
+        val branchSP = applicationContext.getSharedPreferences(com.perfect.scoreconnect.Helper.Config.SHARED_PREF10, 0)
+        val branchName = branchSP.getString("Branch", null)
+        val tvBranch = findViewById<android.widget.TextView?>(R.id.tv_more_branch)
+        if (!branchName.isNullOrBlank()) {
+            tvBranch?.text = branchName
+            tvBranch?.visibility = android.view.View.VISIBLE
+        } else {
+            tvBranch?.visibility = android.view.View.GONE
+        }
+
 
         // Load profile avatar from saved Base64 image (CusImage)
         loadProfileAvatar()
@@ -239,6 +260,10 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
 
         findViewById<android.widget.TextView?>(R.id.tv_more_username)
             ?.setTextColor(android.graphics.Color.parseColor(textMain))
+        findViewById<android.widget.TextView?>(R.id.tv_more_branch)
+            ?.setTextColor(android.graphics.Color.parseColor(textMuted))
+        findViewById<android.widget.TextView?>(R.id.tv_more_role)
+            ?.setTextColor(android.graphics.Color.parseColor(textMuted))
         findViewById<android.widget.TextView?>(R.id.tv_version)
             ?.setTextColor(android.graphics.Color.parseColor(textMuted))
 
