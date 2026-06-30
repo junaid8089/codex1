@@ -81,6 +81,7 @@ import com.perfect.scoreconnect.Helper.PolarAreaChartView
 import com.perfect.scoreconnect.Helper.RangeBarView
 import com.perfect.scoreconnect.Helper.TaskCircleChartView
 import com.perfect.scoreconnect.Helper.PreferenceHelper
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.Model.SiteVisitModel
 import com.perfect.scoreconnect.R
 import com.perfect.scoreconnect.Service.MyFirebaseMessagingService
@@ -2796,6 +2797,15 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             return
         }
 
+        val isDark = ThemeManager.isDarkMode(this)
+
+        // ── Theme palette ──────────────────────────────────────────────────
+        val cardBg       = if (isDark) "#142233" else "#FFFFFF"
+        val textMain     = if (isDark) "#FFFFFF" else "#000000"
+        val textMuted    = if (isDark) "#6B84A0" else "#7B8794"
+        val closeBtnBg   = if (isDark) "#1E3450" else "#ECECF0"
+        val dividerClr   = if (isDark) "#1E3450" else "#E3E4EA"
+
         val dialog = Dialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
 
@@ -2812,7 +2822,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
         root.setPadding(dp(22), dp(22), dp(20), dp(22))
-        root.background = createRoundedDrawable(Color.WHITE, dp(12).toFloat())
+        root.background = createRoundedDrawable(Color.parseColor(cardBg), dp(12).toFloat())
 
         val header = LinearLayout(this)
         header.orientation = LinearLayout.HORIZONTAL
@@ -2820,7 +2830,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val titleView = TextView(this)
         titleView.text = title
-        titleView.setTextColor(Color.BLACK)
+        titleView.setTextColor(Color.parseColor(textMain))
         titleView.textSize = 20f
         titleView.setTypeface(null, Typeface.BOLD)
         header.addView(
@@ -2829,19 +2839,19 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         )
 
         val closeButton = TextView(this)
-        closeButton.text = "X"
+        closeButton.text = "×"
         closeButton.gravity = Gravity.CENTER
-        closeButton.background = createRoundedDrawable(Color.parseColor("#ECECF0"), dp(20).toFloat())
-        closeButton.setTextColor(Color.BLACK)
-        closeButton.textSize = 20f
+        closeButton.background = createRoundedDrawable(Color.parseColor(closeBtnBg), dp(14).toFloat())
+        closeButton.setTextColor(Color.parseColor(textMain))
+        closeButton.textSize = 14f
         closeButton.setTypeface(null, Typeface.BOLD)
         closeButton.setOnClickListener { dialog.dismiss() }
-        header.addView(closeButton, LinearLayout.LayoutParams(dp(42), dp(42)))
+        header.addView(closeButton, LinearLayout.LayoutParams(dp(28), dp(28)))
         root.addView(header)
 
         val totalLabel = TextView(this)
         totalLabel.text = "Total"
-        totalLabel.setTextColor(Color.BLACK)
+        totalLabel.setTextColor(Color.parseColor(textMuted))
         totalLabel.textSize = 14f
         totalLabel.setTypeface(null, Typeface.BOLD)
         val totalLabelParams = LinearLayout.LayoutParams(
@@ -2853,7 +2863,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val totalValue = TextView(this)
         totalValue.text = formatGraphDetailValue(total)
-        totalValue.setTextColor(Color.BLACK)
+        totalValue.setTextColor(Color.parseColor(textMain))
         totalValue.textSize = 34f
         totalValue.setTypeface(null, Typeface.BOLD)
         root.addView(totalValue)
@@ -2873,13 +2883,14 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 completed,
                 completedPercent,
                 Color.parseColor("#19C765"),
-                "C"
+                "C",
+                isDark
             ),
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         )
 
         val divider = View(this)
-        divider.setBackgroundColor(Color.parseColor("#E3E4EA"))
+        divider.setBackgroundColor(Color.parseColor(dividerClr))
         val dividerParams = LinearLayout.LayoutParams(dp(1), dp(86))
         dividerParams.leftMargin = dp(18)
         dividerParams.rightMargin = dp(18)
@@ -2891,7 +2902,8 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 pending,
                 pendingPercent,
                 Color.parseColor("#FF9F00"),
-                "!"
+                "!",
+                isDark
             ),
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         )
@@ -2912,8 +2924,12 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         value: Double,
         progress: Double,
         accentColor: Int,
-        iconText: String
+        iconText: String,
+        isDark: Boolean = false
     ): View {
+        val textMain  = if (isDark) "#FFFFFF" else "#000000"
+        val textMuted = if (isDark) "#6B84A0" else "#7B8794"
+
         val column = LinearLayout(this)
         column.orientation = LinearLayout.VERTICAL
 
@@ -2933,7 +2949,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val labelView = TextView(this)
         labelView.text = label
-        labelView.setTextColor(Color.BLACK)
+        labelView.setTextColor(Color.parseColor(textMuted))
         labelView.textSize = 14f
         labelView.setTypeface(null, Typeface.BOLD)
         val labelParams = LinearLayout.LayoutParams(
@@ -2946,7 +2962,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val valueView = TextView(this)
         valueView.text = formatGraphDetailValue(value)
-        valueView.setTextColor(Color.BLACK)
+        valueView.setTextColor(Color.parseColor(textMain))
         valueView.textSize = 30f
         valueView.setTypeface(null, Typeface.BOLD)
         val valueParams = LinearLayout.LayoutParams(
@@ -2959,7 +2975,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val progressTrack = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
         progressTrack.max = 100
         progressTrack.progress = (progress * 100).toInt().coerceIn(0, 100)
-        progressTrack.progressDrawable = createProgressDrawable(accentColor)
+        progressTrack.progressDrawable = createProgressDrawable(accentColor, isDark)
         val progressParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             dp(8)
@@ -2977,8 +2993,9 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         return drawable
     }
 
-    private fun createProgressDrawable(progressColor: Int): android.graphics.drawable.Drawable {
-        val background = createRoundedDrawable(Color.parseColor("#E2E3EA"), dp(4).toFloat())
+    private fun createProgressDrawable(progressColor: Int, isDark: Boolean = false): android.graphics.drawable.Drawable {
+        val trackColor = if (isDark) "#1E3450" else "#E2E3EA"
+        val background = createRoundedDrawable(Color.parseColor(trackColor), dp(4).toFloat())
         val progress = createRoundedDrawable(progressColor, dp(4).toFloat())
         val clippedProgress = android.graphics.drawable.ClipDrawable(
             progress,
@@ -3000,7 +3017,10 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         return total
     }
 
-    private fun createGraphDetailRow(label: String, value: String): View {
+    private fun createGraphDetailRow(label: String, value: String, isDark: Boolean = false): View {
+        val textMain  = if (isDark) Color.parseColor("#FFFFFF") else ContextCompat.getColor(this, R.color.home_text)
+        val textMuted = if (isDark) Color.parseColor("#6B84A0") else ContextCompat.getColor(this, R.color.home_text_muted)
+
         val row = LinearLayout(this)
         row.orientation = LinearLayout.HORIZONTAL
         row.gravity = Gravity.CENTER_VERTICAL
@@ -3008,7 +3028,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
         val labelView = TextView(this)
         labelView.text = label.ifEmpty { "Details" }
-        labelView.setTextColor(ContextCompat.getColor(this, R.color.home_text_muted))
+        labelView.setTextColor(textMuted)
         labelView.textSize = 14f
         row.addView(
             labelView,
@@ -3018,7 +3038,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val valueView = TextView(this)
         valueView.text = value
         valueView.gravity = Gravity.RIGHT
-        valueView.setTextColor(ContextCompat.getColor(this, R.color.home_text))
+        valueView.setTextColor(textMain)
         valueView.textSize = 18f
         valueView.setTypeface(null, android.graphics.Typeface.BOLD)
         row.addView(valueView, LinearLayout.LayoutParams(dp(86), ViewGroup.LayoutParams.WRAP_CONTENT))

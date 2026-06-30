@@ -450,6 +450,42 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
             background = bgShape
         }
 
+        // "Filtered Data" header button — background + text colour
+        val filterHeaderBg = if (isDark) "#1A3A55" else "#E8F3FB"
+        val filterHeaderText = if (isDark) "#6EC6F5" else "#145C8A"
+        (findViewById<android.view.View?>(R.id.FilterData) as? android.widget.TextView)?.apply {
+            val bgShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(android.graphics.Color.parseColor(filterHeaderBg))
+            }
+            background = bgShape
+            setTextColor(android.graphics.Color.parseColor(filterHeaderText))
+        }
+
+        // Filter row labels and values inside the panel
+        val filterLabelColor = android.graphics.Color.parseColor(if (isDark) "#6B84A0" else "#7B8794")
+        val filterValueColor = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1F2933")
+        listOf(
+            R.id.tvUserName, R.id.tvmember, R.id.tvmodule, R.id.tvacctype,
+            R.id.tvcall, R.id.tvSiteVist, R.id.tvRiskType, R.id.tvarea,
+            R.id.tvpending, R.id.tvcustnme, R.id.tvduedte, R.id.tvmobile, R.id.tvCallDays
+        ).forEach { id ->
+            (findViewById<android.view.View?>(id) as? android.widget.TextView)
+                ?.setTextColor(filterValueColor)
+        }
+        // Label TextViews are identified by style — walk the filter panel rows
+        val panel = findViewById<android.view.View?>(R.id.cvFilterData) as? android.widget.LinearLayout
+        panel?.let {
+            for (i in 0 until it.childCount) {
+                val row = it.getChildAt(i)
+                if (row is android.widget.LinearLayout && row.childCount >= 1) {
+                    (row.getChildAt(0) as? android.widget.TextView)
+                        ?.setTextColor(filterLabelColor)
+                }
+            }
+        }
+
         // Outer info CardView — light blue in both themes
         val infoBlueBg = if (isDark) "#0D2545" else "#E3F0FF"
         val infoCard = (findViewById<android.view.View?>(R.id.tvheading))?.parent?.parent
