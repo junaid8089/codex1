@@ -8,6 +8,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -15,11 +16,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.perfect.scoreconnect.session.BaseActivity
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -34,6 +35,7 @@ import com.perfect.scoreconnect.Adapter.NotificationPostInboxAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.Helper.onItemClickListener
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_notification_post_inbox.rcyNotif
@@ -85,6 +87,9 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
     private var ll_sent : LinearLayout ? = null
     private var ll_sub_inbox : LinearLayout ? = null
     private var ll_sub_sent : LinearLayout ? = null
+    private var llTabBar : LinearLayout ? = null
+
+    private var isDark = false
 
     val isFabExpanded: BooleanArray = booleanArrayOf(false)
     private var Mode: String?= "0"
@@ -125,7 +130,10 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
         ll_sent = findViewById(R.id.ll_sent)
         ll_sub_inbox = findViewById(R.id.ll_sub_inbox)
         ll_sub_sent = findViewById(R.id.ll_sub_sent)
+        llTabBar = findViewById(R.id.llTabBar)
 
+        isDark = ThemeManager.isDarkMode(this)
+        applyColorTheme()
 
         fabMain!!.setOnClickListener(this)
         fabPostNotification!!.setOnClickListener(this)
@@ -164,6 +172,71 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
         val format = SimpleDateFormat("yyyy-MM-dd")
         val dateOutput = format.format(date)
         tv_from_date.setText(dateOutput)
+    }
+
+    private fun setActiveTab(isInbox: Boolean) {
+        if (isDark) {
+            val activeBg = Color.parseColor("#1A2535")
+            val activeText = Color.parseColor("#E8EDF5")
+            val inactiveText = Color.parseColor("#4A5E6D")
+            if (isInbox) {
+                ll_inbox!!.setBackgroundColor(activeBg)
+                ll_sent!!.setBackgroundResource(0)
+                btn_inbox!!.setTextColor(activeText)
+                btn_sent!!.setTextColor(inactiveText)
+            } else {
+                ll_inbox!!.setBackgroundResource(0)
+                ll_sent!!.setBackgroundColor(activeBg)
+                btn_inbox!!.setTextColor(inactiveText)
+                btn_sent!!.setTextColor(activeText)
+            }
+        } else {
+            if (isInbox) {
+                ll_inbox!!.setBackgroundResource(R.drawable.bg_tab_active)
+                ll_sent!!.setBackgroundResource(0)
+                btn_inbox!!.setTextColor(Color.parseColor("#1976D2"))
+                btn_sent!!.setTextColor(Color.parseColor("#6B7280"))
+            } else {
+                ll_inbox!!.setBackgroundResource(0)
+                ll_sent!!.setBackgroundResource(R.drawable.bg_tab_active)
+                btn_inbox!!.setTextColor(Color.parseColor("#6B7280"))
+                btn_sent!!.setTextColor(Color.parseColor("#1976D2"))
+            }
+        }
+    }
+
+    private fun applyColorTheme() {
+        val dp = resources.displayMetrics.density
+
+        if (isDark) {
+            // Screen background
+            findViewById<View>(R.id.rl_main)
+                ?.setBackgroundColor(Color.parseColor("#0D1B2E"))
+
+            // Toolbar
+            val header = findViewById<LinearLayout>(R.id.header)
+            header?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                setColor(Color.parseColor("#0A1623"))
+                setStroke((1f * dp).toInt(), Color.parseColor("#1A2D42"))
+            }
+            header?.findViewById<TextView>(R.id.txtTitle)
+                ?.setTextColor(Color.parseColor("#E8EDF5"))
+            header?.findViewById<ImageView>(R.id.imback)
+                ?.setColorFilter(Color.parseColor("#D0DBE6"))
+            header?.findViewById<ImageView>(R.id.imHome)
+                ?.setColorFilter(Color.parseColor("#D0DBE6"))
+
+            // Tab bar
+            llTabBar?.setBackgroundColor(Color.parseColor("#0A1623"))
+
+            // Date range label
+            txt_date_range?.setTextColor(Color.parseColor("#6B84A0"))
+            txt_date_range?.compoundDrawables?.forEach { d -> d?.setTint(Color.parseColor("#6B84A0")) }
+        }
+
+        // Set initial active tab state for both modes
+        setActiveTab(isInbox = true)
     }
 
     private fun visibilityMode() {
@@ -258,7 +331,7 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
                                                 val lLayout = GridLayoutManager(this@NotificationStatusActivity, 1)
                                                 rcyListNotif.layoutManager = lLayout as RecyclerView.LayoutManager?
                                                 rcyListNotif.setHasFixedSize(true)
-                                                adapterInbox = NotificationInfoAdapter(this@NotificationStatusActivity,jsArray,object : onItemClickListener {
+                                                adapterInbox = NotificationInfoAdapter(this@NotificationStatusActivity, jsArray, isDark, object : onItemClickListener {
                                                     override fun onItemClick(item: String?,position: Int) {
                                                       //
                                                         var jsonObject: JSONObject? = null
@@ -458,7 +531,7 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
                                         // rcyNotif.addItemDecoration(SimpleDividerDecoration(this@NotificationPostInboxActivity))
                                         rcyNotif.setHasFixedSize(true)
 
-                                        adapterSent = NotificationPostInboxAdapter(this@NotificationStatusActivity,jsArray,object : onItemClickListener {
+                                        adapterSent = NotificationPostInboxAdapter(this@NotificationStatusActivity, jsArray, isDark, object : onItemClickListener {
                                             override fun onItemClick(item: String?,position: Int) {
                                                 //
                                                 var jsonObject: JSONObject? = null
@@ -757,63 +830,116 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
     }
 
     private fun detaislPopup(jsonObject: JSONObject) {
-
-
-
-        val bottomSheetDialog = BottomSheetDialog(this)
+        val dialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
         val view = LayoutInflater.from(this).inflate(R.layout.message_details_bottom_sheet, null)
 
-
-
-        // Set your custom background with rounded top corners
-        view.background = ContextCompat.getDrawable(this, R.drawable.bottom_sheet_background)
-
-        view.findViewById<TextView>(R.id.senderNameText).text = jsonObject.getString("SenderName")
+        val senderName = jsonObject.getString("SenderName")
+        view.findViewById<TextView>(R.id.senderNameText).text = senderName
         view.findViewById<TextView>(R.id.dateText).text = jsonObject.getString("NoticeDate")
         view.findViewById<TextView>(R.id.messageText).text = jsonObject.getString("NotificationMessage")
-       //view.findViewById<TextView>(R.id.messageText).text = "This school magazine showcases the vibrant spirit of our community! From student achievements to faculty insights, enjoy our journey together!"
 
-        bottomSheetDialog.setContentView(view)
-        bottomSheetDialog.show()
+        // Sender avatar initial + color
+        val inboxAvatarColors = intArrayOf(
+            Color.parseColor("#E53935"), Color.parseColor("#8E24AA"),
+            Color.parseColor("#1E88E5"), Color.parseColor("#00897B"),
+            Color.parseColor("#F4511E"), Color.parseColor("#43A047"),
+            Color.parseColor("#FB8C00"), Color.parseColor("#6D4C41")
+        )
+        val initial = senderName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        val colorIdx = (senderName.firstOrNull()?.code ?: 0) % inboxAvatarColors.size
+        val tvInitial = view.findViewById<TextView>(R.id.tvSenderInitial)
+        tvInitial?.text = initial
+        tvInitial?.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(inboxAvatarColors[colorIdx])
+        }
 
+        applyDetailTheme(view, isDark)
+
+        dialog.setContentView(view)
+        dialog.show()
     }
 
     @SuppressLint("MissingInflatedId")
     private fun detaislOutboxPopup(jsonObject: JSONObject) {
-
-        val dialog = BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
+        val dialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
         val view = LayoutInflater.from(this).inflate(R.layout.message_details_outbox_bottom_sheet, null)
 
-        // Set content and style
         dialog.setContentView(view)
 
-        // Make the bottom sheet match parent height
+        // Wrap content height — expand but don't force full screen
         val bottomSheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-        bottomSheet?.layoutParams?.height = ViewGroup.LayoutParams.MATCH_PARENT
-
-        // Expand sheet fully on show
+        bottomSheet?.layoutParams?.height = ViewGroup.LayoutParams.WRAP_CONTENT
         bottomSheet?.let {
             val behavior = BottomSheetBehavior.from(it)
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
             behavior.skipCollapsed = true
+            behavior.isFitToContents = true
         }
 
-        // Set background with rounded corners
-        view.background = ContextCompat.getDrawable(this, R.drawable.bottom_sheet_background)
-
-        // Set your data
         view.findViewById<TextView>(R.id.dateOutText).text = jsonObject.getString("TransDate")
         view.findViewById<TextView>(R.id.messageOutText).text = jsonObject.getString("NotificationMessage")
 
         val rcyReceiver = view.findViewById<RecyclerView>(R.id.rcyReceiver)
         val jsArrayReceiver = jsonObject.getJSONArray("ReceiverList")
-
         rcyReceiver.layoutManager = GridLayoutManager(this, 1)
         rcyReceiver.setHasFixedSize(true)
-        rcyReceiver.adapter = MessageReadStatusAdpater(this, jsArrayReceiver)
+        rcyReceiver.adapter = MessageReadStatusAdpater(this, jsArrayReceiver, isDark)
+
+        applyDetailTheme(view, isDark)
 
         dialog.show()
+    }
 
+    private fun applyDetailTheme(view: View, isDark: Boolean) {
+        val dp = resources.displayMetrics.density
+
+        // Bottom sheet background — top-only rounded corners
+        view.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadii = floatArrayOf(20f * dp, 20f * dp, 20f * dp, 20f * dp, 0f, 0f, 0f, 0f)
+            setColor(if (isDark) Color.parseColor("#1A2535") else Color.WHITE)
+        }
+
+        // Drag handle
+        view.findViewById<View>(R.id.viewDragHandle)
+            ?.setBackgroundColor(Color.parseColor(if (isDark) "#2A3650" else "#D0D7E0"))
+
+        // Main divider
+        view.findViewById<View>(R.id.viewDetailDivider)
+            ?.setBackgroundColor(Color.parseColor(if (isDark) "#2A3650" else "#E8ECF0"))
+
+        // Sent & Seen section divider (outbox only)
+        view.findViewById<View>(R.id.viewSentSeenDivider)
+            ?.setBackgroundColor(Color.parseColor(if (isDark) "#2A3650" else "#E8ECF0"))
+
+        // Title (outbox)
+        view.findViewById<TextView>(R.id.titleText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933"))
+
+        // Sender name (inbox)
+        view.findViewById<TextView>(R.id.senderNameText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933"))
+
+        // Dates
+        view.findViewById<TextView>(R.id.dateText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#6B84A0" else "#9AA3AE"))
+        view.findViewById<TextView>(R.id.dateOutText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#6B84A0" else "#9AA3AE"))
+
+        // Message body
+        view.findViewById<TextView>(R.id.messageText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#C8D5E8" else "#1F2933"))
+        view.findViewById<TextView>(R.id.messageOutText)
+            ?.setTextColor(Color.parseColor(if (isDark) "#C8D5E8" else "#1F2933"))
+
+        // "Sent & Seen" header (outbox)
+        view.findViewById<TextView>(R.id.tvSentSeenLabel)
+            ?.setTextColor(Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933"))
+
+        // Receiver list background (outbox)
+        view.findViewById<View>(R.id.rcyReceiver)
+            ?.setBackgroundColor(Color.parseColor(if (isDark) "#1A2535" else "#FFFFFF"))
     }
 
     private fun dologoutchanges() {
@@ -970,51 +1096,27 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
                 Toast.makeText(this, "Post Notification clicked", Toast.LENGTH_SHORT).show();
             }
             R.id.ll_inbox -> {
-                if (!Mode.equals("0")){
-                    getNotifList()
-                }
+                if (!Mode.equals("0")) getNotifList()
                 Mode = "0"
-                ll_inbox!!.setBackgroundResource(R.color.colorWhite)
-                ll_sent!!.setBackgroundResource(0)
-
-                btn_inbox!!.setTextColor(resources.getColor(R.color.black))
-                btn_sent!!.setTextColor(resources.getColor(R.color.colorWhite))
+                setActiveTab(isInbox = true)
                 visibilityMode()
             }
             R.id.ll_sent -> {
-                if (!Mode.equals("1")){
-                    getNotificationList()
-                }
+                if (!Mode.equals("1")) getNotificationList()
                 Mode = "1"
-                ll_inbox!!.setBackgroundResource(0)
-                ll_sent!!.setBackgroundResource(R.color.colorWhite)
-
-                btn_inbox!!.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_sent!!.setTextColor(resources.getColor(R.color.black))
+                setActiveTab(isInbox = false)
                 visibilityMode()
             }
             R.id.btn_inbox -> {
-                if (!Mode.equals("0")){
-                    getNotifList()
-                }
+                if (!Mode.equals("0")) getNotifList()
                 Mode = "0"
-                ll_inbox!!.setBackgroundResource(R.color.colorWhite)
-                ll_sent!!.setBackgroundResource(0)
-
-                btn_inbox!!.setTextColor(resources.getColor(R.color.black))
-                btn_sent!!.setTextColor(resources.getColor(R.color.colorWhite))
+                setActiveTab(isInbox = true)
                 visibilityMode()
             }
             R.id.btn_sent -> {
-                if (!Mode.equals("1")){
-                    getNotificationList()
-                }
+                if (!Mode.equals("1")) getNotificationList()
                 Mode = "1"
-                ll_inbox!!.setBackgroundResource(0)
-                ll_sent!!.setBackgroundResource(R.color.colorWhite)
-
-                btn_inbox!!.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_sent!!.setTextColor(resources.getColor(R.color.black))
+                setActiveTab(isInbox = false)
                 visibilityMode()
             }
             R.id.txt_date_range -> {

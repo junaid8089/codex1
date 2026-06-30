@@ -1,143 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="horizontal"
+    android:id="@+id/lnLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/lnLayout"
     android:background="@color/White"
-    android:gravity="center">
+    android:orientation="horizontal">
 
     <androidx.cardview.widget.CardView
-        app:cardCornerRadius="4dp"
-        app:cardElevation="4dp"
-        android:layout_marginLeft="5dp"
-        android:layout_marginRight="5dp"
-        android:layout_marginTop="1dp"
-        android:layout_marginBottom="1dp"
         android:layout_width="match_parent"
-        android:background="@color/White"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:layout_marginLeft="5dp"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
 
-            <de.hdodenhof.circleimageview.CircleImageView
-                xmlns:app="http://schemas.android.com/apk/res-auto"
-                android:id="@+id/profile_image"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/icon_avatar"
-                app:civ_border_width="2dp"
-                app:civ_border_color="#5D5C5C" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="70dp"
+            <!-- Avatar initial circle -->
+            <TextView
+                android:id="@+id/tvInitial"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_notif_avatar"
                 android:gravity="center"
-                android:padding="5dp"
+                android:text="A"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Name + message -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
-
+                <!-- Row 1: sender name + date -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="left|center"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/tvName"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:paddingLeft="5dp"
-                        android:text="Ranjith"
-                        android:textSize="13dp"
-                        android:textStyle="bold"
                         android:layout_weight="1"
-                        android:textColor="@color/black" />
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Sender Name"
+                        android:textColor="#1F2933"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="right"
-                        android:paddingRight="10dp"
-                        android:text="21/06/2019"
-                        android:textSize="12dp"
-                        android:textColor="@color/greydark" />
+                        android:layout_marginStart="8dp"
+                        android:text="21/06/2025"
+                        android:textColor="#9AA3AE"
+                        android:textSize="11sp" />
 
                 </LinearLayout>
 
+                <!-- Row 2: message preview + unread dot -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/tvHeader"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
                         android:layout_weight="1"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp"
-                        android:text="Order Packed"
-                        android:textSize="11dp"
-                        android:textStyle="normal"
                         android:ellipsize="end"
-                        android:justificationMode="none"
+                        android:lineSpacingExtra="2dp"
                         android:maxLines="2"
-                        android:textColor="@color/black" />
+                        android:text="Message preview goes here..."
+                        android:textColor="#7B8794"
+                        android:textSize="12sp" />
 
-                    <blink xmlns:android="http://schemas.android.com/apk/res/android"
-                        android:layout_width="wrap_content"
-                        android:layout_gravity="right"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:visibility="visible">
-                        <TextView
-                            android:id="@+id/tvnew"
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:layout_alignParentLeft="true"
-                            android:gravity="center"
-                            android:paddingLeft="3dp"
-                            android:paddingRight="20dp"
-                            android:text="New"
-                            android:drawablePadding="10dp"
-                            android:drawableLeft="@drawable/ic_new"
-                            android:layout_gravity="right"
-                            android:textSize="15sp"
-                            android:textColor="@color/colorRed" />
-                    </blink>
+                    <TextView
+                        android:id="@+id/tvnew"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_count_badge_blue"
+                        android:visibility="gone" />
 
                 </LinearLayout>
-
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.12dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@color/redDark"
-                    android:visibility="gone"/>
-
 
             </LinearLayout>
 
         </LinearLayout>
 
-
-
     </androidx.cardview.widget.CardView>
-
-
-
-
 
 </LinearLayout>

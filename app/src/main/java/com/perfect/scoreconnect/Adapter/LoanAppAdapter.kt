@@ -2,6 +2,7 @@ package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -18,7 +19,7 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.*
 
-class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSONArray) :
+class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSONArray, var isDark: Boolean = false) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     internal var jsonObject: JSONObject? = null
 
@@ -35,32 +36,73 @@ class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSON
         try {
             jsonObject = jsonArray.getJSONObject(position)
             if (holder is MainViewHolder) {
-                holder.tvName.text = jsonObject!!.getString("CustomerNmae")
-                holder.tvLoanid.text = "Application Id : "+jsonObject!!.getString("ApplicationNumber")
+                val name = jsonObject!!.getString("CustomerNmae")
+                holder.tvName.text = name
+                holder.tvLoanid.text = jsonObject!!.getString("ApplicationNumber")
+
+                // Avatar initial circle
+                val initial = if (name.isNotEmpty()) name[0].toString().uppercase() else "?"
+                holder.tvAvatar.text = initial
+                val avatarColors = intArrayOf(
+                    0xFF16A34A.toInt(), 0xFF2563EB.toInt(), 0xFFDC2626.toInt(),
+                    0xFF9333EA.toInt(), 0xFFF59E0B.toInt(), 0xFF0891B2.toInt()
+                )
+                val oval = GradientDrawable()
+                oval.shape = GradientDrawable.OVAL
+                oval.setColor(avatarColors[position % avatarColors.size])
+                holder.tvAvatar.background = oval
+                holder.tvAvatar.setTextColor(android.graphics.Color.WHITE)
+
+                // Always show info grid
+                holder.llValues.visibility = View.VISIBLE
+
+                // Dark / light colours
+                val cardBg    = if (isDark) "#142233" else "#FFFFFF"
+                val cardBdr   = if (isDark) "#1E3450" else "#DDE4EE"
+                val textMain  = android.graphics.Color.parseColor(if (isDark) "#FFFFFF" else "#1F2933")
+                val textMuted = android.graphics.Color.parseColor(if (isDark) "#6B84A0" else "#7B8794")
+                val divColor  = android.graphics.Color.parseColor(if (isDark) "#1E3450" else "#DDE4EE")
+                val amtColor  = android.graphics.Color.parseColor(if (isDark) "#4CAF82" else "#16A34A")
+                val dp = context.resources.displayMetrics.density
+
+                // Card background
+                val cardShape = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = 12f * dp
+                    setColor(android.graphics.Color.parseColor(cardBg))
+                    setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(cardBdr))
+                }
+                holder.lnLayout.background = cardShape
+
+                // Text colours
+                holder.tvName.setTextColor(textMain)
+                holder.tvLoanid.setTextColor(textMain)
+                holder.tvApplieddate.setTextColor(textMain)
+                holder.tvTpye.setTextColor(textMain)
+                holder.tvBranch.setTextColor(textMain)
+                holder.tvPurpose.setTextColor(textMain)
+                holder.tvAmount.setTextColor(amtColor)
 
                 var amnt = jsonObject!!.getString("AppliedAmount")
                 val q = amnt.indexOf('.')
                 if (q >= 0) {
                     val left = amnt.substring(0, q)
                     val right = amnt.substring(q + 1)
-                    right
                     if (right == "0") {
-                        holder.tvAmount.text = "Applied Amount : " + commSeperator(left)
+                        holder.tvAmount.text = commSeperator(left)
                     } else {
-                        holder.tvAmount.text = "Applied Amount : " + commSeperator(left) + "." + right
+                        holder.tvAmount.text = commSeperator(left) + "." + right
                     }
                 } else {
-                    // s does not contain '-'
+                    holder.tvAmount.text = commSeperator(amnt)
                 }
 
-//                holder.tvAmount.text = "Applied Amount : ₹ "+jsonObject!!.getString("AppliedAmount")
 
 
-
-                holder.tvTpye.text = "Loan Type : "+jsonObject!!.getString("LoanType")
-                holder.tvPurpose.text = "Loan Purpose : "+jsonObject!!.getString("LoanPurpose")
-                holder.tvBranch.text = "Branch : "+jsonObject!!.getString("BranchName")
-                holder.tvApplieddate.text = "Applied Date : "+jsonObject!!.getString("AppliedDate")
+                holder.tvTpye.text = jsonObject!!.getString("LoanType")
+                holder.tvPurpose.text = jsonObject!!.getString("LoanPurpose")
+                holder.tvBranch.text = jsonObject!!.getString("BranchName")
+                holder.tvApplieddate.text = jsonObject!!.getString("AppliedDate")
 
                 holder.lnLayout.setTag(position)
                 holder.lnLayout.setOnClickListener(View.OnClickListener {
@@ -104,6 +146,7 @@ class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSON
     }
 
     private inner class MainViewHolder(v: View) : RecyclerView.ViewHolder(v) {
+        internal var tvAvatar: TextView
         internal var tvLoanid: TextView
         internal var tvName: TextView
         internal var tvAmount: TextView
@@ -117,6 +160,7 @@ class LoanAppAdapter(internal var context: Context, internal var jsonArray: JSON
 
         init {
 
+            tvAvatar = v.findViewById<View>(R.id.tvAvatar) as TextView
             tvLoanid = v.findViewById<View>(R.id.tvLoanid) as TextView
             tvName = v.findViewById<View>(R.id.tvName) as TextView
             tvAmount = v.findViewById<View>(R.id.tvAmount) as TextView
