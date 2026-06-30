@@ -52,16 +52,40 @@ class FAQActivity : BaseActivity(), View.OnClickListener {
     private fun applyTheme() {
         val c       = ThemeManager.resolve(this)
         val isDark  = c.isDark
+        val dp      = resources.displayMetrics.density
         val bgColor   = ThemeManager.parseColor(if (isDark) "#0D1B2E" else "#FFFFFF")
         val cardBg    = ThemeManager.parseColor(if (isDark) "#162233" else "#FFFFFF")
         val textMain  = ThemeManager.parseColor(if (isDark) "#FFFFFF" else "#0F1B35")
         val textMuted = ThemeManager.parseColor(if (isDark) "#7A9AB8" else "#687483")
         val textQ     = ThemeManager.parseColor(if (isDark) "#E0E8F4" else "#3A3A3A")
+        val toolbarBg  = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg      = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr     = if (isDark) "#2A4060" else "#DDE4EE"
 
-        // Root + top bar
+        // Root
         findViewById<View>(R.id.rl_main)?.setBackgroundColor(bgColor)
-        findViewById<View>(R.id.topBarFaq)?.setBackgroundColor(bgColor)
         findViewById<View>(R.id.faqHeroSection)?.setBackgroundColor(bgColor)
+
+        // Toolbar — same styled shape as defaulters/demand list
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        findViewById<android.widget.LinearLayout>(R.id.topBarFaq)?.background = toolbarShape
+
+        // Back button — same styled shape + tint as defaulters/demand list
+        val btnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(android.graphics.Color.parseColor(btnBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+        }
+        imback.background = btnShape
+        imback.imageTintList = if (isDark)
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+        else null
 
         // Title lines
         findViewById<android.widget.TextView>(R.id.tvFaqLine1)?.setTextColor(textMain)

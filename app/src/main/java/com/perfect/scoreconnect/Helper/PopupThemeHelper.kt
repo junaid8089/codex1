@@ -380,4 +380,164 @@ object PopupThemeHelper {
             }
         }
     }
+
+    /** Normal input background for reminder fields — call wherever setBackgroundResource resets it. */
+    fun reminderInputBg(isDark: Boolean, dp: Float) = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = 8f * dp
+        setColor(Color.parseColor(if (isDark) "#1A2E45" else "#FFFFFF"))
+        setStroke((1f * dp).toInt(), Color.parseColor(if (isDark) "#2A4060" else "#D8DEE9"))
+    }
+
+    /** Active/focused input background (calendar or time picker open). */
+    fun reminderInputActiveBg(isDark: Boolean, dp: Float) = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = 8f * dp
+        setColor(Color.parseColor(if (isDark) "#1B3A5C" else "#EEF2FF"))
+        setStroke((1f * dp).toInt(), Color.parseColor("#3B5BDB"))
+    }
+
+    /**
+     * Apply dark/light theme to reminder_setter.xml bottom sheet.
+     * Call after setContentView / inflate, before show().
+     */
+    fun applyReminderSetter(rootView: View, isDark: Boolean) {
+        val dp = rootView.resources.displayMetrics.density
+
+        val sheetBg   = if (isDark) "#162233" else "#FFFFFF"
+        val sectionBg = if (isDark) "#1A2E45" else "#F3F6FB"
+        val inputBg   = if (isDark) "#1A2E45" else "#FFFFFF"
+        val inputBdr  = if (isDark) "#2A4060" else "#D8DEE9"
+        val chipBg    = if (isDark) "#1E3450" else "#EEF2FF"
+        val chipBdr   = if (isDark) "#2A4060" else "#C7D0F8"
+        val chipText  = if (isDark) "#FFFFFF" else "#1C2530"
+        val timeValBg = if (isDark) "#1E3450" else "#F3F6FB"
+        val timeValBdr= if (isDark) "#2A4060" else "#D8DEE9"
+        val textMain  = if (isDark) "#FFFFFF" else "#1C2530"
+        val textMuted = if (isDark) "#7A9AB8" else "#566272"
+        val textHint  = if (isDark) "#4A6A8A" else "#98A2B1"
+        val cancelBg  = if (isDark) "#1E3450" else "#F3F6FB"
+        val cancelBdr = if (isDark) "#2A4060" else "#D8DEE9"
+        val cancelTxt = if (isDark) "#C0CEDF" else "#111827"
+
+        fun shapeFill(hex: String, radius: Float = 10f) = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = radius * dp
+            setColor(Color.parseColor(hex))
+        }
+        fun shapeStroke(bgHex: String, bdrHex: String, radius: Float = 10f) = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = radius * dp
+            setColor(Color.parseColor(bgHex))
+            setStroke((1f * dp).toInt(), Color.parseColor(bdrHex))
+        }
+
+        // Root sheet background
+        rootView.background = shapeFill(sheetBg, 16f)
+
+        // Handle bar
+        (rootView as? ViewGroup)?.getChildAt(0)
+            ?.background = shapeFill(if (isDark) "#2E4460" else "#DEE2E6", 4f)
+
+        // Recursively tint all plain TextViews (no backgrounds) to textMain
+        tintLabels(rootView, Color.parseColor(textMain), Color.parseColor(textMuted))
+
+        // Input fields: date, time, description
+        val iconTint = if (isDark)
+            android.content.res.ColorStateList.valueOf(Color.parseColor("#7A9AB8")) else null
+        val inputDrawable = { shapeStroke(inputBg, inputBdr, 8f) }
+        rootView.findViewById<EditText>(R.id.etdate)?.apply {
+            background = inputDrawable()
+            setTextColor(Color.parseColor(textMain))
+            setHintTextColor(Color.parseColor(textHint))
+            compoundDrawableTintList = iconTint
+        }
+        rootView.findViewById<EditText>(R.id.ettime)?.apply {
+            background = inputDrawable()
+            setTextColor(Color.parseColor(textMain))
+            setHintTextColor(Color.parseColor(textHint))
+            compoundDrawableTintList = iconTint
+        }
+        rootView.findViewById<EditText>(R.id.etdis)?.apply {
+            background = inputDrawable()
+            setTextColor(Color.parseColor(textMain))
+            setHintTextColor(Color.parseColor(textHint))
+        }
+
+        // Calendar container background
+        rootView.findViewById<LinearLayout>(R.id.ll_reminder_calendar)
+            ?.background = shapeStroke(sectionBg, inputBdr, 12f)
+
+        // Month / year chips
+        rootView.findViewById<TextView>(R.id.tv_calendar_month)?.apply {
+            background = shapeStroke(chipBg, chipBdr, 8f)
+            setTextColor(Color.parseColor(chipText))
+        }
+        rootView.findViewById<TextView>(R.id.tv_calendar_year)?.apply {
+            background = shapeStroke(chipBg, chipBdr, 8f)
+            setTextColor(Color.parseColor(chipText))
+        }
+
+        // Calendar nav arrows
+        rootView.findViewById<TextView>(R.id.tv_calendar_prev)
+            ?.setTextColor(Color.parseColor(textMuted))
+        rootView.findViewById<TextView>(R.id.tv_calendar_next)
+            ?.setTextColor(Color.parseColor(textMuted))
+
+        // Time picker container
+        rootView.findViewById<LinearLayout>(R.id.ll_reminder_time_picker)
+            ?.background = shapeStroke(sectionBg, inputBdr, 12f)
+
+        // Time value boxes: hour, minute, ampm
+        val timeValDrawable = { shapeStroke(timeValBg, timeValBdr, 6f) }
+        rootView.findViewById<EditText>(R.id.tv_time_hour)?.apply {
+            background = timeValDrawable()
+            setTextColor(Color.parseColor(textMain))
+        }
+        rootView.findViewById<EditText>(R.id.tv_time_minute)?.apply {
+            background = timeValDrawable()
+            setTextColor(Color.parseColor(textMain))
+        }
+        rootView.findViewById<TextView>(R.id.tv_time_ampm)?.apply {
+            background = timeValDrawable()
+            setTextColor(Color.parseColor(textMain))
+        }
+
+        // Time up/down arrow buttons
+        listOf(R.id.tv_hour_up, R.id.tv_hour_down,
+               R.id.tv_minute_up, R.id.tv_minute_down,
+               R.id.tv_ampm_up, R.id.tv_ampm_down).forEach { id ->
+            rootView.findViewById<TextView>(id)
+                ?.setTextColor(Color.parseColor(textMuted))
+        }
+
+        // Time picker Reset button
+        rootView.findViewById<TextView>(R.id.tv_time_reset)
+            ?.background = shapeStroke(cancelBg, cancelBdr, 8f)
+        rootView.findViewById<TextView>(R.id.tv_time_reset)
+            ?.setTextColor(Color.parseColor(cancelTxt))
+
+        // Time picker OK button — always blue
+        rootView.findViewById<TextView>(R.id.tv_time_ok)
+            ?.background = shapeFill("#3B5BDB", 8f)
+
+        // Cancel button
+        rootView.findViewById<LinearLayout>(R.id.ll_cancel)?.apply {
+            background = shapeStroke(cancelBg, cancelBdr, 12f)
+            (getChildAt(0) as? TextView)?.setTextColor(Color.parseColor(cancelTxt))
+        }
+
+        // OK / Set Reminder button — always blue
+        rootView.findViewById<LinearLayout>(R.id.ll_ok)
+            ?.background = shapeFill("#3B5BDB", 12f)
+    }
+
+    /** Recursively tint TextViews that don't have a set background drawable (plain labels). */
+    private fun tintLabels(view: View, primary: Int, muted: Int) {
+        if (view is TextView && view.background == null) {
+            view.setTextColor(primary)
+        } else if (view is ViewGroup) {
+            for (i in 0 until view.childCount) tintLabels(view.getChildAt(i), primary, muted)
+        }
+    }
 }

@@ -85,11 +85,29 @@ class ContactUsActivity : BaseActivity(),View.OnClickListener {
         // Root background
         findViewById<android.view.View>(R.id.rl_main)?.setBackgroundColor(bgPage)
 
-        // Top bar + back arrow
-        findViewById<android.view.View>(R.id.topBar)?.setBackgroundColor(bgPage)
-        findViewById<android.widget.ImageView>(R.id.imback)
-            ?.imageTintList = android.content.res.ColorStateList.valueOf(
-                ThemeManager.parseColor(if (isDark) "#FFFFFF" else "#17213A"))
+        // Top bar — styled shape matching other screens
+        val dp         = resources.displayMetrics.density
+        val toolbarBg  = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg      = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr     = if (isDark) "#2A4060" else "#DDE4EE"
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(toolbarBdr))
+        }
+        findViewById<android.widget.LinearLayout>(R.id.topBar)?.background = toolbarShape
+
+        // Back button — same styled shape + tint as other screens
+        val btnShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(android.graphics.Color.parseColor(btnBg))
+            setStroke((1f * dp).toInt(), android.graphics.Color.parseColor(btnBdr))
+        }
+        imback.background = btnShape
+        imback.imageTintList = if (isDark)
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE) else null
 
         // Card
         findViewById<CardView>(R.id.contactCard)?.setCardBackgroundColor(cardBg)
