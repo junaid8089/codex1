@@ -26,6 +26,12 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CircleCrop
+import java.io.ByteArrayOutputStream
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.RadioButton
@@ -117,7 +123,22 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         setContentView(R.layout.activity_more)
         applyColorTheme()
         tvVersion = findViewById(R.id.tv_version)
-        tvVersion.text = "Version  :  " + BuildConfig.VERSION_NAME
+        tvVersion.text = try {
+            "Version  :  " + packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            "Version  :  --"
+        }
+
+        // Load logged-in user name into profile card
+        val nameSP = applicationContext.getSharedPreferences(com.perfect.scoreconnect.Helper.Config.SHARED_PREF4, 0)
+        val userName = nameSP.getString("CustomerName", null)
+        if (!userName.isNullOrBlank()) {
+            findViewById<android.widget.TextView?>(R.id.tv_more_username)?.text = userName
+        }
+
+        // Load profile avatar from saved Base64 image (CusImage)
+        loadProfileAvatar()
+
         setRegViews()
     }
 
@@ -126,6 +147,33 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         super.onResume()
         applyColorTheme()
     }
+    private fun loadProfileAvatar() {
+        val avatarView = findViewById<ImageView>(R.id.img_more_avatar) ?: return
+        try {
+            val imgSP = applicationContext.getSharedPreferences(
+                com.perfect.scoreconnect.Helper.Config.SHARED_PREF12, 0)
+            val cusImage = imgSP.getString("CusImage", null)
+            if (!cusImage.isNullOrBlank()) {
+                val decodedBytes = Base64.decode(cusImage, Base64.DEFAULT)
+                val bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size)
+                if (bitmap != null) {
+                    val stream = ByteArrayOutputStream()
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                    Glide.with(this)
+                        .load(stream.toByteArray())
+                        .transform(CircleCrop())
+                        .placeholder(R.drawable.ic_menu_contact_us)
+                        .error(R.drawable.ic_menu_contact_us)
+                        .into(avatarView)
+                    // Clear tint so photo colour isn't tinted
+                    avatarView.imageTintList = null
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)
     private fun applyColorTheme() {
         val c = ThemeManager.resolve(this)
@@ -163,16 +211,40 @@ class MoreActivity : BaseActivity(), View.OnClickListener {
         findViewById<android.view.View>(R.id.more_header_section)
             .setBackgroundColor(android.graphics.Color.parseColor(headerBg))
 
-        // Header text colours
+        // Header text + icon
         findViewById<android.widget.TextView?>(R.id.tv_more_title)
+            ?.setTextColor(android.graphics.Color.parseColor(textMain))
+        findViewById<android.widget.ImageView?>(R.id.img_more_back)
+            ?.imageTintList = android.content.res.ColorStateList.valueOf(
+                android.graphics.Color.parseColor(textMain))
+
+        // Profile card theming
+        val profileCard = findViewById<android.view.View?>(R.id.ll_more_profile_card)
+        profileCard?.background = makeCard(cardBg, cardBdr)
+
+        val avatarFrame = findViewById<android.widget.FrameLayout?>(R.id.frame_more_avatar)
+        avatarFrame?.background = makeCircle(iconBg)
+        // Clip children to the oval outline so photo is fully round
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            avatarFrame?.clipToOutline = true
+            avatarFrame?.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
+        }
+
+        val avatarIcon = findViewById<android.widget.ImageView?>(R.id.img_more_avatar)
+        // Only apply tint if no real photo is loaded (tint would discolour a photo)
+        if (avatarIcon?.imageTintList != null || avatarIcon?.drawable == null) {
+            avatarIcon?.imageTintList = android.content.res.ColorStateList.valueOf(
+                android.graphics.Color.parseColor(iconTint))
+        }
+
+        findViewById<android.widget.TextView?>(R.id.tv_more_username)
             ?.setTextColor(android.graphics.Color.parseColor(textMain))
         findViewById<android.widget.TextView?>(R.id.tv_version)
             ?.setTextColor(android.graphics.Color.parseColor(textMuted))
 
-        // Back arrow tint
-        findViewById<android.widget.ImageView?>(R.id.img_more_back)
-            ?.imageTintList = android.content.res.ColorStateList.valueOf(
-                android.graphics.Color.parseColor(textMain))
+        val profileArrow = findViewById<android.widget.ImageView?>(R.id.img_profile_arrow)
+        profileArrow?.imageTintList = android.content.res.ColorStateList.valueOf(
+            android.graphics.Color.parseColor(arrowTint))
 
         // Card group backgrounds
         listOf(R.id.more_card_group_1, R.id.more_card_group_2, R.id.more_card_group_3).forEach { id ->
