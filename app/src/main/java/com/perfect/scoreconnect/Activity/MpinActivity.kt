@@ -921,7 +921,19 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                         finish()
                                     }*/
                                 }
-                              else if(jObject.getString("StatusCode") == "1") {
+                                else if(jObject.getString("StatusCode") == "-8") {
+                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Please Update License.")
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
+                                }
+                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))

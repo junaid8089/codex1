@@ -28,6 +28,7 @@ import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -577,7 +578,6 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
             strMaxAmnt = ""
 
             try {
-                val builder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
                 val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
                 val layout1 = inflater1.inflate(R.layout.defaulter_sort_popup, null)
 
@@ -737,19 +737,12 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                 })
 
 
-                builder1.setView(layout1)
-                val alertDialogSort = builder1.create()
+                val sheetSort = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+                sheetSort.setContentView(layout1)
 
                 btnSort.setOnClickListener(View.OnClickListener {
                     val parser = SimpleDateFormat("dd-MM-yyyy")
                     val formatter = SimpleDateFormat("yyyy-MM-dd")
-//                if(tv_sortDemanddate.text.toString().isEmpty()){
-//                    strDemandDate  = ""
-//                }else{
-//                    strDemandDate  = formatter.format(parser.parse(tv_sortDemanddate!!.text.toString()))
-//                }
-//                strMinAmnt = tv_sortAmountMin.text.toString()
-//                strMaxAmnt = tv_sortAmountMax.text.toString();
 
                     if (strMode!!.isEmpty()) {
                         Toast.makeText(
@@ -762,7 +755,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                         Log.e(TAG,"112233  Sort")
                         modeBack = 1
                         getList(0)
-                        alertDialogSort.dismiss()
+                        sheetSort.dismiss()
                     }
 
                     Log.e(
@@ -772,9 +765,8 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
 
                 })
                 com.perfect.scoreconnect.Helper.PopupThemeHelper.applySortPopup(layout1, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
-                layout1.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialogSort.dismiss() }
-                alertDialogSort.show()
-                alertDialogSort.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+                layout1.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { sheetSort.dismiss() }
+                sheetSort.show()
 
             }catch (e: Exception){
 
@@ -787,15 +779,14 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
         strCustname = ""
         mobile_number=""
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.demand_filter_popup, null)
             val tv_demandCustName  = layout.findViewById<EditText>(R.id.tv_demandCustName)
             val tv_demandphone  = layout.findViewById<EditText>(R.id.tv_demandphone)
             val tv_demandmodule  = layout.findViewById<EditText>(R.id.tv_demandmodule)
             val btn_Ok  = layout.findViewById<Button>(R.id.btnOk)
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val sheetFilter = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            sheetFilter.setContentView(layout)
             tv_demandmodule.keyListener=null
 
             btn_Ok.setOnClickListener(View.OnClickListener {
@@ -833,53 +824,47 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                 Log.e(TAG,"112233  Filter")
                 modeBack = 1
                 getList(0)
-                alertDialog.dismiss()
+                sheetFilter.dismiss()
 
             })
 
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applyFilterPopup(layout, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
-            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
-            alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { sheetFilter.dismiss() }
+            sheetFilter.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
     private fun LoanNotificaationPopup(AccountNo: String) {
-
         try {
+            val layout = layoutInflater.inflate(R.layout.bottom_sheet_notification_post, null)
+            val btnSubmit      = layout.findViewById<Button>(R.id.btnSubmit)
+            val rv_recycler_view = layout.findViewById<RecyclerView>(R.id.rv_recycler_view)
+            val tv_agentnote   = layout.findViewById<EditText>(R.id.tv_agentnote)
 
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.notification_popup, null)
+            val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            val sheet = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            sheet.setContentView(layout)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyNotificationPost(layout, isDark)
 
-            var btnSubmit = layout.findViewById<Button>(R.id.btnSubmit)
-            var rv_recycler_view = layout.findViewById<RecyclerView>(R.id.rv_recycler_view)
-            var tv_agentnote = layout.findViewById<EditText>(R.id.tv_agentnote)
+            getTabData(layout, rv_recycler_view, isDark)
+            Log.e(TAG, "Loan Account    $AccountNo")
+            tv_agentnote.setText("Loan Account : $AccountNo")
 
-            builder.setView(layout)
-            val alertDialog1 = builder.create()
+            layout.findViewById<TextView>(R.id.tvClose)?.setOnClickListener { sheet.dismiss() }
 
+            btnSubmit.setOnClickListener {
+                CheckValidation(tv_agentnote, sheet)
+            }
 
-            getTabData(layout, rv_recycler_view)
-            Log.e(TAG, "Loan Account    " + AccountNo)
-            tv_agentnote.setText("Loan Account : " + AccountNo)
-            btnSubmit.setOnClickListener(View.OnClickListener {
-                //Toast.makeText(context,"Click   ",Toast.LENGTH_LONG).show()
-                CheckValidation(tv_agentnote, alertDialog1)
-                //  alertDialog1.dismiss()
-            })
-
-            alertDialog1.show()
-
-        }catch (e: Exception){
-
+            sheet.show()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
-
     }
 
-    private fun getTabData(view: View, rv_recycler_view: RecyclerView) {
+    private fun getTabData(view: View, rv_recycler_view: RecyclerView, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
@@ -1009,7 +994,7 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                                                         );
                                                     }
 
-                                                })
+                                                }, isDark)
                                         rv_recycler_view.adapter = Useradapter
 
                                     }
@@ -1091,36 +1076,29 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
 
     private fun CheckValidation(
             tv_agentnote: EditText,
-            alertDialog1: AlertDialog
+            sheet: BottomSheetDialog
     ) {
         val jsUserList  = getSharedPreferences(Config.SHARED_PREF22, 0)
         val jsData = jsUserList.getString("jsData", null)
-        if(tv_agentnote.text.toString().isEmpty()){
-            tv_agentnote.setError("Please Enter notification note")
-        }else if(jsData==null){
+        if (tv_agentnote.text.toString().isEmpty()) {
+            tv_agentnote.error = "Please Enter notification note"
+        } else if (jsData == null) {
             val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this, R.style.MyDialogTheme)
             dialogBuilder.setMessage("Please select recipient.")
                 .setCancelable(false)
-                .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id ->
-                    dialog.dismiss()
-                })
+                .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
             val alert = dialogBuilder.create()
             alert.show()
-            val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-            pbutton.setTextColor(Color.RED)
-        }else{
-
-
-            getNotificationResult(jsData, tv_agentnote, alertDialog1)
-           // alertDialog1.dismiss()
-
+            alert.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setTextColor(Color.RED)
+        } else {
+            getNotificationResult(jsData, tv_agentnote, sheet)
         }
     }
 
     private fun getNotificationResult(
             jsData: String?,
             tv_agentnote: EditText,
-            alertDialog1: AlertDialog
+            alertDialog1: BottomSheetDialog
     ) {
         val userListData = getSharedPreferences(Config.SHARED_PREF22, 0)
         userListData.edit().clear().apply()
@@ -1211,70 +1189,25 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
                                 val jObject = JSONObject(response!!.body())
                                 Log.e(TAG, "RESPONSE 543 " + response!!.body())
                                 if (jObject.getString("StatusCode") == "0") {
-                                    val jsonObj =
-                                            jObject.getJSONObject("notificationDetailsUpdateInfo")
-                                    //Toast.makeText(this@NotificationActivity,jsonObj.getString("Message"),Toast.LENGTH_LONG).show()
-
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                            this@LoanListingActivity,
-                                            R.style.MyDialogTheme
+                                    val jsonObj = jObject.getJSONObject("notificationDetailsUpdateInfo")
+                                    showResultSheet(
+                                        title   = "Success",
+                                        message = jsonObj.getString("Message"),
+                                        isSuccess = true
                                     )
-                                    dialogBuilder.setIcon(R.drawable.logo)
-                                    dialogBuilder.setTitle(R.string.app_name)
-                                    dialogBuilder.setMessage(jsonObj.getString("Message"))
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        // finish()
-                                                        Log.e(TAG, "CLOSE  555")
-                                                        //  alertDialog1.dismiss()
-                                                        dialog.dismiss()
-
-
-                                                    })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-
-
                                 } else if (jObject.getString("StatusCode") == "1") {
-                                    //   progressDialog!!.dismiss()
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                            this@LoanListingActivity,
-                                            R.style.MyDialogTheme
+                                    showResultSheet(
+                                        title   = "Session Expired",
+                                        message = "Token Mismatch.",
+                                        isSuccess = false,
+                                        onOk = { Config.dologoutchanges(this@LoanListingActivity) }
                                     )
-                                    dialogBuilder.setMessage("Token Mismatch.")
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        dialog.dismiss()
-                                                        Config.dologoutchanges(this@LoanListingActivity)
-                                                        // alertDialog1.dismiss()
-
-                                                    })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.RED)
                                 } else {
-                                    //   progressDialog!!.dismiss()
-                                    val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(
-                                            this@LoanListingActivity,
-                                            R.style.MyDialogTheme
+                                    showResultSheet(
+                                        title   = "Failed",
+                                        message = "Data Synchronization Failed.",
+                                        isSuccess = false
                                     )
-                                    dialogBuilder.setMessage("Data Synchronization Failed.")
-                                            .setCancelable(false)
-                                            .setPositiveButton(
-                                                    "OK",
-                                                    DialogInterface.OnClickListener { dialog, id ->
-                                                        dialog.dismiss()
-                                                        //  alertDialog1.dismiss()
-                                                    })
-                                    val alert = dialogBuilder.create()
-                                    alert.show()
-                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-                                    pbutton.setTextColor(Color.BLUE)
                                 }
 
 
@@ -1316,6 +1249,27 @@ class LoanListingActivity : BaseActivity(), View.OnClickListener, ItemClickListe
 
     }
 
+
+    private fun showResultSheet(
+        title: String,
+        message: String,
+        isSuccess: Boolean = true,
+        onOk: (() -> Unit)? = null
+    ) {
+        val view = layoutInflater.inflate(R.layout.bottom_sheet_result_message, null)
+        val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+        val sheet = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+        sheet.setContentView(view)
+        sheet.setCancelable(false)
+        com.perfect.scoreconnect.Helper.PopupThemeHelper.applyResultMessage(view, isDark, isSuccess)
+        view.findViewById<TextView>(R.id.tvResultTitle)?.text = title
+        view.findViewById<TextView>(R.id.tvResultMessage)?.text = message
+        view.findViewById<Button>(R.id.btnResultOk)?.setOnClickListener {
+            sheet.dismiss()
+            onOk?.invoke()
+        }
+        sheet.show()
+    }
 
     private fun getList(value : Int) {
        // rvOverduelist.adapter = null

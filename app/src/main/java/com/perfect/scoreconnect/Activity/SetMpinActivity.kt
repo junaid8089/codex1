@@ -16,12 +16,15 @@ import android.view.WindowManager
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.perfect.scoreconnect.session.BaseActivity
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import kotlinx.android.synthetic.main.activity_setmpin.clear
 import kotlinx.android.synthetic.main.activity_setmpin.eight
@@ -675,23 +678,23 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
             et_4.text.clear()
             et_5.text.clear()
             et_6.text.clear()
-            val dialog1 = SessionDialog(this)
-            dialog1 .requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog1 .setCancelable(false)
-            dialog1 .setContentView(R.layout.set_mpin_popup)
-            val btn_Yes = dialog1 .findViewById(R.id.btn_Yes) as Button
-            val btn_No = dialog1 .findViewById(R.id.btn_No) as Button
 
-            btn_No.setOnClickListener {
-                dialog1 .dismiss()
+            val isDark = ThemeManager.isDarkMode(this)
+            val sheet = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            val sheetView = layoutInflater.inflate(R.layout.bottom_sheet_mpin_confirm, null)
+            sheet.setContentView(sheetView)
+            sheet.setCancelable(false)
+            PopupThemeHelper.applyMpinConfirm(sheetView, isDark)
+
+            sheetView.findViewById<Button>(R.id.btn_No).setOnClickListener {
+                sheet.dismiss()
             }
-
-            btn_Yes.setOnClickListener {
-                dialog1.dismiss()
+            sheetView.findViewById<Button>(R.id.btn_Yes).setOnClickListener {
+                sheet.dismiss()
                 setMpin(mPin)
             }
 
-            dialog1.show()
+            sheet.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }

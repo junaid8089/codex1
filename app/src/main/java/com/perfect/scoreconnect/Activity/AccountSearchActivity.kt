@@ -29,6 +29,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -790,28 +791,24 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 =
-                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = layoutInflater.inflate(R.layout.branchtype_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            val isDarkBranch = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkBranch = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
             getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog, isDark: Boolean = false) {
+    private fun getBranchList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
