@@ -60,7 +60,13 @@ class PhoneCallStatesService : Service() {
     }
 
     @SuppressLint("WrongConstant")
-    override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+
+        // intent can be null when the OS restarts the service after it was killed
+        if (intent == null) {
+            telephonyManager?.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+            return START_NOT_STICKY
+        }
 
         SubModule   = intent.getStringExtra("SubModule")
         FK_Account  = intent.getStringExtra("FK_Account")
