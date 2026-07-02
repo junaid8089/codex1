@@ -22,6 +22,7 @@ import android.widget.ListView
 import android.widget.Toast
 import com.perfect.scoreconnect.session.BaseActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -718,17 +719,11 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
 
     private fun FilterModule() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity)
-            val inflater1 =
-                this@DemandListActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searchmodule_popup, null)
+            val layout = layoutInflater.inflate(R.layout.searchmodule_popup, null)
             list_view = layout.findViewById(R.id.list_view)
-
-            /*  val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-              tv_popuptitle.setText("Choose Area")*/
-            builder.setView(layout)
-            val alertDialog1 = builder.create()
-            //   getMdulesList(alertDialog,modulejarray)
+            val isDarkModule = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
+            val alertDialog1 = BottomSheetDialog(this@DemandListActivity, R.style.CompactBottomSheetDialog)
+            alertDialog1.setContentView(layout)
 
             array_sort2 = java.util.ArrayList<ModuleModel>()
             array_sort2 = ArrayList<ModuleModel>()
@@ -751,7 +746,6 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                     )
                 )
             }
-            val isDarkModule = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
             sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2, isDarkModule)
             list_view!!.setAdapter(sadapter2)
             list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
@@ -775,7 +769,6 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog1.dismiss() }
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkModule)
             alertDialog1.show()
-            alertDialog1.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -787,9 +780,7 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
         strMaxAmnt = ""
 
         try {
-            val builder1 = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout1 = inflater1.inflate(R.layout.demand_sort_popup, null)
+            val layout1 = layoutInflater.inflate(R.layout.demand_sort_popup, null)
 
             val tv_sortDemanddate  = layout1.findViewById<EditText>(R.id.tv_sortDemanddate)
             val tv_sortAmountMin  = layout1.findViewById<EditText>(R.id.tv_sortAmountMin)
@@ -943,8 +934,8 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
             })
 
 
-            builder1.setView(layout1)
-            val alertDialogSort = builder1.create()
+            val alertDialogSort = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialogSort.setContentView(layout1)
 
             btnSort.setOnClickListener(View.OnClickListener {
                 val parser = SimpleDateFormat("dd-MM-yyyy")
@@ -970,10 +961,7 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySortPopup(layout1, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
             layout1.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialogSort.dismiss() }
             alertDialogSort.show()
-            alertDialogSort.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
-
-        }catch (e: Exception){
-
+        } catch (e: Exception) {
         }
     }
 
@@ -983,30 +971,22 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
         strMobNo = ""
         strCustName=""
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.demand_filter_popup, null)
+            val layout = layoutInflater.inflate(R.layout.demand_filter_popup, null)
             val tv_demandCustName  = layout.findViewById<EditText>(R.id.tv_demandCustName)
             val tv_demandphone  = layout.findViewById<EditText>(R.id.tv_demandphone)
             val tv_demandmodule  = layout.findViewById<EditText>(R.id.tv_demandmodule)
             val btn_Ok  = layout.findViewById<Button>(R.id.btnOk)
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             tv_demandmodule.keyListener=null
             tv_demandmodule.setOnClickListener(View.OnClickListener {
 //                sortData1()
                 try {
-                    val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@DemandListActivity)
-                    val inflater1 =
-                        this@DemandListActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-                    val layout = inflater1.inflate(R.layout.searchmodule_popup, null)
+                    val layout = layoutInflater.inflate(R.layout.searchmodule_popup, null)
                     list_view = layout.findViewById(R.id.list_view)
-
-                    /*  val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-                      tv_popuptitle.setText("Choose Area")*/
-                    builder.setView(layout)
-                    val alertDialog1 = builder.create()
-                 //   getMdulesList(alertDialog,modulejarray)
+                    val isDarkModule2 = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
+                    val alertDialog1 = BottomSheetDialog(this@DemandListActivity, R.style.CompactBottomSheetDialog)
+                    alertDialog1.setContentView(layout)
 
                     array_sort2 = java.util.ArrayList<ModuleModel>()
                     array_sort2 = ArrayList<ModuleModel>()
@@ -1029,7 +1009,6 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                             )
                         )
                     }
-                    val isDarkModule2 = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@DemandListActivity)
                     sadapter2 = ModuleListAdapter(this@DemandListActivity, array_sort2, isDarkModule2)
                     list_view!!.setAdapter(sadapter2)
                     list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
@@ -1052,7 +1031,6 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
                     layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog1.dismiss() }
                     com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkModule2)
                     alertDialog1.show()
-                    alertDialog1.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -1098,7 +1076,6 @@ class DemandListActivity: BaseActivity(), View.OnClickListener {
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applyFilterPopup(layout, com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this))
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }

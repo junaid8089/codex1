@@ -408,7 +408,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         intent.putExtra("strIMEI", strIMEI)
                                         startActivity(intent)
                                         finish()
-                                    } else if(jObject.getString("StatusCode") == "-8") {
+                                    }
+                                    else if(jObject.getString("StatusCode") == "-8") {
                                         val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoginActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage("Please Update License.")
                                             .setCancelable(false)
@@ -419,7 +420,8 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener , GoogleApiClien
                                         alert.show()
                                         val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
                                         pbutton.setTextColor(Color.RED)
-                                    } else {
+                                    }
+                                    else {
                                         val jobjt = jObject.getJSONObject("UserLoginInfodet")
                                         val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@LoginActivity, R.style.MyDialogTheme)
                                         dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))

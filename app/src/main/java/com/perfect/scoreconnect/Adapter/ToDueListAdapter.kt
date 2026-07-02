@@ -20,8 +20,10 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.perfect.scoreconnect.Activity.LoanDetailsActivity
 import com.perfect.scoreconnect.Helper.Config
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
 import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.R
 import org.json.JSONArray
@@ -219,9 +221,9 @@ class ToDueListAdapter(internal var context: Context, internal var jsonArray: JS
 
     private fun setReminder(title: String) {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.reminder_popup, null)
+            val layout = LayoutInflater.from(context).inflate(R.layout.reminder_popup, null)
+            val isDarkReminder = ThemeManager.isDarkMode(context)
+            PopupThemeHelper.applyReminder(layout, isDarkReminder)
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
             val ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
             etdate = layout.findViewById(R.id.etdate) as EditText
@@ -231,8 +233,8 @@ class ToDueListAdapter(internal var context: Context, internal var jsonArray: JS
             etdate!!.setKeyListener(null)
             ettime!!.setKeyListener(null)
 
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(context, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             etdis.setText(title + ". Please do the needful actions.")
 
             val c = Calendar.getInstance()
@@ -295,11 +297,14 @@ class ToDueListAdapter(internal var context: Context, internal var jsonArray: JS
         }
         cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
-        com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            .setMessage("Reminder set on calendar successfully.")
-            .setCancelable(false)
-            .setPositiveButton("OK") { d, _ -> d.dismiss() }
-            .create().show()
+        val resultView = LayoutInflater.from(context).inflate(R.layout.bottom_sheet_result_message, null)
+        val resultSheet = BottomSheetDialog(context, R.style.CompactBottomSheetDialog)
+        resultSheet.setContentView(resultView)
+        PopupThemeHelper.applyResultMessage(resultView, ThemeManager.isDarkMode(context), true)
+        resultView.findViewById<android.widget.TextView>(R.id.tvResultTitle)?.text = "Success"
+        resultView.findViewById<android.widget.TextView>(R.id.tvResultMessage)?.text = "Reminder set on calendar successfully."
+        resultView.findViewById<android.widget.Button>(R.id.btnResultOk)?.setOnClickListener { resultSheet.dismiss() }
+        resultSheet.show()
     }
 
     fun timeSelector() {

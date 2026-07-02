@@ -28,6 +28,7 @@ import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.gson.GsonBuilder
@@ -38,6 +39,7 @@ import com.perfect.scoreconnect.Adapter.UserListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.Helper.ItemClickListener
 import com.perfect.scoreconnect.Model.AreaModel
 import com.perfect.scoreconnect.Model.BranchtypeModel
@@ -1050,24 +1052,24 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 =
-                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = layoutInflater.inflate(R.layout.branchtype_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            getBranchList(alertDialog)
+            val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkBranch = ThemeManager.isDarkMode(requireContext())
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
+            getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog) {
+    private fun getBranchList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
@@ -1156,7 +1158,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                                 )
                                             )
                                         }
-                                        sadapter1 = BranchtypeListAdapter(context!!, array_sort1)
+                                        sadapter1 = BranchtypeListAdapter(context!!, array_sort1, isDark)
                                         list_view!!.setAdapter(sadapter1)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
                                             Config.Utils.hideSoftKeyBoard(context!!,view)
@@ -1224,7 +1226,7 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
                                                     }
                                                 }
                                             }
-                                            sadapter1 = BranchtypeListAdapter(context!!, array_sort1)
+                                            sadapter1 = BranchtypeListAdapter(context!!, array_sort1, isDark)
                                             list_view!!.adapter = sadapter1
                                         }
                                     })
@@ -1685,26 +1687,26 @@ class ConsolatedReport : Fragment(), View.OnClickListener, ItemClickListener {
 
     private fun getUser() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 =
-                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searchuser_popup, null)
+            val layout = layoutInflater.inflate(R.layout.searchuser_popup, null)
             list_view4 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             llsearchs  = layout.findViewById(R.id.llsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Select Assignee")
-            builder.setView(layout)
             llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            getUserList(alertDialog)
+            val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
+            val isDarkUser = ThemeManager.isDarkMode(requireContext())
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkUser)
+            getUserList(alertDialog, isDarkUser)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getUserList(dialog: AlertDialog) {
+    private fun getUserList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
