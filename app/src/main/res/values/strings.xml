@@ -368,6 +368,18 @@
     <string name="BankKey">d.22333</string>
     <string name="BankName">PERFECT SCORE BANK  HEAD  OFFICE</string>
 
+<!--    <string name="BankKey">C.1391</string>-->
+<!--    <string name="BankName">Kannur Service Co-operative Bank Ltd., No.C.1391 HEAD OFFICE CUM BRANCH</string>-->
+
+<!--    <string name="BankKey">VAS24</string>-->
+<!--    <string name="BankName">PERFECT SCORE BANK VAS HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">F.1830</string>-->
+<!--    <string name="BankName">The Puduppadi Service Co-operative Bank Ltd., No.F.1830 Head Office Cum Main Bran</string>-->
+
+<!--    <string name="BankKey">LL.136</string>-->
+<!--    <string name="BankName">NADUVIL SERVICE CO-OPERATIVE BANK LTD.NO.LL.136 HEAD OFFICE</string>-->
+
 <!--    <string name="BankKey">F.1500</string>-->
 <!--    <string name="BankName">The Kadalundi Service Co-operative Bank Ltd., No.F.1500 HEAD OFFICE</string>-->
 
@@ -420,6 +432,26 @@
 <!--    <string name="BankName">"The Mannarkkad Rural Service Co-Operative Bank Ltd. No. P.922, HO AND MAIN BRANCH"</string>-->
 
     <!-- <string name="BankKey">P.922</string>-->
+
+<!--    <string name="BankKey">D.2417</string>-->
+<!--    <string name="BankName">Kodiyathoor Service Co-operative Bank Ltd., No.D.2417 HEAD OFFICE</string>-->
+
+<!--    <string name="BankKey">F.761</string>-->
+<!--    <string name="BankName">The Kayanna Service Co-operative Bank Ltd.No.F.761 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">F.1251</string>-->
+<!--    <string name="BankName">Nattika Firka Co-operative Rural Bank Ltd., No.F.1251 HEAD OFFICE</string>-->
+
+<!--    <string name="BankKey">D.1946</string>-->
+<!--    <string name="BankName">The East Ernad Service Co-operative Bank Ltd., No.D.1946 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">D.2747</string>-->
+<!--    <string name="BankName">Kuttikkattoor Co-operative Urban Society Ltd.D.2747 HEAD OFFICE CUM MAIN BRANCH</string>-->
+
+<!--    <string name="BankKey">M.123</string>-->
+<!--    <string name="BankName">MITCO SCORE BANK HEAD OFFICE</string>-->
+
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

@@ -682,6 +682,8 @@ class SetMpinActivity : AppCompatActivity() , View.OnClickListener {
                         requestObject1.put("BankKey",  commonCode)
                         requestObject1.put("CommonAPIURL",CommonAPIURL)
                         requestObject1.put("CommonAPI", CommonAPI)
+
+                        Log.e("TAG","requestObject1  6501   "+requestObject1)
                     } catch (e: Exception) {
                         progressDialog!!.dismiss()
                         e.printStackTrace()

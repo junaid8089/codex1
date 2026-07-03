@@ -832,7 +832,6 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 Log.e("RESPONSE  ",""+response.toString())
-                                val jobjt = jObject.getJSONObject("MPINInfodet")
                                 if (jObject.getString("StatusCode") == "0") {
                                     intent = Intent(applicationContext, HomeActivity::class.java)
                                     startActivity(intent)
@@ -856,9 +855,21 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                         startActivity(intent)
                                         finish()
                                     }*/
+                                }else if(jObject.getString("StatusCode") == "-8") {
+                                    val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
+                                    dialogBuilder.setMessage("Please Update License.")
+                                        .setCancelable(false)
+                                        .setPositiveButton("OK", DialogInterface.OnClickListener {
+                                                dialog, id -> dialog.dismiss()
+                                        })
+                                    val alert = dialogBuilder.create()
+                                    alert.show()
+                                    val pbutton = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+                                    pbutton.setTextColor(Color.RED)
                                 }
-                              else if(jObject.getString("StatusCode") == "1") {
+                                else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
+                                    val jobjt = jObject.getJSONObject("MPINInfodet")
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
@@ -881,6 +892,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                     et_4.text.clear()
                                     et_5.text.clear()
                                     et_6.text.clear()
+                                    val jobjt = jObject.getJSONObject("MPINInfodet")
                                     val dialogBuilder = android.app.AlertDialog.Builder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)

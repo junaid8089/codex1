@@ -114,7 +114,7 @@ class SplashActivity : AppCompatActivity() {
 			call!!.enqueue(object : Callback<String?> {
 				override fun onResponse(call: Call<String?>, response: Response<String?>) {
 					try {
-//						Log.i("Imagedetails", response.body())
+						Log.i("Imagedetails", ""+response.body())
 						val jObject = JSONObject(response.body())
 						val statuscode = jObject.getString("StatusCode")
 						if (statuscode == "0") {
@@ -182,7 +182,7 @@ class SplashActivity : AppCompatActivity() {
 				}
 
 				override fun onFailure(call: Call<String?>, t: Throwable) {
-					Log.i("Imagedetails", "Something went wrong")
+					Log.i("Imagedetails", "Something went wrong "+t.message)
 				}
 			})
 		} catch (e: java.lang.Exception) {

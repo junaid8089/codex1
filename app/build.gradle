@@ -18,6 +18,7 @@ android {
     compileSdkVersion 34
     defaultConfig {
         applicationId "com.perfect.scoreconnect"
+//        applicationId "com.perfect.scoreconnect_mitco"
 //        applicationId "com.perfect.scoreconnect_ccscb"
         minSdkVersion 19
         targetSdkVersion 34

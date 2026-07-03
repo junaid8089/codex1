@@ -10,6 +10,7 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import android.widget.RemoteViews
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.example.utils.BadgeHelper
@@ -30,9 +31,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         // TODO(developer): Handle FCM messages here.
         // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
-        Log.v("sdfsdfsdfdd", "From: ${remoteMessage.from}")
-        Log.e(TAG, "1234567   Message data payload : ${remoteMessage.data}")
+        Log.d(TAG, "123456701   From: ${remoteMessage.from}")
+        Log.d(TAG, "123456702   Message data payload : ${remoteMessage.data}")
         if (remoteMessage.data.isNotEmpty() || remoteMessage.notification != null){
+            Log.d(TAG, "12345670211   remoteMessage : ${remoteMessage.data}")
+            Log.d(TAG, "12345670212   remoteMessage : ${remoteMessage.notification}")
             createNotificationChannel(this)
             sendNotification(this, remoteMessage)
 
@@ -43,7 +46,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         // Check if message contains a notification payload.
         remoteMessage.notification?.let {
-            Log.e("sdfsdfsdfdd", "Message Notification Body: ${it.body}")
+            Log.d(TAG, "123456703   Message Notification Body: ${it.body}")
         }
 
         // Also if you intend on generating your own notifications as a result of a received FCM
@@ -55,7 +58,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val isAppOpen = MyApplication.lifecycleObserver.isAppInForeground()
 //        val badgeHelper = BadgeHelper(this)
 //        badgeHelper.setBadgeCount(5)  // Set badge count to 5
-        Log.e(TAG,"isAppOpen  :  22222222    "+isAppOpen)
+        Log.d(TAG,"123456704  isAppOpen  :  22222222    "+isAppOpen)
         //Log.e(TAG,"isAppOpen  :  22222222    "+remoteMessage.data.get("mydata2"))
 
 //        if (MyApplication.isAppInForeground()) {
@@ -76,7 +79,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
        // val pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
 
         val notificationIntent: Intent = if (MyApplication.isAppInForeground()) {
-
+            Log.d(TAG,"1234567041   :   notificationIntent  ")
             Intent(this, MyApplication.lifecycleObserver.getCurrentActivityName()::class.java).apply {
                 putExtra("screen", "001")
                 flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -103,6 +106,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             ?: remoteMessage.notification?.body
             ?: "Default Body"
 
+        Log.d(TAG,"123456705   title :    "+title)
+        Log.d(TAG,"123456705   body  :    "+body)
 
         val notificationBuilder = NotificationCompat.Builder(context, getString(R.string.notification_channel_id))
             .setSmallIcon(R.drawable.sclogo_notification)
@@ -241,7 +246,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             val channel = NotificationChannel(
                 getString(R.string.notification_channel_id),
                 CHANNEL_NAME,
-                NotificationManager.IMPORTANCE_DEFAULT
+                NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = CHANNEL_DESCRIPTION
             }
