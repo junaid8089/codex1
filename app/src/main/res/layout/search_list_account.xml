@@ -100,6 +100,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_marginStart="6dp"
+                android:visibility="gone"
                 android:src="@drawable/ic_arrow_right"
                 android:tint="#C0C8D4" />
 

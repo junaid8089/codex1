@@ -2338,27 +2338,20 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                 Log.e(TAG, "onResponse   1384   " + response.body());
                                 val jobjt = jObject.getJSONObject("NotificationDetails")
                                 if (jObject.getString("StatusCode") == "0") {
-                                    tvnotificationcount?.visibility = View.VISIBLE
-
-                                    ////////////todo akn ////////////
-                                    val count: String = jobjt.getString("count")
-                                    val parsedInt = count.toInt()
-                                    val s: Int = 1
-                                    val newcount = parsedInt + s
-                                    if (parsedInt == 0) {
+                                    val jsArray = jobjt.getJSONArray("NotificationInfo")
+                                    var unreadCount = 0
+                                    for (i in 0 until jsArray.length()) {
+                                        val item = jsArray.getJSONObject(i)
+                                        if (item.optString("isRead") == "0") unreadCount++
+                                    }
+                                    if (unreadCount == 0) {
                                         tvnotificationcount?.visibility = GONE
+                                        com.example.utils.BadgeHelper(this@HomeActivity).setBadgeCount(0)
                                     } else {
                                         tvnotificationcount?.visibility = VISIBLE
-                                        tvnotificationcount?.setText(count)
+                                        tvnotificationcount?.text = unreadCount.toString()
+                                        com.example.utils.BadgeHelper(this@HomeActivity).setBadgeCount(unreadCount)
                                     }
-                                    //  tvnotificationcount!!.setText(count)
-                                    ///////////////////////////////////
-//                                    val jsArray = jobjt.getJSONArray("NotificationInfo")
-//                                    if(jsArray.length()>0) {
-//                                        tvnotificationcount!!.setText(""+jsArray.length())
-//                                    }else{
-//                                        tvnotificationcount!!.setText("0")
-//                                    }
                                 } else {
                                     tvnotificationcount?.visibility = View.GONE
                                     tvnotificationcount?.setText("0")
