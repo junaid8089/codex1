@@ -896,7 +896,6 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 progressDialog!!.dismiss()
                                 val jObject = JSONObject(response.body())
                                 Log.e("RESPONSE  ",""+response.toString())
-                                val jobjt = jObject.getJSONObject("MPINInfodet")
                                 if (jObject.getString("StatusCode") == "0") {
                                     intent = Intent(applicationContext, HomeActivity::class.java)
                                     startActivity(intent)
@@ -935,6 +934,7 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else if(jObject.getString("StatusCode") == "1") {
                                     progressDialog!!.dismiss()
+                                    val jobjt = jObject.getJSONObject("MPINInfodet")
                                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@MpinActivity, R.style.MyDialogTheme)
                                     dialogBuilder.setMessage(jobjt.getString("ResponseMessage"))
                                         .setCancelable(false)
@@ -951,6 +951,8 @@ class MpinActivity : AppCompatActivity(), View.OnClickListener {
                                 }
                                 else {
                                     progressDialog!!.dismiss()
+
+                                    val jobjt = jObject.getJSONObject("MPINInfodet")
                                     et_1.text.clear()
                                     et_2.text.clear()
                                     et_3.text.clear()
