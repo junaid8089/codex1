@@ -128,11 +128,12 @@
 
             <ImageView
                 android:id="@+id/imgSearch"
-                android:layout_width="42dp"
+                android:layout_width="35dp"
                 android:layout_height="42dp"
                 android:layout_marginLeft="10dp"
                 android:background="@drawable/defaulter_intimation_button_bg"
                 android:padding="10dp"
+                android:tint="@color/colorWhite"
                 android:src="@drawable/ic_search" />
 
         </LinearLayout>

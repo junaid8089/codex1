@@ -29,6 +29,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -120,12 +121,10 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
     @SuppressLint("InflateParams")
     private fun getModule() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.module_popup, null)
+            val layout = layoutInflater.inflate(R.layout.module_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             val isDarkModule = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkModule)
@@ -163,7 +162,6 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
                     alertDialog.dismiss()
                 }
             alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -304,12 +302,10 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
 
     private fun getMemberNoCode() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
+            val layout = layoutInflater.inflate(R.layout.pendinginst_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             val isDarkShare = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkShare)
@@ -322,7 +318,6 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
                 alertDialog.dismiss()
             })
             alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -703,37 +698,41 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
         val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
         val dp = resources.displayMetrics.density
 
-        val screenBg  = if (isDark) "#0D1B2E" else "#F4F7FB"
-        val toolbarBg = if (isDark) "#0A1623" else "#FFFFFF"
-        val toolbarBdr= if (isDark) "#1A2E45" else "#E5E9EE"
-        val cardBg    = if (isDark) "#142233" else "#FFFFFF"
+        val screenBg  = if (isDark) "#131F2E" else "#F4F7FB"
+        val toolbarBg = if (isDark) "#131F2E" else "#FFFFFF"
+        val toolbarBdr= if (isDark) "#1C2D40" else "#E5E9EE"
+        val cardBg    = if (isDark) "#1A2840" else "#FFFFFF"
         val textMain  = if (isDark) "#FFFFFF" else "#1F2933"
         val textMuted = if (isDark) "#6B84A0" else "#7B8794"
-        val inputBg   = if (isDark) "#1E2D42" else "#F8FAFC"
-        val inputBdr  = if (isDark) "#2E3A4E" else "#DDE4EE"
-        val inputText = if (isDark) "#E8EDF5" else "#1F2933"
-        val inputHint = if (isDark) "#5A6A7A" else "#9AAAB8"
+        val inputBg   = if (isDark) "#243347" else "#EFF3F8"
+        val inputBdr  = if (isDark) "#243347" else "#C8D4E0"
+        val inputText = if (isDark) "#FFFFFF"  else "#1F2933"
+        val inputHint = if (isDark) "#8FAEC8"  else "#9AAAB8"
         val iconBg    = if (isDark) "#1A2E45" else "#F0F4F8"
         val iconBdr   = if (isDark) "#2A4060" else "#DDE4EE"
         val iconTint  = if (isDark) "#7EB3E0" else "#1565C0"
+
+        fun inputFieldBg() = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(Color.parseColor(inputBg))
+            if (!isDark) setStroke((1f * dp).toInt(), Color.parseColor(inputBdr))
+        }
 
         // Screen background
         findViewById<android.widget.LinearLayout>(R.id.rl_main)
             ?.setBackgroundColor(Color.parseColor(screenBg))
 
-        // Toolbar background with border
-        val toolbarDrawable = android.graphics.drawable.GradientDrawable().apply {
-            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-            setColor(Color.parseColor(toolbarBg))
-            setStroke((1f * dp).toInt(), Color.parseColor(toolbarBdr))
-        }
-        findViewById<android.widget.LinearLayout>(R.id.header)?.background = toolbarDrawable
-
-        // Toolbar title
+        // Toolbar
+        findViewById<android.widget.LinearLayout>(R.id.header)?.background =
+            android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                setColor(Color.parseColor(toolbarBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(toolbarBdr))
+            }
         findViewById<android.widget.TextView>(R.id.tvScreenTitle)
             ?.setTextColor(Color.parseColor(textMain))
 
-        // Icon buttons (back + home)
         fun iconButtonDrawable() = android.graphics.drawable.GradientDrawable().apply {
             shape = android.graphics.drawable.GradientDrawable.RECTANGLE
             cornerRadius = 8f * dp
@@ -753,11 +752,11 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
         findViewById<androidx.cardview.widget.CardView>(R.id.cvFilterCard)
             ?.setCardBackgroundColor(Color.parseColor(cardBg))
 
-        // Filter section label
+        // Section label
         findViewById<android.widget.TextView>(R.id.tvFilterLabel)
             ?.setTextColor(Color.parseColor(textMuted))
 
-        // Input fields
+        // Input fields — background + text + hint
         val inputIds = listOf(
             R.id.edt_txt_module, R.id.edt_txt_branch, R.id.edt_txt_cus_name,
             R.id.edt_txt_memberno_pop, R.id.edt_txt_memberno,
@@ -765,53 +764,41 @@ class AccountSearchActivity : BaseActivity() , View.OnClickListener {
         )
         inputIds.forEach { id ->
             val et = findViewById<android.widget.EditText>(id) ?: return@forEach
-            et.background = android.graphics.drawable.GradientDrawable().apply {
-                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                cornerRadius = 8f * dp
-                setColor(Color.parseColor(inputBg))
-                setStroke((1f * dp).toInt(), Color.parseColor(inputBdr))
-            }
+            et.background = inputFieldBg()
             et.setTextColor(Color.parseColor(inputText))
             et.setHintTextColor(Color.parseColor(inputHint))
-            et.compoundDrawables.forEach { d -> d?.setTint(Color.parseColor(inputHint)) }
+            // Tint compound drawables (arrow icons)
+            val tintList = android.content.res.ColorStateList.valueOf(Color.parseColor(inputHint))
+            et.compoundDrawableTintList = tintList
         }
 
         // Reset button
         findViewById<android.widget.Button>(R.id.btnReset)?.apply {
-            background = android.graphics.drawable.GradientDrawable().apply {
-                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                cornerRadius = 8f * dp
-                setColor(Color.parseColor(iconBg))
-                setStroke((1f * dp).toInt(), Color.parseColor(iconBdr))
-            }
+            background = inputFieldBg()
             setTextColor(Color.parseColor(textMuted))
         }
     }
 
     private fun getBranchType() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 =
-                getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = layoutInflater.inflate(R.layout.branchtype_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
-            val alertDialog = builder.create()
-            val isDarkBranch = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkBranch = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
             getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
-            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog, isDark: Boolean = false) {
+    private fun getBranchList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {

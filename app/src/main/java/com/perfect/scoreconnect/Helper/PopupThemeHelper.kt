@@ -220,8 +220,11 @@ object PopupThemeHelper {
         }
         rootView.findViewById<EditText>(R.id.etsearch)?.let {
             it.setTextColor(Color.parseColor("#E8EDF5"))
-            it.setHintTextColor(Color.parseColor("#5A6A7A"))
+            it.setHintTextColor(Color.parseColor("#8AA8C4"))
         }
+        // Section label ("BRANCHES" / "TEAM MEMBERS")
+        rootView.findViewById<TextView>(R.id.tvSectionLabel)
+            ?.setTextColor(Color.parseColor("#5A7A9A"))
     }
 
     /**
@@ -255,7 +258,11 @@ object PopupThemeHelper {
             cornerRadius = 8f * dp
             setColor(Color.parseColor("#1A2C3D"))
         }
-        // Branch field
+        // Branch field — edt_txt_branch is a TextInputEditText inside TextInputLayout (llbranch)
+        // Must set hint color on the TextInputLayout, not the EditText
+        rootView.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.llbranch)?.let { til ->
+            til.defaultHintTextColor = android.content.res.ColorStateList.valueOf(Color.parseColor("#8AA8C4"))
+        }
         rootView.findViewById<EditText>(R.id.edt_txt_branch)?.let {
             it.background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
@@ -264,7 +271,7 @@ object PopupThemeHelper {
                 setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
             }
             it.setTextColor(Color.parseColor("#E8EDF5"))
-            it.setHintTextColor(Color.parseColor("#5A6A7A"))
+            it.setHintTextColor(Color.parseColor("#8AA8C4"))
         }
         // Assignee field container
         rootView.findViewById<EditText>(R.id.edt_txt_assignedto)?.let { et ->
@@ -275,7 +282,7 @@ object PopupThemeHelper {
                 setStroke((1f * dp).toInt(), Color.parseColor("#2E3A4E"))
             }
             et.setTextColor(Color.parseColor("#E8EDF5"))
-            et.setHintTextColor(Color.parseColor("#5A6A7A"))
+            et.setHintTextColor(Color.parseColor("#8AA8C4"))
         }
         // Cancel button
         rootView.findViewById<LinearLayout>(R.id.ll_cancel)?.let { cancel ->
@@ -530,6 +537,243 @@ object PopupThemeHelper {
         // OK / Set Reminder button — always blue
         rootView.findViewById<LinearLayout>(R.id.ll_ok)
             ?.background = shapeFill("#3B5BDB", 12f)
+    }
+
+    /**
+     * Apply dark/light theme to the generic result message bottom sheet (bottom_sheet_result_message.xml).
+     * [isSuccess] controls icon circle colour (green = success, red = error).
+     */
+    fun applyResultMessage(rootView: View, isDark: Boolean, isSuccess: Boolean = true) {
+        val dp = rootView.resources.displayMetrics.density
+
+        val sheetBg    = if (isDark) "#1A2535" else "#FFFFFF"
+        val divider    = if (isDark) "#2A3650" else "#E8ECF0"
+        val titleColor = if (isDark) "#E8EDF5" else "#1F2933"
+        val msgColor   = if (isDark) "#8E99A8" else "#7B8794"
+        val btnBg      = if (isDark) "#1B4070" else "#145C8A"
+
+        // Icon circle colours
+        val iconCircleBg  = if (isSuccess)
+            if (isDark) "#0D3320" else "#E6F6EF"
+        else
+            if (isDark) "#2A1515" else "#FFECEC"
+        val iconCircleBdr = if (isSuccess)
+            if (isDark) "#1A5535" else "#A8E6C8"
+        else
+            if (isDark) "#4A2020" else "#F5BCBC"
+        val iconTint = if (isSuccess)
+            if (isDark) "#4CD97B" else "#11845B"
+        else
+            if (isDark) "#FF7070" else "#D93025"
+
+        // Sheet background — rounded top corners
+        rootView.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadii = floatArrayOf(
+                20f * dp, 20f * dp,
+                20f * dp, 20f * dp,
+                0f, 0f, 0f, 0f
+            )
+            setColor(Color.parseColor(sheetBg))
+        }
+
+        // Drag handle
+        rootView.findViewById<View>(R.id.viewDragHandle)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Icon circle
+        rootView.findViewById<LinearLayout>(R.id.ivIconWrapper)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor(iconCircleBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(iconCircleBdr))
+            }
+        rootView.findViewById<ImageView>(R.id.ivResultIcon)
+            ?.setColorFilter(Color.parseColor(iconTint))
+
+        // Title
+        rootView.findViewById<TextView>(R.id.tvResultTitle)
+            ?.setTextColor(Color.parseColor(titleColor))
+
+        // Divider
+        rootView.findViewById<View>(R.id.viewDivider)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Message
+        rootView.findViewById<TextView>(R.id.tvResultMessage)
+            ?.setTextColor(Color.parseColor(msgColor))
+
+        // OK button
+        rootView.findViewById<Button>(R.id.btnResultOk)?.apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(Color.parseColor(btnBg))
+            }
+            setTextColor(Color.WHITE)
+        }
+    }
+
+    /**
+     * Apply dark/light theme to the Notification Post bottom sheet (bottom_sheet_notification_post.xml).
+     */
+    fun applyNotificationPost(rootView: View, isDark: Boolean) {
+        val dp = rootView.resources.displayMetrics.density
+
+        val sheetBg    = if (isDark) "#1A2535" else "#FFFFFF"
+        val divider    = if (isDark) "#2A3650" else "#E8ECF0"
+        val titleColor = if (isDark) "#E8EDF5" else "#1F2933"
+        val closeColor = if (isDark) "#6B84A0" else "#7B8794"
+        val labelColor = if (isDark) "#6B84A0" else "#7B8794"
+        val cardBg     = if (isDark) "#142233" else "#F5F7FA"
+        val cardBdr    = if (isDark) "#1E3450" else "#DDE4EE"
+        val inputBg    = if (isDark) "#1E2D42" else "#FFFFFF"
+        val inputBdr   = if (isDark) "#2A4060" else "#D8DEE9"
+        val inputText  = if (isDark) "#E8EDF5" else "#1F2933"
+        val inputHint  = if (isDark) "#4A6A8A" else "#9AA3AE"
+        val submitBg   = if (isDark) "#1B4070" else "#145C8A"
+
+        // Sheet background — rounded top corners
+        rootView.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadii = floatArrayOf(
+                20f * dp, 20f * dp,
+                20f * dp, 20f * dp,
+                0f, 0f, 0f, 0f
+            )
+            setColor(Color.parseColor(sheetBg))
+        }
+
+        // Drag handle
+        rootView.findViewById<View>(R.id.viewDragHandle)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Title
+        rootView.findViewById<TextView>(R.id.tvSheetTitle)
+            ?.setTextColor(Color.parseColor(titleColor))
+
+        // Close button
+        rootView.findViewById<TextView>(R.id.tvClose)
+            ?.setTextColor(Color.parseColor(closeColor))
+
+        // Divider
+        rootView.findViewById<View>(R.id.viewDivider)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Note card background
+        rootView.findViewById<LinearLayout>(R.id.llNoteCard)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(Color.parseColor(cardBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(cardBdr))
+            }
+
+        // Note label
+        rootView.findViewById<TextView>(R.id.tvNoteLabel)
+            ?.setTextColor(Color.parseColor(labelColor))
+
+        // Agent note input
+        rootView.findViewById<android.widget.EditText>(R.id.tv_agentnote)?.apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 8f * dp
+                setColor(Color.parseColor(inputBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(inputBdr))
+            }
+            setTextColor(Color.parseColor(inputText))
+            setHintTextColor(Color.parseColor(inputHint))
+        }
+
+        // Submit button
+        rootView.findViewById<Button>(R.id.btnSubmit)?.apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(Color.parseColor(submitBg))
+            }
+            setTextColor(Color.WHITE)
+        }
+    }
+
+    /**
+     * Apply dark/light theme to the MPIN confirmation bottom sheet (bottom_sheet_mpin_confirm.xml).
+     */
+    fun applyMpinConfirm(rootView: View, isDark: Boolean) {
+        val dp = rootView.resources.displayMetrics.density
+
+        val sheetBg   = if (isDark) "#1A2535" else "#FFFFFF"
+        val divider   = if (isDark) "#2A3650" else "#E8ECF0"
+        val iconCircleBg  = if (isDark) "#0E2233" else "#E8F3FB"
+        val iconCircleBdr = if (isDark) "#1A3A55" else "#B3D4EE"
+        val iconTint  = if (isDark) "#6EC6F5" else "#145C8A"
+        val titleColor = if (isDark) "#E8EDF5" else "#1F2933"
+        val msgColor  = if (isDark) "#8E99A8" else "#7B8794"
+        val yesBg     = if (isDark) "#1B4070" else "#145C8A"
+        val noBg      = if (isDark) "#1E2D42" else "#F0F4F8"
+        val noBdr     = if (isDark) "#2E3A4E" else "#DDE4EE"
+        val noText    = if (isDark) "#9AA3AE" else "#4A5568"
+
+        // Sheet background — top-only rounded corners
+        rootView.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadii = floatArrayOf(
+                20f * dp, 20f * dp,
+                20f * dp, 20f * dp,
+                0f, 0f,
+                0f, 0f
+            )
+            setColor(Color.parseColor(sheetBg))
+        }
+
+        // Drag handle
+        rootView.findViewById<View>(R.id.viewDragHandle)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Icon circle wrapper
+        rootView.findViewById<LinearLayout>(R.id.ivIconWrapper)?.background =
+            GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor(iconCircleBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(iconCircleBdr))
+            }
+
+        // Icon tint
+        rootView.findViewById<ImageView>(R.id.ivIcon)
+            ?.setColorFilter(Color.parseColor(iconTint))
+
+        // Title
+        rootView.findViewById<TextView>(R.id.dialog_title)
+            ?.setTextColor(Color.parseColor(titleColor))
+
+        // Divider line
+        rootView.findViewById<View>(R.id.viewDivider)
+            ?.setBackgroundColor(Color.parseColor(divider))
+
+        // Message
+        rootView.findViewById<TextView>(R.id.dialog_message)
+            ?.setTextColor(Color.parseColor(msgColor))
+
+        // Yes button — solid primary
+        rootView.findViewById<Button>(R.id.btn_Yes)?.apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(Color.parseColor(yesBg))
+            }
+            setTextColor(Color.WHITE)
+        }
+
+        // No / Cancel button — subtle
+        rootView.findViewById<Button>(R.id.btn_No)?.apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * dp
+                setColor(Color.parseColor(noBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(noBdr))
+            }
+            setTextColor(Color.parseColor(noText))
+        }
     }
 
     /** Recursively tint TextViews that don't have a set background drawable (plain labels). */

@@ -161,10 +161,14 @@ class NotificationPostInboxActivity : BaseActivity(), View.OnClickListener {
 
                                         val lLayout = GridLayoutManager(this@NotificationPostInboxActivity, 1)
                                         rcyNotif.layoutManager = lLayout as RecyclerView.LayoutManager?
-                                       // rcyNotif.addItemDecoration(SimpleDividerDecoration(this@NotificationPostInboxActivity))
                                         rcyNotif.setHasFixedSize(true)
-//                                        val adapter = NotificationPostInboxAdapter(this@NotificationPostInboxActivity,jsArray)
-//                                        rcyNotif.adapter = adapter
+                                        val isDarkInbox = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@NotificationPostInboxActivity)
+                                        val adapter = NotificationPostInboxAdapter(
+                                            this@NotificationPostInboxActivity,
+                                            jsArray,
+                                            isDarkInbox
+                                        ) { _, _ -> }
+                                        rcyNotif.adapter = adapter
 
                                     }else{
                                         val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@NotificationPostInboxActivity, R.style.MyDialogTheme)
