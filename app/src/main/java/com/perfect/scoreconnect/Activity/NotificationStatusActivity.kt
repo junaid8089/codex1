@@ -324,7 +324,12 @@ class NotificationStatusActivity : BaseActivity(),View.OnClickListener {
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jsArray = jobjt.getJSONArray("NotificationInfo")
                                    // txtHeader!!.text= ""+jsArray.length().toString()+""
-                                    txt_inbox!!.text = ""+jsArray.length().toString()+""
+                                    var unreadInboxCount = 0
+                                    for (i in 0 until jsArray.length()) {
+                                        val notifItem = jsArray.getJSONObject(i)
+                                        if (notifItem.optString("readStatus") == "0") unreadInboxCount++
+                                    }
+                                    txt_inbox!!.text = ""+unreadInboxCount.toString()+""
                                     if(jsArray.length()>0){
 
                                             for( i in 0 until  jsArray.length()){
