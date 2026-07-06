@@ -18,38 +18,48 @@
             android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="60dp"
+            android:background="@drawable/defaulter_toolbar_bg"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
             android:layout_alignParentTop="true"
-            android:background="@drawable/headertoolbar">
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp">
+
             <ImageView
                 android:id="@+id/imback"
-                android:src="@drawable/backarrow"
-                android:layout_weight="3"
-                android:layout_gravity="left|center_vertical"
-                android:layout_margin="10dp"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="Account Details"
-                android:textSize="18dp"
-                android:textStyle="bold"
-                android:padding="5dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:textColor="@color/colorWhite"
-                android:layout_weight="1"/>
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/defaulter_icon_button_bg"
+                android:padding="8dp"
+                android:src="@drawable/backarrowblack" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Account Details"
+                    android:textColor="@color/defaulter_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:ellipsize="end"
+                    android:singleLine="true" />
+            </LinearLayout>
+
             <ImageView
                 android:id="@+id/imHome"
-                android:src="@drawable/ic_menu_home"
-                android:layout_margin="10dp"
-                android:layout_gravity="right|center_vertical"
-                android:layout_alignParentLeft="true"
-                android:layout_width="match_parent"
-                android:layout_weight="3"
-                android:layout_height="match_parent"/>
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/defaulter_icon_button_bg"
+                android:padding="8dp"
+                android:src="@drawable/homeblack" />
         </LinearLayout>
 
         <ScrollView
@@ -66,7 +76,7 @@
                 android:layout_height="match_parent">
                 <androidx.cardview.widget.CardView
                     android:id="@+id/pers_info_detail"
-                    app:cardCornerRadius="10dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="30dp"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="10dp"
@@ -76,273 +86,199 @@
                     app:cardBackgroundColor="@color/color_activity_transparent"
                     android:layout_height="wrap_content">
                     <LinearLayout
+                        android:id="@+id/llPersonalCardBg"
                         android:orientation="vertical"
-                        android:background="@color/colorWhite"
+                        android:background="@drawable/bg_personal_card_gradient"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="14dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <TextView
-                            android:id="@+id/tv_name"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            android:paddingLeft="10dp"
-                            android:paddingTop="10dp"
-                            android:layout_gravity="center"
-                            android:textColor="@color/black"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
-                        <TextView
-                            android:id="@+id/tv_number"
-                            android:textSize="12sp"
-                            android:paddingLeft="10dp"
-                            android:layout_gravity="center"
-                            android:textColor="@color/black"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_margin="10dp"
-                            android:orientation="horizontal">
+                            android:orientation="horizontal"
+                            android:gravity="top">
+
+                            <ImageView
+                                android:id="@+id/personal_img"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/image_circle"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/placeholder"/>
+
                             <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:gravity="center"
-                                    android:layout_weight="2">
-                                <ImageView
-                                    android:id="@+id/personal_img"
-                                    android:layout_width="100dp"
-                                    android:layout_height="100dp"
-                                    android:scaleType="fitXY"
-                                    android:src="@drawable/placeholder"/>
-                            </LinearLayout>
-                            <LinearLayout
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:layout_marginLeft="5dp"
-                                android:layout_marginRight="5dp"
+                                android:layout_marginStart="12dp"
                                 android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_name"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/colorWhite"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content" />
+                                <TextView
+                                    android:id="@+id/tv_number"
+                                    android:textSize="12sp"
+                                    android:layout_marginTop="2dp"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/loan_header_navy_soft"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content" />
                                 <TextView
                                     android:id="@+id/tv_address"
                                     android:text=" "
-                                    android:layout_weight="1"
-                                    android:textSize="13sp"
-                                    android:layout_gravity="center"
-                                    android:textColor="@color/black"
+                                    android:layout_marginTop="4dp"
+                                    android:textSize="12sp"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/loan_header_navy_soft"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content" />
                                 <TextView
                                     android:id="@+id/tv_CusAddress1"
                                     android:text=" "
-                                    android:layout_weight="1"
-                                    android:textSize="13sp"
-                                    android:layout_gravity="center"
-                                    android:textColor="@color/black"
+                                    android:textSize="12sp"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/loan_header_navy_soft"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content" />
                                 <TextView
                                     android:id="@+id/tv_Post"
                                     android:text=" "
-                                    android:layout_weight="1"
-                                    android:textSize="13sp"
-                                    android:layout_gravity="center"
-                                    android:textColor="@color/black"
+                                    android:textSize="12sp"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/loan_header_navy_soft"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content" />
                                 <TextView
                                     android:id="@+id/tv_mob_no"
-                                    android:layout_weight="1"
-                                    android:textSize="15sp"
-                                    android:layout_gravity="center"
-                                    android:textColor="@color/black"
+                                    android:textSize="12sp"
+                                    android:layout_marginTop="2dp"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/colorWhite"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content" />
                                 <TextView
                                     android:id="@+id/tv_Email"
                                     android:text=" "
-                                    android:layout_weight="1"
-                                    android:textSize="13sp"
-                                    android:layout_gravity="center"
-                                    android:textColor="@color/black"
+                                    android:textSize="12sp"
+                                    android:visibility="gone"
+                                    android:layout_gravity="start"
+                                    android:textColor="@color/loan_header_navy_soft"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content" />
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal"
-                                    android:gravity="end"
-                                    android:visibility="visible">
-                                    <Switch
-                                        android:id="@+id/swtrecCall"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="match_parent"
-                                        android:text="Rec "
-                                        android:textColor="#42221f1f"
-                                        android:textSize="14sp"
-                                        android:textStyle="normal"
-                                        android:theme="@style/SCBSwitch"
-                                        android:visibility="gone"/>
-                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top"
+                                android:orientation="horizontal">
+
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content">
+
+                                    <TextView
+                                        android:id="@+id/call_lonee"
+                                        android:layout_width="30dp"
+                                        android:layout_height="30dp"
+                                        android:drawableLeft="@drawable/ic_callred"
+                                        android:gravity="center"
+                                        android:text="" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:id="@+id/tvMsg"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginStart="8dp"
+                                    android:drawableLeft="@drawable/ic_mailred"
+                                    android:gravity="center"
+                                    android:text="" />
                             </LinearLayout>
                         </LinearLayout>
+
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:id="@+id/llmsgcalldetail"
-                            android:layout_weight="1">
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:id="@+id/llmsgcalldetail">
 
-                            <TextView
-                                android:id="@+id/call_lonee"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1.1"
-                                android:background="@color/greylight"
-                                android:drawableLeft="@drawable/ic_callred"
-                                android:gravity="center"
-                                android:paddingLeft="2dp"
-                                android:paddingTop="10dp"
-                                android:paddingRight="2dp"
-                                android:paddingBottom="10dp"
-                                android:textSize="12dp"
-                                android:text="Call"
-                                android:textColor="@color/black"
-                                android:textStyle="bold" />
-                            <LinearLayout
-                                android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/grey"/>
-                            <TextView
-                                android:id="@+id/tvMsg"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:textSize="12dp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:paddingLeft="2dp"
-                                android:paddingRight="2dp"
-                                android:paddingTop="10dp"
-                                android:paddingBottom="10dp"
-                                android:background="@color/greylight"
-                                android:drawableLeft="@drawable/ic_mailred"
-                                android:gravity="center"
-                                android:text="Message" />
-                            <LinearLayout
-                                android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/grey"/>
                             <TextView
                                 android:id="@+id/tvLoc"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:textStyle="bold"
-                                android:visibility="visible"
-                                android:textColor="@color/black"
-                                android:paddingLeft="2dp"
-                                android:paddingRight="2dp"
-                                android:paddingTop="10dp"
-                                android:paddingBottom="10dp"
-                                android:background="@color/greylight"
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:visibility="gone"
+                                android:background="@drawable/bg_header_icon_circle"
                                 android:drawableLeft="@drawable/ic_location"
                                 android:gravity="center"
-                                android:textSize="12dp"
-                                android:text="Location" />
-                            <LinearLayout
-                                android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/grey"/>
-                            <TextView
-                                android:id="@+id/tvtracker"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1"
-                                android:textStyle="bold"
-                                android:visibility="visible"
-                                android:textColor="@color/black"
-                                android:paddingLeft="2dp"
-                                android:paddingRight="2dp"
-                                android:paddingTop="10dp"
-                                android:paddingBottom="10dp"
-                                android:background="@color/greylight"
-                                android:drawableLeft="@drawable/svg_tracker"
-                                android:gravity="center"
-                                android:textSize="12dp"
-                                android:text="Tracker" />
-                          <!--<TextView
-                                android:id="@+id/tvtrackercount"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1.2"
-                                android:textStyle="bold"
-                                android:visibility="visible"
-                                android:textColor="@color/black"
-                                android:paddingLeft="5dp"
-                                android:paddingRight="2dp"
-                                android:paddingTop="10dp"
-                              android:drawableBottom="@drawable/countbg"
-                                android:paddingBottom="5dp"
-
-                                android:background="@color/greylight"
-
-                                android:text="1" />-->
-<!--                                <TextView-->
-<!--                                        android:id="@+id/tvtracker"-->
-<!--                                        android:layout_width="match_parent"-->
-<!--                                        android:layout_height="match_parent"-->
-<!--                                        android:layout_weight="1"-->
-<!--                                        android:textStyle="bold"-->
-<!--                                        android:visibility="visible"-->
-<!--                                        android:textColor="@color/black"-->
-<!--                                        android:paddingLeft="2dp"-->
-<!--                                        android:paddingRight="2dp"-->
-<!--                                        android:paddingTop="10dp"-->
-<!--                                        android:paddingBottom="10dp"-->
-<!--                                        android:background="@color/greylight"-->
-<!--                                        android:drawableLeft="@drawable/traker"-->
-<!--                                        android:gravity="center"-->
-<!--                                        android:text="Tracker" />-->
-                       <TextView
-                                android:id="@+id/tvtrackercount"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_weight="1.2"
-                                android:textStyle="bold"
-                                android:visibility="visible"
-                                android:textColor="@color/colorWhite"
-                                android:paddingLeft="2dp"
-                                android:paddingRight="2dp"
-                                android:paddingTop="2dp"
-                                android:paddingBottom="2dp"
-                                android:layout_marginTop="6dp"
-                                android:layout_marginBottom="6dp"
-                                android:layout_marginRight="5dp"
-                                android:background="@drawable/countbg"
-                                android:gravity="center"
                                 android:text="" />
+
+                            <FrameLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:id="@+id/tvtracker"
+                                    android:layout_width="38dp"
+                                    android:layout_height="38dp"
+                                    android:visibility="visible"
+                                    android:background="@drawable/bg_header_icon_circle"
+                                    android:drawableLeft="@drawable/svg_tracker"
+                                    android:gravity="center"
+                                    android:text="" />
+
+                                <TextView
+                                    android:id="@+id/tvtrackercount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="top|end"
+                                    android:layout_marginTop="-4dp"
+                                    android:layout_marginEnd="-4dp"
+                                    android:minWidth="16dp"
+                                    android:minHeight="16dp"
+                                    android:textStyle="bold"
+                                    android:textSize="9sp"
+                                    android:visibility="visible"
+                                    android:textColor="@color/colorWhite"
+                                    android:paddingLeft="2dp"
+                                    android:paddingRight="2dp"
+                                    android:background="@drawable/countbg"
+                                    android:gravity="center"
+                                    android:text="" />
+                            </FrameLayout>
+
+                            <Switch
+                                android:id="@+id/swtrecCall"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Rec "
+                                android:textColor="#42221f1f"
+                                android:textSize="14sp"
+                                android:textStyle="normal"
+                                android:theme="@style/SCBSwitch"
+                                android:visibility="gone"/>
                         </LinearLayout>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
-                <TextView
-                    android:id="@+id/tvheading"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="13dp"
-                    android:textStyle="bold"
-                    android:padding="5dp"
-                    android:visibility="gone"
-                    android:layout_gravity="center"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:gravity="left"
-                    android:textColor="@color/colorRed"/>
-
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardLastTransDetail"
                     app:cardCornerRadius="10dp"
-                    app:cardElevation="30dp"
+                    app:cardElevation="8dp"
                     android:layout_marginLeft="10dp"
-                    android:layout_marginTop="0dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginBottom="5dp"
                     android:layout_marginRight="10dp"
                     android:layout_width="match_parent"
@@ -355,6 +291,9 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:paddingLeft="5dp"
+                        android:paddingRight="5dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
                         android:visibility="gone"
                         android:background="@color/White">
 
@@ -455,7 +394,21 @@
 
                 </androidx.cardview.widget.CardView>
 
-
+                <TextView
+                    android:id="@+id/tvheading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="12dp"
+                    android:textStyle="bold"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingBottom="4dp"
+                    android:visibility="gone"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="14dp"
+                    android:layout_marginRight="10dp"
+                    android:gravity="left"
+                    android:textColor="@color/loan_tab_active"/>
 
 
                 <androidx.cardview.widget.CardView
@@ -469,67 +422,148 @@
                     app:cardBackgroundColor="@color/color_activity_transparent"
                     android:layout_height="wrap_content">
                     <LinearLayout
+                        android:id="@+id/llTabContentSheet"
                         android:orientation="vertical"
                         android:background="@color/colorWhite"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <LinearLayout
+                        <View
+                            android:id="@+id/viewTabRowDivider"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/loan_tab_bg"/>
+
+                        <HorizontalScrollView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:background="@color/greydark"
-                            android:layout_margin="10dp">
-                            <TextView
-                                android:id="@+id/btn_loan_info"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_margin="1dp"
-                                android:layout_weight="1"
-                                android:text="Account Info"
-                                android:textStyle="bold"
-                                android:padding="5dp"
-                                android:textColor="@color/black"
-                                android:background="@color/colorWhite"
-                                android:layout_gravity="center"
-                                android:gravity="center"/>
+                            android:scrollbars="none"
+                            android:overScrollMode="never">
 
-                            <View
-                                android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/colorWhite"/>
+                            <LinearLayout
+                                android:id="@+id/llTabPillTrack"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp">
 
-                            <TextView
-                                android:id="@+id/btn_due_info"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="center"
-                                android:layout_margin="1dp"
-                                android:layout_weight="1"
-                                android:gravity="center"
-                                android:padding="5dp"
-                                android:text="Over Due Info"
-                                android:textColor="@color/colorWhite"
-                                android:textStyle="bold" />
+                                <TextView
+                                    android:id="@+id/btn_loan_info"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:text="Account info"
+                                    android:textStyle="bold"
+                                    android:textSize="14sp"
+                                    android:textColor="@color/loan_tab_active"
+                                    android:background="@drawable/bg_tab_underline_active"
+                                    android:gravity="center"/>
 
-                            <View
-                                android:layout_width="1dp"
-                                android:layout_height="match_parent"
-                                android:background="@color/colorWhite"/>
+                                <TextView
+                                    android:id="@+id/btn_due_info"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="Over due info"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
 
+                                <TextView
+                                    android:id="@+id/btn_surety"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="Surety"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/btn_more"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:layout_gravity="center"
-                                android:layout_margin="1dp"
-                                android:layout_weight="1"
-                                android:gravity="center"
-                                android:padding="5dp"
-                                android:text="More"
-                                android:textColor="@color/colorWhite"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                                <TextView
+                                    android:id="@+id/btn_tracker"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="Tracker"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btn_location"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="Location"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btn_notice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="Notice"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btn_history"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingLeft="16dp"
+                                    android:paddingRight="16dp"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="12dp"
+                                    android:gravity="center"
+                                    android:textSize="14sp"
+                                    android:text="History"
+                                    android:background="@android:color/transparent"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/btn_more"
+                                    android:layout_width="0dp"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="0"
+                                    android:visibility="gone"
+                                    android:gravity="center"
+                                    android:text="More"
+                                    android:textColor="@color/colorWhite"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </HorizontalScrollView>
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -542,559 +576,535 @@
                                     android:background="@color/colorWhite"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
-                                <LinearLayout
-                                    android:id="@+id/ll1"
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Customer No"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/txtv_custno"
-                                        android:text=" "
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll2"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Branch Name"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_branch"
-                                            android:text=" "
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll3"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Account Type"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_acc_type"
-                                            android:text=" "
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll4"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Account No"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_acc_no"
-                                            android:text=" "
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll5"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Start date"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_start_date"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll55"
-                                    android:orientation="horizontal"
-                                    android:visibility="gone"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Balance"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_balance"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll56"
-                                    android:orientation="horizontal"
-                                    android:visibility="gone"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Renewel Due"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_renewelDue"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll6"
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Total Period"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_Period"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/llIntPeriod"
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-                                    <TextView
-                                        android:text="Installment Period"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_insta_period"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/llnofinst"
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-                                    <TextView
-                                        android:text="No of Installments"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/txtv_noofinst"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll7"
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Installment Amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_insta_amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll8"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Loan Due Date"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_due_date"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/llSanction"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                        android:id="@+id/tvSanction"
-                                            android:text="Sanction Amount"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_sanc_amount"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/ll9"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent">
-                                    <TextView
-                                            android:text="Paid Amount"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
-                                            android:textStyle="bold"
-                                            android:layout_gravity="center"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_paid_amount"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
 
+                                <!-- ===== Customer Details ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardCustomerDetails"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    android:layout_width="match_parent"
+                                    android:layout_marginBottom="10dp"
+                                    android:layout_height="wrap_content">
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content">
 
-                                <LinearLayout
-                                    android:id="@+id/llROI"
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Loan ROI"
-                                            android:layout_weight="1"
+                                        <TextView
+                                            android:id="@+id/tvCustomerDetailsHeader"
+                                            android:text="Customer Details"
                                             android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
                                             android:textStyle="bold"
-                                            android:layout_gravity="center"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_loan_roi"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
+                                        <View
+                                            android:id="@+id/viewCustomerDetailsDivider"
                                             android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/lllasttransdate"
-                                        android:orientation="horizontal"
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="6dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:id="@+id/ll1"
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Customer No"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/txtv_custno"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/ll2"
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Branch Name"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_branch"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/ll3"
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Account Type"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_acc_type"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/ll4"
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Account No"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_acc_no"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
+
+                                <!-- ===== Loan Details ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardLoanDetails"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    android:layout_width="match_parent"
+                                    android:layout_marginBottom="10dp"
+                                    android:layout_height="wrap_content">
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Last Transaction Date"
-                                            android:layout_weight="1"
+
+                                        <TextView
+                                            android:id="@+id/tvLoanDetailsHeader"
+                                            android:text="Loan Details"
                                             android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
                                             android:textStyle="bold"
-                                            android:layout_gravity="center"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_lasttransdate"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
+                                        <View
+                                            android:id="@+id/viewLoanDetailsDivider"
                                             android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:id="@+id/lllasttransamt"
-                                        android:orientation="horizontal"
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="10dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <LinearLayout
+                                                android:id="@+id/ll5"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Start date"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_start_date"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:id="@+id/ll6"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Total Period"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_Period"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent">
+                                            <LinearLayout
+                                                android:id="@+id/llIntPeriod"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Installment Period"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_insta_period"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:id="@+id/ll7"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Installment Amount"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_insta_amount"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/green"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:id="@+id/llnofinst"
+                                            android:orientation="vertical"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent">
+                                            <TextView
+                                                android:text="No of Installments"
+                                                android:textSize="12sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/txtv_noofinst"
+                                                android:textSize="15sp"
+                                                android:textStyle="bold"
+                                                android:layout_marginTop="2dp"
+                                                android:textColor="@color/black"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:id="@+id/ll55"
+                                            android:orientation="horizontal"
+                                            android:visibility="gone"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Balance"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_balance"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/ll56"
+                                            android:orientation="horizontal"
+                                            android:visibility="gone"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Renewel Due"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_renewelDue"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/llROI"
+                                            android:orientation="horizontal"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Loan ROI"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_loan_roi"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
+
+                                <!-- ===== Financial Summary ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardFinancialSummary"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
-                                    <TextView
-                                            android:text="Last Transaction Amount"
-                                            android:layout_weight="1"
+
+                                        <TextView
+                                            android:id="@+id/tvFinancialSummaryHeader"
+                                            android:text="Financial Summary"
                                             android:textSize="15sp"
-                                            android:layout_gravity="center"
-                                            android:gravity="left"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:text=":"
-                                            android:textSize="15sp"
-                                            android:textColor="@color/black"
                                             android:textStyle="bold"
-                                            android:layout_gravity="center"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content" />
-                                    <TextView
-                                            android:id="@+id/tv_lasttransamt"
-                                            android:layout_weight="1"
-                                            android:textSize="15sp"
-                                            android:padding="5dp"
-                                            android:gravity="right"
-                                            android:layout_gravity="center"
-                                            android:textColor="@color/black"
+                                        <View
+                                            android:id="@+id/viewFinancialSummaryDivider"
                                             android:layout_width="match_parent"
-                                            android:layout_height="wrap_content" />
-                                </LinearLayout>
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="10dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <LinearLayout
+                                                android:id="@+id/ll8"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Due date"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_due_date"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:id="@+id/lllasttransdate"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Last transaction date"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_lasttransdate"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <LinearLayout
+                                                android:id="@+id/lllasttransamt"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:text="Last transaction amount"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_lasttransamt"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:id="@+id/llSanction"
+                                                android:orientation="vertical"
+                                                android:layout_width="0dp"
+                                                android:layout_weight="1"
+                                                android:layout_height="wrap_content">
+                                                <TextView
+                                                    android:id="@+id/tvSanction"
+                                                    android:text="Sanction Amount"
+                                                    android:textSize="12sp"
+                                                    android:textColor="@color/loan_tab_text_inactive"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                                <TextView
+                                                    android:id="@+id/tv_sanc_amount"
+                                                    android:textSize="15sp"
+                                                    android:textStyle="bold"
+                                                    android:layout_marginTop="2dp"
+                                                    android:textColor="@color/black"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:id="@+id/ll9"
+                                            android:orientation="vertical"
+                                            android:layout_marginTop="12dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Paid Amount"
+                                                android:textSize="12sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_paid_amount"
+                                                android:textSize="15sp"
+                                                android:textStyle="bold"
+                                                android:layout_marginTop="2dp"
+                                                android:textColor="@color/black"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
                             </LinearLayout>
                             <LinearLayout
                                 android:id="@+id/overdue_info"
@@ -1104,360 +1114,399 @@
                                 android:visibility="gone"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content">
-                                <LinearLayout
-                                    android:orientation="horizontal"
+
+                                <!-- ===== Loan Summary ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardLoanSummary"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
                                     android:layout_width="match_parent"
+                                    android:layout_marginBottom="10dp"
                                     android:layout_height="wrap_content">
-                                    <TextView
-                                        android:id="@+id/tvbalance"
-                                        android:text="Principal Balance"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_balance_amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Pending Installments"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_pending_instalment"
-                                        android:text=" "
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                        android:orientation="horizontal"
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content">
-                                    <TextView
-                                        android:id="@+id/tvdueamt"
-                                        android:text="Principal Due"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
+
+                                        <TextView
+                                            android:id="@+id/tvLoanSummaryHeader"
+                                            android:text="Loan Summary"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content" />
+                                        <View
+                                            android:id="@+id/viewLoanSummaryDivider"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="6dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:id="@+id/tvbalance"
+                                                android:text="Principal Balance"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_balance_amount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Pending Installments"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_pending_instalment"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:id="@+id/tvdueamt"
+                                                android:text="Principal Due"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_due_amount"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
+
+                                <!-- ===== Charges & Interest ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardChargesInterest"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
+                                    android:layout_width="match_parent"
+                                    android:layout_marginBottom="10dp"
+                                    android:layout_height="wrap_content">
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
                                         android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_due_amount"
-                                        android:text=" "
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
+                                        android:layout_height="wrap_content">
+
+                                        <TextView
+                                            android:id="@+id/tvChargesInterestHeader"
+                                            android:text="Charges &amp; Interest"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content" />
+                                        <View
+                                            android:id="@+id/viewChargesInterestDivider"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="6dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:id="@+id/tvIntrest"
+                                                android:text="Interest"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_intrest"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:id="@+id/tvPenal"
+                                                android:text="Penal Interest"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_penal_intrest"
+                                                android:text=" "
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Others"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_total_expa"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Tax Amount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_tax_amount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/black"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
+
+                                <!-- ===== Outstanding & Legal ===== -->
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/cardOutstandingLegal"
+                                    app:cardCornerRadius="10dp"
+                                    app:cardElevation="2dp"
+                                    app:cardBackgroundColor="@color/colorWhite"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
-                                    <TextView
-                                        android:id="@+id/tvIntrest"
-                                        android:text="Interest"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
+                                    <LinearLayout
+                                        android:orientation="vertical"
+                                        android:padding="14dp"
                                         android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_intrest"
-                                        android:text=" "
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:id="@+id/tvPenal"
-                                        android:text="Penal Interest"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_penal_intrest"
-                                        android:text=" "
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Others"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_total_expa"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content">
-                                    <TextView
-                                        android:text="Tax Amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_tax_amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/black"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:background="@color/colorRedlight">
-                                    <TextView
-                                        android:text="Court Action"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:textColor="@color/red"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/red"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_court_action"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/red"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                    android:orientation="horizontal"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent">
-                                    <TextView
-                                        android:text="Court Expense Amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"/>
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_CourtExpenseAmount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/red"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent">
-                                    <TextView
-                                        android:text="Due Amount"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"/>
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_total_overdue"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/red"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
-                                <LinearLayout
-                                        android:orientation="horizontal"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="match_parent">
-                                    <TextView
-                                        android:text="Total Liability"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:layout_gravity="center"
-                                        android:gravity="left"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"/>
-                                    <TextView
-                                        android:text=":"
-                                        android:textSize="15sp"
-                                        android:textColor="@color/black"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content" />
-                                    <TextView
-                                        android:id="@+id/tv_total_due"
-                                        android:layout_weight="1"
-                                        android:textSize="15sp"
-                                        android:padding="5dp"
-                                        android:gravity="right"
-                                        android:textStyle="bold"
-                                        android:layout_gravity="center"
-                                        android:textColor="@color/red"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content" />
-                                </LinearLayout>
+                                        android:layout_height="wrap_content">
+
+                                        <TextView
+                                            android:id="@+id/tvOutstandingLegalHeader"
+                                            android:text="Outstanding &amp; Legal"
+                                            android:textSize="15sp"
+                                            android:textStyle="bold"
+                                            android:textColor="@color/black"
+                                            android:layout_marginBottom="8dp"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content" />
+                                        <View
+                                            android:id="@+id/viewOutstandingLegalDivider"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="1dp"
+                                            android:layout_marginBottom="6dp"
+                                            android:background="@color/loan_tab_bg" />
+
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:background="@color/colorRedlight"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:text="Court Action"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:textColor="@color/red"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                            <TextView
+                                                android:id="@+id/tv_court_action"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textStyle="bold"
+                                                android:gravity="right"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/red"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent">
+                                            <TextView
+                                                android:text="Court Expense Amount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"/>
+                                            <TextView
+                                                android:id="@+id/tv_CourtExpenseAmount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:gravity="right"
+                                                android:textStyle="bold"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/red"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:paddingBottom="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent">
+                                            <TextView
+                                                android:text="Due Amount"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"/>
+                                            <TextView
+                                                android:id="@+id/tv_total_overdue"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:gravity="right"
+                                                android:textStyle="bold"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/red"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:orientation="horizontal"
+                                            android:paddingTop="6dp"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent">
+                                            <TextView
+                                                android:text="Total Liability"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:textColor="@color/loan_tab_text_inactive"
+                                                android:layout_gravity="center"
+                                                android:gravity="left"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"/>
+                                            <TextView
+                                                android:id="@+id/tv_total_due"
+                                                android:layout_weight="1"
+                                                android:textSize="14sp"
+                                                android:gravity="right"
+                                                android:textStyle="bold"
+                                                android:layout_gravity="center"
+                                                android:textColor="@color/red"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </androidx.cardview.widget.CardView>
                             </LinearLayout>
                             <LinearLayout
                                 android:id="@+id/more_infotab"
@@ -1727,6 +1776,7 @@
         android:layout_alignParentBottom="true"
         android:layout_weight="1"
         android:id="@+id/llbottom"
+        android:visibility="gone"
         android:background="@color/colorWhite">
 
         <TextView
@@ -1788,5 +1838,128 @@
             android:textColor="@color/colorWhite"
             android:textStyle="bold" />
     </LinearLayout>
+
+    <!-- Dim background shown behind the expanded quick-action menu -->
+    <View
+        android:id="@+id/viewFabScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/loan_fab_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"/>
+
+    <!-- Expandable quick-action menu -->
+    <LinearLayout
+        android:id="@+id/llFabMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="88dp"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/fabItemHistory"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="History"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/history"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemNotice"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Notice"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/ic_reminder_bell_blue"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemSiteVisit"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Site visit"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/sitevisit"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemCallInfo"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Call info"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/svg_call_info"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemSurety"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Surety details"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/ic_surety"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemShare"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Share account details"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/ic_menu_share"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fabItemStatement"
+            style="@style/LoanFabItemRow">
+            <TextView
+                style="@style/LoanFabItemLabel"
+                android:text="Statement"/>
+            <ImageView
+                style="@style/LoanFabItemIcon"
+                android:src="@drawable/mystatement"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Main floating action button: toggles the quick-action menu -->
+    <FrameLayout
+        android:id="@+id/fabMain"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:elevation="8dp"
+        android:background="@drawable/bg_fab_main">
+
+        <ImageView
+            android:id="@+id/imgFabMain"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:tint="@color/colorWhite"
+            android:src="@drawable/ic_plus"/>
+    </FrameLayout>
 </RelativeLayout>
 

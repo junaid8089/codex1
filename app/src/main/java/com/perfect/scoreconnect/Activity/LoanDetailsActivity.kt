@@ -47,6 +47,7 @@ import com.perfect.scoreconnect.session.BaseActivity
 import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -76,8 +77,24 @@ import kotlinx.android.synthetic.main.activity_loan_details.add_callremark
 import kotlinx.android.synthetic.main.activity_loan_details.btn_due_info
 import kotlinx.android.synthetic.main.activity_loan_details.btn_loan_info
 import kotlinx.android.synthetic.main.activity_loan_details.btn_more
+import kotlinx.android.synthetic.main.activity_loan_details.btn_surety
+import kotlinx.android.synthetic.main.activity_loan_details.btn_tracker
+import kotlinx.android.synthetic.main.activity_loan_details.btn_location
+import kotlinx.android.synthetic.main.activity_loan_details.btn_notice
+import kotlinx.android.synthetic.main.activity_loan_details.btn_history
 import kotlinx.android.synthetic.main.activity_loan_details.call_lonee
 import kotlinx.android.synthetic.main.activity_loan_details.cardLastTransDetail
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemCallInfo
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemHistory
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemNotice
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemShare
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemSiteVisit
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemStatement
+import kotlinx.android.synthetic.main.activity_loan_details.fabItemSurety
+import kotlinx.android.synthetic.main.activity_loan_details.fabMain
+import kotlinx.android.synthetic.main.activity_loan_details.imgFabMain
+import kotlinx.android.synthetic.main.activity_loan_details.llFabMenu
+import kotlinx.android.synthetic.main.activity_loan_details.viewFabScrim
 import kotlinx.android.synthetic.main.activity_loan_details.imHome
 import kotlinx.android.synthetic.main.activity_loan_details.imback
 import kotlinx.android.synthetic.main.activity_loan_details.llIntPeriod
@@ -190,6 +207,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
     private var tvtrackercount: TextView? = null
     lateinit var dbHelper: DBHandler
     private var progressDialog: ProgressDialog? = null
+    private var isFabExpanded: Boolean = false
+    private var tabInactiveColor: Int = Color.parseColor("#6B7280")
+    private var tabActiveColor: Int = Color.parseColor("#1976D2")
     var SubModule: String = ""
     var FK_Account: String = ""
     var ID_Customer: String = ""
@@ -325,6 +345,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             WindowManager.LayoutParams.FLAG_FULLSCREEN
         )
         setContentView(R.layout.activity_loan_details)
+        applyColorTheme()
         val builder = StrictMode.VmPolicy.Builder()
         StrictMode.setVmPolicy(builder.build())
         SubModule = intent.getStringExtra("SubModule")!!
@@ -381,6 +402,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             tvSurety!!.visibility = View.GONE
             tvNotices!!.visibility = View.GONE
             ll56!!.visibility = View.VISIBLE
+            fabItemSurety.visibility = View.GONE
+            fabItemNotice.visibility = View.GONE
+            fabItemStatement.visibility = View.GONE
 
 
         }
@@ -465,6 +489,159 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 //            e.printStackTrace()
 //        }
 //    }
+    private fun applyColorTheme() {
+        val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+        val dp = resources.displayMetrics.density
+
+        val screenBg      = if (isDark) "#0D1B2E" else "#F0F4F8"
+        val toolbarBg     = if (isDark) "#0A1623" else "#FFFFFF"
+        val toolbarBdr    = if (isDark) "#1A2E45" else "#E5E9EE"
+        val btnBg         = if (isDark) "#1E3450" else "#FFFFFF"
+        val btnBdr        = if (isDark) "#2A4060" else "#DDE4EE"
+        val titleText     = if (isDark) "#FFFFFF" else "#1F2933"
+        val lastTransCard = if (isDark) "#142233" else "#FFFFFF"
+        val tabTrackBg    = if (isDark) "#1A2E45" else "#EEF2F7"
+        val tabInactive   = if (isDark) "#9FB3C8" else "#6B7280"
+        val loanTabActive = if (isDark) "#4FC3F7" else "#1976D2"
+        val lastTransText = if (isDark) "#5FD68C" else "#146543"
+        val tabSheetBg    = if (isDark) "#0F1D30" else "#FFFFFF"
+        val cardBg        = if (isDark) "#15263D" else "#FFFFFF"
+        val cardHeaderTxt = if (isDark) "#FFFFFF" else "#1F2933"
+        val cardDividerCol= if (isDark) "#24405F" else "#EEF2F7"
+        val cardValueTxt  = if (isDark) "#E8EEF5" else "#1F2933"
+        val cardGreenTxt  = if (isDark) "#66E29B" else "#146543"
+        val cardRedTxt    = if (isDark) "#FF7A7A" else "#C62828"
+
+        // Root background
+        findViewById<View>(R.id.rl_main)?.setBackgroundColor(Color.parseColor(screenBg))
+
+        // Toolbar
+        val toolbarShape = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(Color.parseColor(toolbarBg))
+            setStroke((1f * dp).toInt(), Color.parseColor(toolbarBdr))
+        }
+        findViewById<LinearLayout>(R.id.header)?.background = toolbarShape
+
+        // Toolbar back / home buttons
+        val iconTint = if (isDark)
+            android.content.res.ColorStateList.valueOf(Color.WHITE)
+        else null
+        listOf(R.id.imback, R.id.imHome).forEach { id ->
+            val v = findViewById<View>(id)
+            val btnShape = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 10f * dp
+                setColor(Color.parseColor(btnBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(btnBdr))
+            }
+            v?.background = btnShape
+            (v as? ImageView)?.imageTintList = iconTint
+        }
+
+        // Toolbar title
+        findViewById<TextView>(R.id.tvHeaderTitle)?.setTextColor(Color.parseColor(titleText))
+
+        // Call / message icons in the header: always white against the gradient card
+        val whiteTint = android.content.res.ColorStateList.valueOf(Color.WHITE)
+        listOf(R.id.call_lonee, R.id.tvMsg).forEach { id ->
+            findViewById<TextView>(id)?.let { TextViewCompat.setCompoundDrawableTintList(it, whiteTint) }
+        }
+
+        // Personal info card: same blue-to-red gradient used by the To Do List home dashboard card
+        findViewById<View>(R.id.llPersonalCardBg)?.background = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(Color.parseColor("#073B78"), Color.parseColor("#0B6FB7"), Color.parseColor("#E43F4F"))
+        )
+
+        // Last-transaction card
+        findViewById<View>(R.id.llLastTransDetail)?.setBackgroundColor(Color.parseColor(lastTransCard))
+        listOf(
+            R.id.tvLastTransDateLabel, R.id.tvLastTransDateDot, R.id.tvLastTransDate,
+            R.id.tvLastTransAmountLabel, R.id.tvLastTransAmountDot, R.id.tvLastTransAmount
+        ).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(lastTransText))
+        }
+
+        // Account info / Over due info / Surety / Tracker / Location tab row divider + inactive tab text
+        findViewById<View>(R.id.viewTabRowDivider)?.setBackgroundColor(Color.parseColor(tabTrackBg))
+        tabInactiveColor = Color.parseColor(tabInactive)
+        tabActiveColor = Color.parseColor(loanTabActive)
+        listOf(
+            R.id.btn_due_info, R.id.btn_surety, R.id.btn_tracker,
+            R.id.btn_location, R.id.btn_notice, R.id.btn_history
+        ).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(tabInactiveColor)
+        }
+        findViewById<TextView>(R.id.btn_loan_info)?.setTextColor(tabActiveColor)
+
+        // Account info / Over due info content sheet + section cards
+        findViewById<View>(R.id.llTabContentSheet)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<View>(R.id.ln_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<View>(R.id.overdue_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+
+        listOf(
+            R.id.cardCustomerDetails, R.id.cardLoanDetails, R.id.cardFinancialSummary,
+            R.id.cardLoanSummary, R.id.cardChargesInterest, R.id.cardOutstandingLegal
+        ).forEach { id ->
+            findViewById<androidx.cardview.widget.CardView>(id)?.setCardBackgroundColor(Color.parseColor(cardBg))
+        }
+
+        listOf(
+            R.id.tvCustomerDetailsHeader, R.id.tvLoanDetailsHeader, R.id.tvFinancialSummaryHeader,
+            R.id.tvLoanSummaryHeader, R.id.tvChargesInterestHeader, R.id.tvOutstandingLegalHeader
+        ).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(cardHeaderTxt))
+        }
+
+        listOf(
+            R.id.viewCustomerDetailsDivider, R.id.viewLoanDetailsDivider, R.id.viewFinancialSummaryDivider,
+            R.id.viewLoanSummaryDivider, R.id.viewChargesInterestDivider, R.id.viewOutstandingLegalDivider
+        ).forEach { id ->
+            findViewById<View>(id)?.setBackgroundColor(Color.parseColor(cardDividerCol))
+        }
+
+        listOf(
+            R.id.txtv_custno, R.id.tv_branch, R.id.tv_acc_type, R.id.tv_acc_no,
+            R.id.tv_start_date, R.id.tv_Period, R.id.tv_insta_period, R.id.txtv_noofinst,
+            R.id.tv_balance, R.id.tv_renewelDue, R.id.tv_loan_roi,
+            R.id.tv_due_date, R.id.tv_lasttransdate, R.id.tv_sanc_amount, R.id.tv_lasttransamt,
+            R.id.tv_paid_amount,
+            R.id.tv_balance_amount, R.id.tv_pending_instalment, R.id.tv_due_amount,
+            R.id.tv_intrest, R.id.tv_penal_intrest, R.id.tv_total_expa, R.id.tv_tax_amount
+        ).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(cardValueTxt))
+        }
+
+        findViewById<TextView>(R.id.tv_insta_amount)?.setTextColor(Color.parseColor(cardGreenTxt))
+
+        listOf(
+            R.id.tv_court_action, R.id.tv_CourtExpenseAmount, R.id.tv_total_overdue, R.id.tv_total_due
+        ).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(cardRedTxt))
+        }
+    }
+
+    // Applies the underline-active style to the tapped tab (Account info / Over due info)
+    // and resets the other toggle-able tab back to inactive. Surety/Tracker/Location are
+    // pass-through action tabs and are handled separately in onClick().
+    private fun setActiveTab(activeId: Int) {
+        val activePairs = listOf(
+            R.id.btn_loan_info to ln_info,
+            R.id.btn_due_info to overdue_info
+        )
+        activePairs.forEach { (id, _) ->
+            val tab = findViewById<TextView>(id)
+            if (id == activeId) {
+                tab?.setTextColor(tabActiveColor)
+                tab?.setBackgroundResource(R.drawable.bg_tab_underline_active)
+            } else {
+                tab?.setTextColor(tabInactiveColor)
+                tab?.background = null
+            }
+        }
+    }
+
     private fun setRegViews() {
         imback.setOnClickListener(this)
         imHome.setOnClickListener(this)
@@ -474,6 +651,11 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         btn_loan_info.setOnClickListener(this)
         btn_due_info.setOnClickListener(this)
         btn_more.setOnClickListener(this)
+        btn_surety.setOnClickListener(this)
+        btn_tracker.setOnClickListener(this)
+        btn_location.setOnClickListener(this)
+        btn_notice.setOnClickListener(this)
+        btn_history.setOnClickListener(this)
         tvSurety.setOnClickListener(this)
         tvMsg.setOnClickListener(this)
         tvLoc.setOnClickListener(this)
@@ -508,6 +690,40 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         llduedates!!.setOnClickListener(this)
         llgdsdetls!!.setOnClickListener(this)
 
+        fabMain.setOnClickListener(this)
+        viewFabScrim.setOnClickListener(this)
+        fabItemNotice.setOnClickListener(this)
+        fabItemSiteVisit.setOnClickListener(this)
+        fabItemCallInfo.setOnClickListener(this)
+        fabItemSurety.setOnClickListener(this)
+        fabItemShare.setOnClickListener(this)
+        fabItemStatement.setOnClickListener(this)
+        fabItemHistory.setOnClickListener(this)
+
+    }
+
+    private fun toggleFabMenu() {
+        isFabExpanded = !isFabExpanded
+        if (isFabExpanded) {
+            llFabMenu.visibility = View.VISIBLE
+            viewFabScrim.visibility = View.VISIBLE
+            imgFabMain.setImageResource(R.drawable.ic_close_black)
+        } else {
+            llFabMenu.visibility = View.GONE
+            viewFabScrim.visibility = View.GONE
+            imgFabMain.setImageResource(R.drawable.ic_plus)
+        }
+    }
+
+    private fun openSiteVisit() {
+        val i = Intent(this, SitevisitRemarkActivity::class.java)
+        i.putExtra("SubModule", SubModule)
+        i.putExtra("FK_Account", FK_Account)
+        i.putExtra("AccountNo", accno)
+        i.putExtra("Custname", customername)
+        i.putExtra("ID_Customer", ID_Customer)
+        i.putExtra("ReqTypeMode", "1")
+        startActivity(i)
     }
 
     @SuppressLint("ResourceAsColor")
@@ -515,6 +731,49 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         when (v?.id) {
             R.id.imback -> {
                 super.onBackPressed()
+            }
+
+            R.id.fabMain -> {
+                toggleFabMenu()
+            }
+
+            R.id.viewFabScrim -> {
+                toggleFabMenu()
+            }
+
+            R.id.fabItemNotice -> {
+                toggleFabMenu()
+                onClick(tvNotices)
+            }
+
+            R.id.fabItemSiteVisit -> {
+                toggleFabMenu()
+                openSiteVisit()
+            }
+
+            R.id.fabItemCallInfo -> {
+                toggleFabMenu()
+                onClick(add_callremark)
+            }
+
+            R.id.fabItemSurety -> {
+                toggleFabMenu()
+                onClick(tvSurety)
+            }
+
+            R.id.fabItemShare -> {
+                toggleFabMenu()
+                onClick(llacountshare)
+            }
+
+            R.id.fabItemStatement -> {
+                toggleFabMenu()
+                onClick(llstatement)
+            }
+
+            R.id.fabItemHistory -> {
+                toggleFabMenu()
+                onClick(more_info)
             }
 
             R.id.tvtracker -> {
@@ -619,13 +878,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.btn_loan_info -> {
-                btn_loan_info.setBackgroundResource(R.color.colorWhite)
-                btn_due_info.setBackgroundResource(0)
-                btn_more.setBackgroundResource(0)
-
-                btn_loan_info.setTextColor(resources.getColor(R.color.black))
-                btn_due_info.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_more.setTextColor(resources.getColor(R.color.colorWhite))
+                setActiveTab(R.id.btn_loan_info)
 
                 ln_info.visibility = View.VISIBLE
                 overdue_info.visibility = View.GONE
@@ -633,29 +886,42 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.btn_due_info -> {
-
-                btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_due_info.setTextColor(resources.getColor(R.color.black))
-                btn_more.setTextColor(resources.getColor(R.color.colorWhite))
-
-                btn_loan_info.setBackgroundResource(0)
-                btn_more.setBackgroundResource(0)
-                btn_due_info.setBackgroundResource(R.color.colorWhite)
+                setActiveTab(R.id.btn_due_info)
 
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.VISIBLE
                 more_infotab.visibility = View.GONE
             }
 
+            R.id.btn_surety -> {
+                onClick(tvSurety)
+            }
+
+            R.id.btn_tracker -> {
+                onClick(tvtracker)
+            }
+
+            R.id.btn_location -> {
+                onClick(tvLoc)
+            }
+
+            R.id.btn_notice -> {
+                onClick(tvNotices)
+            }
+
+            R.id.btn_history -> {
+                onClick(more_info)
+            }
+
             R.id.btn_more -> {
 
-                btn_loan_info.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_due_info.setTextColor(resources.getColor(R.color.colorWhite))
-                btn_more.setTextColor(resources.getColor(R.color.black))
+                btn_loan_info.setTextColor(tabInactiveColor)
+                btn_due_info.setTextColor(tabInactiveColor)
+                btn_more.setTextColor(resources.getColor(R.color.colorWhite))
 
                 btn_loan_info.setBackgroundResource(0)
                 btn_due_info.setBackgroundResource(0)
-                btn_more.setBackgroundResource(R.color.colorWhite)
+                btn_more.setBackgroundResource(R.drawable.bg_tab_pill_active)
 
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.GONE
@@ -2291,7 +2557,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                                             Glide.with(this@LoanDetailsActivity)
                                                 .load(stream.toByteArray()).placeholder(
                                                     R.drawable.person
-                                                ).error(R.drawable.person).into(personal_img)
+                                                ).error(R.drawable.person).circleCrop().into(personal_img)
                                         } catch (e: Exception) {
                                             e.printStackTrace()
                                         }
@@ -4189,19 +4455,112 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         chk_text = "fasle"
 
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.send_message, null)
-            builder.setCancelable(false)
+            val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this, R.style.FullScreenBottomSheetDialog)
+            dialog.setContentView(R.layout.send_message)
+            dialog.setCancelable(true)
 
-            val rbIntimation = layout.findViewById(R.id.rbIntimation) as RadioButton
-            var txtMsg = layout.findViewById(R.id.txtMsg) as EditText
-            val cb_whatsapp = layout.findViewById(R.id.cb_whatsapp) as CheckBox
-            val cb_mail = layout.findViewById(R.id.cb_mail) as CheckBox
-            val cb_message = layout.findViewById(R.id.cb_message) as CheckBox
+            val rbIntimation = dialog.findViewById<RadioButton>(R.id.rbIntimation)!!
+            val rbReminder0 = dialog.findViewById<RadioButton>(R.id.rbReminder)!!
+            val rbOthers0 = dialog.findViewById<RadioButton>(R.id.rbOthers)!!
+            var txtMsg = dialog.findViewById<EditText>(R.id.txtMsg)!!
+            val cb_whatsapp = dialog.findViewById<CheckBox>(R.id.cb_whatsapp)!!
+            val cb_mail = dialog.findViewById<CheckBox>(R.id.cb_mail)!!
+            val cb_message = dialog.findViewById<CheckBox>(R.id.cb_message)!!
 
-            val ll_send = layout.findViewById(R.id.ll_send) as LinearLayout
-            val ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
+            val ll_send = dialog.findViewById<LinearLayout>(R.id.ll_send)!!
+            val ll_cancel = dialog.findViewById<LinearLayout>(R.id.ll_cancel)!!
+
+            val cardIntimation = dialog.findViewById<LinearLayout>(R.id.cardIntimation)
+            val cardReminder = dialog.findViewById<LinearLayout>(R.id.cardReminder)
+            val cardOthers = dialog.findViewById<LinearLayout>(R.id.cardOthers)
+            val chipWhatsapp = dialog.findViewById<LinearLayout>(R.id.chipWhatsapp)
+            val chipMail = dialog.findViewById<LinearLayout>(R.id.chipMail)
+            val chipMessage = dialog.findViewById<LinearLayout>(R.id.chipMessage)
+
+            // Theme (matches the To Do feedback bottom sheet pattern)
+            val isDarkMsg   = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+            val msgDp       = resources.displayMetrics.density
+            val msgSheetBg   = Color.parseColor(if (isDarkMsg) "#162233" else "#FFFFFF")
+            val msgTextMain  = Color.parseColor(if (isDarkMsg) "#FFFFFF" else "#17212B")
+            val msgTextMuted = Color.parseColor(if (isDarkMsg) "#7A9AB8" else "#687483")
+            val msgHandleCol = Color.parseColor(if (isDarkMsg) "#2E4460" else "#DEE2E6")
+            val msgCardNormBg  = if (isDarkMsg) "#1A2E45" else "#F8F9FA"
+            val msgCardNormBdr = if (isDarkMsg) "#2A4060" else "#DDE4EE"
+            val msgCardSelBg   = if (isDarkMsg) "#1B3A5C" else "#EEF2FF"
+            val msgCardSelBdr  = "#3B5BDB"
+            val msgInputBg     = if (isDarkMsg) "#1A2E45" else "#F8F9FA"
+            val msgInputBdr    = if (isDarkMsg) "#2A4060" else "#DDE4EE"
+            dialog.findViewById<View>(R.id.rl_main)?.setBackgroundColor(msgSheetBg)
+            dialog.findViewById<View>(R.id.msgHandleBar)?.setBackgroundColor(msgHandleCol)
+            dialog.findViewById<TextView>(R.id.tvMsgTitle)?.setTextColor(msgTextMain)
+            dialog.findViewById<TextView>(R.id.tvMsgSubtitle)?.setTextColor(msgTextMuted)
+            dialog.findViewById<TextView>(R.id.tvMsgTypeLabel)?.setTextColor(msgTextMain)
+            dialog.findViewById<TextView>(R.id.tvMsgContentLabel)?.setTextColor(msgTextMain)
+            dialog.findViewById<TextView>(R.id.tvSendViaLabel)?.setTextColor(msgTextMain)
+            txtMsg.setTextColor(msgTextMain)
+            txtMsg.setHintTextColor(msgTextMuted)
+            txtMsg.background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 10f * msgDp
+                setColor(Color.parseColor(msgInputBg))
+                setStroke((1f * msgDp).toInt(), Color.parseColor(msgInputBdr))
+            }
+
+            // Message-type card labels + send-via chip labels (were hardcoded dark text,
+            // invisible against the dark card backgrounds applied below in dark mode)
+            listOf(
+                R.id.tvCardIntimationLabel, R.id.tvCardReminderLabel, R.id.tvCardOthersLabel,
+                R.id.tvChipWhatsappLabel, R.id.tvChipMailLabel, R.id.tvChipMessageLabel
+            ).forEach { id ->
+                dialog.findViewById<TextView>(id)?.setTextColor(msgTextMain)
+            }
+
+            // Radio / checkbox control tint so the circles/boxes stay visible on dark cards
+            val msgControlTint = android.content.res.ColorStateList(
+                arrayOf(
+                    intArrayOf(android.R.attr.state_checked),
+                    intArrayOf(-android.R.attr.state_checked)
+                ),
+                intArrayOf(
+                    Color.parseColor("#3B5BDB"),
+                    Color.parseColor(if (isDarkMsg) "#7A9AB8" else "#9AA5B1")
+                )
+            )
+            listOf(rbIntimation, rbReminder0, rbOthers0).forEach {
+                androidx.core.widget.CompoundButtonCompat.setButtonTintList(it, msgControlTint)
+            }
+            listOf(cb_whatsapp, cb_mail, cb_message).forEach {
+                androidx.core.widget.CompoundButtonCompat.setButtonTintList(it, msgControlTint)
+            }
+
+            fun cardBg(isSelected: Boolean): android.graphics.drawable.GradientDrawable {
+                val bg  = if (isSelected) msgCardSelBg  else msgCardNormBg
+                val bdr = if (isSelected) msgCardSelBdr else msgCardNormBdr
+                return android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                    cornerRadius = 10f * msgDp
+                    setColor(Color.parseColor(bg))
+                    setStroke((1f * msgDp).toInt(), Color.parseColor(bdr))
+                }
+            }
+
+            fun selectMsgTypeCard(selected: Int) {
+                cardIntimation?.background = cardBg(selected == 0)
+                cardReminder?.background = cardBg(selected == 1)
+                cardOthers?.background = cardBg(selected == 2)
+                rbIntimation.isChecked = selected == 0
+                rbReminder0.isChecked = selected == 1
+                rbOthers0.isChecked = selected == 2
+            }
+
+            fun selectChip(view: LinearLayout?, checkBox: CheckBox) {
+                view?.background = cardBg(checkBox.isChecked)
+            }
+
+            ll_cancel.background = cardBg(false)
+            chipWhatsapp?.background = cardBg(false)
+            chipMail?.background = cardBg(false)
+            chipMessage?.background = cardBg(false)
 
             var Cust_name: String = ""
 
@@ -4213,30 +4572,40 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             txtMsg.isEnabled = false
             txtMsg.setText(SmsIntimationContent)
             cb_message.visibility = View.VISIBLE
+            selectMsgTypeCard(0)
 //            txtMsg.setText("Dear $Cust_name, your payment of ₹$due_amount for $AccountNo is due.Kindly make the payment by $DueDate to avoid any penalties")
 
+            cardIntimation?.setOnClickListener { rbIntimation.performClick() }
+            cardReminder?.setOnClickListener { rbReminder0.performClick() }
+            cardOthers?.setOnClickListener { rbOthers0.performClick() }
+
             rbIntimation.setOnClickListener {
+                selectMsgTypeCard(0)
                 subjectStr = "Intimation"
                 txtMsg.isEnabled = false
                 txtMsg.setText(SmsIntimationContent)
                 cb_message.visibility = View.VISIBLE
 //                txtMsg.setText("Dear $Cust_name, your payment of ₹$due_amount for $AccountNo is due.Kindly make the payment by $DueDate to avoid any penalties")
             }
-            val rbReminder = layout.findViewById(R.id.rbReminder) as RadioButton
-            rbReminder.setOnClickListener {
+            rbReminder0.setOnClickListener {
+                selectMsgTypeCard(1)
                 subjectStr = "Reminder"
                 txtMsg.isEnabled = false
                 txtMsg.setText(SmsReminderContent)
                 cb_message.visibility = View.VISIBLE
 //                txtMsg.setText("Dear $Cust_name, this is a friendly reminder that your payment of ₹$due_amount is due. Kindly make the payment by $DueDate to avoid any penalties.")
             }
-            val rbOthers = layout.findViewById(R.id.rbOthers) as RadioButton
-            rbOthers.setOnClickListener {
+            rbOthers0.setOnClickListener {
+                selectMsgTypeCard(2)
                 subjectStr = "Others"
                 txtMsg.isEnabled = true
                 txtMsg.setText("")
                 cb_message.visibility = View.GONE
             }
+
+            chipWhatsapp?.setOnClickListener { cb_whatsapp.performClick() }
+            chipMail?.setOnClickListener { cb_mail.performClick() }
+            chipMessage?.setOnClickListener { cb_message.performClick() }
 
             cb_whatsapp.setOnClickListener {
                 if (cb_whatsapp.isChecked()) {
@@ -4244,7 +4613,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 } else {
                     chk_whats = "false"
                 }
-
+                selectChip(chipWhatsapp, cb_whatsapp)
             }
 
             cb_mail.setOnClickListener {
@@ -4254,7 +4623,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 } else {
                     chk_email = "false"
                 }
-
+                selectChip(chipMail, cb_mail)
             }
 
             cb_message.setOnClickListener {
@@ -4264,11 +4633,10 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 } else {
                     chk_text = "false"
                 }
-
+                selectChip(chipMessage, cb_message)
             }
 
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = dialog
 
 
             ll_send.setOnClickListener {
@@ -4657,6 +5025,10 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             ll_cancel.setOnClickListener {
+                alertDialog.dismiss()
+            }
+
+            dialog.findViewById<View>(R.id.btnMsgClose)?.setOnClickListener {
                 alertDialog.dismiss()
             }
 

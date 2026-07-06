@@ -107,5 +107,16 @@
   <color name="defaulter_gold_soft">#DAD6FF</color>
   <color name="defaulter_gold">#8A5B00</color>
 
+  <color name="loan_header_navy">#1B3B63</color>
+  <color name="loan_header_navy_dark">#14304F</color>
+  <color name="loan_header_navy_soft">#CFE0F5</color>
+  <color name="loan_header_icon_bg">#2A4E80</color>
+  <color name="loan_tab_active">#1976D2</color>
+  <color name="loan_tab_bg">#EEF2F7</color>
+  <color name="loan_tab_text_inactive">#6B7280</color>
+  <color name="loan_fab_blue">#1565C0</color>
+  <color name="loan_fab_scrim">#8A000000</color>
+  <color name="loan_fab_item_text">#1F2933</color>
+
 </resources>
 
