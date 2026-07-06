@@ -83,7 +83,7 @@
                         android:id="@+id/img_more_avatar"
                         android:layout_width="64dp"
                         android:layout_height="64dp"
-                        android:src="@drawable/ic_menu_contact_us"
+                        android:src="@drawable/icon_avatar"
                         android:scaleType="centerCrop"
                         android:padding="0dp" />
                 </FrameLayout>

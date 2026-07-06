@@ -36,6 +36,7 @@ import com.perfect.scoreconnect.session.BaseActivity
 import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.GsonBuilder
 import com.perfect.bizcorelite.Api.ApiInterface
@@ -2614,27 +2615,27 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
     private fun getBranchType() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            val inflater1 =
-                    getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = layoutInflater.inflate(R.layout.branchtype_popup, null)
             list_view3 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             llsearchs  = layout.findViewById(R.id.llsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
             //  etxtsearch!!.visibility=View.GONE
             llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            getBranchList(alertDialog)
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkBranch = ThemeManager.isDarkMode(this)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
+            getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog) {
+    private fun getBranchList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(this)) {
 
@@ -2739,7 +2740,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                                     }
 
                                     Log.e(TAG, "array_sort3   " + array_sort3)
-                                    sadapter3 = BranchtypeListAdapter(this@FilterActivity, array_sort3)
+                                    sadapter3 = BranchtypeListAdapter(this@FilterActivity, array_sort3, isDark)
                                     list_view3!!.setAdapter(sadapter3)
                                     list_view3!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
                                         Config.Utils.hideSoftKeyBoard(this@FilterActivity, view)
@@ -2777,7 +2778,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                                                 }
                                             }
                                         }
-                                        sadapter3 = BranchtypeListAdapter(this@FilterActivity, array_sort3)
+                                        sadapter3 = BranchtypeListAdapter(this@FilterActivity, array_sort3, isDark)
                                         list_view3!!.adapter = sadapter3
 
 
@@ -2839,26 +2840,26 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
 
     private fun getUser() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@FilterActivity)
-            val inflater1 =
-                    this@FilterActivity!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searchuser_popup, null)
+            val layout = layoutInflater.inflate(R.layout.searchuser_popup, null)
             list_view4 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             llsearchs  = layout.findViewById(R.id.llsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Select Assignee")
-            builder.setView(layout)
             llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            getUserList(alertDialog)
+            val alertDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
+            val isDarkUser = ThemeManager.isDarkMode(this)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkUser)
+            getUserList(alertDialog, isDarkUser)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getUserList(dialog: AlertDialog) {
+    private fun getUserList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(this)) {
             true -> {
@@ -2969,7 +2970,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                                                     )
                                             )
                                         }
-                                        sadapter4 = UserAdapter(this@FilterActivity, array_sort4)
+                                        sadapter4 = UserAdapter(this@FilterActivity, array_sort4, isDark)
                                         list_view4!!.setAdapter(sadapter4)
                                         list_view4!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
 
@@ -3015,7 +3016,7 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
                                                     }
                                                 }
                                             }
-                                            sadapter4 = UserAdapter(this@FilterActivity, array_sort4)
+                                            sadapter4 = UserAdapter(this@FilterActivity, array_sort4, isDark)
                                             list_view4!!.adapter = sadapter4
                                         }
                                     })

@@ -1,416 +1,500 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/defaulter_screen_bg"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@drawable/defaulter_screen_bg">
 
-    <!-- ══ TOOLBAR ══ -->
+    <!-- ═══════════════════════ TOOLBAR ═══════════════════════ -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:background="@drawable/defaulter_toolbar_bg"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp">
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/defaulter_toolbar_bg">
 
         <ImageView
             android:id="@+id/imback"
             android:layout_width="36dp"
             android:layout_height="36dp"
+            android:src="@drawable/backarrowblack"
             android:background="@drawable/defaulter_icon_button_bg"
             android:padding="8dp"
-            android:src="@drawable/backarrowblack" />
+            android:scaleType="centerInside"
+            android:contentDescription="Back" />
+
+        <!-- Hidden home stub -->
+        <ImageView
+            android:id="@+id/imHome"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:src="@drawable/homeblack" />
 
         <TextView
             android:id="@+id/tvToolbarTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="10dp"
             android:text="Call Summary"
-            android:textColor="#1F2933"
+            android:textColor="#FFFFFF"
             android:textSize="17sp"
-            android:textStyle="bold"
-            android:singleLine="true" />
+            android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/imgHeaderSort"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:layout_marginRight="8dp"
+            android:src="@drawable/demand_sort"
             android:background="@drawable/defaulter_icon_button_bg"
             android:padding="8dp"
-            android:src="@drawable/demand_sort" />
+            android:scaleType="centerInside"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Sort" />
 
         <ImageView
             android:id="@+id/imgHeaderFilter"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:layout_marginRight="8dp"
+            android:src="@drawable/demand_filter"
             android:background="@drawable/defaulter_icon_button_bg"
             android:padding="8dp"
-            android:src="@drawable/demand_filter" />
-
-        <ImageView
-            android:id="@+id/imHome"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/defaulter_icon_button_bg"
-            android:padding="8dp"
-            android:src="@drawable/homeblack" />
+            android:scaleType="centerInside"
+            android:contentDescription="Filter" />
 
     </LinearLayout>
 
-    <!-- ══ SCROLL ══ -->
+    <!-- ═══════════════════════ SCROLL CONTENT ═══════════════════════ -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:overScrollMode="never">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="14dp"
-            android:paddingRight="14dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
             android:paddingTop="12dp"
-            android:paddingBottom="8dp">
+            android:paddingBottom="12dp">
 
-            <!-- ── PROFILE CARD ── -->
+            <!-- ─── PROFILE CARD ─── -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardProfile"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="12dp"
                 app:cardCornerRadius="14dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/defaulter_card">
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/transparent">
 
                 <LinearLayout
                     android:id="@+id/llProfileInner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/remark_profile_card_bg"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:padding="16dp">
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:background="@drawable/remark_profile_card_bg">
 
+                    <!-- Avatar frame -->
                     <FrameLayout
+                        android:id="@+id/ll_image"
                         android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:background="@drawable/defaulter_avatar_blue_bg">
+                        android:layout_height="64dp">
+
+                        <ImageView
+                            android:id="@+id/im_img"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:scaleType="centerCrop"
+                            android:contentDescription="Profile" />
+
                         <TextView
                             android:id="@+id/tvAvatar"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
                             android:gravity="center"
-                            android:textColor="#FFFFFF"
-                            android:textSize="26sp"
+                            android:background="@drawable/defaulter_avatar_blue_bg"
+                            android:textSize="22sp"
                             android:textStyle="bold" />
+
                     </FrameLayout>
 
+                    <!-- Name / IDs column -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:layout_marginLeft="14dp"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:layout_marginStart="14dp">
 
                         <TextView
                             android:id="@+id/tvcustname"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text="Customer Name"
                             android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textSize="16sp"
                             android:textStyle="bold"
-                            android:maxLines="1"
-                            android:ellipsize="end"
-                            android:text="" />
+                            android:layout_marginBottom="4dp" />
 
                         <TextView
                             android:id="@+id/tvmemberno"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="#AABBCC"
+                            android:text="Mem No: --"
+                            android:textColor="#9CA3AF"
                             android:textSize="13sp"
-                            android:text="" />
+                            android:layout_marginBottom="3dp" />
 
                         <TextView
                             android:id="@+id/tvaccno"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="#AABBCC"
-                            android:textSize="13sp"
-                            android:text="" />
+                            android:text="Loan No: --"
+                            android:textColor="#9CA3AF"
+                            android:textSize="13sp" />
 
                     </LinearLayout>
+
+
+
+                    <!-- Hidden functional stub (declared as LinearLayout in Kotlin) -->
+                    <LinearLayout
+                        android:id="@+id/im_down"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone" />
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- ── CALL INFO CARD ── -->
+            <!-- ─── CALL INFO CARD ─── -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardCallInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="@color/defaulter_card"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="2dp">
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#142233">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingLeft="16dp"
-                    android:paddingRight="16dp"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp">
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="8dp">
 
                     <!-- Row 1: Date | Time -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="18dp">
+                        android:orientation="horizontal">
 
+                        <!-- Date column -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginRight="16dp"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:paddingEnd="10dp">
+
                             <TextView
                                 android:id="@+id/tvLabelDate"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Date"
-                                android:textColor="#7B8794"
-                                android:textSize="12sp"
+                                android:textColor="#8899AA"
+                                android:textSize="11sp"
                                 android:layout_marginBottom="4dp" />
-                            <com.google.android.material.textfield.TextInputEditText
+
+                            <EditText
                                 android:id="@+id/tv_date"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@null"
-                                android:hint="Select"
+                                android:layout_height="38dp"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:hint="Select Date"
+                                android:textColorHint="#8899AA"
                                 android:drawableRight="@drawable/icon_calendar"
-                                android:inputType="textPersonName"
-                                android:paddingBottom="6dp"
-                                android:textColor="#1F2933"
-                                android:textColorHint="#7B8794"
-                                android:textSize="15sp" />
+                                android:drawablePadding="4dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="2dp"
+                                android:singleLine="true"
+                                android:inputType="none" />
+
                             <View
                                 android:id="@+id/divDate"
                                 android:layout_width="match_parent"
                                 android:layout_height="1dp"
-                                android:background="#DDE4EE" />
+                                android:background="#2A3F5A"
+                                android:layout_marginBottom="12dp" />
+
                         </LinearLayout>
 
+                        <!-- Vertical separator -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#2A3F5A"
+                            android:layout_marginBottom="12dp" />
+
+                        <!-- Time column -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:paddingStart="10dp">
+
                             <TextView
                                 android:id="@+id/tvLabelTime"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Time"
-                                android:textColor="#7B8794"
-                                android:textSize="12sp"
+                                android:textColor="#8899AA"
+                                android:textSize="11sp"
                                 android:layout_marginBottom="4dp" />
-                            <com.google.android.material.textfield.TextInputEditText
+
+                            <EditText
                                 android:id="@+id/tv_time"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@null"
-                                android:hint="Select"
+                                android:layout_height="38dp"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:hint="Select Time"
+                                android:textColorHint="#8899AA"
                                 android:drawableRight="@drawable/ic_time"
-                                android:inputType="textPersonName"
-                                android:paddingBottom="6dp"
-                                android:textColor="#1F2933"
-                                android:textColorHint="#7B8794"
-                                android:textSize="15sp" />
+                                android:drawablePadding="4dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="2dp"
+                                android:singleLine="true"
+                                android:inputType="none" />
+
                             <View
                                 android:id="@+id/divTime"
                                 android:layout_width="match_parent"
                                 android:layout_height="1dp"
-                                android:background="#DDE4EE" />
+                                android:background="#2A3F5A"
+                                android:layout_marginBottom="12dp" />
+
                         </LinearLayout>
+
                     </LinearLayout>
 
                     <!-- Row 2: Call Status | Call Duration -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="18dp">
+                        android:orientation="horizontal">
 
+                        <!-- Call Status column -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginRight="16dp"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:paddingEnd="10dp">
+
                             <TextView
                                 android:id="@+id/tvLabelCallStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Call status"
-                                android:textColor="#7B8794"
-                                android:textSize="12sp"
+                                android:text="Call Status"
+                                android:textColor="#8899AA"
+                                android:textSize="11sp"
                                 android:layout_marginBottom="4dp" />
-                            <com.google.android.material.textfield.TextInputEditText
+
+                            <EditText
                                 android:id="@+id/tv_callStatus"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@null"
+                                android:layout_height="38dp"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
                                 android:hint="Select"
+                                android:textColorHint="#8899AA"
                                 android:drawableRight="@drawable/ic_arrowdown"
-                                android:inputType="textPersonName"
-                                android:paddingBottom="6dp"
-                                android:textColor="#1F2933"
-                                android:textColorHint="#7B8794"
-                                android:textSize="15sp" />
+                                android:drawablePadding="4dp"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="2dp"
+                                android:singleLine="true"
+                                android:inputType="none" />
+
                             <View
                                 android:id="@+id/divCallStatus"
                                 android:layout_width="match_parent"
                                 android:layout_height="1dp"
-                                android:background="#DDE4EE" />
+                                android:background="#2A3F5A"
+                                android:layout_marginBottom="12dp" />
+
                         </LinearLayout>
 
+                        <!-- Vertical separator -->
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:background="#2A3F5A"
+                            android:layout_marginBottom="12dp" />
+
+                        <!-- Call Duration column -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:paddingStart="10dp">
+
                             <TextView
                                 android:id="@+id/tvLabelCallDuration"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Call duration"
-                                android:textColor="#7B8794"
-                                android:textSize="12sp"
+                                android:text="Call Duration"
+                                android:textColor="#8899AA"
+                                android:textSize="11sp"
                                 android:layout_marginBottom="4dp" />
-                            <com.google.android.material.textfield.TextInputEditText
+
+                            <EditText
                                 android:id="@+id/tv_CallDuration"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:background="@null"
-                                android:hint="0"
-                                android:text="0"
-                                android:inputType="number"
-                                android:paddingBottom="6dp"
-                                android:textColor="#1F2933"
-                                android:textColorHint="#7B8794"
-                                android:textSize="15sp" />
+                                android:layout_height="38dp"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:hint="Duration"
+                                android:textColorHint="#8899AA"
+                                android:paddingStart="0dp"
+                                android:singleLine="true"
+                                android:inputType="none" />
+
                             <View
                                 android:id="@+id/divCallDuration"
                                 android:layout_width="match_parent"
                                 android:layout_height="1dp"
-                                android:background="#DDE4EE" />
+                                android:background="#2A3F5A"
+                                android:layout_marginBottom="12dp" />
+
                         </LinearLayout>
+
                     </LinearLayout>
 
-                    <!-- Row 3: Risk Type -->
+                    <!-- Row 3: Risk Type (full width) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
+
                         <TextView
                             android:id="@+id/tvLabelRisk"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Risk type"
-                            android:textColor="#7B8794"
-                            android:textSize="12sp"
+                            android:text="Risk Type"
+                            android:textColor="#8899AA"
+                            android:textSize="11sp"
                             android:layout_marginBottom="4dp" />
-                        <com.google.android.material.textfield.TextInputEditText
+
+                        <EditText
                             android:id="@+id/tv_risk"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="@null"
-                            android:hint="Select"
+                            android:layout_height="38dp"
+                            android:background="@android:color/transparent"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:hint="Select Risk"
+                            android:textColorHint="#8899AA"
                             android:drawableRight="@drawable/ic_arrowdown"
-                            android:inputType="textPersonName"
-                            android:paddingBottom="6dp"
-                            android:textColor="#1F2933"
-                            android:textColorHint="#7B8794"
-                            android:textSize="15sp" />
+                            android:drawablePadding="4dp"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="2dp"
+                            android:singleLine="true"
+                            android:inputType="none" />
+
                         <View
                             android:id="@+id/divRisk"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
-                            android:background="#DDE4EE" />
+                            android:background="#2A3F5A"
+                            android:layout_marginBottom="8dp" />
+
                     </LinearLayout>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- ── NOTES CARD ── -->
+            <!-- ─── NOTES CARD ─── -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardNotes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="@color/defaulter_card"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="2dp">
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#142233">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:paddingTop="14dp"
                     android:paddingBottom="14dp">
 
-                    <!-- Language switcher bar -->
+                    <!-- Language selection bar -->
                     <LinearLayout
                         android:id="@+id/llLangBar"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:background="@drawable/defaulter_filter_panel_bg"
+                        android:layout_height="44dp"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
+                        android:background="@drawable/defaulter_filter_panel_bg"
                         android:layout_marginBottom="14dp">
 
-                        <!-- English tap zone -->
+                        <!-- English side -->
                         <LinearLayout
                             android:id="@+id/llTapEnglish"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="horizontal"
-                            android:clickable="true"
-                            android:focusable="true">
+                            android:orientation="horizontal">
 
                             <FrameLayout
                                 android:id="@+id/frmLangEnPill"
                                 android:layout_width="wrap_content"
                                 android:layout_height="32dp"
-                                android:paddingLeft="14dp"
-                                android:paddingRight="14dp">
+                                android:paddingStart="20dp"
+                                android:paddingEnd="20dp">
+
                                 <TextView
                                     android:id="@+id/tvLangEnglish"
                                     android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
                                     android:text="English"
-                                    android:textColor="#15A3FF"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#15A3FF" />
+
                             </FrameLayout>
 
                         </LinearLayout>
@@ -418,393 +502,394 @@
                         <!-- Swap icon -->
                         <ImageView
                             android:id="@+id/imgLangSwap"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_arrowdown"
-                            android:scaleType="fitCenter" />
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_contact_arrow_right"
+                            android:scaleType="centerInside"
+                            android:contentDescription="Swap" />
 
-                        <!-- Malayalam tap zone -->
+                        <!-- Malayalam side -->
                         <LinearLayout
                             android:id="@+id/llTapMalayalam"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="horizontal"
-                            android:clickable="true"
-                            android:focusable="true">
+                            android:orientation="horizontal">
 
                             <FrameLayout
                                 android:id="@+id/frmLangMlPill"
                                 android:layout_width="wrap_content"
                                 android:layout_height="32dp"
-                                android:paddingLeft="14dp"
-                                android:paddingRight="14dp">
+                                android:paddingStart="20dp"
+                                android:paddingEnd="20dp">
+
                                 <TextView
                                     android:id="@+id/tvLangMalayalam"
                                     android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
                                     android:text="Malayalam"
-                                    android:textColor="#7B8794"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold" />
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#8899AA" />
+
                             </FrameLayout>
 
                         </LinearLayout>
+
                     </LinearLayout>
 
-                    <!-- Hidden Kotlin refs -->
-                    <Switch
-                        android:id="@+id/switchlang"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:text="Malayalam"
-                        android:checked="false" />
-                    <CheckBox
-                        android:id="@+id/cBoxeng"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:text="English" />
-                    <CheckBox
-                        android:id="@+id/cBoxmal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:text="Malayalam" />
+                    <!-- ── Hidden functional switches / checkboxes ── -->
                     <Switch
                         android:id="@+id/agentswitchlang"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:checked="false" />
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
 
-                    <!-- Agent Note label -->
+                    <Switch
+                        android:id="@+id/customerswitchlang"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+
+                    <Switch
+                        android:id="@+id/switchlang"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+
+                    <CheckBox
+                        android:id="@+id/cBoxeng"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+
+                    <CheckBox
+                        android:id="@+id/cBoxmal"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+
+                    <!-- ── Agent Note ── -->
                     <TextView
                         android:id="@+id/tvLabelAgentNote"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Agent note"
-                        android:textColor="#7B8794"
-                        android:textSize="12sp"
+                        android:text="Agent Note *"
+                        android:visibility="gone"
+                        android:textColor="#8899AA"
+                        android:textSize="11sp"
                         android:layout_marginBottom="6dp" />
 
-                    <!-- Agent Note textarea -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/til_agentnote"
-                        style="@style/TextInputLayoutStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="100dp"
-                        android:layout_marginBottom="8dp">
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/tv_agentnote"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:hint="Type here"
-                            android:drawableRight="@drawable/ic_arrowdown"
-                            android:inputType="textMultiLine"
-                            android:gravity="top"
-                            android:padding="10dp"
-                            android:textColor="#1F2933"
-                            android:textColorHint="#7B8794"
-                            android:textSize="14sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Agent note action row -->
+                    <!-- Agent note box -->
                     <LinearLayout
+                        android:id="@+id/llAgentNoteBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:orientation="vertical"
+                        android:background="@drawable/defaulter_filter_panel_bg"
+                        android:layout_marginBottom="12dp">
 
-                        <ImageView
-                            android:id="@+id/imagentsave"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:padding="7dp"
-                            android:src="@drawable/ic_save" />
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/til_agentnote"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:boxBackgroundMode="none"
+                            app:hintEnabled="true">
 
-                        <ImageView
-                            android:id="@+id/imgAgentCopy"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:padding="7dp"
-                            android:src="@drawable/copylink" />
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_agentnote"
+                                android:layout_width="match_parent"
+                                android:layout_height="90dp"
+                                android:background="@android:color/transparent"
+                                android:textSize="13sp"
+                                android:hint="Agent Note *"
+                                android:gravity="top|start"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:paddingTop="10dp"
+                                android:inputType="textMultiLine"
+                                android:minLines="3" />
 
-                        <ImageView
-                            android:id="@+id/imagentnote"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:padding="7dp"
-                            android:src="@drawable/icon_delete" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
                         <View
-                            android:layout_width="0dp"
+                            android:id="@+id/divAgentBar"
+                            android:layout_width="match_parent"
                             android:layout_height="1dp"
-                            android:layout_weight="1" />
+                            android:background="#1E3450" />
 
-                        <FrameLayout
-                            android:id="@+id/btnAgentMic"
-                            android:layout_width="44dp"
+                        <!-- Agent note action bar -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="44dp"
-                            android:background="@drawable/defaulter_intimation_button_bg">
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp">
+
                             <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/callrecording"
-                                android:scaleType="fitCenter" />
-                        </FrameLayout>
+                                android:id="@+id/imagentsave"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_save"
+                                android:background="@drawable/defaulter_filter_panel_bg"
+                                android:padding="6dp"
+                                android:scaleType="centerInside"
+                                android:layout_marginEnd="6dp"
+                                android:contentDescription="Save" />
+
+                            <ImageView
+                                android:id="@+id/imgAgentCopy"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/copylink"
+                                android:background="@drawable/defaulter_filter_panel_bg"
+                                android:padding="6dp"
+                                android:scaleType="centerInside"
+                                android:layout_marginEnd="6dp"
+                                android:contentDescription="Copy" />
+
+                            <ImageView
+                                android:id="@+id/imagentnote"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_to_do_list"
+                                android:background="@drawable/defaulter_filter_panel_bg"
+                                android:padding="6dp"
+                                android:scaleType="centerInside"
+                                android:contentDescription="Delete" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/immaster"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:src="@drawable/notemaster"
+                                android:scaleType="centerCrop"
+                                android:contentDescription="Mic" />
+
+                        </LinearLayout>
+
                     </LinearLayout>
 
-                    <!-- Hidden cBox refs -->
-                    <CheckBox
-                        android:id="@+id/cBoxAbove"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:text="Master" />
-                    <CheckBox
-                        android:id="@+id/cBoxSave"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone"
-                        android:text="Save Note" />
-
-                    <!-- Divider -->
+                    <!-- Divider between agent and customer note -->
                     <View
                         android:id="@+id/divNoteSection"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDE4EE"
-                        android:layout_marginBottom="14dp" />
+                        android:background="#2A3F5A"
+                        android:layout_marginBottom="12dp" />
 
-                    <!-- Customer Note label -->
+                    <!-- ── Customer Note ── -->
                     <TextView
                         android:id="@+id/tvLabelCustNote"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Customer note"
-                        android:textColor="#7B8794"
-                        android:textSize="12sp"
+                        android:text="Customer Note"
+                        android:visibility="gone"
+                        android:textColor="#8899AA"
+                        android:textSize="11sp"
                         android:layout_marginBottom="6dp" />
 
-                    <!-- Customer Note textarea -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/til_custnote"
-                        style="@style/TextInputLayoutStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="100dp"
-                        android:layout_marginBottom="8dp">
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/tv_custnote"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:hint="Type here"
-                            android:drawableRight="@drawable/ic_arrowdown"
-                            android:inputType="textMultiLine"
-                            android:gravity="top"
-                            android:padding="10dp"
-                            android:text=""
-                            android:textColor="#1F2933"
-                            android:textColorHint="#7B8794"
-                            android:textSize="14sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Customer note action row -->
+                    <!-- Customer note box -->
                     <LinearLayout
+                        android:id="@+id/llCustNoteBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/defaulter_filter_panel_bg"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/til_custnote"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            app:boxBackgroundMode="none"
+                            app:hintEnabled="true">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/tv_custnote"
+                                android:layout_width="match_parent"
+                                android:layout_height="90dp"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FFFFFF"
+                                android:hint="Customer Note"
+                                android:textSize="13sp"
+                                android:textColorHint="#8899AA"
+                                android:gravity="top|start"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:paddingTop="10dp"
+                                android:inputType="textMultiLine"
+                                android:minLines="3" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <View
+                            android:id="@+id/divCustBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="#1E3450" />
+
+                        <!-- Customer note action bar -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp">
+
+                            <ImageView
+                                android:id="@+id/imcustsave"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_save"
+                                android:background="@drawable/defaulter_filter_panel_bg"
+                                android:padding="6dp"
+                                android:scaleType="centerInside"
+                                android:layout_marginEnd="6dp"
+                                android:contentDescription="Save" />
+
+                            <ImageView
+                                android:id="@+id/imacustnote"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_to_do_list"
+                                android:background="@drawable/defaulter_filter_panel_bg"
+                                android:padding="6dp"
+                                android:scaleType="centerInside"
+                                android:contentDescription="Delete" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- Hidden: file upload section -->
+                    <LinearLayout
+                        android:id="@+id/ll_upload2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        android:visibility="gone">
 
-                        <LinearLayout
-                            android:id="@+id/im_down"
+                        <TextView
+                            android:id="@+id/tv_fileupload"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center">
-                            <ImageView
-                                android:id="@+id/immaster"
-                                android:layout_width="34dp"
-                                android:layout_height="34dp"
-                                android:layout_marginRight="8dp"
-                                android:background="@drawable/defaulter_filter_panel_bg"
-                                android:padding="7dp"
-                                android:src="@drawable/notemaster" />
-                        </LinearLayout>
+                            android:text=""
+                            android:visibility="gone" />
 
-                        <ImageView
-                            android:id="@+id/imcustsave"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:layout_marginRight="8dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:padding="7dp"
-                            android:src="@drawable/ic_save" />
-
-                        <ImageView
-                            android:id="@+id/imacustnote"
-                            android:layout_width="34dp"
-                            android:layout_height="34dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:padding="7dp"
-                            android:src="@drawable/icon_delete" />
-
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-
-                        <Switch
-                            android:id="@+id/customerswitchlang"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:checked="false" />
-
-                        <FrameLayout
-                            android:id="@+id/btnCustMic"
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/defaulter_intimation_button_bg">
-                            <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/callrecording"
-                                android:scaleType="fitCenter" />
-                        </FrameLayout>
                     </LinearLayout>
 
-                    <!-- Customer Mention Date -->
+                    <!-- Hidden: admin review textarea -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tl_adminReview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/tv_adminReview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Admin review note"
+                            android:inputType="textMultiLine"
+                            android:minLines="3" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Customer mention date -->
                     <TextView
                         android:id="@+id/tvLabelCustDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Customer mention date"
-                        android:textColor="#7B8794"
-                        android:textSize="12sp"
+                        android:text="Customer Mention Date"
+                        android:textColor="#8899AA"
+                        android:textSize="11sp"
                         android:layout_marginBottom="4dp" />
-                    <com.google.android.material.textfield.TextInputEditText
+
+                    <EditText
                         android:id="@+id/tv_custdate"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@null"
-                        android:hint="Select date"
+                        android:layout_height="38dp"
+                        android:background="@android:color/transparent"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:hint="Select Date"
+                        android:textColorHint="#8899AA"
                         android:drawableRight="@drawable/icon_calendar"
-                        android:inputType="textPersonName"
-                        android:paddingBottom="6dp"
-                        android:textColor="#1F2933"
-                        android:textColorHint="#7B8794"
-                        android:textSize="15sp" />
+                        android:drawablePadding="4dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="2dp"
+                        android:singleLine="true"
+                        android:inputType="none" />
+
                     <View
                         android:id="@+id/divCustDate"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDE4EE" />
-
-                    <!-- Hidden geo fields -->
-                    <LinearLayout
-                        android:id="@+id/llco1"
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="10dp"
-                        android:visibility="gone">
-                        <EditText
-                            android:id="@+id/etxt_lat"
-                            android:text=" "
-                            android:layout_weight="1"
-                            android:textSize="14sp"
-                            android:padding="5dp"
-                            android:textColor="#1F2933"
-                            android:layout_width="20dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:layout_height="wrap_content" />
-                        <EditText
-                            android:id="@+id/etxt_long"
-                            android:text=" "
-                            android:layout_weight="1"
-                            android:textSize="14sp"
-                            android:padding="5dp"
-                            android:layout_marginLeft="12dp"
-                            android:textColor="#1F2933"
-                            android:layout_width="20dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:layout_height="wrap_content" />
-                    </LinearLayout>
+                        android:background="#2A3F5A"
+                        android:layout_marginBottom="4dp" />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- ── ACTIONS CARD ── -->
+            <!-- ─── ACTIONS CARD ─── -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardActions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                app:cardBackgroundColor="@color/defaulter_card"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="2dp">
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#142233">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp">
 
-                    <!-- Hidden Requests row for Kotlin -->
+                    <!-- Site visit Request row -->
                     <LinearLayout
-                        android:id="@+id/ll_image"
-                        android:orientation="horizontal"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="gone">
-                        <TextView
-                            android:id="@+id/im_img"
-                            android:layout_width="match_parent"
-                            android:layout_height="44dp"
-                            android:gravity="center"
-                            android:text="Requests"
-                            android:textColor="@color/colorWhite"
-                            android:background="@drawable/addremarkbg" />
-                    </LinearLayout>
-
-                    <!-- Site Visit row -->
-                    <LinearLayout
-                        android:id="@+id/ll_upload2"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
+                        android:layout_height="54dp"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
                         <FrameLayout
                             android:id="@+id/frameClockVisit"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/defaulter_filter_panel_bg">
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/defaulter_filter_panel_bg"
+                            android:layout_marginEnd="12dp">
+
                             <ImageView
                                 android:id="@+id/imgClockVisit"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_contact_clock"
-                                android:scaleType="fitCenter" />
+                                android:scaleType="centerInside"
+                                android:contentDescription="Clock" />
+
                         </FrameLayout>
 
                         <TextView
@@ -812,43 +897,47 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginLeft="12dp"
                             android:text="Site visit Request"
-                            android:textColor="#1F2933"
+                            android:textColor="#FFFFFF"
                             android:textSize="14sp" />
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <Switch
                             android:id="@+id/chkVisit"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="false" />
+
                     </LinearLayout>
 
                     <View
                         android:id="@+id/divSiteNotice"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDE4EE" />
+                        android:background="#2A3F5A" />
 
-                    <!-- Sent Notice row -->
+                    <!-- Sent notice row -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
+                        android:layout_height="54dp"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
                         <FrameLayout
                             android:id="@+id/frameClockNotice"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/defaulter_filter_panel_bg">
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/defaulter_filter_panel_bg"
+                            android:layout_marginEnd="12dp">
+
                             <ImageView
                                 android:id="@+id/imgClockNotice"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_contact_clock"
-                                android:scaleType="fitCenter" />
+                                android:scaleType="centerInside"
+                                android:contentDescription="Clock" />
+
                         </FrameLayout>
 
                         <TextView
@@ -856,43 +945,47 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginLeft="12dp"
                             android:text="Sent notice"
-                            android:textColor="#1F2933"
+                            android:textColor="#FFFFFF"
                             android:textSize="14sp" />
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <Switch
                             android:id="@+id/chkNotice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="false" />
+
                     </LinearLayout>
 
                     <View
                         android:id="@+id/divNoticeReview"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#DDE4EE" />
+                        android:background="#2A3F5A" />
 
-                    <!-- Admin Review row -->
+                    <!-- Admin review request row -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
+                        android:layout_height="54dp"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
                         <FrameLayout
                             android:id="@+id/frameClockReview"
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/defaulter_filter_panel_bg">
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/defaulter_filter_panel_bg"
+                            android:layout_marginEnd="12dp">
+
                             <ImageView
                                 android:id="@+id/imgClockReview"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_contact_clock"
-                                android:scaleType="fitCenter" />
+                                android:scaleType="centerInside"
+                                android:contentDescription="Clock" />
+
                         </FrameLayout>
 
                         <TextView
@@ -900,85 +993,58 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginLeft="12dp"
                             android:text="Admin review request"
-                            android:textColor="#1F2933"
+                            android:textColor="#FFFFFF"
                             android:textSize="14sp" />
 
-                        <androidx.appcompat.widget.SwitchCompat
+                        <Switch
                             android:id="@+id/chkReview"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="false" />
-                    </LinearLayout>
 
-                    <!-- Admin Review textarea (shown when chkReview checked) -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tl_adminReview"
-                        style="@style/TextInputLayoutStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:layout_marginBottom="8dp"
-                        android:visibility="gone">
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/tv_adminReview"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:minHeight="80dp"
-                            android:background="@drawable/defaulter_filter_panel_bg"
-                            android:hint="Admin Review Reason"
-                            android:padding="10dp"
-                            android:gravity="top"
-                            android:textColor="#1F2933"
-                            android:textColorHint="#7B8794" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- ── ACKNOWLEDGEMENT (standalone) ── -->
+            <!-- ─── ACKNOWLEDGEMENT ROW ─── -->
             <LinearLayout
                 android:id="@+id/llAckRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingLeft="4dp"
-                android:paddingRight="4dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="8dp">
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:layout_marginBottom="12dp">
 
                 <CheckBox
                     android:id="@+id/chkAcknowledgement"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Sent acknowledgement"
-                    android:textSize="14sp"
-                    android:textColor="#1F2933"
-                    android:buttonTint="@color/colorPrimaryDark" />
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
-            <!-- Hidden file upload ref -->
-            <ImageView
-                android:id="@+id/tv_fileupload"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:visibility="gone"
-                android:background="@drawable/callrecording" />
+                android:layout_height="8dp" />
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- ══ BOTTOM BUTTONS ══ -->
+    <!-- ═══════════════════════ BOTTOM BAR ═══════════════════════ -->
     <LinearLayout
         android:id="@+id/llBottomBar"
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:orientation="horizontal"
-        android:paddingLeft="14dp"
-        android:paddingRight="14dp"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:paddingTop="8dp"
         android:paddingBottom="8dp"
         android:background="@drawable/defaulter_toolbar_bg">
@@ -986,26 +1052,62 @@
         <Button
             android:id="@+id/btnCancel"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="44dp"
             android:layout_weight="1"
-            android:layout_marginRight="8dp"
-            android:background="@drawable/defaulter_filter_panel_bg"
-            android:text="Cancel"
-            android:textColor="#1F2933"
+            android:layout_marginEnd="8dp"
+            android:text="CANCEL"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textSize="15sp" />
+            android:background="@drawable/button_background_cancel"
+            android:letterSpacing="0.05" />
 
         <Button
             android:id="@+id/btnSubmit"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="44dp"
             android:layout_weight="1"
-            android:background="@drawable/defaulter_intimation_button_bg"
-            android:text="Submit"
-            android:textColor="@color/colorWhite"
+            android:layout_marginStart="8dp"
+            android:text="SUBMIT"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textSize="15sp" />
+            android:background="@drawable/defaulter_intimation_button_bg"
+            android:letterSpacing="0.05" />
 
     </LinearLayout>
+
+    <!-- ═══════════════════════ HIDDEN FUNCTIONAL STUBS ═══════════════════════ -->
+
+    <EditText
+        android:id="@+id/etxt_lat"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <EditText
+        android:id="@+id/etxt_long"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <CheckBox
+        android:id="@+id/cBoxAbove"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <CheckBox
+        android:id="@+id/cBoxSave"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/llco1"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
 
 </LinearLayout>

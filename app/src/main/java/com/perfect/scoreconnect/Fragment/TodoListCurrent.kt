@@ -35,6 +35,7 @@ import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.Gson
@@ -592,12 +593,9 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
         try
         {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.reminder_popup, null)
-            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyReminder(
-                layout, ThemeManager.isDarkMode(requireContext())
-            )
+            val layout = layoutInflater.inflate(R.layout.reminder_popup, null)
+            val isDarkReminder = ThemeManager.isDarkMode(requireContext())
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyReminder(layout, isDarkReminder)
             val ll_ok = layout.findViewById(R.id.ll_ok) as LinearLayout
             val ll_cancel = layout.findViewById(R.id.ll_cancel) as LinearLayout
             etdate = layout.findViewById(R.id.etdate) as EditText
@@ -607,9 +605,8 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
             etdate!!.setKeyListener(null)
             ettime!!.setKeyListener(null)
 
-
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             etdis.setText(title+". Please do the needful actions."
             )
             val c = Calendar.getInstance()
@@ -642,7 +639,6 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                 alertDialog.dismiss()
             }
             alertDialog.show()
-            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         }
         catch (e:Exception) {
             e.printStackTrace()
@@ -728,25 +724,21 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
         cr.insert(CalendarContract.Reminders.CONTENT_URI, reminders)
 
 
-        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-        builder.setMessage("Due date reminder set on calender successfully.")
-            .setCancelable(false)
-            .setPositiveButton(
-                "OK"
-            ) { dialog, id -> dialog.dismiss()
-//                lstChk.clear()
-            }
-        val alert = builder.create()
-        alert.show()
+        val resultView = layoutInflater.inflate(R.layout.bottom_sheet_result_message, null)
+        val resultSheet = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+        resultSheet.setContentView(resultView)
+        com.perfect.scoreconnect.Helper.PopupThemeHelper.applyResultMessage(resultView, ThemeManager.isDarkMode(requireContext()), true)
+        resultView.findViewById<android.widget.TextView>(R.id.tvResultTitle)?.text = "Success"
+        resultView.findViewById<android.widget.TextView>(R.id.tvResultMessage)?.text = "Due date reminder set on calendar successfully."
+        resultView.findViewById<android.widget.Button>(R.id.btnResultOk)?.setOnClickListener { resultSheet.dismiss() }
+        resultSheet.show()
 
     }
 
     private fun adminPop() {
         strBranchTypecode=""
         strUserId=""
-        val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-        val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val layout = inflater1.inflate(R.layout.todolist_popup, null)
+        val layout = layoutInflater.inflate(R.layout.todolist_popup, null)
 
         edt_txt_name = layout.findViewById(R.id.edt_txt_name) as EditText
         edt_txt_branch = layout.findViewById(R.id.edt_txt_branch) as EditText
@@ -765,13 +757,11 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
         val CustomerName = context!!.getSharedPreferences(Config.SHARED_PREF4, 0)
         val Designation = context!!.getSharedPreferences(Config.SHARED_PREF11, 0)
-//        val strdata = CustomerName.getString("CustomerName", null) + ", \n" + Designation.getString("Designation", null)
-//        edt_txt_name!!.setText(""+strdata)
 
         headerData()
 
-        builder.setView(layout)
-        val alertDialog = builder.create()
+        val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+        alertDialog.setContentView(layout)
         if(Designation.getString("Designation", null).equals("Administrator")){
             rb_staff.visibility= View.VISIBLE
             rb_branch.visibility= View.VISIBLE
@@ -842,7 +832,6 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
         val isDarkPopup = ThemeManager.isDarkMode(requireContext())
         com.perfect.scoreconnect.Helper.PopupThemeHelper.applyTodolistPopup(layout, isDarkPopup)
         alertDialog.show()
-        com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
     }
 
     private fun headerData() {
@@ -868,32 +857,27 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
     private fun getBranchType() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 = context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.branchtype_popup, null)
+            val layout = layoutInflater.inflate(R.layout.branchtype_popup, null)
             list_view3 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             llsearchs  = layout.findViewById(R.id.llsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Choose Branch Type")
-            builder.setView(layout)
             //  etxtsearch!!.visibility=View.GONE
             llsearchs!!.visibility=View.GONE
-            val alertDialog = builder.create()
-            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener {
-                alertDialog.dismiss()
-            }
+            val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             val isDarkBranch = ThemeManager.isDarkMode(requireContext())
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkBranch)
             getBranchList(alertDialog, isDarkBranch)
             alertDialog.show()
-            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getBranchList(dialog: AlertDialog, isDark: Boolean = false) {
+    private fun getBranchList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
 
@@ -1099,31 +1083,25 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
 
     private fun getUser() {
         try {
-            val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(context)
-            val inflater1 =
-                context!!.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val layout = inflater1.inflate(R.layout.searchuser_popup, null)
+            val layout = layoutInflater.inflate(R.layout.searchuser_popup, null)
             list_view4 = layout.findViewById(R.id.list_view)
             etxtsearch  = layout.findViewById(R.id.etsearch)
             llsearchs  = layout.findViewById(R.id.llsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             tv_popuptitle.setText("Select Assignee")
-            builder.setView(layout)
-            val alertDialog = builder.create()
+            val alertDialog = BottomSheetDialog(requireContext(), R.style.CompactBottomSheetDialog)
+            alertDialog.setContentView(layout)
             val isDarkUser = ThemeManager.isDarkMode(requireContext())
             com.perfect.scoreconnect.Helper.PopupThemeHelper.applySelectUser(layout, isDarkUser)
             getUserList(alertDialog, isDarkUser)
-            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener {
-                alertDialog.dismiss()
-            }
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             alertDialog.show()
-            com.perfect.scoreconnect.Helper.PopupThemeHelper.transparentWindow(alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    private fun getUserList(dialog: AlertDialog, isDark: Boolean = false) {
+    private fun getUserList(dialog: BottomSheetDialog, isDark: Boolean = false) {
 
         when(ConnectivityUtils.isConnected(context!!)) {
             true -> {
