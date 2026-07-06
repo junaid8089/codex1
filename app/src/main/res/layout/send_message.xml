@@ -1,216 +1,438 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/pers_info_detail"
-    app:cardCornerRadius="1dp"
-    app:cardElevation="30dp"
+    android:id="@+id/rl_main"
     android:layout_width="match_parent"
-    app:cardBackgroundColor="@color/colorWhite"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_rate_us_sheet"
+    android:orientation="vertical">
 
+    <!-- Handle bar -->
+    <View
+        android:id="@+id/msgHandleBar"
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:background="#DEE2E6" />
+
+    <!-- Header row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
+        <!-- Message icon circle -->
+        <FrameLayout
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/home_tile_icon_blue">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_message"
+                android:tint="#3B5BDB" />
+        </FrameLayout>
+
+        <!-- Title + subtitle -->
         <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:background="@drawable/headertoolbar"
-            android:layout_height="60dp">
-
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:textSize="18dp"
-                android:padding="10dp"
-                android:text="Message"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/txtsubMsg"
-                android:layout_width="match_parent"
+                android:id="@+id/tvMsgTitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textColor="@color/greydark"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:padding="5dp"
-                android:textStyle="bold"
-                android:textSize="15dp"
-                android:text="Select Your Subject : "/>
+                android:text="Send Message"
+                android:textColor="#17212B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-            <RadioGroup
-                android:id="@+id/rgSub"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvMsgSubtitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_gravity="center"
-                android:orientation="horizontal">
-                <RadioButton
-                    android:id="@+id/rbIntimation"
-                    android:checked="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Intimation"
-                    android:textSize="14dp"
-                    android:textColor="@color/greydark"
+                android:layout_marginTop="2dp"
+                android:text="Notify the customer via WhatsApp, Email or SMS"
+                android:textColor="#687483"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Close button -->
+        <ImageView
+            android:id="@+id/btnMsgClose"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/home_tile_icon_blue"
+            android:padding="7dp"
+            android:src="@drawable/ic_close"
+            android:tint="#3B5BDB"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Message type label -->
+    <TextView
+        android:id="@+id/tvMsgTypeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:text="Select message type"
+        android:textColor="#17212B"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <!-- 3 message-type cards -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp">
+
+        <!-- Intimation card -->
+        <LinearLayout
+            android:id="@+id/cardIntimation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_selected"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rbIntimation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:checked="true"
+                android:text="" />
+
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/home_tile_icon_blue">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:layout_weight="1"/>
-                <RadioButton
-                    android:id="@+id/rbReminder"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Reminder"
-                    android:textSize="14dp"
-                    android:textColor="@color/greydark"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"/>
-                <RadioButton
-                    android:id="@+id/rbOthers"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Others"
-                    android:textSize="14dp"
-                    android:textColor="@color/greydark"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"/>
+                    android:src="@drawable/ic_message"
+                    android:tint="#3B5BDB" />
+            </FrameLayout>
 
-            </RadioGroup>
-
-            <EditText
-                android:id="@+id/txtMsg"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvCardIntimationLabel"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="20dp"
-                android:inputType="textEmailAddress|textMultiLine"
-                android:padding="5dp"
-                android:minLines="5"
-                android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
-                android:lines="20"
-                android:textSize="15dp"
-                android:gravity="top|left"
-                android:scrollHorizontally="false"
-                android:scrollbars="vertical"
-                android:textColor="@color/greydark"
-                android:background="@drawable/message_box"
-                android:hint="Enter Your Message"
-                tools:ignore="Autofill" />
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="6dp"
+                android:text="Intimation"
+                android:textColor="#687483"
+                android:textSize="11sp" />
+        </LinearLayout>
 
+        <!-- Reminder card -->
+        <LinearLayout
+            android:id="@+id/cardReminder"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:orientation="vertical"
+            android:padding="8dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <RadioButton
+                android:id="@+id/rbReminder"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
-                android:layout_marginBottom="20dp">
+                android:layout_gravity="end"
+                android:checked="false"
+                android:text="" />
 
-                <CheckBox
-                    android:id="@+id/cb_whatsapp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="14dp"
-                    android:text="WhatsApp"
-                    android:textColor="@color/greydark"
-                    android:layout_weight="1"/>
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/home_tile_icon_orange">
 
-<!--                android:button="@drawable/custom_checkbox"-->
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_reminder_bell_blue"
+                    android:tint="#F59E0B" />
+            </FrameLayout>
 
-                <CheckBox
-                    android:id="@+id/cb_mail"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="2dp"
-                    android:textColor="@color/greydark"
-                    android:textSize="14dp"
-                    android:text="Email"
-                    android:layout_weight="1"/>
+            <TextView
+                android:id="@+id/tvCardReminderLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="6dp"
+                android:text="Reminder"
+                android:textColor="#687483"
+                android:textSize="11sp" />
+        </LinearLayout>
 
-                <CheckBox
-                    android:id="@+id/cb_message"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="2dp"
-                    android:textColor="@color/greydark"
-                    android:text="SMS"
-                    android:textSize="14dp"
-                    android:visibility="visible"
-                    android:layout_weight="1"/>
+        <!-- Others card -->
+        <LinearLayout
+            android:id="@+id/cardOthers"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:orientation="vertical"
+            android:padding="8dp">
 
-            </LinearLayout>
+            <RadioButton
+                android:id="@+id/rbOthers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:checked="false"
+                android:text="" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/colorPrimaryDark"
-                android:orientation="horizontal"
-                android:weightSum="1">
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/home_tile_icon_green">
 
-                <LinearLayout
-                    android:id="@+id/ll_cancel"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight=".5"
-                    android:background="@color/colorPrimaryDark"
-                    android:gravity="center">
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/moreinfoblue"
+                    android:tint="#059669" />
+            </FrameLayout>
 
-                    <TextView
-                        android:drawablePadding="10dp"
-                        android:textColor="@color/colorWhite"
-                        android:text="CANCEL"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginBottom="7dp"
-                    android:layout_marginTop="7dp"
-                    android:layout_weight=".005"
-                    android:background="#fff" />
-
-                <LinearLayout
-                    android:id="@+id/ll_send"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight=".5"
-                    android:background="@color/colorPrimaryDark"
-                    android:gravity="center">
-
-
-                    <TextView
-                        android:drawablePadding="10dp"
-                        android:textColor="@color/colorWhite"
-                        android:text="SEND"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-            </LinearLayout>
-
+            <TextView
+                android:id="@+id/tvCardOthersLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="6dp"
+                android:text="Others"
+                android:textColor="#687483"
+                android:textSize="11sp" />
         </LinearLayout>
 
     </LinearLayout>
 
-</androidx.cardview.widget.CardView>
+    <!-- Message content label -->
+    <TextView
+        android:id="@+id/tvMsgContentLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="Message"
+        android:textColor="#17212B"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
+    <EditText
+        android:id="@+id/txtMsg"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_feedback_edittext"
+        android:gravity="top|start"
+        android:hint="Enter your message"
+        android:inputType="textEmailAddress|textMultiLine"
+        android:padding="12dp"
+        android:scrollbars="vertical"
+        android:textColor="#17212B"
+        android:textColorHint="#AAAAAA"
+        android:textSize="14sp"
+        tools:ignore="Autofill" />
+
+    <!-- Send via label -->
+    <TextView
+        android:id="@+id/tvSendViaLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="Send via"
+        android:textColor="#17212B"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <!-- 3 channel chips -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:id="@+id/chipWhatsapp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvChipWhatsappLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="WhatsApp"
+                android:textColor="#17212B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cb_whatsapp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/chipMail"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvChipMailLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Email"
+                android:textColor="#17212B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cb_mail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/chipMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="10dp"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvChipMessageLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SMS"
+                android:textColor="#17212B"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cb_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="28dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/ll_cancel"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_feedback_card_normal"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textColor="#687483"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_send"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_feedback_submit_btn"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Send"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
