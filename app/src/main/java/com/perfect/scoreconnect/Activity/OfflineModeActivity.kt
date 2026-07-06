@@ -256,7 +256,11 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                         transactionlist = ArrayList(dbHelper.getFitlerOnlyModule(strSubModule!!))
                     }
                     val rv = findViewById<RecyclerView>(R.id.offline_data_list)
+                    val cardList = findViewById<CardView>(R.id.cardLoanList)
+                    val llNoData = findViewById<View>(R.id.llNoData)
                     if (transactionlist.size != 0) {
+                        llNoData?.visibility = View.GONE
+                        cardList?.visibility = View.VISIBLE
                         rv.visibility = View.VISIBLE
                         val gson = Gson()
                         val listString = gson.toJson(transactionlist, object : TypeToken<ArrayList<AccountModel>>() {}.type)
@@ -264,16 +268,10 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                         rv.layoutManager = GridLayoutManager(this@OfflineModeActivity, 1)
                         rv.setHasFixedSize(true)
                         rv.adapter = OfflineLoanListAdapter(this@OfflineModeActivity, jsnarray)
-                        resetAll()
                     } else {
                         rv.visibility = View.GONE
-                        val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
-                        dialogBuilder.setMessage("No data found.")
-                            .setCancelable(false)
-                            .setPositiveButton("OK", DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
-                        val alert = dialogBuilder.create()
-                        alert.show()
-                        alert.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Color.BLUE)
+                        cardList?.visibility = View.GONE
+                        llNoData?.visibility = View.VISIBLE
                     }
                 } else {
                     val dialogBuilder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this@OfflineModeActivity, R.style.MyDialogTheme)
@@ -312,9 +310,34 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
             val layout = inflater1.inflate(R.layout.module_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
+            // Apply dark/light theme to popup
+            val _isDark = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this).isDark
+            val _dp = resources.displayMetrics.density
+            val _bodyBg = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 14f * _dp
+                setColor(android.graphics.Color.parseColor(if (_isDark) "#162233" else "#FFFFFF"))
+            }
+            layout.findViewById<android.widget.LinearLayout>(R.id.popup_body)?.background = _bodyBg
+            layout.findViewById<android.widget.TextView>(R.id.tv_section_label)
+                ?.setTextColor(android.graphics.Color.parseColor(if (_isDark) "#4B5563" else "#9AA3AE"))
             val alertDialog = builder.create()
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             val listItem = resources.getStringArray(R.array.module)
-            val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem)
+            val _textColor = if (_isDark) android.graphics.Color.WHITE else android.graphics.Color.parseColor("#111827")
+            val _dividerColor = android.graphics.Color.parseColor(if (_isDark) "#1E3450" else "#F3F4F6")
+            val adapter = object : ArrayAdapter<String>(this, R.layout.spinner_item, android.R.id.text1, listItem.toList()) {
+                override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                    val v = super.getView(position, convertView, parent)
+                    (v as? android.widget.TextView)?.apply {
+                        setTextColor(_textColor)
+                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    }
+                    return v
+                }
+            }
+            listView.divider = android.graphics.drawable.ColorDrawable(_dividerColor)
+            listView.dividerHeight = (1f * _dp).toInt()
             listView.adapter = adapter
             listView.setOnItemClickListener { _, _, position, _ ->
                 val value = adapter.getItem(position)
@@ -325,6 +348,7 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                 alertDialog.dismiss()
             }
             alertDialog.show()
+            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) { e.printStackTrace() }
     }
 
@@ -332,15 +356,51 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
         try {
             val options = arrayOf(">=", "<=", "=", "<", ">")
             val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-            builder.setTitle("Select Status")
-            builder.setItems(options) { dialog, which ->
+            val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val layout = inflater1.inflate(R.layout.module_popup, null)
+            val listView = layout.findViewById<ListView>(R.id.listView)
+            builder.setView(layout)
+            // Header text
+            layout.findViewById<android.widget.TextView>(R.id.tv_popuptitle)?.text = "Select Status"
+            layout.findViewById<android.widget.TextView>(R.id.tv_popup_subtitle)?.text = "Choose comparison criteria"
+            layout.findViewById<android.widget.TextView>(R.id.tv_section_label)?.text = "STATUS"
+            // Apply dark/light theme
+            val _isDark = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this).isDark
+            val _dp = resources.displayMetrics.density
+            val _bodyBg = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 14f * _dp
+                setColor(android.graphics.Color.parseColor(if (_isDark) "#162233" else "#FFFFFF"))
+            }
+            layout.findViewById<android.widget.LinearLayout>(R.id.popup_body)?.background = _bodyBg
+            layout.findViewById<android.widget.TextView>(R.id.tv_section_label)
+                ?.setTextColor(android.graphics.Color.parseColor(if (_isDark) "#4B5563" else "#9AA3AE"))
+            val alertDialog = builder.create()
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
+            val _textColor = if (_isDark) android.graphics.Color.WHITE else android.graphics.Color.parseColor("#111827")
+            val _dividerColor = android.graphics.Color.parseColor(if (_isDark) "#1E3450" else "#F3F4F6")
+            val adapter = object : ArrayAdapter<String>(this, R.layout.spinner_item, android.R.id.text1, options.toList()) {
+                override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                    val v = super.getView(position, convertView, parent)
+                    (v as? android.widget.TextView)?.apply {
+                        setTextColor(_textColor)
+                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    }
+                    return v
+                }
+            }
+            listView.divider = android.graphics.drawable.ColorDrawable(_dividerColor)
+            listView.dividerHeight = (1f * _dp).toInt()
+            listView.adapter = adapter
+            listView.setOnItemClickListener { _, _, which, _ ->
                 val selected = options[which]
                 PendingInstcriteria = selected
                 spinner?.setSelection(which)
                 findViewById<EditText>(R.id.edt_txt_status).setText(selected)
-                dialog.dismiss()
+                alertDialog.dismiss()
             }
-            builder.create().show()
+            alertDialog.show()
+            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) { e.printStackTrace() }
     }
 
@@ -351,9 +411,34 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
             val layout = inflater1.inflate(R.layout.pendinginst_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
             builder.setView(layout)
+            // Apply dark/light theme to popup
+            val _isDark = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this).isDark
+            val _dp = resources.displayMetrics.density
+            val _bodyBg = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = 14f * _dp
+                setColor(android.graphics.Color.parseColor(if (_isDark) "#162233" else "#FFFFFF"))
+            }
+            layout.findViewById<android.widget.LinearLayout>(R.id.popup_body)?.background = _bodyBg
+            layout.findViewById<android.widget.TextView>(R.id.tv_section_label)
+                ?.setTextColor(android.graphics.Color.parseColor(if (_isDark) "#4B5563" else "#9AA3AE"))
             val alertDialog = builder.create()
+            layout.findViewById<android.widget.ImageView>(R.id.ivClose)?.setOnClickListener { alertDialog.dismiss() }
             val listItem = resources.getStringArray(R.array.pending_inst)
-            val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem)
+            val _textColor = if (_isDark) android.graphics.Color.WHITE else android.graphics.Color.parseColor("#111827")
+            val _dividerColor = android.graphics.Color.parseColor(if (_isDark) "#1E3450" else "#F3F4F6")
+            val adapter = object : ArrayAdapter<String>(this, R.layout.spinner_item, android.R.id.text1, listItem.toList()) {
+                override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                    val v = super.getView(position, convertView, parent)
+                    (v as? android.widget.TextView)?.apply {
+                        setTextColor(_textColor)
+                        setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                    }
+                    return v
+                }
+            }
+            listView.divider = android.graphics.drawable.ColorDrawable(_dividerColor)
+            listView.dividerHeight = (1f * _dp).toInt()
             listView.adapter = adapter
             listView.setOnItemClickListener { _, _, position, _ ->
                 val value = adapter.getItem(position)
@@ -361,16 +446,17 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
                 if (position == 0) {
                     strPendingInst = "1"
                     strPendingInstname = "Full OD"
-                    findViewById<View>(R.id.llStatusBox).visibility = View.GONE
+                    findViewById<View>(R.id.llStatusColumn).visibility = View.GONE
                 }
                 if (position == 1) {
                     strPendingInst = "0"
                     strPendingInstname = "Installment OD"
-                    findViewById<View>(R.id.llStatusBox).visibility = View.VISIBLE
+                    findViewById<View>(R.id.llStatusColumn).visibility = View.VISIBLE
                 }
                 alertDialog.dismiss()
             }
             alertDialog.show()
+            alertDialog.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
         } catch (e: Exception) { e.printStackTrace() }
     }
 
@@ -379,13 +465,17 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
         findViewById<EditText>(R.id.edt_txt_pendingInstallment).text = null
         findViewById<EditText>(R.id.edt_txt_pending).text = null
         findViewById<EditText>(R.id.edt_txt_status).text = null
-        findViewById<View>(R.id.llStatusBox).visibility = View.GONE
+        findViewById<View>(R.id.llStatusColumn).visibility = View.GONE
         strModule = ""
         strSubModule = ""
         strPendingInst = ""
         PendingInstcriteria = ">="
         spinner?.setSelection(0)
         findViewById<Spinner>(R.id.spPendingOverdue).setSelection(0)
+        // Hide results and empty state on reset
+        findViewById<View>(R.id.llNoData)?.visibility = View.GONE
+        findViewById<CardView>(R.id.cardLoanList)?.visibility = View.GONE
+        findViewById<RecyclerView>(R.id.offline_data_list)?.visibility = View.GONE
     }
 
     // ── Original functions unchanged ─────────────────────────────────────────
@@ -400,6 +490,7 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
         val boxBg        = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#1E2D42" else "#FFFFFF")
         val boxBorder    = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(if (isDark) "#2A3F5C" else "#E5E7EB")
         val textPrimary  = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(c.textPrimary)
+        val tvresetLabel  = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(c.textPrimary)
         val textHint     = com.perfect.scoreconnect.Helper.ThemeManager.parseColor(c.inputHintColor)
         val dp = resources.displayMetrics.density
 
@@ -460,6 +551,7 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
         // Last synced card
         findViewById<CardView>(R.id.cardLastSynced)?.setCardBackgroundColor(cardBg)
         findViewById<android.widget.TextView>(R.id.tvLastSyncedLabel)?.setTextColor(textPrimary)
+        findViewById<android.widget.TextView>(R.id.tvresetLabel)?.setTextColor(textPrimary)
         findViewById<android.widget.TextView>(R.id.tvLastsync)?.setTextColor(textHint)
 
         // Filter boxes
@@ -467,10 +559,6 @@ class OfflineModeActivity : BaseActivity(), View.OnClickListener {
             findViewById<View>(it)?.background = boxDrawable()
         }
 
-        // Filter label hints
-        listOf(R.id.tvModuleLabel, R.id.tvStatusLabel, R.id.tvPendingInstLabel).forEach {
-            findViewById<android.widget.TextView>(it)?.setTextColor(textHint)
-        }
 
         // Filter EditTexts
         listOf(R.id.edt_txt_module, R.id.edt_txt_status, R.id.edt_txt_pendingInstallment).forEach {
