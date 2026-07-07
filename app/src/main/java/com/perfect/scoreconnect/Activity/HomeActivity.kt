@@ -178,8 +178,17 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     internal var taskSummaryBarChart: HorizontalBarChartView? = null
     internal var siteVisitDonutChart: TaskCircleChartView? = null
     internal var verificationPieChart: TaskCircleChartView? = null
-    internal var todoSummaryPendingRangeBar: RangeBarView? = null
-    internal var todoSummaryCompletedRangeBar: RangeBarView? = null
+    internal var llTodoProgressCompleted: LinearLayout? = null
+    internal var llTodoProgressPending: LinearLayout? = null
+    internal var tvTodoProgressCompletedPercent: TextView? = null
+    internal var tvTodoCompletedLegend: TextView? = null
+    internal var tvTodoPendingLegend: TextView? = null
+    internal var llTodoTabPrevious: LinearLayout? = null
+    internal var llTodoTabCurrent: LinearLayout? = null
+    internal var llTodoTabFuture: LinearLayout? = null
+    internal var tvTodoPreviousCount: TextView? = null
+    internal var tvTodoCurrentCount: TextView? = null
+    internal var tvTodoFutureCount: TextView? = null
     private var callSummaryDetails: List<DashboardDetail> = emptyList()
     private var taskSummaryDetails: List<DashboardDetail> = emptyList()
     private var siteVisitDetails: List<DashboardDetail> = emptyList()
@@ -223,8 +232,17 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         taskSummaryBarChart = findViewById<HorizontalBarChartView>(R.id.taskSummaryBarChart)
         siteVisitDonutChart = findViewById<TaskCircleChartView>(R.id.siteVisitDonutChart)
         verificationPieChart = findViewById<TaskCircleChartView>(R.id.verificationPieChart)
-        todoSummaryPendingRangeBar = findViewById<RangeBarView>(R.id.todoSummaryPendingRangeBar)
-        todoSummaryCompletedRangeBar = findViewById<RangeBarView>(R.id.todoSummaryCompletedRangeBar)
+        llTodoProgressCompleted = findViewById<LinearLayout>(R.id.llTodoProgressCompleted)
+        llTodoProgressPending = findViewById<LinearLayout>(R.id.llTodoProgressPending)
+        tvTodoProgressCompletedPercent = findViewById<TextView>(R.id.tvTodoProgressCompletedPercent)
+        tvTodoCompletedLegend = findViewById<TextView>(R.id.tvTodoCompletedLegend)
+        tvTodoPendingLegend = findViewById<TextView>(R.id.tvTodoPendingLegend)
+        llTodoTabPrevious = findViewById<LinearLayout>(R.id.llTodoTabPrevious)
+        llTodoTabCurrent = findViewById<LinearLayout>(R.id.llTodoTabCurrent)
+        llTodoTabFuture = findViewById<LinearLayout>(R.id.llTodoTabFuture)
+        tvTodoPreviousCount = findViewById<TextView>(R.id.tvTodoPreviousCount)
+        tvTodoCurrentCount = findViewById<TextView>(R.id.tvTodoCurrentCount)
+        tvTodoFutureCount = findViewById<TextView>(R.id.tvTodoFutureCount)
 
         tvHeaderdata = findViewById<TextView>(R.id.tvHeaderdata)
         tvnotificationcount = findViewById<TextView>(R.id.tvnotificationcount)
@@ -253,6 +271,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         getPerformerList()
         getBankdetails()
         getHomeTaskSummaryDashboardData()
+        getTodoTabCounts()
         FireBaseConfig.ServiceStart(this)
         FireBaseConfig.getToken(this)
         // todo akn notification badge
@@ -1238,6 +1257,9 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         findViewById<View>(R.id.btn_header_search).setOnClickListener(this)
         findViewById<View>(R.id.btn_header_notification).setOnClickListener(this)
         findViewById<View>(R.id.lltodolist).setOnClickListener(this)
+        llTodoTabPrevious?.setOnClickListener(this)
+        llTodoTabCurrent?.setOnClickListener(this)
+        llTodoTabFuture?.setOnClickListener(this)
         findViewById<View?>(R.id.lldefaulters)?.setOnClickListener(this)
         findViewById<View?>(R.id.llDemandlist)?.setOnClickListener(this)
         findViewById<View?>(R.id.llLoanapplication)?.setOnClickListener(this)
@@ -1281,6 +1303,24 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
             R.id.lltodolist -> {
                 val intent = Intent(this, TodoListActivity::class.java)
+                startActivity(intent)
+            }
+
+            R.id.llTodoTabPrevious -> {
+                val intent = Intent(this, TodoListActivity::class.java)
+                intent.putExtra("tabIndex", 0)
+                startActivity(intent)
+            }
+
+            R.id.llTodoTabCurrent -> {
+                val intent = Intent(this, TodoListActivity::class.java)
+                intent.putExtra("tabIndex", 1)
+                startActivity(intent)
+            }
+
+            R.id.llTodoTabFuture -> {
+                val intent = Intent(this, TodoListActivity::class.java)
+                intent.putExtra("tabIndex", 2)
                 startActivity(intent)
             }
 
@@ -2506,8 +2546,110 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         val total = counts.pending + counts.completed
         val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
         val completedPercent = if (total > 0) (counts.completed * 100) / total else 0.0
-        todoSummaryPendingRangeBar?.setProgress("Pending", pendingPercent, android.graphics.Color.parseColor("#3A92EA"))
-        todoSummaryCompletedRangeBar?.setProgress("Completed", completedPercent, android.graphics.Color.parseColor("#19A879"))
+        updateTodoProgressBar(pendingPercent, completedPercent)
+    }
+
+    // Drives the single consolidated Completed/Pending bar in the redesigned
+    // "To Do List" header card (replaces the old two separate RangeBarViews).
+    private fun updateTodoProgressBar(pendingPercent: Double, completedPercent: Double) {
+        val completedWeight = completedPercent.toFloat().coerceAtLeast(0.01f)
+        val pendingWeight = pendingPercent.toFloat().coerceAtLeast(0.01f)
+
+        (llTodoProgressCompleted?.layoutParams as? LinearLayout.LayoutParams)?.let {
+            it.weight = completedWeight
+            llTodoProgressCompleted?.layoutParams = it
+        }
+        (llTodoProgressPending?.layoutParams as? LinearLayout.LayoutParams)?.let {
+            it.weight = pendingWeight
+            llTodoProgressPending?.layoutParams = it
+        }
+
+        tvTodoProgressCompletedPercent?.text = "${completedPercent.toInt()}%"
+        tvTodoCompletedLegend?.text = "Completed (${completedPercent.toInt()}%)"
+        tvTodoPendingLegend?.text = "Pending (${pendingPercent.toInt()}%)"
+    }
+
+    // Fetches the Previous/Current/Future To Do List counts shown on the three
+    // pill mini-cards in the header card. Reuses the same "getTodueList" endpoint
+    // (Reqmode=1) that TodoListFragment/TodoListCurrent/TodoListNext each call for
+    // their own tab, but reads all three arrays out of a single response here.
+    private fun getTodoTabCounts() {
+        if (!ConnectivityUtils.isConnected(this)) {
+            return
+        }
+        try {
+            val CommonAPIpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF32, 0)
+            val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+            val CommonAPIURLpref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF33, 0)
+            val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+            val CommonCodepref: SharedPreferences = applicationContext.getApplicationContext()
+                .getSharedPreferences(Config.SHARED_PREF30, 0)
+            val commonCode = CommonCodepref.getString("commonappcode", null)
+            val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+            val TokenSP = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+            val token1 = TokenSP.getString("Token", null) ?: return
+            val strUserIdPref = applicationContext.getSharedPreferences(Config.SHARED_PREF19, 0)
+            val strUserId = strUserIdPref.getString("strUserId", null)
+
+            val client = OkHttpClient.Builder()
+                .sslSocketFactory(getSSLSocketFactory())
+                .hostnameVerifier(getHostnameVerifier())
+                .build()
+            val gson = GsonBuilder()
+                .setLenient()
+                .create()
+            val retrofit = Retrofit.Builder()
+                .baseUrl(Config.BASE_URL)
+                .addConverterFactory(ScalarsConverterFactory.create())
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .client(client)
+                .build()
+
+            val requestObject1 = JSONObject()
+            requestObject1.put("Reqmode", "1")
+            requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            requestObject1.put("TransDate", sdf.format(Calendar.getInstance().time))
+            requestObject1.put("Token", TokenSP.getString("Token", null))
+            requestObject1.put("BankKey", commonCode)
+            requestObject1.put("CommonAPIURL", CommonAPIURL)
+            requestObject1.put("CommonAPI", CommonAPI)
+            requestObject1.put("User_ID", strUserId)
+            requestObject1.put("BranchCode", "")
+
+            val apiService = retrofit.create(ApiInterface::class.java!!)
+            val body = RequestBody.create(
+                okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                requestObject1.toString()
+            )
+            apiService.getTodueList("perfect_url", token1, body)
+                .enqueue(object : retrofit2.Callback<String> {
+                    override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        try {
+                            val jObject = JSONObject(response.body())
+                            if (jObject.getString("StatusCode") == "0") {
+                                val jobjt = jObject.getJSONObject("TodueListDetails")
+                                tvTodoPreviousCount?.text =
+                                    jobjt.optJSONArray("TodueListPreviousData")?.length()?.toString() ?: "0"
+                                tvTodoCurrentCount?.text =
+                                    jobjt.optJSONArray("TodueListCurrentAndPendingData")?.length()?.toString() ?: "0"
+                                tvTodoFutureCount?.text =
+                                    jobjt.optJSONArray("TodueListFutureData")?.length()?.toString() ?: "0"
+                            }
+                        } catch (e: Exception) {
+                            Log.e(TAG, "getTodoTabCounts parse error ${e.message}")
+                        }
+                    }
+
+                    override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                        Log.e(TAG, "getTodoTabCounts failed ${t.message}")
+                    }
+                })
+        } catch (e: Exception) {
+            Log.e(TAG, "getTodoTabCounts error ${e.message}")
+        }
     }
 
     private fun requestDashboardSummary(submode: String, onResult: (TaskSummaryCounts) -> Unit) {
@@ -3262,7 +3404,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                                     Log.v("sdfsdfsdfds", "in3")
                                     if (jobjt.getString("TodoListCount").length > 0) {
                                         summaryTodo = getCountValue(jobjt.getString("TodoListCount"))
-                                        tvtodolistcount!!.visibility = VISIBLE
+                                        tvtodolistcount!!.visibility = INVISIBLE
                                         tvtodolistcount!!.setText(jobjt.getString("TodoListCount"))
                                         tvHomeDashTodo?.text = jobjt.getString("TodoListCount")
                                     } else {

@@ -60,6 +60,12 @@ import com.coolerfall.download.DownloadRequest
 import com.coolerfall.download.Logger
 import com.coolerfall.download.OkHttpDownloader
 import com.coolerfall.download.Priority
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import com.google.gson.GsonBuilder
@@ -169,6 +175,17 @@ import kotlinx.android.synthetic.main.activity_loan_details.llTrkClosedFilter
 import kotlinx.android.synthetic.main.activity_loan_details.tvTrkClosedLabel
 import kotlinx.android.synthetic.main.activity_loan_details.cbTrkClosed
 import kotlinx.android.synthetic.main.activity_loan_details.tvTrackerEmpty
+import kotlinx.android.synthetic.main.activity_loan_details.location_info
+import kotlinx.android.synthetic.main.activity_loan_details.imLandMark1
+import kotlinx.android.synthetic.main.activity_loan_details.tvLandMark1Label
+import kotlinx.android.synthetic.main.activity_loan_details.tvLandMark1Empty
+import kotlinx.android.synthetic.main.activity_loan_details.imLandMark2
+import kotlinx.android.synthetic.main.activity_loan_details.tvLandMark2Label
+import kotlinx.android.synthetic.main.activity_loan_details.tvLandMark2Empty
+import kotlinx.android.synthetic.main.activity_loan_details.btnViewFullMap
+import kotlinx.android.synthetic.main.activity_loan_details.cardMapPreview
+import kotlinx.android.synthetic.main.activity_loan_details.tvMapLocationEmpty
+import kotlinx.android.synthetic.main.activity_loan_details.tvLocationEmpty
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -218,6 +235,10 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
     // Inline Tracker tab filter state: "1"=Direct/"0"=Indirect liability, "1"/"0" closed toggle
     private var trackerDirectLiability: String = "0"
     private var trackerActive: String = "0"
+    // Inline Location tab: the customer's real lat/long once fetched, used both for
+    // the disabled-gesture map preview and for the "View full map" button's Intent.
+    private var locationLat: String = ""
+    private var locationLong: String = ""
     lateinit var dbHelper: DBHandler
     private var progressDialog: ProgressDialog? = null
     private var isFabExpanded: Boolean = false
@@ -596,6 +617,19 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         findViewById<TextView>(R.id.tvTrackerEmpty)?.setTextColor(Color.parseColor(tabInactive))
         refreshTrackerFilterStyles()
 
+        findViewById<View>(R.id.location_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<TextView>(R.id.tvLocationEmpty)?.setTextColor(Color.parseColor(tabInactive))
+        listOf(R.id.tvLandMark1Label, R.id.tvLandMark2Label).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(cardHeaderTxt))
+        }
+        listOf(R.id.tvLandMark1Empty, R.id.tvLandMark2Empty).forEach { id ->
+            findViewById<TextView>(id)?.setTextColor(Color.parseColor(tabInactive))
+        }
+        findViewById<TextView>(R.id.tvMapLocationEmpty)?.setTextColor(Color.parseColor(tabInactive))
+        findViewById<View>(R.id.tvMapLocationEmpty)?.setBackgroundColor(Color.parseColor(cardBg))
+        findViewById<View>(R.id.viewLocationDivider)?.setBackgroundColor(Color.parseColor(cardDividerCol))
+        findViewById<androidx.cardview.widget.CardView>(R.id.cardMapPreview)?.setCardBackgroundColor(Color.parseColor(cardBg))
+
         listOf(
             R.id.cardCustomerDetails, R.id.cardLoanDetails, R.id.cardFinancialSummary,
             R.id.cardLoanSummary, R.id.cardChargesInterest, R.id.cardOutstandingLegal
@@ -645,7 +679,8 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         val activePairs = listOf(
             R.id.btn_loan_info to ln_info,
             R.id.btn_due_info to overdue_info,
-            R.id.btn_tracker to tracker_info
+            R.id.btn_tracker to tracker_info,
+            R.id.btn_location to location_info
         )
         activePairs.forEach { (id, _) ->
             val tab = findViewById<TextView>(id)
@@ -672,6 +707,24 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
         refreshTrackerFilterStyles()
         getTrackerList(trackerDirectLiability, trackerActive)
+    }
+
+    // Shows the Location tab inline on this page (landmark photos + a real map preview)
+    // instead of the old getDocument()/popup behavior. Mirrors showTrackerTab() above.
+    private fun showLocationTab() {
+        setActiveTab(R.id.btn_location)
+
+        ln_info.visibility = View.GONE
+        overdue_info.visibility = View.GONE
+        tracker_info.visibility = View.GONE
+        more_infotab.visibility = View.GONE
+        location_info.visibility = View.VISIBLE
+
+        // Apply the dark/light map style right away (doesn't need network data), then
+        // fetch the real marker position; getLocationDetails() calls this again once
+        // the lat/long are known to drop the marker on top of the already-styled map.
+        setupLocationMapPreview()
+        getLocationDetails()
     }
 
     // Restyles the Direct Liability / Indirect Liability / Closed filter pills to reflect
@@ -738,6 +791,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         trkBtnDirect.setOnClickListener(this)
         trkBtnIndirect.setOnClickListener(this)
         llTrkClosedFilter.setOnClickListener(this)
+        btnViewFullMap.setOnClickListener(this)
         swtrecCall.setOnClickListener(this)
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
@@ -942,6 +996,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 ln_info.visibility = View.VISIBLE
                 overdue_info.visibility = View.GONE
                 tracker_info.visibility = View.GONE
+                location_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
@@ -951,6 +1006,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.VISIBLE
                 tracker_info.visibility = View.GONE
+                location_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
@@ -981,7 +1037,15 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.btn_location -> {
-                onClick(tvLoc)
+                showLocationTab()
+            }
+
+            R.id.btnViewFullMap -> {
+                val i = Intent(this, MapsActivity::class.java)
+                i.putExtra("reqmode", "")
+                i.putExtra("lat", locationLat)
+                i.putExtra("long", locationLong)
+                startActivity(i)
             }
 
             R.id.btn_notice -> {
@@ -1005,6 +1069,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.GONE
                 tracker_info.visibility = View.GONE
+                location_info.visibility = View.GONE
                 more_infotab.visibility = View.VISIBLE
 
                 if (SubModule.equals("SLJL")) {
@@ -1269,46 +1334,10 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
             R.id.tvLoc -> {
                 Config.disableClick1(v)
-                /*   val intent = Intent(this, MapsActivity::class.java)
-            intent.putExtra("lat",lat)
-            intent.putExtra("long",long)
-            startActivity(intent)*/
-
-                getDocument()
-
-//                try {
-//                    val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
-//                    val inflater1 =
-//                        getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-//                    val layout = inflater1.inflate(R.layout.loc_popup, null)
-//                    val llWhatsup = layout.findViewById<LinearLayout>(R.id.llWhatsup)
-//                    val llEmail = layout.findViewById<LinearLayout>(R.id.llEmail)
-//                    val llTextMsg = layout.findViewById<LinearLayout>(R.id.llTextMsg)
-//                    builder.setView(layout)
-//                    val alertDialog = builder.create()
-//                    llWhatsup.setOnClickListener(object : View.OnClickListener {
-//                        override fun onClick(v: View?) {
-//                            alertDialog.dismiss()
-//                            imageIntent("1")
-//                        }
-//                    })
-//                    llEmail.setOnClickListener(object : View.OnClickListener {
-//                        override fun onClick(v: View?) {
-//                            alertDialog.dismiss()
-//                            imageIntent("2")
-//
-//                        }
-//                    })
-//                    llTextMsg.setOnClickListener(object : View.OnClickListener {
-//                        override fun onClick(v: View?) {
-//                            alertDialog.dismiss()
-//                            locIntent()
-//                        }
-//                    })
-//                    alertDialog.show()
-//                } catch (e: Exception) {
-//                    e.printStackTrace()
-//                }
+                // Was: getDocument() / a WhatsApp-Email-Text popup (both disabled below).
+                // Now shows the inline Location tab (landmark photos + map preview),
+                // matching the same redesign already applied to the Tracker tab.
+                showLocationTab()
             }
 
             R.id.swtrecCall -> {
@@ -3909,6 +3938,187 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 )
                 mySnackbar.show()
             }
+        }
+    }
+
+    // Fetches the Location tab's landmark photos + real lat/long inline on this page.
+    // Reuses the same getDashBoardcustlocationdets (Reqmode 20) call and field names
+    // (CuslocLandMark1/2, CuslocLatitude/Longitude) as LocationDetailsSurety.kt.
+    private fun getLocationDetails() {
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                try {
+                    val CommonAPIpref = applicationContext.getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref = applicationContext.getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref = applicationContext.getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder().setLenient().create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1: String = ""
+                    try {
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = Token.getString("Token", null)!!
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put("FK_OdMonUsers", FK_OdMonUsers.getString("FK_OdMonUsers", null))
+                        requestObject1.put("Reqmode", "20")
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getDashBoardcustlocationdets("perfect_url", token1, body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                val jObject = JSONObject(response.body())
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jobjt = jObject.getJSONObject("CustomerLoactionDets")
+                                    tvLocationEmpty.visibility = View.GONE
+
+                                    bindLandmarkImage(jobjt.optString("CuslocLandMark1"), imLandMark1, tvLandMark1Empty)
+                                    bindLandmarkImage(jobjt.optString("CuslocLandMark2"), imLandMark2, tvLandMark2Empty)
+
+                                    locationLat = jobjt.optString("CuslocLatitude")
+                                    locationLong = jobjt.optString("CuslocLongitude")
+                                    setupLocationMapPreview()
+                                } else {
+                                    tvLocationEmpty.visibility = View.VISIBLE
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                                tvLocationEmpty.visibility = View.VISIBLE
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            tvLocationEmpty.visibility = View.VISIBLE
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    tvLocationEmpty.visibility = View.VISIBLE
+                }
+            }
+
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!", Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
+    }
+
+    // Decodes a base64 landmark image (empty/"null" means not captured) into an
+    // ImageView. When there's no image data, hides the image and shows the
+    // "No Image available" text instead (emptyLabel) rather than a placeholder.
+    private fun bindLandmarkImage(base64: String, target: ImageView, emptyLabel: TextView) {
+        if (base64.isNotEmpty() && base64 != "null") {
+            try {
+                val decodedString = Base64.decode(base64, Base64.DEFAULT)
+                val decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
+                val stream = ByteArrayOutputStream()
+                decodedByte.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                target.visibility = View.VISIBLE
+                emptyLabel.visibility = View.GONE
+                Glide.with(this@LoanDetailsActivity)
+                    .load(stream.toByteArray())
+                    .placeholder(R.drawable.person)
+                    .error(R.drawable.person)
+                    .into(target)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                target.visibility = View.GONE
+                emptyLabel.visibility = View.VISIBLE
+            }
+        } else {
+            target.visibility = View.GONE
+            emptyLabel.visibility = View.VISIBLE
+        }
+    }
+
+    // Non-interactive map "snapshot": gestures disabled so it doesn't fight the page's
+    // ScrollView, showing the customer's real location - tap "View full map" for the
+    // full interactive MapsActivity.
+    private fun setupLocationMapPreview() {
+        if (locationLat.isEmpty() || locationLong.isEmpty() ||
+            locationLat == "null" || locationLong == "null"
+        ) {
+            tvMapLocationEmpty.visibility = View.VISIBLE
+            btnViewFullMap.visibility = View.GONE
+            return
+        }
+        tvMapLocationEmpty.visibility = View.GONE
+        btnViewFullMap.visibility = View.VISIBLE
+
+        try {
+            val mapFragment =
+                supportFragmentManager.findFragmentById(R.id.mapLocationPreview) as? SupportMapFragment
+            mapFragment?.getMapAsync { googleMap ->
+                googleMap.uiSettings.setAllGesturesEnabled(false)
+                googleMap.clear()
+
+                // Match the map's own visual style to the app's dark/light mode.
+                try {
+                    val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@LoanDetailsActivity)
+                    val styleSuccess = if (isDark) {
+                        googleMap.setMapStyle(
+                            com.google.android.gms.maps.model.MapStyleOptions.loadRawResourceStyle(
+                                this@LoanDetailsActivity, R.raw.map_style_dark
+                            )
+                        )
+                    } else {
+                        googleMap.setMapStyle(null)
+                    }
+                    if (!styleSuccess) {
+                        Log.e(TAG, "Map style parsing failed.")
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
+                if (locationLat.isNotEmpty() && locationLong.isNotEmpty()) {
+                    try {
+                        val latLng = LatLng(locationLat.toDouble(), locationLong.toDouble())
+                        googleMap.addMarker(
+                            MarkerOptions().position(latLng)
+                                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE))
+                        )
+                        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 14f))
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

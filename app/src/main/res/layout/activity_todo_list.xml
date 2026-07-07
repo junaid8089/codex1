@@ -41,6 +41,15 @@
             android:singleLine="true" />
 
         <ImageView
+            android:id="@+id/imSort"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginRight="8dp"
+            android:background="@drawable/defaulter_icon_button_bg"
+            android:padding="8dp"
+            android:src="@drawable/sortblack" />
+
+        <ImageView
             android:id="@+id/imHome"
             android:layout_width="36dp"
             android:layout_height="36dp"
