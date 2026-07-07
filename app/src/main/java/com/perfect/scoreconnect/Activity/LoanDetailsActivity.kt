@@ -21,6 +21,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.AnimationDrawable
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -66,6 +67,7 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.perfect.bizcorelite.Api.ApiInterface
 import com.perfect.scoreconnect.Adapter.DueListAdapter
 import com.perfect.scoreconnect.Adapter.SpeacialInstructionAdapter
+import com.perfect.scoreconnect.Adapter.TrackerListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
@@ -159,6 +161,14 @@ import kotlinx.android.synthetic.main.activity_loan_details.tvbalance
 import kotlinx.android.synthetic.main.activity_loan_details.tvdueamt
 import kotlinx.android.synthetic.main.activity_loan_details.tvheading
 import kotlinx.android.synthetic.main.activity_loan_details.tvtracker
+import kotlinx.android.synthetic.main.activity_loan_details.tracker_info
+import kotlinx.android.synthetic.main.activity_loan_details.llTrackerList
+import kotlinx.android.synthetic.main.activity_loan_details.trkBtnDirect
+import kotlinx.android.synthetic.main.activity_loan_details.trkBtnIndirect
+import kotlinx.android.synthetic.main.activity_loan_details.llTrkClosedFilter
+import kotlinx.android.synthetic.main.activity_loan_details.tvTrkClosedLabel
+import kotlinx.android.synthetic.main.activity_loan_details.cbTrkClosed
+import kotlinx.android.synthetic.main.activity_loan_details.tvTrackerEmpty
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -205,6 +215,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
     lateinit var file: File
     var uri: Uri? = null
     private var tvtrackercount: TextView? = null
+    // Inline Tracker tab filter state: "1"=Direct/"0"=Indirect liability, "1"/"0" closed toggle
+    private var trackerDirectLiability: String = "0"
+    private var trackerActive: String = "0"
     lateinit var dbHelper: DBHandler
     private var progressDialog: ProgressDialog? = null
     private var isFabExpanded: Boolean = false
@@ -579,6 +592,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         findViewById<View>(R.id.llTabContentSheet)?.setBackgroundColor(Color.parseColor(tabSheetBg))
         findViewById<View>(R.id.ln_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
         findViewById<View>(R.id.overdue_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<View>(R.id.tracker_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<TextView>(R.id.tvTrackerEmpty)?.setTextColor(Color.parseColor(tabInactive))
+        refreshTrackerFilterStyles()
 
         listOf(
             R.id.cardCustomerDetails, R.id.cardLoanDetails, R.id.cardFinancialSummary,
@@ -628,7 +644,8 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
     private fun setActiveTab(activeId: Int) {
         val activePairs = listOf(
             R.id.btn_loan_info to ln_info,
-            R.id.btn_due_info to overdue_info
+            R.id.btn_due_info to overdue_info,
+            R.id.btn_tracker to tracker_info
         )
         activePairs.forEach { (id, _) ->
             val tab = findViewById<TextView>(id)
@@ -640,6 +657,63 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 tab?.background = null
             }
         }
+    }
+
+    // Shows the Tracker tab inline on this page (per reference image) instead of
+    // navigating to the separate LoanHistoryTrackingActivity. Mirrors the
+    // btn_loan_info / btn_due_info pane-toggle pattern above.
+    private fun showTrackerTab() {
+        setActiveTab(R.id.btn_tracker)
+
+        ln_info.visibility = View.GONE
+        overdue_info.visibility = View.GONE
+        more_infotab.visibility = View.GONE
+        tracker_info.visibility = View.VISIBLE
+
+        refreshTrackerFilterStyles()
+        getTrackerList(trackerDirectLiability, trackerActive)
+    }
+
+    // Restyles the Direct Liability / Indirect Liability / Closed filter pills to reflect
+    // trackerDirectLiability / trackerActive, theme-aware (matches applyColorTheme()'s pattern).
+    private fun refreshTrackerFilterStyles() {
+        val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+        val dp = resources.displayMetrics.density
+        val unselectedBgColor = Color.parseColor(if (isDark) "#15263D" else "#FFFFFF")
+        val unselectedBdrColor = Color.parseColor(if (isDark) "#2A4060" else "#DEE2E6")
+        val unselectedTextColor = Color.parseColor(if (isDark) "#9FB3C8" else "#6B7280")
+        val selectedTextColor = Color.parseColor("#FFFFFF")
+
+        fun unselectedPill(): GradientDrawable = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 10f * dp
+            setColor(unselectedBgColor)
+            setStroke((1f * dp).toInt(), unselectedBdrColor)
+        }
+
+        trkBtnDirect.background =
+            if (trackerDirectLiability == "1") resources.getDrawable(R.drawable.bg_tracker_pill_active) else unselectedPill()
+        trkBtnDirect.setTextColor(if (trackerDirectLiability == "1") selectedTextColor else unselectedTextColor)
+
+        trkBtnIndirect.background =
+            if (trackerDirectLiability == "0") resources.getDrawable(R.drawable.bg_tracker_pill_active) else unselectedPill()
+        trkBtnIndirect.setTextColor(if (trackerDirectLiability == "0") selectedTextColor else unselectedTextColor)
+
+        // "Closed" is now a plain label + real checkbox (not a pill): no row background,
+        // only the checkbox itself turns green when checked.
+        tvTrkClosedLabel.setTextColor(unselectedTextColor)
+        cbTrkClosed.isChecked = trackerActive == "1"
+        val closedCheckTint = android.content.res.ColorStateList(
+            arrayOf(
+                intArrayOf(android.R.attr.state_checked),
+                intArrayOf(-android.R.attr.state_checked)
+            ),
+            intArrayOf(
+                Color.parseColor(if (isDark) "#66E29B" else "#146543"),
+                unselectedTextColor
+            )
+        )
+        androidx.core.widget.CompoundButtonCompat.setButtonTintList(cbTrkClosed, closedCheckTint)
     }
 
     private fun setRegViews() {
@@ -661,6 +735,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         tvLoc.setOnClickListener(this)
         tvNotices.setOnClickListener(this)
         tvtracker.setOnClickListener(this)
+        trkBtnDirect.setOnClickListener(this)
+        trkBtnIndirect.setOnClickListener(this)
+        llTrkClosedFilter.setOnClickListener(this)
         swtrecCall.setOnClickListener(this)
         llstatement.setOnClickListener(this)
         llacountshare.setOnClickListener(this)
@@ -777,25 +854,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.tvtracker -> {
-                val i = Intent(this, LoanHistoryTrackingActivity::class.java)
-                i.putExtra("SubModule", SubModule)
-                i.putExtra("ID_Customer", ID_Customer)
-                i.putExtra("AccountNo", accno)
-                i.putExtra("Custname", Custname)
-                i.putExtra("ShaNumber", ShaNumber)
-                i.putExtra("address", address)
-                i.putExtra("cusAddress1", cusAddress1)
-                i.putExtra("Place", Place)
-                i.putExtra("Post", Post)
-                i.putExtra("District", District)
-                i.putExtra("CusMobile", CusMobile)
-                i.putExtra("Email", Email)
-                i.putExtra("CusNumber", CusNumber)
-                startActivity(i)
-                /* val i = Intent(this, LoanHistoryTrackingActivity::class.java)
-                i.putExtra("SubModule",SubModule)
-                i.putExtra("AccountNo",accno)
-                startActivity(i)*/
+                showTrackerTab()
             }
 
             R.id.tvSurety -> {
@@ -882,6 +941,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
                 ln_info.visibility = View.VISIBLE
                 overdue_info.visibility = View.GONE
+                tracker_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
@@ -890,6 +950,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.VISIBLE
+                tracker_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
@@ -898,7 +959,25 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.btn_tracker -> {
-                onClick(tvtracker)
+                showTrackerTab()
+            }
+
+            R.id.trkBtnDirect -> {
+                trackerDirectLiability = "1"
+                refreshTrackerFilterStyles()
+                getTrackerList(trackerDirectLiability, trackerActive)
+            }
+
+            R.id.trkBtnIndirect -> {
+                trackerDirectLiability = "0"
+                refreshTrackerFilterStyles()
+                getTrackerList(trackerDirectLiability, trackerActive)
+            }
+
+            R.id.llTrkClosedFilter -> {
+                trackerActive = if (trackerActive == "1") "0" else "1"
+                refreshTrackerFilterStyles()
+                getTrackerList(trackerDirectLiability, trackerActive)
             }
 
             R.id.btn_location -> {
@@ -925,6 +1004,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
                 ln_info.visibility = View.GONE
                 overdue_info.visibility = View.GONE
+                tracker_info.visibility = View.GONE
                 more_infotab.visibility = View.VISIBLE
 
                 if (SubModule.equals("SLJL")) {
@@ -3703,6 +3783,133 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
         }
 
+    }
+
+    // Fetches the Tracker tab's list of Head Office loan records inline on this page,
+    // reusing the same apiService.getLoanHistoryDetails() call and request fields as
+    // gettrackerListcount() / LoanHistoryTrackingActivity's getdirectList()/getIndirectList().
+    private fun getTrackerList(directLiability: String, active: String) {
+        when (ConnectivityUtils.isConnected(this)) {
+            true -> {
+                try {
+                    val CommonAPIpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF32, 0)
+                    val CommonAPI = CommonAPIpref.getString("CommonAPI", null)
+                    val CommonAPIURLpref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF33, 0)
+                    val CommonAPIURL = CommonAPIURLpref.getString("CommonAPIURL", null)
+                    val CommonCodepref: SharedPreferences =
+                        applicationContext.getApplicationContext()
+                            .getSharedPreferences(Config.SHARED_PREF30, 0)
+                    val commonCode = CommonCodepref.getString("commonappcode", null)
+                    val client = OkHttpClient.Builder()
+                        .sslSocketFactory(getSSLSocketFactory())
+                        .hostnameVerifier(getHostnameVerifier())
+                        .build()
+                    val gson = GsonBuilder()
+                        .setLenient()
+                        .create()
+                    val retrofit = Retrofit.Builder()
+                        .baseUrl(Config.BASE_URL)
+                        .addConverterFactory(ScalarsConverterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create(gson))
+                        .client(client)
+                        .build()
+
+                    val apiService = retrofit.create(ApiInterface::class.java!!)
+                    val requestObject1 = JSONObject()
+                    var token1: String = ""
+                    try {
+                        val tokens = StringTokenizer(accno, "(")
+                        val acc1 = tokens.nextToken()
+
+                        val FK_OdMonUsers = applicationContext.getSharedPreferences(
+                            Config.SHARED_PREF1,
+                            0
+                        )
+                        val Token = applicationContext.getSharedPreferences(Config.SHARED_PREF3, 0)
+                        token1 = Token.getString("Token", null)!!
+                        requestObject1.put("Token", Token.getString("Token", null))
+                        requestObject1.put(
+                            "FK_OdMonUsers", FK_OdMonUsers.getString(
+                                "FK_OdMonUsers",
+                                null
+                            )
+                        )
+                        requestObject1.put("SubModule", SubModule)
+                        requestObject1.put("LoanNumber", acc1)
+                        requestObject1.put("FK_Customer", ID_Customer)
+                        requestObject1.put("DirectLiability", directLiability)
+                        requestObject1.put("Active", active)
+                        requestObject1.put("BankKey", commonCode)
+                        requestObject1.put("CommonAPIURL", CommonAPIURL)
+                        requestObject1.put("CommonAPI", CommonAPI)
+
+                        Log.e(TAG, "getTrackerList requestObject1   " + requestObject1)
+
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+
+                    val body = RequestBody.create(
+                        okhttp3.MediaType.parse("application/json; charset=utf-8"),
+                        requestObject1.toString()
+                    )
+                    val call = apiService.getLoanHistoryDetails("perfect_url", token1, body)
+                    call.enqueue(object : retrofit2.Callback<String> {
+                        override fun onResponse(
+                            call: retrofit2.Call<String>, response:
+                            Response<String>
+                        ) {
+                            try {
+                                val jObject = JSONObject(response.body())
+                                val jobjt = jObject.getJSONObject("LoanHistoryDetails")
+                                if (jObject.getString("StatusCode") == "0") {
+                                    val jarray = jobjt.getJSONArray("LoanHistoryDetailsList")
+                                    tvTrackerEmpty.visibility =
+                                        if (jarray.length() == 0) View.VISIBLE else View.GONE
+                                    // llTrackerList is a plain LinearLayout (not a RecyclerView):
+                                    // render() inflates every item directly into it, so the
+                                    // page's own ScrollView always sees the true full content
+                                    // height - no wrap_content/nested-scroll measurement gap.
+                                    TrackerListAdapter(
+                                        this@LoanDetailsActivity,
+                                        jarray,
+                                        com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this@LoanDetailsActivity)
+                                    ).render(llTrackerList)
+                                } else {
+                                    tvTrackerEmpty.visibility = View.VISIBLE
+                                    llTrackerList.removeAllViews()
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                                tvTrackerEmpty.visibility = View.VISIBLE
+                                llTrackerList.removeAllViews()
+                            }
+                        }
+
+                        override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
+                            tvTrackerEmpty.visibility = View.VISIBLE
+                            llTrackerList.removeAllViews()
+                        }
+                    })
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    tvTrackerEmpty.visibility = View.VISIBLE
+                }
+            }
+
+            false -> {
+                val mySnackbar = Snackbar.make(
+                    findViewById(R.id.rl_main),
+                    "No Internet Connection!!", Snackbar.LENGTH_SHORT
+                )
+                mySnackbar.show()
+            }
+        }
     }
 
     private fun dateSelector() {
