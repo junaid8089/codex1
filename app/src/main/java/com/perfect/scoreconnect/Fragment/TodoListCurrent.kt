@@ -86,6 +86,7 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
     lateinit var dbHelper : DBHandler
     private var progressDialog: ProgressDialog? = null
     internal var rvOverduelist: RecyclerView? = null
+    private var masterJarray: org.json.JSONArray? = null
 
     private var AdminFilterType:String?="1"
 
@@ -277,7 +278,9 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                                 val jobjt = jObject.getJSONObject("TodueListDetails")
                                 if (jObject.getString("StatusCode") == "0") {
                                     val jarray = jobjt.getJSONArray("TodueListCurrentAndPendingData")
+                                    masterJarray = jarray
                                     tvTitle!!.text= "Count : "+jarray.length().toString()
+                                    (activity as? TodoListActivity)?.updateTabCount(1, jarray.length())
 
                                     if(jarray.length()>0) {
                                     val lLayout = GridLayoutManager(activity, 1)
@@ -366,6 +369,49 @@ class TodoListCurrent : Fragment(), View.OnClickListener{
                 val mySnackbar = Snackbar.make(activity!!.findViewById(R.id.rl_main),"No Internet Connection!!", Snackbar.LENGTH_SHORT)
                 mySnackbar.show()
             }
+        }
+    }
+
+    // Called from TodoListActivity's sort bottom sheet. Filters the already-loaded
+    // Today/Current list by status (Attended/Site Visited/Not Attended/Not Connected)
+    // without re-hitting the network. Pass null to clear the filter ("All").
+    fun applyStatusFilter(filter: String?) {
+        val source = masterJarray ?: return
+        if (rvOverduelist == null || tvTitle == null || tv_nadata == null) return
+
+        val filtered = if (filter == null) {
+            source
+        } else {
+            val result = org.json.JSONArray()
+            for (i in 0 until source.length()) {
+                val obj = source.optJSONObject(i) ?: continue
+                val status = obj.optString("Status")
+                val callStatus = obj.optString("CallStatus")
+                val matches = when (filter) {
+                    "attended" -> status == "1" && callStatus == "1"
+                    "sitevisited" -> status == "2"
+                    "notattended" -> status == "1" && callStatus == "3"
+                    "notconnected" -> status == "1" && callStatus == "2"
+                    else -> true
+                }
+                if (matches) result.put(obj)
+            }
+            result
+        }
+
+        tvTitle?.text = "Count : " + filtered.length().toString()
+        if (filtered.length() > 0) {
+            tv_nadata?.visibility = View.GONE
+            rvOverduelist?.visibility = View.VISIBLE
+            val lLayout = GridLayoutManager(activity, 1)
+            rvOverduelist?.layoutManager = lLayout as RecyclerView.LayoutManager?
+            rvOverduelist?.setHasFixedSize(true)
+            val adapter = activity?.let { ToDueListNextAdapter(it, filtered, strUserName ?: "") }
+            rvOverduelist?.adapter = adapter
+        } else {
+            rvOverduelist?.visibility = View.GONE
+            tv_nadata?.visibility = View.VISIBLE
+            tv_nadata?.text = "No matching records found"
         }
     }
 

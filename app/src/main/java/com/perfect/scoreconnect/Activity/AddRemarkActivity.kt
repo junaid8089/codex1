@@ -2,9 +2,7 @@ package com.perfect.scoreconnect.Activity
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
-import android.app.DatePickerDialog
 import android.app.ProgressDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -35,6 +33,7 @@ import android.widget.TextView
 import android.widget.Toast
 import com.perfect.scoreconnect.session.BaseActivity
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.GsonBuilder
@@ -44,6 +43,8 @@ import com.perfect.scoreconnect.Adapter.CustomerNoteListAdapter
 import com.perfect.scoreconnect.Database.DBHandler
 import com.perfect.scoreconnect.Helper.Config
 import com.perfect.scoreconnect.Helper.ConnectivityUtils
+import com.perfect.scoreconnect.Helper.PopupThemeHelper
+import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.Model.AgentNoteModel
 import com.perfect.scoreconnect.Model.CustomerNoteModel
 import com.perfect.scoreconnect.Model.SiteVisitModel
@@ -114,7 +115,6 @@ import kotlin.plus
 import kotlin.toString
 import android.graphics.drawable.GradientDrawable
 import androidx.cardview.widget.CardView
-import com.perfect.scoreconnect.Helper.ThemeManager
 
 class AddRemarkActivity : BaseActivity(), View.OnClickListener {
 
@@ -1971,66 +1971,315 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun dateSelector1() {
-        val c = Calendar.getInstance()
-        mYear = c.get(Calendar.YEAR)
-        mMonth = c.get(Calendar.MONTH)
-        mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(
-            this@AddRemarkActivity,
-            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                tv_custdate.setText(
-                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
-                )
-            }, mYear, mMonth, mDay
-        )
-        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
-        val maxDate = Calendar.getInstance()
-        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
-        maxDate.set(Calendar.MONTH, mMonth)
-        maxDate.set(Calendar.YEAR, mYear)
-        datePickerDialog.show()
+        showReminderDatePicker(tv_custdate)
     }
 
     private fun dateSelector2() {
-        val c = Calendar.getInstance()
-        mYear = c.get(Calendar.YEAR)
-        mMonth = c.get(Calendar.MONTH)
-        mDay = c.get(Calendar.DAY_OF_MONTH)
-        val datePickerDialog = DatePickerDialog(
-            this@AddRemarkActivity,
-            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                tv_date.setText(
-                    dayOfMonth.toString() + "-" + (monthOfYear + 1) + "-" + year
+        showReminderDatePicker(tv_date)
+    }
+
+    private fun showReminderDatePicker(targetView: TextView) {
+        val layout = LayoutInflater.from(this).inflate(R.layout.addremark_date_picker_popup, null)
+        val selectedDateField = layout.findViewById<EditText>(R.id.etdate)
+        val calendarPanel = layout.findViewById<LinearLayout>(R.id.ll_reminder_calendar)
+        val calendarDays = layout.findViewById<LinearLayout>(R.id.ll_calendar_days)
+        val calendarMonth = layout.findViewById<TextView>(R.id.tv_calendar_month)
+        val calendarYear = layout.findViewById<TextView>(R.id.tv_calendar_year)
+        val calendarPrev = layout.findViewById<TextView>(R.id.tv_calendar_prev)
+        val calendarNext = layout.findViewById<TextView>(R.id.tv_calendar_next)
+        val dateReset = layout.findViewById<TextView>(R.id.tv_date_reset)
+        val dateOk = layout.findViewById<TextView>(R.id.tv_date_ok)
+        val bottomSheetDialog = BottomSheetDialog(this, R.style.CompactBottomSheetDialog)
+        bottomSheetDialog.setContentView(layout)
+
+        val today = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val selectedDate = Calendar.getInstance()
+        val visibleMonth = Calendar.getInstance()
+        val currentText = targetView.text?.toString()?.trim().orEmpty()
+        if (currentText.isNotEmpty()) {
+            try {
+                selectedDate.time = SimpleDateFormat("dd-MM-yyyy", Locale.US).parse(currentText) ?: selectedDate.time
+                visibleMonth.time = selectedDate.time
+            } catch (e: Exception) {
+                try {
+                    selectedDate.time = SimpleDateFormat("d-M-yyyy", Locale.US).parse(currentText) ?: selectedDate.time
+                    visibleMonth.time = selectedDate.time
+                } catch (ignored: Exception) {
+                }
+            }
+        }
+
+        fun formatSelectedDate() {
+            selectedDateField.setText(SimpleDateFormat("dd-MM-yyyy", Locale.US).format(selectedDate.time))
+        }
+
+        fun isSelectedDay(dayOfMonth: Int): Boolean {
+            return selectedDate.get(Calendar.YEAR) == visibleMonth.get(Calendar.YEAR)
+                    && selectedDate.get(Calendar.MONTH) == visibleMonth.get(Calendar.MONTH)
+                    && selectedDate.get(Calendar.DAY_OF_MONTH) == dayOfMonth
+        }
+
+        fun renderCalendar() {
+            calendarMonth.text = SimpleDateFormat("MMMM", Locale.US).format(visibleMonth.time)
+            calendarYear.text = SimpleDateFormat("yyyy", Locale.US).format(visibleMonth.time)
+            calendarDays.removeAllViews()
+
+            val firstDayOfMonth = visibleMonth.clone() as Calendar
+            firstDayOfMonth.set(Calendar.DAY_OF_MONTH, 1)
+            val daysInMonth = firstDayOfMonth.getActualMaximum(Calendar.DAY_OF_MONTH)
+            val leadingEmptyDays = firstDayOfMonth.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY
+            val totalCells = leadingEmptyDays + daysInMonth
+            val rowCount = Math.ceil(totalCells / 7.0).toInt()
+            var currentDay = 1
+            val isDark = ThemeManager.isDarkMode(this@AddRemarkActivity)
+            val normalTextColor = Color.parseColor(if (isDark) "#E8EDF5" else "#1C2530")
+            val disabledTextColor = Color.parseColor(if (isDark) "#4A6A8A" else "#C0CAD6")
+
+            for (rowIndex in 0 until rowCount) {
+                val row = LinearLayout(this@AddRemarkActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    weightSum = 7f
+                }
+                calendarDays.addView(
+                    row,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        (32 * resources.displayMetrics.density).toInt()
+                    )
                 )
-            }, mYear, mMonth, mDay
-        )
-        datePickerDialog.datePicker.minDate = System.currentTimeMillis() - 1000
-        val maxDate = Calendar.getInstance()
-        maxDate.set(Calendar.DAY_OF_MONTH, mDay)
-        maxDate.set(Calendar.MONTH, mMonth)
-        maxDate.set(Calendar.YEAR, mYear)
-        datePickerDialog.show()
+
+                for (columnIndex in 0 until 7) {
+                    val cellIndex = rowIndex * 7 + columnIndex
+                    val dayCell = TextView(this@AddRemarkActivity).apply {
+                        gravity = android.view.Gravity.CENTER
+                        textSize = 12f
+                        setTextColor(normalTextColor)
+                    }
+                    row.addView(dayCell, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+
+                    if (cellIndex >= leadingEmptyDays && currentDay <= daysInMonth) {
+                        val dayOfMonth = currentDay
+                        val cellDate = visibleMonth.clone() as Calendar
+                        cellDate.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                        cellDate.set(Calendar.HOUR_OF_DAY, 0)
+                        cellDate.set(Calendar.MINUTE, 0)
+                        cellDate.set(Calendar.SECOND, 0)
+                        cellDate.set(Calendar.MILLISECOND, 0)
+                        val isPastDate = cellDate.before(today)
+
+                        dayCell.text = dayOfMonth.toString()
+                        when {
+                            isSelectedDay(dayOfMonth) -> {
+                                dayCell.setTextColor(Color.WHITE)
+                                dayCell.background = resources.getDrawable(R.drawable.bg_reminder_date_selected)
+                            }
+                            isPastDate -> {
+                                dayCell.setTextColor(disabledTextColor)
+                                dayCell.isEnabled = false
+                            }
+                        }
+                        if (!isPastDate) {
+                            dayCell.setOnClickListener {
+                                selectedDate.set(
+                                    visibleMonth.get(Calendar.YEAR),
+                                    visibleMonth.get(Calendar.MONTH),
+                                    dayOfMonth
+                                )
+                                formatSelectedDate()
+                                renderCalendar()
+                            }
+                        }
+                        currentDay++
+                    }
+                }
+            }
+
+            val currentVisibleMonth = visibleMonth.clone() as Calendar
+            currentVisibleMonth.set(Calendar.DAY_OF_MONTH, 1)
+            val currentRealMonth = today.clone() as Calendar
+            currentRealMonth.set(Calendar.DAY_OF_MONTH, 1)
+            calendarPrev.isEnabled = currentVisibleMonth.after(currentRealMonth)
+            calendarPrev.alpha = if (calendarPrev.isEnabled) 1f else 0.35f
+        }
+
+        calendarPrev.setOnClickListener {
+            visibleMonth.add(Calendar.MONTH, -1)
+            renderCalendar()
+        }
+        calendarNext.setOnClickListener {
+            visibleMonth.add(Calendar.MONTH, 1)
+            renderCalendar()
+        }
+        selectedDateField.setOnClickListener {
+            calendarPanel.visibility = View.VISIBLE
+        }
+        dateReset.setOnClickListener {
+            selectedDate.time = today.time
+            visibleMonth.time = today.time
+            formatSelectedDate()
+            renderCalendar()
+        }
+        dateOk.setOnClickListener {
+            targetView.text = selectedDateField.text.toString()
+            bottomSheetDialog.dismiss()
+        }
+
+        formatSelectedDate()
+        PopupThemeHelper.applyReminderSetter(layout, ThemeManager.isDarkMode(this))
+        renderCalendar()
+        bottomSheetDialog.show()
+        PopupThemeHelper.transparentWindow(bottomSheetDialog.window)
     }
 
     fun getTime(textView: TextView, context: Context) {
+        val layout = LayoutInflater.from(context).inflate(R.layout.addremark_time_picker_popup, null)
+        val selectedTime = layout.findViewById<EditText>(R.id.ettime)
+        val timeHour = layout.findViewById<EditText>(R.id.tv_time_hour)
+        val timeMinute = layout.findViewById<EditText>(R.id.tv_time_minute)
+        val timeAmPm = layout.findViewById<TextView>(R.id.tv_time_ampm)
+        val timeOk = layout.findViewById<TextView>(R.id.tv_time_ok)
+        val timeReset = layout.findViewById<TextView>(R.id.tv_time_reset)
+        val hourUp = layout.findViewById<TextView>(R.id.tv_hour_up)
+        val hourDown = layout.findViewById<TextView>(R.id.tv_hour_down)
+        val minuteUp = layout.findViewById<TextView>(R.id.tv_minute_up)
+        val minuteDown = layout.findViewById<TextView>(R.id.tv_minute_down)
+        val ampmUp = layout.findViewById<TextView>(R.id.tv_ampm_up)
+        val ampmDown = layout.findViewById<TextView>(R.id.tv_ampm_down)
 
-        val cal = Calendar.getInstance()
+        val bottomSheetDialog = BottomSheetDialog(context, R.style.CompactBottomSheetDialog)
+        bottomSheetDialog.setContentView(layout)
+        var isRenderingTime = false
 
-        val timeSetListener = TimePickerDialog.OnTimeSetListener { timePicker, hour, minute ->
-            cal.set(Calendar.HOUR_OF_DAY, hour)
-            cal.set(Calendar.MINUTE, minute)
-
-            //textView.text = SimpleDateFormat("HH:mm").format(cal.time)
-            textView.text = SimpleDateFormat("hh:mm a").format(cal.time)
+        fun timeFromText(): Calendar {
+            val calendar = Calendar.getInstance()
+            val value = textView.text?.toString()?.trim().orEmpty()
+            if (value.isNotEmpty()) {
+                try {
+                    calendar.time = SimpleDateFormat("hh:mm a", Locale.US).parse(value) ?: calendar.time
+                } catch (e: Exception) {
+                    try {
+                        calendar.time = SimpleDateFormat("hh:mm a").parse(value) ?: calendar.time
+                    } catch (ignored: Exception) {
+                    }
+                }
+            }
+            return calendar
         }
 
-        textView.setOnClickListener {
-            TimePickerDialog(
-                context, timeSetListener, cal.get(Calendar.HOUR_OF_DAY), cal.get(
-                    Calendar.MINUTE
-                ), true
-            ).show()
+        var displayHour = timeFromText().get(Calendar.HOUR)
+        if (displayHour == 0) displayHour = 12
+        var displayMinute = timeFromText().get(Calendar.MINUTE)
+        var displayAmPm = if (timeFromText().get(Calendar.AM_PM) == Calendar.AM) "AM" else "PM"
+
+        fun updateTimeFieldText() {
+            selectedTime.setText(String.format(Locale.US, "%02d:%02d %s", displayHour, displayMinute, displayAmPm))
         }
+
+        fun renderTime() {
+            isRenderingTime = true
+            timeHour.setText(String.format(Locale.US, "%02d", displayHour))
+            timeMinute.setText(String.format(Locale.US, "%02d", displayMinute))
+            timeAmPm.text = displayAmPm
+            updateTimeFieldText()
+            isRenderingTime = false
+        }
+
+        fun applyTypedTime() {
+            val typedHour = timeHour.text?.toString()?.toIntOrNull()
+            val typedMinute = timeMinute.text?.toString()?.toIntOrNull()
+            displayHour = when {
+                typedHour == null || typedHour < 1 -> 12
+                typedHour > 12 -> 12
+                else -> typedHour
+            }
+            displayMinute = when {
+                typedMinute == null || typedMinute < 0 -> 0
+                typedMinute == 60 -> 0
+                typedMinute > 59 -> 59
+                else -> typedMinute
+            }
+            renderTime()
+        }
+
+        fun changeHour(delta: Int) {
+            applyTypedTime()
+            displayHour += delta
+            if (displayHour > 12) displayHour = 1
+            if (displayHour < 1) displayHour = 12
+            renderTime()
+        }
+
+        fun changeMinute(delta: Int) {
+            applyTypedTime()
+            displayMinute += delta
+            if (displayMinute > 59) displayMinute = 0
+            if (displayMinute < 0) displayMinute = 59
+            renderTime()
+        }
+
+        fun toggleAmPm() {
+            applyTypedTime()
+            displayAmPm = if (displayAmPm == "AM") "PM" else "AM"
+            renderTime()
+        }
+
+        fun createTimeWatcher(isHour: Boolean): TextWatcher {
+            return object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+                override fun afterTextChanged(s: Editable?) {
+                    if (isRenderingTime) return
+                    val typedValue = s?.toString()?.toIntOrNull() ?: return
+                    if (isHour) {
+                        displayHour = when {
+                            typedValue < 1 -> 12
+                            typedValue > 12 -> 12
+                            else -> typedValue
+                        }
+                    } else {
+                        displayMinute = when {
+                            typedValue < 0 -> 0
+                            typedValue > 59 -> 59
+                            else -> typedValue
+                        }
+                    }
+                    updateTimeFieldText()
+                }
+            }
+        }
+
+        hourUp.setOnClickListener { changeHour(1) }
+        hourDown.setOnClickListener { changeHour(-1) }
+        minuteUp.setOnClickListener { changeMinute(1) }
+        minuteDown.setOnClickListener { changeMinute(-1) }
+        ampmUp.setOnClickListener { toggleAmPm() }
+        ampmDown.setOnClickListener { toggleAmPm() }
+        timeAmPm.setOnClickListener { toggleAmPm() }
+        timeReset.setOnClickListener {
+            val now = Calendar.getInstance()
+            displayHour = now.get(Calendar.HOUR)
+            if (displayHour == 0) displayHour = 12
+            displayMinute = now.get(Calendar.MINUTE)
+            displayAmPm = if (now.get(Calendar.AM_PM) == Calendar.AM) "AM" else "PM"
+            renderTime()
+        }
+        timeOk.setOnClickListener {
+            applyTypedTime()
+            textView.text = selectedTime.text.toString()
+            bottomSheetDialog.dismiss()
+        }
+        timeHour.addTextChangedListener(createTimeWatcher(isHour = true))
+        timeMinute.addTextChangedListener(createTimeWatcher(isHour = false))
+
+        renderTime()
+        PopupThemeHelper.applyReminderSetter(layout, ThemeManager.isDarkMode(context))
+        bottomSheetDialog.show()
+        PopupThemeHelper.transparentWindow(bottomSheetDialog.window)
     }
 
     private fun getCallStatus() {
@@ -2588,12 +2837,15 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch = layout.findViewById(R.id.etsearch)
+            list_view!!.emptyView = layout.findViewById(R.id.tv_no_data)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             val tv_subtitle = layout.findViewById<android.widget.TextView>(R.id.tv_popup_subtitle)
             val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
             builder.setView(layout)
             val alertDialog = builder.create()
             ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDark = ThemeManager.isDarkMode(this)
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark)
             if (RemarksTypeParty.equals("1")) {
                 tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
                 tv_subtitle?.setText("കുറിപ്പ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക")
@@ -2610,6 +2862,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             }
             getAgentNoteList(alertDialog)
             alertDialog.show()
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -2621,12 +2874,15 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             val layout = inflater1.inflate(R.layout.agentnote_popup, null)
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch = layout.findViewById(R.id.etsearch)
+            list_view!!.emptyView = layout.findViewById(R.id.tv_no_data)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
             val tv_subtitle = layout.findViewById<android.widget.TextView>(R.id.tv_popup_subtitle)
             val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
             builder.setView(layout)
             val alertDialog = builder.create()
             ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDark = ThemeManager.isDarkMode(this)
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark)
             if (RemarksTypeUser.equals("1")) {
                 tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
                 tv_subtitle?.setText("കുറിപ്പ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക")
@@ -2643,6 +2899,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             }
             getCustomerNoteList(alertDialog)
             alertDialog.show()
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -2735,6 +2992,14 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
 
                                     if (jobjt.getString("AgentNoteHistoryDetail") == "null") {
+                                        agentNote_ArrayList = ArrayList<AgentNoteModel>()
+                                        array_sort = ArrayList<AgentNoteModel>()
+                                        sadapter = AgentNoteListAdapter(
+                                            this@AddRemarkActivity,
+                                            array_sort,
+                                            ThemeManager.isDarkMode(this@AddRemarkActivity)
+                                        )
+                                        list_view!!.adapter = sadapter
                                     } else {
 
                                         val jarray = jobjt.getJSONArray("AgentNoteHistoryDetail")
@@ -2758,7 +3023,8 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                         }
                                         sadapter = AgentNoteListAdapter(
                                             this@AddRemarkActivity,
-                                            array_sort
+                                            array_sort,
+                                            ThemeManager.isDarkMode(this@AddRemarkActivity)
                                         )
                                         list_view!!.setAdapter(sadapter)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
@@ -2806,7 +3072,8 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                             }
                                             sadapter = AgentNoteListAdapter(
                                                 this@AddRemarkActivity,
-                                                array_sort
+                                                array_sort,
+                                                ThemeManager.isDarkMode(this@AddRemarkActivity)
                                             )
                                             list_view!!.adapter = sadapter
                                         }
@@ -2979,6 +3246,14 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                     val jobjt = jObject.getJSONObject("AgentNoteHistoryDetails")
 
                                     if (jobjt.getString("CustomerNoteHistoryDetails") == "null") {
+                                        customerNote_ArrayList = ArrayList<CustomerNoteModel>()
+                                        arraysort = ArrayList<CustomerNoteModel>()
+                                        adapter = CustomerNoteListAdapter(
+                                            this@AddRemarkActivity,
+                                            arraysort,
+                                            ThemeManager.isDarkMode(this@AddRemarkActivity)
+                                        )
+                                        list_view!!.adapter = adapter
                                     } else {
 
                                         val jarray =
@@ -3003,7 +3278,8 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                         }
                                         adapter = CustomerNoteListAdapter(
                                             this@AddRemarkActivity,
-                                            arraysort
+                                            arraysort,
+                                            ThemeManager.isDarkMode(this@AddRemarkActivity)
                                         )
                                         list_view!!.setAdapter(adapter)
                                         list_view!!.setOnItemClickListener(AdapterView.OnItemClickListener { parent, view, position, id ->
@@ -3051,7 +3327,8 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                                             }
                                             adapter = CustomerNoteListAdapter(
                                                 this@AddRemarkActivity,
-                                                arraysort
+                                                arraysort,
+                                                ThemeManager.isDarkMode(this@AddRemarkActivity)
                                             )
                                             list_view!!.adapter = adapter
                                         }

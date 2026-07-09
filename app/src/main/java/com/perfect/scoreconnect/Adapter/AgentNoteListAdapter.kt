@@ -1,18 +1,23 @@
 package com.perfect.scoreconnect.Adapter
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import com.perfect.scoreconnect.Model.AgentNoteModel
-import com.perfect.scoreconnect.Model.BranchtypeModel
 import com.perfect.scoreconnect.R
 
 import java.util.ArrayList
 
-class AgentNoteListAdapter(internal var mContext: Context, private val arraylist: ArrayList<AgentNoteModel>) :
+class AgentNoteListAdapter(
+    internal var mContext: Context,
+    private val arraylist: ArrayList<AgentNoteModel>,
+    private val isDark: Boolean = false
+) :
     BaseAdapter() {
     internal var inflater: LayoutInflater
 
@@ -48,6 +53,10 @@ class AgentNoteListAdapter(internal var mContext: Context, private val arraylist
             holder = view.tag as ViewHolder
         }
         holder.tvAreaName!!.text = arraylist[position].AgentNote
+        holder.tvAreaName!!.setTextColor(Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933"))
+        (view as? ViewGroup)?.getChildAt(0)?.let { card ->
+            (card as? CardView)?.setCardBackgroundColor(Color.parseColor(if (isDark) "#111D2E" else "#FFFFFF"))
+        }
         return view
     }
 
