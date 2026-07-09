@@ -56,15 +56,30 @@ class PhoneCallStatesService : Service() {
     override fun onCreate() {
         super.onCreate()
         isOnCall = false
-        telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+    }
+
+    /** Wraps telephonyManager.listen() — guards against "telephony service is null" crash. */
+    private fun safeListenCallState(listenEvents: Int) {
+        try {
+            if (telephonyManager == null) {
+                Log.e(TAG, "safeListenCallState: telephonyManager unavailable, skipping")
+                return
+            }
+            telephonyManager!!.listen(listener, listenEvents)
+        } catch (e: Exception) {
+            Log.e(TAG, "safeListenCallState: " + e.message)
+        }
     }
 
     @SuppressLint("WrongConstant")
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
 
-        // intent can be null when the OS restarts the service after it was killed
+        // intent can be null when the OS restarts the service after it was killed.
+        // listener is null at this point so re-registering is a no-op; stop cleanly.
         if (intent == null) {
-            telephonyManager?.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+            Log.e(TAG, "onStartCommand: null intent (OS restart) - stopping self")
+            stopSelf()
             return START_NOT_STICKY
         }
 
@@ -284,7 +299,7 @@ class PhoneCallStatesService : Service() {
         }
 
         // Register the listener with the telephony manager
-        telephonyManager?.listen(listener, PhoneStateListener.LISTEN_CALL_STATE)
+        safeListenCallState(PhoneStateListener.LISTEN_CALL_STATE)
         return 1
     }
 
@@ -420,7 +435,7 @@ class PhoneCallStatesService : Service() {
     override fun onCreate() {
         super.onCreate()
         isOnCall = false
-        telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        telephonyManager = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {

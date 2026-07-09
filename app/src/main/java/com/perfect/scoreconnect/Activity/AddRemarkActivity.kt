@@ -241,6 +241,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
         imacustnote!!.setOnClickListener(this)
         imagentnote!!.setOnClickListener(this)
         im_down!!.setOnClickListener(this)
+        immaster!!.setOnClickListener(this)
         imagentsave!!.setOnClickListener(this)
         imcustsave!!.setOnClickListener(this)
 
@@ -1028,7 +1029,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                 getCustomerNote()
             }
 
-            R.id.im_down -> {
+            R.id.im_down, R.id.immaster -> {
                 Log.e(TAG, "immaster  351  " + RemarksMode)
                 Config.Utils.hideSoftKeyBoard(this@AddRemarkActivity, v)
 
@@ -2588,30 +2589,31 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-            // if (RemarksType.equals("1")){
+            val tv_subtitle = layout.findViewById<android.widget.TextView>(R.id.tv_popup_subtitle)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
             if (RemarksTypeParty.equals("1")) {
                 tv_popuptitle.setText("ഏജന്റ് കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
-                etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായി തിരയുക"
+                tv_subtitle?.setText("കുറിപ്പ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഏജന്റ് കുറിപ്പിനായ് തിരയുക"
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-            //  if (RemarksType.equals("2")){
             if (RemarksTypeParty.equals("2")) {
                 tv_popuptitle.setText("Choose Agent Note")
+                tv_subtitle?.setText("Select a note template")
                 etxtsearch!!.hint = "Search for agent note"
                 val face = Typeface.createFromAsset(assets, "english.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-
-            builder.setView(layout)
-            val alertDialog = builder.create()
             getAgentNoteList(alertDialog)
             alertDialog.show()
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
-
     private fun getCustomerNote() {
         try {
             val builder = com.perfect.scoreconnect.session.SessionAlertDialogBuilder(this)
@@ -2620,31 +2622,25 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             list_view = layout.findViewById(R.id.list_view)
             etxtsearch = layout.findViewById(R.id.etsearch)
             val tv_popuptitle = layout.findViewById(R.id.tv_popuptitle) as TextView
-
-            //  if (RemarksType.equals("1")){
+            val tv_subtitle = layout.findViewById<android.widget.TextView>(R.id.tv_popup_subtitle)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            builder.setView(layout)
+            val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
             if (RemarksTypeUser.equals("1")) {
                 tv_popuptitle.setText("ഉപഭോക്തൃ കുറിപ്പ് തിരഞ്ഞെടുക്കുക")
-                etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായി തിരയുക"
-//
-//                val mystring = resources.getString(R.string.digitsMalayalam)
-//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
-
-
+                tv_subtitle?.setText("കുറിപ്പ് ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക")
+                etxtsearch!!.hint = "ഉപഭോക്തൃ കുറിപ്പിനായ് തിരയുക"
                 val face = Typeface.createFromAsset(assets, "karthika.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-            //  if (RemarksType.equals("2")){
             if (RemarksTypeUser.equals("2")) {
                 tv_popuptitle.setText("Choose Customer Note")
-                etxtsearch!!.hint = "search for customer note"
-
-//                val mystring = resources.getString(R.string.digitsEnglish)
-//                etxtsearch!!.keyListener = DigitsKeyListener.getInstance(mystring)
+                tv_subtitle?.setText("Select a note template")
+                etxtsearch!!.hint = "Search for customer note"
                 val face = Typeface.createFromAsset(assets, "english.ttf")
                 etxtsearch!!.setTypeface(face)
             }
-            builder.setView(layout)
-            val alertDialog = builder.create()
             getCustomerNoteList(alertDialog)
             alertDialog.show()
         } catch (e: Exception) {
@@ -2895,7 +2891,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             }
         }
     }
-
+
     private fun getCustomerNoteList(dialog: AlertDialog) {
 
         when (ConnectivityUtils.isConnected(this)) {
@@ -3205,24 +3201,30 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun updateLangBar(isMalayalam: Boolean) {
-        val accent   = android.graphics.Color.parseColor("#15A3FF")
-        val inactive = if (ThemeManager.resolve(this).isDark)
+        val dark = ThemeManager.resolve(this).isDark
+
+        // Active pill: dark navy in dark mode, standard blue in light mode
+        val activePillColor = if (dark) "#1A3A5C" else "#1976D2"
+        // Active label: white on the coloured pill in both modes
+        val activeText  = android.graphics.Color.WHITE
+        // Inactive label: white (dark) or muted grey (light)
+        val inactiveText = if (dark)
             android.graphics.Color.WHITE
         else
             android.graphics.Color.parseColor("#7B8794")
 
         val tvEn = findViewById<android.widget.TextView>(R.id.tvLangEnglish)
         val tvMl = findViewById<android.widget.TextView>(R.id.tvLangMalayalam)
-        tvEn?.setTextColor(if (isMalayalam) inactive else accent)
-        tvMl?.setTextColor(if (isMalayalam) accent else inactive)
+        tvEn?.setTextColor(if (isMalayalam) inactiveText else activeText)
+        tvMl?.setTextColor(if (isMalayalam) activeText else inactiveText)
 
-        // Draw a subtle pill/underline behind the active side
+        // Draw a pill behind the active side
         val pillEn = findViewById<android.view.View>(R.id.frmLangEnPill)
         val pillMl = findViewById<android.view.View>(R.id.frmLangMlPill)
         val activeBg = android.graphics.drawable.GradientDrawable().apply {
             shape = android.graphics.drawable.GradientDrawable.RECTANGLE
             cornerRadius = 20f
-            setColor(android.graphics.Color.parseColor("#1A3A5C"))
+            setColor(android.graphics.Color.parseColor(activePillColor))
         }
         val clearBg = android.graphics.drawable.GradientDrawable().apply {
             shape = android.graphics.drawable.GradientDrawable.RECTANGLE
@@ -3251,9 +3253,11 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
         val colIconMuted= if (dark) "#7B9BB5"  else "#9CA3AF"
         val bgIconBtn   = if (dark) "#1E3450"  else "#FFFFFF"
         val bdrIconBtn  = if (dark) "#2A4060"  else "#DDE4EE"
+        val colNoteBar  = if (dark) "#1A3450"  else "#E8EEF6"
 
         fun color(hex: String) = android.graphics.Color.parseColor(hex)
         fun dp(v: Float) = (v * dp).toInt()
+        fun csl(hex: String) = android.content.res.ColorStateList.valueOf(color(hex))
 
         fun shapeRect(bg: String, bdr: String, r: Float = 0f) =
             GradientDrawable().apply {
@@ -3261,12 +3265,6 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
                 cornerRadius = r * dp
                 setColor(color(bg))
                 setStroke(dp(1f), color(bdr))
-            }
-
-        fun shapeOval(bg: String) =
-            GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(color(bg))
             }
 
         // ── Root ─────────────────────────────────────────────────────
@@ -3278,8 +3276,6 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             ?.background = shapeRect(bgToolbar, bdrToolbar)
         findViewById<android.widget.TextView>(R.id.tvToolbarTitle)
             ?.setTextColor(color(colText))
-
-        val iconBg = shapeRect(bgIconBtn, bdrIconBtn, 8f)
         listOf(R.id.imback, R.id.imHome, R.id.imgHeaderSort, R.id.imgHeaderFilter).forEach { id ->
             findViewById<ImageView>(id)?.apply {
                 background = shapeRect(bgIconBtn, bdrIconBtn, 8f)
@@ -3287,116 +3283,169 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             }
         }
 
-        // ── Profile card ─────────────────────────────────────────────
-        // Always dark gradient — no change between themes needed for inner gradient.
-        // Card shadow color adapts:
-        findViewById<androidx.cardview.widget.CardView>(R.id.cardProfile)
-            ?.setCardBackgroundColor(color(bgCard))
-
-        // ── Call Info card ───────────────────────────────────────────
-        val cardColor = color(bgCard)
+        // ── All cards (except profile) ────────────────────────────────
         listOf(R.id.cardCallInfo, R.id.cardNotes, R.id.cardActions).forEach { id ->
             findViewById<androidx.cardview.widget.CardView>(id)
-                ?.setCardBackgroundColor(cardColor)
+                ?.setCardBackgroundColor(color(bgCard))
         }
 
-        // Labels in call info
+        // ── Profile card: blue→red gradient in both dark and light ────────
+        val profileCard = findViewById<androidx.cardview.widget.CardView>(R.id.cardProfile)
+        profileCard?.setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
+        val profileGrad = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(color("#073B78"), color("#0B6FB7"), color("#E43F4F"))
+        )
+        findViewById<android.view.View>(R.id.llProfileInner)?.background = profileGrad
+
+        // ── Profile text (always white on gradient/dark bg) ─────────────
+        tvcustname?.setTextColor(android.graphics.Color.WHITE)
+        tvmemberno?.setTextColor(android.graphics.Color.parseColor("#9CA3AF"))
+        tvaccno?.setTextColor(android.graphics.Color.parseColor("#9CA3AF"))
+        findViewById<android.widget.TextView>(R.id.tvAvatar)
+            ?.setTextColor(android.graphics.Color.WHITE)
+
+        // ── Call Info ────────────────────────────────────────────────
         val mutedColor = color(colMuted)
         val textColor  = color(colText)
+        val divColor   = color(colDivider)
+
         listOf(R.id.tvLabelDate, R.id.tvLabelTime, R.id.tvLabelCallStatus,
                R.id.tvLabelCallDuration, R.id.tvLabelRisk).forEach { id ->
             findViewById<android.widget.TextView>(id)?.setTextColor(mutedColor)
         }
-
-        // Underline dividers in call info
-        val divColor = color(colDivider)
         listOf(R.id.divDate, R.id.divTime, R.id.divCallStatus,
                R.id.divCallDuration, R.id.divRisk).forEach { id ->
             findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
         }
-
-        // Input fields in call info (transparent bg, just tint text/hint/drawable)
-        val calendarTint = android.content.res.ColorStateList.valueOf(color(colIconMuted))
         listOf(tv_date, tv_time, tv_callStatus, tv_CallDuration, tv_risk).forEach { et ->
             et?.setTextColor(textColor)
             et?.setHintTextColor(mutedColor)
-            et?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
-                d.setTint(color(colIconMuted))
-            }
+            et?.background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+            et?.compoundDrawables.orEmpty().filterNotNull().forEach { d -> d.setTint(color(colIconMuted)) }
         }
 
-        // ── Notes card ───────────────────────────────────────────────
-        // Language bar
-        val inputBg = shapeRect(bgInput, bdrInput, 10f)
-        findViewById<android.view.View>(R.id.llLangBar)?.background = shapeRect(bgInput, bdrInput, 10f)
-        listOf(R.id.tvLangEnglish, R.id.tvLangMalayalam).forEach { id ->
-            findViewById<android.widget.TextView>(id)?.setTextColor(textColor)
-        }
-        // imgLangEnArrow / imgLangMlArrow removed from layout; only swap icon remains
+        // ── Notes card: language bar ──────────────────────────────────
+        findViewById<android.view.View>(R.id.llLangBar)
+            ?.background = shapeRect(bgInput, bdrInput, 10f)
+        // pill backgrounds are set by updateLangBar(); text colours already handled there
+        // just ensure inactive side is muted
         findViewById<ImageView>(R.id.imgLangSwap)?.setColorFilter(color(colIconMuted))
 
-        // Note section labels
+        // ── Notes card: section labels ────────────────────────────────
         listOf(R.id.tvLabelAgentNote, R.id.tvLabelCustNote, R.id.tvLabelCustDate).forEach { id ->
             findViewById<android.widget.TextView>(id)?.setTextColor(mutedColor)
         }
 
-        // Note textareas
-        val taShape = shapeRect(bgInput, bdrInput, 8f)
+        // ── Notes card: outer box wrappers ────────────────────────────
+        listOf(R.id.llAgentNoteBox, R.id.llCustNoteBox).forEach { id ->
+            findViewById<android.view.View>(id)?.background = shapeRect(bgInput, bdrInput, 12f)
+        }
+
+        // ── Notes card: inner bar separators ─────────────────────────
+        listOf(R.id.divAgentBar, R.id.divCustBar).forEach { id ->
+            findViewById<android.view.View>(id)?.setBackgroundColor(color(colNoteBar))
+        }
+
+        // ── Notes card: TextInputLayouts ─────────────────────────────
+        // Material 1.0.0 has no hintTextColor/setBoxBackgroundColorStateList API;
+        // Clear TIL backgrounds; also force hint colour via reflection (Material 1.0.0)
+        val hintCsl = android.content.res.ColorStateList.valueOf(mutedColor)
+        listOf(R.id.til_agentnote, R.id.til_custnote).forEach { id ->
+            (findViewById<android.view.View>(id) as?
+                com.google.android.material.textfield.TextInputLayout)?.apply {
+                try {
+                    background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+                } catch (e: Exception) { /* ignore */ }
+                // Material 1.0.0 does not expose setDefaultHintTextColor(); use reflection.
+                try {
+                    val f = com.google.android.material.textfield.TextInputLayout::class.java
+                        .getDeclaredField("mDefaultTextColor")
+                    f.isAccessible = true
+                    f.set(this, hintCsl)
+                    invalidate()
+                } catch (e1: Exception) {
+                    try {
+                        // newer field name fallback
+                        val f = com.google.android.material.textfield.TextInputLayout::class.java
+                            .getDeclaredField("defaultHintTextColor")
+                        f.isAccessible = true
+                        f.set(this, hintCsl)
+                        invalidate()
+                    } catch (e2: Exception) { /* ignore */ }
+                }
+            }
+        }
+
+        // ── Notes card: TextInputEditTexts ────────────────────────────
         listOf(tv_agentnote, tv_custnote).forEach { et ->
             et?.setTextColor(textColor)
-            et?.setHintTextColor(mutedColor)
-            et?.background = shapeRect(bgInput, bdrInput, 8f)
-            et?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
-                d.setTint(color(colIconMuted))
-            }
+            et?.setHintTextColor(mutedColor)  // covers EditText-drawn hint
+            et?.background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
         }
         tv_adminReview?.setTextColor(textColor)
         tv_adminReview?.setHintTextColor(mutedColor)
         tv_adminReview?.background = shapeRect(bgInput, bdrInput, 8f)
 
-        // Note action icons
+        // ── Notes card: action icons ──────────────────────────────────
         listOf(R.id.imagentsave, R.id.imgAgentCopy, R.id.imagentnote,
                R.id.immaster, R.id.imcustsave, R.id.imacustnote).forEach { id ->
             findViewById<ImageView>(id)?.apply {
-                background = shapeRect(bgInput, bdrInput, 8f)
+                background = shapeRect(bgIconBtn, bdrIconBtn, 8f)
                 setColorFilter(color(colIcon))
             }
         }
 
-        // Note section divider + cust date underline
+        // ── Notes card: dividers ──────────────────────────────────────
         listOf(R.id.divNoteSection, R.id.divCustDate).forEach { id ->
             findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
         }
 
-        // Customer date field
+        // ── Notes card: customer date ─────────────────────────────────
         tv_custdate?.setTextColor(textColor)
         tv_custdate?.setHintTextColor(mutedColor)
-        tv_custdate?.compoundDrawables.orEmpty().filterNotNull().forEach { d ->
-            d.setTint(color(colIconMuted))
-        }
+        tv_custdate?.background = android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        tv_custdate?.compoundDrawables.orEmpty().filterNotNull().forEach { d -> d.setTint(color(colIconMuted)) }
 
-        // ── Actions card ─────────────────────────────────────────────
-        // Clock icon frames
+        // ── Actions card: clock frames + icons ────────────────────────
         listOf(R.id.frameClockVisit, R.id.frameClockNotice, R.id.frameClockReview).forEach { id ->
-            findViewById<android.view.View>(id)?.background = shapeRect(bgInput, bdrInput, 8f)
+            findViewById<android.view.View>(id)?.background = shapeRect(bgIconBtn, bdrIconBtn, 8f)
         }
         listOf(R.id.imgClockVisit, R.id.imgClockNotice, R.id.imgClockReview).forEach { id ->
             findViewById<ImageView>(id)?.setColorFilter(color(colIcon))
         }
-        // Row labels
+
+        // ── Actions card: row labels + dividers ───────────────────────
         listOf(R.id.tvLabelSiteVisit, R.id.tvLabelNotice, R.id.tvLabelAdminReview).forEach { id ->
             findViewById<android.widget.TextView>(id)?.setTextColor(textColor)
         }
-        // Row dividers
         listOf(R.id.divSiteNotice, R.id.divNoticeReview).forEach { id ->
             findViewById<android.view.View>(id)?.setBackgroundColor(divColor)
         }
 
-        // ── Acknowledgement ──────────────────────────────────────────
+        // ── Actions card: Switches ────────────────────────────────────
+        val switchTrack = android.content.res.ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(color("#3B82F6"), color(bdrInput))
+        )
+        val switchThumb = android.content.res.ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(android.graphics.Color.WHITE, color(colIconMuted))
+        )
+        listOf(R.id.chkVisit, R.id.chkNotice, R.id.chkReview).forEach { id ->
+            (findViewById<android.view.View>(id) as? android.widget.Switch)?.apply {
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                    trackTintList = switchTrack
+                    thumbTintList = switchThumb
+                }
+            }
+        }
+
+        // ── Acknowledgement ───────────────────────────────────────────
         findViewById<android.widget.CheckBox>(R.id.chkAcknowledgement)
             ?.setTextColor(textColor)
 
-        // ── Bottom bar ───────────────────────────────────────────────
+        // ── Bottom bar ────────────────────────────────────────────────
         findViewById<android.view.View>(R.id.llBottomBar)
             ?.background = shapeRect(bgToolbar, bdrToolbar)
         findViewById<android.widget.Button>(R.id.btnCancel)?.apply {
