@@ -75,11 +75,9 @@ import com.perfect.scoreconnect.Helper.CryptoHelper
 import com.perfect.scoreconnect.Helper.CustomAlertDialog
 import com.perfect.scoreconnect.Helper.DialogType
 import com.perfect.scoreconnect.Helper.FireBaseConfig
-import com.perfect.scoreconnect.Helper.HorizontalBarChartView
+import com.perfect.scoreconnect.Helper.CategoryBarChartView
 import com.perfect.scoreconnect.Helper.PicassoTrustAll
-import com.perfect.scoreconnect.Helper.PolarAreaChartView
 import com.perfect.scoreconnect.Helper.RangeBarView
-import com.perfect.scoreconnect.Helper.TaskCircleChartView
 import com.perfect.scoreconnect.Helper.PreferenceHelper
 import com.perfect.scoreconnect.Helper.ThemeManager
 import com.perfect.scoreconnect.Model.SiteVisitModel
@@ -174,10 +172,16 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     internal var tvHomeDashDemand: TextView? = null
     internal var tvHomeDashTodo: TextView? = null
     internal var tvHomeDashSiteVisit: TextView? = null
-    internal var polarCallSummaryChart: PolarAreaChartView? = null
-    internal var taskSummaryBarChart: HorizontalBarChartView? = null
-    internal var siteVisitDonutChart: TaskCircleChartView? = null
-    internal var verificationPieChart: TaskCircleChartView? = null
+    internal var tvJobTotalCount: TextView? = null
+    internal var tvJobCompleteCount: TextView? = null
+    internal var tvJobCompleteLabel: TextView? = null
+    internal var tvJobPendingCount: TextView? = null
+    internal var tvJobPendingLabel: TextView? = null
+    internal var chartCompleteVsPending: CategoryBarChartView? = null
+    internal var tvChartDebug: TextView? = null
+    internal var btnChartToggleCount: TextView? = null
+    internal var btnChartTogglePercent: TextView? = null
+    private var isChartPercentageMode: Boolean = false
     internal var llTodoProgressCompleted: LinearLayout? = null
     internal var llTodoProgressPending: LinearLayout? = null
     internal var tvTodoProgressCompletedPercent: TextView? = null
@@ -197,6 +201,15 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     private var taskSummaryCountDetails: List<DashboardDetail> = emptyList()
     private var siteVisitCountDetails: List<DashboardDetail> = emptyList()
     private var verificationCountDetails: List<DashboardDetail> = emptyList()
+
+    // Real Completed/Pending counts for the "Complete Vs Pending" widget, sourced
+    // from the SAME per-category "details" endpoints already used (and proven
+    // working) by CallAttendedFragment / SiteVisitingFragment / LoanApplicationFragment
+    // - NOT the generic dashboard summary endpoints above, which don't carry this
+    // per-category breakdown.
+    private var callCategoryCounts: TaskSummaryCounts = TaskSummaryCounts(0.0, 0.0)
+    private var siteVisitCategoryCounts: TaskSummaryCounts = TaskSummaryCounts(0.0, 0.0)
+    private var verificationCategoryCounts: TaskSummaryCounts = TaskSummaryCounts(0.0, 0.0)
     private val REQUEST_READ_PHONE_STATE = 123
     private val QR_SCAN_REQUEST_CODE = 101
     private var qrDialog: AlertDialog? = null
@@ -228,10 +241,15 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         tvHomeDashDemand = findViewById<TextView>(R.id.tvHomeDashDemand)
         tvHomeDashTodo = findViewById<TextView>(R.id.tvHomeDashTodo)
         tvHomeDashSiteVisit = findViewById<TextView>(R.id.tvHomeDashSiteVisit)
-        polarCallSummaryChart = findViewById<PolarAreaChartView>(R.id.polarCallSummaryChart)
-        taskSummaryBarChart = findViewById<HorizontalBarChartView>(R.id.taskSummaryBarChart)
-        siteVisitDonutChart = findViewById<TaskCircleChartView>(R.id.siteVisitDonutChart)
-        verificationPieChart = findViewById<TaskCircleChartView>(R.id.verificationPieChart)
+        tvJobTotalCount = findViewById<TextView>(R.id.tv_job_total_count)
+        tvJobCompleteCount = findViewById<TextView>(R.id.tv_job_complete_count)
+        tvJobCompleteLabel = findViewById<TextView>(R.id.tv_job_complete_label)
+        tvJobPendingCount = findViewById<TextView>(R.id.tv_job_pending_count)
+        tvJobPendingLabel = findViewById<TextView>(R.id.tv_job_pending_label)
+        chartCompleteVsPending = findViewById<CategoryBarChartView>(R.id.chartCompleteVsPending)
+        tvChartDebug = findViewById<TextView>(R.id.tv_chart_debug)
+        btnChartToggleCount = findViewById<TextView>(R.id.btn_chart_toggle_count)
+        btnChartTogglePercent = findViewById<TextView>(R.id.btn_chart_toggle_percent)
         llTodoProgressCompleted = findViewById<LinearLayout>(R.id.llTodoProgressCompleted)
         llTodoProgressPending = findViewById<LinearLayout>(R.id.llTodoProgressPending)
         tvTodoProgressCompletedPercent = findViewById<TextView>(R.id.tvTodoProgressCompletedPercent)
@@ -1133,24 +1151,28 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         (findViewById<android.view.View?>(R.id.card_home_todo_summary) as? androidx.cardview.widget.CardView)
             ?.setCardBackgroundColor(android.graphics.Color.TRANSPARENT)
 
-        // Call summary
-        themeCard(R.id.card_home_call_summary, R.id.panel_home_call_summary, R.id.tv_call_summary_title)
-
         // Star performance
         themeCard(R.id.card_home_star_performance, R.id.panel_home_star_performance, R.id.tv_star_performance_title)
         findViewById<android.widget.TextView?>(R.id.tvStarPerformanceEmpty)
             ?.setTextColor(android.graphics.Color.parseColor(textMuted))
 
-        // Task summary
-        // Task summary — same style as call summary
-        themeCard(R.id.card_home_task_summary, R.id.panel_home_task_summary, R.id.tv_task_summary_title)
-        val dividerColor = if (isDark) "#2A3E55" else "#E8EDF3"
-        listOf(R.id.tv_task_section_label, R.id.tv_sitevisit_section_label).forEach { id ->
+        // Job Status — card panel + title theme like the other cards; the 3 stat
+        // tiles inside (Total Jobs / Complete / Pending) keep their own solid
+        // colored backgrounds + white text regardless of theme (matches the
+        // reference image, and both sides of that pairing are static so there's
+        // no light/dark contrast risk).
+        themeCard(R.id.card_home_job_status, R.id.panel_home_job_status, R.id.tv_job_status_title)
+
+        // Complete Vs Pending — combined chart card
+        themeCard(R.id.card_home_complete_vs_pending, R.id.panel_home_complete_vs_pending, R.id.tv_complete_vs_pending_title)
+        findViewById<android.view.View?>(R.id.ll_chart_toggle_track)
+            ?.background = makeShape(if (isDark) "#1E3450" else "#EEF2F7", 18f)
+        listOf(R.id.tv_chart_legend_complete, R.id.tv_chart_legend_pending).forEach { id ->
             findViewById<android.widget.TextView?>(id)
                 ?.setTextColor(android.graphics.Color.parseColor(textMuted))
         }
-        findViewById<android.view.View?>(R.id.task_summary_divider)
-            ?.setBackgroundColor(android.graphics.Color.parseColor(dividerColor))
+        chartCompleteVsPending?.setDarkMode(isDark)
+        setChartToggleMode(isChartPercentageMode)
 
         // Dashboard values card
         themeCard(R.id.card_home_dashboard_values)
@@ -1265,11 +1287,8 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         findViewById<View?>(R.id.llLoanapplication)?.setOnClickListener(this)
         findViewById<View?>(R.id.lldashboard)?.setOnClickListener(this)
         findViewById<View?>(R.id.card_home_dashboard_values)?.setOnClickListener(this)
-        findViewById<View?>(R.id.card_home_task_summary)?.setOnClickListener(this)
-        polarCallSummaryChart?.setOnClickListener(this)
-        taskSummaryBarChart?.setOnClickListener(this)
-        siteVisitDonutChart?.setOnClickListener(this)
-        verificationPieChart?.setOnClickListener(this)
+        btnChartToggleCount?.setOnClickListener(this)
+        btnChartTogglePercent?.setOnClickListener(this)
         findViewById<View?>(R.id.llreport)?.setOnClickListener(this)
         findViewById<View>(R.id.llfooter_defaulters).setOnClickListener(this)
         findViewById<View>(R.id.llfooter_demand).setOnClickListener(this)
@@ -1335,25 +1354,17 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 startActivity(intent)
             }
 
-            R.id.lldashboard, R.id.card_home_dashboard_values, R.id.card_home_task_summary -> {
+            R.id.lldashboard, R.id.card_home_dashboard_values -> {
                 val intent = Intent(this, DashBoardActivity::class.java)
                 startActivity(intent)
             }
 
-            R.id.polarCallSummaryChart -> {
-                showHomeGraphDetailsPopup("Call Status", "2", callSummaryCountDetails)
+            R.id.btn_chart_toggle_count -> {
+                setChartToggleMode(isPercentage = false)
             }
 
-            R.id.taskSummaryBarChart -> {
-                showHomeGraphDetailsPopup("Total Job", "1", taskSummaryCountDetails)
-            }
-
-            R.id.siteVisitDonutChart -> {
-                showHomeGraphDetailsPopup("Site Visit", "3", siteVisitCountDetails)
-            }
-
-            R.id.verificationPieChart -> {
-                showHomeGraphDetailsPopup("Site Verification", "4", verificationCountDetails)
+            R.id.btn_chart_toggle_percent -> {
+                setChartToggleMode(isPercentage = true)
             }
 
             R.id.llDemandlist, R.id.llfooter_demand -> {
@@ -2509,44 +2520,162 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
     private data class DashboardDetail(val key: String, val value: Double)
 
     private fun getHomeTaskSummaryDashboardData() {
-        requestDashboardDetails("2") { details ->
-            callSummaryDetails = details
-            bindCallSummaryDetails(details)
-        }
-        requestDashboardCountDetails("2") { details ->
-            callSummaryCountDetails = details
-        }
+        // Job Status cards + the To Do List progress bar keep using the overall
+        // Job/Task summary endpoints (Reqmode 17/18, Submode "1") - unaffected by
+        // this fix.
         requestDashboardDetails("1") { details ->
             taskSummaryDetails = details
-            bindTaskSummaryGraph(splitDashboardDetails(details))
+            val counts = splitDashboardDetails(details)
+            val total = counts.pending + counts.completed
+            val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
+            val completedPercent = if (total > 0) (counts.completed * 100) / total else 0.0
+            updateTodoProgressBar(pendingPercent, completedPercent)
         }
         requestDashboardCountDetails("1") { details ->
             taskSummaryCountDetails = details
+            updateJobStatusCards(splitDashboardDetails(details))
         }
-        requestDashboardDetails("3") { details ->
-            siteVisitDetails = details
-            val counts = splitDashboardDetails(details)
-            siteVisitDonutChart?.setValues(counts.pending, counts.completed, true)
+
+        // Count mode: same endpoint/submodes DashBoardDetailsSingleActivity uses
+        // and already shows real counts correctly with (Reqmode 17 /
+        // getDashBoardCountDetailsView, Submode "2"=Call, "3"=Site Visit,
+        // "4"=Site Verification), split via Total-minus-Pending.
+        requestDashboardCountDetails("2") { details ->
+            callSummaryCountDetails = details
+            callCategoryCounts = splitTotalPending(details)
+            updateCombinedChartCount()
         }
         requestDashboardCountDetails("3") { details ->
             siteVisitCountDetails = details
-        }
-        requestDashboardDetails("4") { details ->
-            verificationDetails = details
-            val counts = splitDashboardDetails(details)
-            verificationPieChart?.setValues(counts.pending, counts.completed, false)
+            siteVisitCategoryCounts = splitTotalPending(details)
+            updateCombinedChartCount()
         }
         requestDashboardCountDetails("4") { details ->
             verificationCountDetails = details
+            verificationCategoryCounts = splitTotalPending(details)
+            updateCombinedChartCount()
+        }
+
+        // Percentage mode: DashBoardMainData API (Reqmode 18 / requestDashboardDetails,
+        // getDashboard) - the same endpoint that already powers the To Do List
+        // header progress bar (Submode "1") - split via the same
+        // splitDashboardDetails() classifier used there, just for Submodes
+        // "2"/"3"/"4" (Call/Site Visit/Site Verification).
+        requestDashboardDetails("2") { details ->
+            callSummaryDetails = details
+            updateCombinedChartPercentage()
+        }
+        requestDashboardDetails("3") { details ->
+            siteVisitDetails = details
+            updateCombinedChartPercentage()
+        }
+        requestDashboardDetails("4") { details ->
+            verificationDetails = details
+            updateCombinedChartPercentage()
         }
     }
 
-    private fun bindTaskSummaryGraph(counts: TaskSummaryCounts) {
-        taskSummaryBarChart?.setValues(counts.pending, counts.completed)
+    // DashBoardDetailsSingleActivity plots every Key/Value pair in the "Details"
+    // array as its own bar with no Completed/Pending split at all - it just shows
+    // the raw counts. For our combined 2-series chart we need the split, and the
+    // most reliable way (regardless of how many other named breakdown entries
+    // exist, e.g. Call's CallAttended/CallNotConnected/CallNotAttended) is: find
+    // the "Total" entry and the "Pending" entry by exact key name, and derive
+    // Completed = Total - Pending. Both keys are consistently present across all
+    // 3 categories per CallAttendedFragment / SiteVisitingFragment /
+    // LoanApplicationFragment's own parsing of this same data shape.
+    private fun splitTotalPending(details: List<DashboardDetail>): TaskSummaryCounts {
+        if (details.isEmpty()) {
+            return TaskSummaryCounts(0.0, 0.0)
+        }
+        val total = details.firstOrNull { it.key.equals("Total", ignoreCase = true) }?.value
+            ?: details.sumOf { it.value }
+        val pending = details.firstOrNull { it.key.equals("Pending", ignoreCase = true) }?.value ?: 0.0
+        val completed = (total - pending).coerceAtLeast(0.0)
+        return TaskSummaryCounts(pending, completed)
+    }
+
+    private fun updateJobStatusCards(counts: TaskSummaryCounts) {
         val total = counts.pending + counts.completed
-        val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
         val completedPercent = if (total > 0) (counts.completed * 100) / total else 0.0
-        updateTodoProgressBar(pendingPercent, completedPercent)
+        val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
+        tvJobTotalCount?.text = total.toInt().toString()
+        tvJobCompleteCount?.text = counts.completed.toInt().toString()
+        tvJobCompleteLabel?.text = "Complete (${completedPercent.toInt()}%)"
+        tvJobPendingCount?.text = counts.pending.toInt().toString()
+        tvJobPendingLabel?.text = "Pending (${pendingPercent.toInt()}%)"
+    }
+
+    // Feeds the Count mode (stacked bar) of the "Complete Vs Pending" chart with
+    // all 3 categories (Call, Site verification, Site Visit), using the real
+    // counts fetched via requestDashboardCountDetails (Reqmode 17, Submode
+    // "2"/"3"/"4") - the same endpoint DashBoardDetailsSingleActivity already
+    // shows correct counts with - split via splitTotalPending().
+    private fun updateCombinedChartCount() {
+        val debugLine =
+            "COUNT raw: call=$callSummaryCountDetails | siteVisit=$siteVisitCountDetails | verification=$verificationCountDetails\n" +
+                "COUNT parsed: call(p=${callCategoryCounts.pending},c=${callCategoryCounts.completed}) " +
+                "siteVisit(p=${siteVisitCategoryCounts.pending},c=${siteVisitCategoryCounts.completed}) " +
+                "verification(p=${verificationCategoryCounts.pending},c=${verificationCategoryCounts.completed})"
+        Log.e(TAG, "CompleteVsPending $debugLine")
+        if (!isChartPercentageMode) {
+            tvChartDebug?.text = debugLine
+        }
+        chartCompleteVsPending?.setCountCategories(
+            listOf(
+                CategoryBarChartView.CategoryData("Call", callCategoryCounts.completed, callCategoryCounts.pending),
+                CategoryBarChartView.CategoryData("Site verification", verificationCategoryCounts.completed, verificationCategoryCounts.pending),
+                CategoryBarChartView.CategoryData("Site Visit", siteVisitCategoryCounts.completed, siteVisitCategoryCounts.pending)
+            )
+        )
+    }
+
+    // Feeds the Percentage mode (horizontal bar) of the "Complete Vs Pending"
+    // chart from the DashBoardMainData API (Reqmode 18 / requestDashboardDetails)
+    // - the same endpoint and same splitDashboardDetails() classifier already
+    // used for the To Do List header's Complete/Pending split (Submode "1"),
+    // just applied here to Submodes "2"/"3"/"4".
+    private fun updateCombinedChartPercentage() {
+        val call = splitDashboardDetails(callSummaryDetails)
+        val verification = splitDashboardDetails(verificationDetails)
+        val siteVisit = splitDashboardDetails(siteVisitDetails)
+        val debugLine =
+            "PERCENT raw: call=$callSummaryDetails | siteVisit=$siteVisitDetails | verification=$verificationDetails\n" +
+                "PERCENT parsed: call(p=${call.pending},c=${call.completed}) " +
+                "siteVisit(p=${siteVisit.pending},c=${siteVisit.completed}) " +
+                "verification(p=${verification.pending},c=${verification.completed})"
+        Log.e(TAG, "CompleteVsPending $debugLine")
+        if (isChartPercentageMode) {
+            tvChartDebug?.text = debugLine
+        }
+        chartCompleteVsPending?.setPercentCategories(
+            listOf(
+                CategoryBarChartView.CategoryData("Call", call.completed, call.pending),
+                CategoryBarChartView.CategoryData("Site verification", verification.completed, verification.pending),
+                CategoryBarChartView.CategoryData("Site Visit", siteVisit.completed, siteVisit.pending)
+            )
+        )
+    }
+
+    // Toggles the combined chart between its Count (stacked bar) and Percentage
+    // (horizontal bar) views, restyling the pill toggle to show which is active.
+    private fun setChartToggleMode(isPercentage: Boolean) {
+        isChartPercentageMode = isPercentage
+        chartCompleteVsPending?.setMode(isPercentage)
+        // Refresh the debug line for whichever mode is now active, from
+        // whatever data has already arrived (no new network call needed).
+        if (isPercentage) updateCombinedChartPercentage() else updateCombinedChartCount()
+
+        val activeTextColor = Color.parseColor("#FFFFFF")
+        val inactiveTextColor = Color.parseColor(
+            if (ThemeManager.isDarkMode(this)) "#8FA3BB" else "#7B8794"
+        )
+
+        btnChartToggleCount?.setBackgroundResource(if (isPercentage) 0 else R.drawable.bg_tab_pill_active)
+        btnChartToggleCount?.setTextColor(if (isPercentage) inactiveTextColor else activeTextColor)
+
+        btnChartTogglePercent?.setBackgroundResource(if (isPercentage) R.drawable.bg_tab_pill_active else 0)
+        btnChartTogglePercent?.setTextColor(if (isPercentage) activeTextColor else inactiveTextColor)
     }
 
     // Drives the single consolidated Completed/Pending bar in the redesigned
@@ -2764,6 +2893,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             apiService.getDashboard("perfect_url", token1, body)
                 .enqueue(object : retrofit2.Callback<String> {
                     override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        Log.e(TAG, "requestDashboardDetails RESPONSE submode=$submode body=${response.body()}")
                         onResult(parseDashboardDetails(response.body()))
                     }
 
@@ -2826,6 +2956,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             apiService.getDashBoardCountDetailsView("perfect_url", token1, body)
                 .enqueue(object : retrofit2.Callback<String> {
                     override fun onResponse(call: retrofit2.Call<String>, response: Response<String>) {
+                        Log.e(TAG, "requestDashboardCountDetails RESPONSE submode=$submode body=${response.body()}")
                         onResult(parseDashboardCountDetails(response.body()))
                     }
 
@@ -2911,11 +3042,6 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             Log.e(TAG, "parseDashboardCountDetails error ${e.message}")
         }
         return result
-    }
-
-    private fun bindCallSummaryDetails(details: List<DashboardDetail>) {
-        val counts = splitDashboardDetails(details)
-        polarCallSummaryChart?.setValues(counts.pending, counts.completed)
     }
 
     private fun showHomeGraphDetailsPopup(

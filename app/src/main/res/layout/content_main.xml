@@ -153,9 +153,9 @@
 
         <include layout="@layout/home_dashboard_tile_todo_summary" />
 
-        <include layout="@layout/home_call_summary" />
+        <include layout="@layout/home_job_status" />
 
-        <include layout="@layout/home_task_summary" />
+        <include layout="@layout/home_complete_vs_pending" />
 
         <include layout="@layout/home_star_performance" />
 
