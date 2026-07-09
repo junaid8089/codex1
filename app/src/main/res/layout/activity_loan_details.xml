@@ -1801,6 +1801,64 @@
                             </LinearLayout>
 
                             <LinearLayout
+                                android:id="@+id/notice_info"
+                                android:orientation="vertical"
+                                android:background="@color/colorWhite"
+                                android:padding="10dp"
+                                android:visibility="gone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <LinearLayout
+                                    android:id="@+id/llNoticeList"
+                                    android:orientation="vertical"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tvNoticeEmpty"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="20dp"
+                                    android:layout_marginBottom="20dp"
+                                    android:gravity="center"
+                                    android:text="No notices found"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textSize="13sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/surety_info"
+                                android:orientation="vertical"
+                                android:background="@color/colorWhite"
+                                android:padding="10dp"
+                                android:visibility="gone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <LinearLayout
+                                    android:id="@+id/llSuretyList"
+                                    android:orientation="vertical"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tvSuretyEmpty"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="20dp"
+                                    android:layout_marginBottom="20dp"
+                                    android:gravity="center"
+                                    android:text="No surety details found"
+                                    android:textColor="@color/loan_tab_text_inactive"
+                                    android:textSize="13sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <LinearLayout
                                 android:id="@+id/more_infotab"
                                 android:orientation="vertical"
                                 android:background="@color/colorWhite"

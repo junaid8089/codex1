@@ -38,6 +38,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -186,6 +187,13 @@ import kotlinx.android.synthetic.main.activity_loan_details.btnViewFullMap
 import kotlinx.android.synthetic.main.activity_loan_details.cardMapPreview
 import kotlinx.android.synthetic.main.activity_loan_details.tvMapLocationEmpty
 import kotlinx.android.synthetic.main.activity_loan_details.tvLocationEmpty
+import kotlinx.android.synthetic.main.activity_loan_details.notice_info
+import kotlinx.android.synthetic.main.activity_loan_details.llNoticeList
+import kotlinx.android.synthetic.main.activity_loan_details.tvNoticeEmpty
+import kotlinx.android.synthetic.main.activity_loan_details.surety_info
+import kotlinx.android.synthetic.main.activity_loan_details.llSuretyList
+import kotlinx.android.synthetic.main.activity_loan_details.tvSuretyEmpty
+import com.perfect.scoreconnect.Adapter.SuretyListAdapter
 import okhttp3.OkHttpClient
 import okhttp3.RequestBody
 import org.json.JSONArray
@@ -630,6 +638,22 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         findViewById<View>(R.id.viewLocationDivider)?.setBackgroundColor(Color.parseColor(cardDividerCol))
         findViewById<androidx.cardview.widget.CardView>(R.id.cardMapPreview)?.setCardBackgroundColor(Color.parseColor(cardBg))
 
+        findViewById<View>(R.id.notice_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<TextView>(R.id.tvNoticeEmpty)?.setTextColor(Color.parseColor(tabInactive))
+        // Existing notice item cards (if the tab is already rendered) are re-themed
+        // by re-rendering rather than patched in place here.
+        if (notice_info.visibility == View.VISIBLE) {
+            renderNoticeList()
+        }
+
+        findViewById<View>(R.id.surety_info)?.setBackgroundColor(Color.parseColor(tabSheetBg))
+        findViewById<TextView>(R.id.tvSuretyEmpty)?.setTextColor(Color.parseColor(tabInactive))
+        // Existing surety cards (if the tab is already rendered) are re-themed by
+        // re-rendering rather than patched in place here - same as the Notice tab.
+        if (surety_info.visibility == View.VISIBLE) {
+            renderSuretyList()
+        }
+
         listOf(
             R.id.cardCustomerDetails, R.id.cardLoanDetails, R.id.cardFinancialSummary,
             R.id.cardLoanSummary, R.id.cardChargesInterest, R.id.cardOutstandingLegal
@@ -680,7 +704,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             R.id.btn_loan_info to ln_info,
             R.id.btn_due_info to overdue_info,
             R.id.btn_tracker to tracker_info,
-            R.id.btn_location to location_info
+            R.id.btn_location to location_info,
+            R.id.btn_notice to notice_info,
+            R.id.btn_surety to surety_info
         )
         activePairs.forEach { (id, _) ->
             val tab = findViewById<TextView>(id)
@@ -702,6 +728,9 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
 
         ln_info.visibility = View.GONE
         overdue_info.visibility = View.GONE
+        location_info.visibility = View.GONE
+        notice_info.visibility = View.GONE
+        surety_info.visibility = View.GONE
         more_infotab.visibility = View.GONE
         tracker_info.visibility = View.VISIBLE
 
@@ -717,6 +746,8 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         ln_info.visibility = View.GONE
         overdue_info.visibility = View.GONE
         tracker_info.visibility = View.GONE
+        notice_info.visibility = View.GONE
+        surety_info.visibility = View.GONE
         more_infotab.visibility = View.GONE
         location_info.visibility = View.VISIBLE
 
@@ -725,6 +756,187 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
         // the lat/long are known to drop the marker on top of the already-styled map.
         setupLocationMapPreview()
         getLocationDetails()
+    }
+
+    // Shows the Notice tab inline on this page (per reference image) instead of
+    // navigating to the separate LoanNoticeActivity. Reuses the already-fetched
+    // CourtActionJobjArrayList (part of the main loan details response) - no extra
+    // network call needed. Mirrors showTrackerTab()/showLocationTab() above.
+    private fun showNoticeTab() {
+        setActiveTab(R.id.btn_notice)
+
+        ln_info.visibility = View.GONE
+        overdue_info.visibility = View.GONE
+        tracker_info.visibility = View.GONE
+        location_info.visibility = View.GONE
+        surety_info.visibility = View.GONE
+        more_infotab.visibility = View.GONE
+        notice_info.visibility = View.VISIBLE
+
+        renderNoticeList()
+    }
+
+    // Shows the Surety tab inline on this page, matching the personal-info-card
+    // reference image (name/customer no/address/phone + call/message icons top-right,
+    // 5-icon bottom row). Reuses the already-fetched suretyJobjArrayList (part of the
+    // main loan details response) - no extra network call needed for the base list.
+    // All 7 original per-surety actions (Call, Message, both Location variants,
+    // History, Tracker, Call Info) are preserved by reusing the existing
+    // SuretyListAdapter's onCreateViewHolder/onBindViewHolder directly rather than
+    // duplicating that logic - only the item layout (surety_list.xml) was restyled.
+    private fun showSuretyTab() {
+        setActiveTab(R.id.btn_surety)
+
+        ln_info.visibility = View.GONE
+        overdue_info.visibility = View.GONE
+        tracker_info.visibility = View.GONE
+        location_info.visibility = View.GONE
+        notice_info.visibility = View.GONE
+        more_infotab.visibility = View.GONE
+        surety_info.visibility = View.VISIBLE
+
+        renderSuretyList()
+    }
+
+    // Plain LinearLayout renderer (same pattern as Tracker/Notice) - avoids the
+    // RecyclerView-in-nested-ScrollView clipping bug seen earlier on this screen.
+    // Manually drives SuretyListAdapter's ViewHolder lifecycle (onCreateViewHolder +
+    // onBindViewHolder) so every existing click listener (Call/Message/Location x2/
+    // History/Tracker/Call Info) keeps working exactly as it did in the standalone
+    // LoanDetailsSuretyActivity screen, with zero logic duplicated here.
+    private fun renderSuretyList() {
+        llSuretyList.removeAllViews()
+        if (!::suretyJobjArrayList.isInitialized || suretyJobjArrayList.length() == 0) {
+            tvSuretyEmpty.visibility = View.VISIBLE
+            return
+        }
+        tvSuretyEmpty.visibility = View.GONE
+
+        var memberno = ""
+        try {
+            val jsonObject: JSONObject = personalJobjArrayList.getJSONObject(0)
+            memberno = jsonObject.get("ShaNumber").toString()
+        } catch (e: Exception) {
+            Log.v(TAG, "renderSuretyList memberno exp " + e)
+        }
+
+        val sp1 = applicationContext.getSharedPreferences(Config.SHARED_PREF1, 0)
+        val fkOdMonUsers = sp1.getString("FK_OdMonUsers", null)?.toIntOrNull() ?: 0
+
+        val adapter = SuretyListAdapter(
+            this,
+            suretyJobjArrayList,
+            personalJobjArrayList,
+            findViewById(R.id.rl_main),
+            SubModule,
+            FK_Account,
+            fkOdMonUsers,
+            customername,
+            memberno,
+            accno,
+            suretyJobjArrayList.toString(),
+            actionSummaryJobjArrayList.toString()
+        )
+
+        // NOTE: surety_list.xml (like item_notice_card.xml before it) ships with a static
+        // app:cardBackgroundColor="@color/loan_tab_bg" and hardcoded @color/colorWhite text -
+        // this app has no values-night resources, only the manual ThemeManager flag, so those
+        // static XML defaults must be overridden here with the same isDark-aware palette used
+        // for the other tabs, or the card is invisible/illegible in one of the two modes.
+        val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+        val cardBg = Color.parseColor(if (isDark) "#15263D" else "#FFFFFF")
+        val textColor = Color.parseColor(if (isDark) "#FFFFFF" else "#1F2933")
+        val dividerColor = Color.parseColor(if (isDark) "#24405F" else "#EEF2F7")
+
+        for (i in 0 until suretyJobjArrayList.length()) {
+            val vh = adapter.onCreateViewHolder(llSuretyList, 0)
+            adapter.onBindViewHolder(vh, i)
+
+            val itemView = vh.itemView
+            (itemView as? CardView)?.setCardBackgroundColor(cardBg)
+            listOf(
+                R.id.tvsuretyname, R.id.txtv_cusid, R.id.tvsuretyaddress,
+                R.id.tv_CusAddress1, R.id.tv_Post, R.id.tvsuretyphonenumber, R.id.tvsuretyemail
+            ).forEach { id ->
+                itemView.findViewById<TextView>(id)?.setTextColor(textColor)
+            }
+            itemView.findViewById<View>(R.id.viewSuretyDivider)?.setBackgroundColor(dividerColor)
+            listOf(R.id.tvlocation, R.id.tvtracker, R.id.tvhistory, R.id.tvcallinfo, R.id.tvlocation1).forEach { containerId ->
+                val container = itemView.findViewById<LinearLayout>(containerId)
+                (container?.getChildAt(1) as? TextView)?.setTextColor(textColor)
+            }
+
+            llSuretyList.addView(itemView)
+        }
+    }
+
+    private fun renderNoticeList() {
+        llNoticeList.removeAllViews()
+        val jarray = if (::CourtActionJobjArrayList.isInitialized) CourtActionJobjArrayList else null
+        if (jarray == null || jarray.length() == 0) {
+            tvNoticeEmpty.visibility = View.VISIBLE
+            return
+        }
+        tvNoticeEmpty.visibility = View.GONE
+
+        // NOTE: item_notice_card.xml's CardView ships with a static
+        // app:cardBackgroundColor="@color/loan_tab_bg" (#EEF2F7, always light - this app
+        // doesn't use values-night, only the manual ThemeManager flag). That static color
+        // combined with white text in dark mode was invisible - so the card background,
+        // badge pill, and every text color here are set programmatically to match the
+        // same isDark-aware palette applyColorTheme() already uses for the other cards.
+        val isDark = com.perfect.scoreconnect.Helper.ThemeManager.isDarkMode(this)
+        val cardBg = Color.parseColor(if (isDark) "#15263D" else "#FFFFFF")
+        val titleColor = Color.parseColor(if (isDark) "#FFFFFF" else "#1F2933")
+        val labelColor = Color.parseColor(if (isDark) "#9FB3C8" else "#6B7280")
+        val dividerColor = Color.parseColor(if (isDark) "#24405F" else "#EEF2F7")
+        val amountColor = Color.parseColor(if (isDark) "#66E29B" else "#146543")
+        val badgeColor = Color.parseColor(if (isDark) "#6EC6F5" else "#145C8A")
+        val dp = resources.displayMetrics.density
+        val inflater = LayoutInflater.from(this)
+
+        for (i in 0 until jarray.length()) {
+            val obj = jarray.optJSONObject(i) ?: continue
+            val itemView = inflater.inflate(R.layout.item_notice_card, llNoticeList, false)
+
+            (itemView as? androidx.cardview.widget.CardView)?.setCardBackgroundColor(cardBg)
+
+            itemView.findViewById<TextView>(R.id.tvNoticeTitle)?.apply {
+                text = obj.optString("Typename")
+                setTextColor(titleColor)
+            }
+            itemView.findViewById<TextView>(R.id.tvNoticeBadge)?.apply {
+                val statusText = obj.optString("Status")
+                text = statusText
+                if (statusText.isNotEmpty() && statusText != "null" && statusText != "-") {
+                    visibility = View.VISIBLE
+                    setTextColor(badgeColor)
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                        cornerRadius = 20f * dp
+                        setColor(Color.TRANSPARENT)
+                        setStroke((1f * dp).toInt(), badgeColor)
+                    }
+                } else {
+                    background = null
+                    visibility = View.GONE
+                }
+            }
+            itemView.findViewById<TextView>(R.id.tvNoticeDate)?.apply {
+                text = obj.optString("TransDate")
+                setTextColor(titleColor)
+            }
+            itemView.findViewById<TextView>(R.id.tvNoticeAmount)?.apply {
+                text = "₹" + obj.optString("Amount")
+                setTextColor(amountColor)
+            }
+            listOf(R.id.tvNoticeDateLabel, R.id.tvNoticeAmountLabel).forEach { id ->
+                itemView.findViewById<TextView>(id)?.setTextColor(labelColor)
+            }
+            itemView.findViewById<View>(R.id.viewNoticeDivider)?.setBackgroundColor(dividerColor)
+
+            llNoticeList.addView(itemView)
+        }
     }
 
     // Restyles the Direct Liability / Indirect Liability / Closed filter pills to reflect
@@ -997,6 +1209,8 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 overdue_info.visibility = View.GONE
                 tracker_info.visibility = View.GONE
                 location_info.visibility = View.GONE
+                notice_info.visibility = View.GONE
+                surety_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
@@ -1007,11 +1221,13 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 overdue_info.visibility = View.VISIBLE
                 tracker_info.visibility = View.GONE
                 location_info.visibility = View.GONE
+                notice_info.visibility = View.GONE
+                surety_info.visibility = View.GONE
                 more_infotab.visibility = View.GONE
             }
 
             R.id.btn_surety -> {
-                onClick(tvSurety)
+                showSuretyTab()
             }
 
             R.id.btn_tracker -> {
@@ -1049,7 +1265,7 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
             }
 
             R.id.btn_notice -> {
-                onClick(tvNotices)
+                showNoticeTab()
             }
 
             R.id.btn_history -> {
@@ -1070,6 +1286,8 @@ class LoanDetailsActivity : BaseActivity(), View.OnClickListener {
                 overdue_info.visibility = View.GONE
                 tracker_info.visibility = View.GONE
                 location_info.visibility = View.GONE
+                notice_info.visibility = View.GONE
+                surety_info.visibility = View.GONE
                 more_infotab.visibility = View.VISIBLE
 
                 if (SubModule.equals("SLJL")) {
