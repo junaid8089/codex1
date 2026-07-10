@@ -1479,8 +1479,11 @@ class SitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallback
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
             val listItem = resources.getStringArray(R.array.risk_type)
             val adapter = ArrayAdapter(this, R.layout.spinner_item, android.R.id.text1, listItem
             )
@@ -1489,14 +1492,10 @@ class SitevisitRemarkActivity: BaseActivity(),GoogleApiClient.ConnectionCallback
                 // TODO Auto-generated method stub
                 val value = adapter.getItem(position)
                 edt_txt_risktype.setText(value)
-                if (position == 0) {
-                    strRisktype = "1"
-                }
-                if (position == 1) {
-                    strRisktype = "2"
-                }
-                if (position == 2) {
-                    strRisktype = "3"
+                when (listItem.indexOf(value)) {
+                    0 -> strRisktype = "1"
+                    1 -> strRisktype = "2"
+                    2 -> strRisktype = "3"
                 }
                 alertDialog.dismiss()
             })

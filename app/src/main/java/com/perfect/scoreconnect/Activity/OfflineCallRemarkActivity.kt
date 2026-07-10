@@ -1202,8 +1202,11 @@ class OfflineCallRemarkActivity : BaseActivity() , View.OnClickListener  {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.callstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
             val listItem = resources.getStringArray(R.array.status)
             val adapter = ArrayAdapter(
                 this,
@@ -1215,14 +1218,10 @@ class OfflineCallRemarkActivity : BaseActivity() , View.OnClickListener  {
                     // TODO Auto-generated method stub
                     val value = adapter.getItem(position)
                     tv_callStatus.setText(value)
-                    if (position == 0) {
-                        strCallStatus = "1"
-                    }
-                    if (position == 1) {
-                        strCallStatus = "2"
-                    }
-                    if (position == 2) {
-                        strCallStatus = "3"
+                    when (listItem.indexOf(value)) {
+                        0 -> strCallStatus = "1"
+                        1 -> strCallStatus = "2"
+                        2 -> strCallStatus = "3"
                     }
                     alertDialog.dismiss()
                 }
@@ -1440,8 +1439,11 @@ class OfflineCallRemarkActivity : BaseActivity() , View.OnClickListener  {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
             val listItem = resources.getStringArray(R.array.risk_type)
             val adapter = ArrayAdapter(
                 this,
@@ -1453,14 +1455,10 @@ class OfflineCallRemarkActivity : BaseActivity() , View.OnClickListener  {
                     // TODO Auto-generated method stub
                     val value = adapter.getItem(position)
                     tv_risk.setText(value)
-                    if (position == 0) {
-                        strRisktype = "1"
-                    }
-                    if (position == 1 ){
-                        strRisktype = "2"
-                    }
-                    if (position == 2) {
-                        strRisktype = "3"
+                    when (listItem.indexOf(value)) {
+                        0 -> strRisktype = "1"
+                        1 -> strRisktype = "2"
+                        2 -> strRisktype = "3"
                     }
                     alertDialog.dismiss()
                 }

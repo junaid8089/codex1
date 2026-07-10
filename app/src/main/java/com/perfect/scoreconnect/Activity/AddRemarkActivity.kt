@@ -2288,36 +2288,52 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.callstatus_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDark = ThemeManager.isDarkMode(this)
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark)
             val listItem = resources.getStringArray(R.array.status)
-            val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
-            )
+            val adapter = object : ArrayAdapter<String>(
+                this, R.layout.spinner_item, android.R.id.text1, listItem
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                    val v = super.getView(position, convertView, parent)
+                    val tv = v.findViewById<TextView>(android.R.id.text1)
+                    val textColor = android.graphics.Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933")
+                    tv?.setTextColor(textColor)
+                    tv?.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(textColor)
+                    return v
+                }
+            }
             listView.adapter = adapter
             listView.onItemClickListener =
                 AdapterView.OnItemClickListener { adapterView, view, position, l ->
                     // TODO Auto-generated method stub
                     val value = adapter.getItem(position)
                     tv_callStatus.setText(value)
-                    if (position == 0) {
-                        tv_CallDuration.keyListener = callDurationKeyListener
-                        strCallStatus = "1"
-                    }
-                    if (position == 1) {
-                        tv_CallDuration.keyListener = null
-                        strCallStatus = "2"
-                        tv_CallDuration.setText("0")
-                    }
-                    if (position == 2) {
-                        tv_CallDuration.keyListener = null
-                        strCallStatus = "3"
-                        tv_CallDuration.setText("0")
+                    when (listItem.indexOf(value)) {
+                        0 -> {
+                            tv_CallDuration.keyListener = callDurationKeyListener
+                            strCallStatus = "1"
+                        }
+                        1 -> {
+                            tv_CallDuration.keyListener = null
+                            strCallStatus = "2"
+                            tv_CallDuration.setText("0")
+                        }
+                        2 -> {
+                            tv_CallDuration.keyListener = null
+                            strCallStatus = "3"
+                            tv_CallDuration.setText("0")
+                        }
                     }
                     alertDialog.dismiss()
                 }
             alertDialog.show()
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -2726,31 +2742,41 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDark = ThemeManager.isDarkMode(this)
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark)
             val listItem = resources.getStringArray(R.array.risk_type)
-            val adapter = ArrayAdapter(
-                this,
-                R.layout.spinner_item, android.R.id.text1, listItem
-            )
+            val adapter = object : ArrayAdapter<String>(
+                this, R.layout.spinner_item, android.R.id.text1, listItem
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                    val v = super.getView(position, convertView, parent)
+                    val tv = v.findViewById<TextView>(android.R.id.text1)
+                    val textColor = android.graphics.Color.parseColor(if (isDark) "#E8EDF5" else "#1F2933")
+                    tv?.setTextColor(textColor)
+                    tv?.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(textColor)
+                    return v
+                }
+            }
             listView.adapter = adapter
             listView.onItemClickListener =
                 AdapterView.OnItemClickListener { adapterView, view, position, l ->
                     // TODO Auto-generated method stub
                     val value = adapter.getItem(position)
                     tv_risk.setText(value)
-                    if (position == 0) {
-                        strRisktype = "1"
-                    }
-                    if (position == 1) {
-                        strRisktype = "2"
-                    }
-                    if (position == 2) {
-                        strRisktype = "3"
+                    when (listItem.indexOf(value)) {
+                        0 -> strRisktype = "1"
+                        1 -> strRisktype = "2"
+                        2 -> strRisktype = "3"
                     }
                     alertDialog.dismiss()
                 }
             alertDialog.show()
+            PopupThemeHelper.applyAgentNotePopup(layout, isDark, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -3158,7 +3184,7 @@ class AddRemarkActivity : BaseActivity(), View.OnClickListener {
             }
         }
     }
-
+
     private fun getCustomerNoteList(dialog: AlertDialog) {
 
         when (ConnectivityUtils.isConnected(this)) {
