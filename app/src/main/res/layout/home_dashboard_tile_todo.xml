@@ -57,7 +57,7 @@
                 android:layout_marginTop="5dp"
                 android:gravity="center"
                 android:maxLines="2"
-                android:text="To Do List"
+                android:text="Job Status"
                 android:textColor="@color/home_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />

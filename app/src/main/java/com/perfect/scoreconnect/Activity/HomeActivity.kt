@@ -1279,6 +1279,7 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         findViewById<View>(R.id.btn_header_search).setOnClickListener(this)
         findViewById<View>(R.id.btn_header_notification).setOnClickListener(this)
         findViewById<View>(R.id.lltodolist).setOnClickListener(this)
+        findViewById<View>(R.id.btn_show_job_status)?.setOnClickListener(this)
         llTodoTabPrevious?.setOnClickListener(this)
         llTodoTabCurrent?.setOnClickListener(this)
         llTodoTabFuture?.setOnClickListener(this)
@@ -1320,9 +1321,8 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                 startActivity(intent)
             }
 
-            R.id.lltodolist -> {
-                val intent = Intent(this, TodoListActivity::class.java)
-                startActivity(intent)
+            R.id.lltodolist, R.id.btn_show_job_status -> {
+                showJobStatusPopup()
             }
 
             R.id.llTodoTabPrevious -> {
@@ -2604,6 +2604,53 @@ class HomeActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
         tvJobCompleteLabel?.text = "Complete (${completedPercent.toInt()}%)"
         tvJobPendingCount?.text = counts.pending.toInt().toString()
         tvJobPendingLabel?.text = "Pending (${pendingPercent.toInt()}%)"
+    }
+
+    private fun showJobStatusPopup() {
+        val dialog = android.app.Dialog(this)
+        val dialogView = layoutInflater.inflate(R.layout.home_job_status, null)
+        dialog.setContentView(dialogView)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.setLayout(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        dialog.setCanceledOnTouchOutside(true)
+
+        // Populate values
+        val counts = splitDashboardDetails(taskSummaryCountDetails)
+        val total = counts.pending + counts.completed
+        val completedPercent = if (total > 0) (counts.completed * 100) / total else 0.0
+        val pendingPercent = if (total > 0) (counts.pending * 100) / total else 0.0
+
+        dialogView.findViewById<android.widget.TextView>(R.id.tv_job_total_count)?.text = total.toInt().toString()
+        dialogView.findViewById<android.widget.TextView>(R.id.tv_job_complete_count)?.text = counts.completed.toInt().toString()
+        dialogView.findViewById<android.widget.TextView>(R.id.tv_job_complete_label)?.text = "Complete (${completedPercent.toInt()}%)"
+        dialogView.findViewById<android.widget.TextView>(R.id.tv_job_pending_count)?.text = counts.pending.toInt().toString()
+        dialogView.findViewById<android.widget.TextView>(R.id.tv_job_pending_label)?.text = "Pending (${pendingPercent.toInt()}%)"
+
+        // Theme the card inside the dialog
+        val c = com.perfect.scoreconnect.Helper.ThemeManager.resolve(this)
+        val isDark = c.isDark
+        val cardBg = if (isDark) "#243648" else "#FFFFFF"
+        val cardBdr = if (isDark) "#2E4460" else "#EDF1F6"
+        val textMain = if (isDark) "#FFFFFF" else "#17212B"
+
+        val cardView = dialogView.findViewById<androidx.cardview.widget.CardView>(R.id.card_home_job_status)
+        val panelView = dialogView.findViewById<android.view.View>(R.id.panel_home_job_status)
+        val titleView = dialogView.findViewById<android.widget.TextView>(R.id.tv_job_status_title)
+
+        cardView?.setCardBackgroundColor(android.graphics.Color.parseColor(cardBg))
+        val dp = resources.displayMetrics.density
+        panelView?.background = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+            setColor(android.graphics.Color.parseColor(cardBg))
+            cornerRadius = 16f * dp
+            setStroke((1 * dp).toInt(), android.graphics.Color.parseColor(cardBdr))
+        }
+        titleView?.setTextColor(android.graphics.Color.parseColor(textMain))
+
+        dialog.show()
     }
 
     // Feeds the Count mode (stacked bar) of the "Complete Vs Pending" chart with
