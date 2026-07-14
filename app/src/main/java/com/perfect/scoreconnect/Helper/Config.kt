@@ -12,11 +12,22 @@ object Config {
 //
 
     // DEVELOPMENTS 23-01-2025
-    val CERT_NAME = "static-vm.pem"
-    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
-    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
-    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val CERT_NAME = "static-vm.pem"
+//    val BASE_URL = "https://202.164.150.65:14262/ScoreConnectAPI/api/"
+//    val STATEMENT_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val IMAGE_URL = "https://202.164.150.65:14262/ScoreConnectAPI"
+//    val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+
+
+    // DEV 14_07_2026
+        val CERT_NAME = "sc_pg.pem"
+    val BASE_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect/api/"
+    val STATEMENT_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect"
+    val IMAGE_URL = "https://testpg.perfectlimited.com:14279/Scoreconnect"
     val PRIVACY_POLICY_URL = "https://perfectlimited.com/Privacy-policy/ScoreConnect/privacy-policy.html"
+
+
 
 //    val CERT_NAME = "mscoreserver.pem"
 //    val BASE_URL = "https://112.133.227.123:14013/scoreconnect/api/"
