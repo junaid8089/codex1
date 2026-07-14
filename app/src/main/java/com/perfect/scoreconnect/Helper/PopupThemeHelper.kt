@@ -228,6 +228,53 @@ object PopupThemeHelper {
     }
 
     /**
+     * Apply dark/light theme to agentnote_popup.
+     * Pass window after show() to keep rounded corners clean in both themes.
+     */
+    fun applyAgentNotePopup(rootView: View, isDark: Boolean, window: Window? = null) {
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        val dp = rootView.resources.displayMetrics.density
+
+        val bodyBg = if (isDark) "#111D2E" else "#FFFFFF"
+        val inputBg = if (isDark) "#1A2C3D" else "#FFFFFF"
+        val inputBorder = if (isDark) "#2E3A4E" else "#D0D7E2"
+        val inputText = if (isDark) "#E8EDF5" else "#1F2933"
+        val inputHint = if (isDark) "#8AA8C4" else "#9AA3AE"
+        val labelText = if (isDark) "#5A7A9A" else "#9AA3AE"
+
+        rootView.findViewById<LinearLayout>(R.id.popup_body)?.let { popupBody ->
+            popupBody.setBackgroundColor(Color.TRANSPARENT)
+            (popupBody.getChildAt(1) as? LinearLayout)?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadii = floatArrayOf(
+                    0f, 0f,
+                    0f, 0f,
+                    14f * dp, 14f * dp,
+                    14f * dp, 14f * dp
+                )
+                setColor(Color.parseColor(bodyBg))
+            }
+        }
+
+        rootView.findViewById<EditText>(R.id.etsearch)?.let { search ->
+            (search.parent as? View)?.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 6f * dp
+                setColor(Color.parseColor(inputBg))
+                setStroke((1f * dp).toInt(), Color.parseColor(inputBorder))
+            }
+            search.setTextColor(Color.parseColor(inputText))
+            search.setHintTextColor(Color.parseColor(inputHint))
+        }
+
+        rootView.findViewById<TextView>(R.id.tv_section_label)
+            ?.setTextColor(Color.parseColor(labelText))
+
+        rootView.findViewById<TextView>(R.id.tv_no_data)
+            ?.setTextColor(Color.parseColor(labelText))
+    }
+
+    /**
      * Apply dark/light theme to todolist_popup (Assign Task dialog).
      */
     fun applyTodolistPopup(rootView: View, isDark: Boolean, window: Window? = null) {

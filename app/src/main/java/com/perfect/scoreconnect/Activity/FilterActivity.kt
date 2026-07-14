@@ -388,37 +388,53 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.callstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkCallStatus = ThemeManager.isDarkMode(this)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyAgentNotePopup(layout, isDarkCallStatus)
             val listItem = resources.getStringArray(R.array.callstatus)
-            val adapter = ArrayAdapter(
-                    this,
-                    R.layout.spinner_item, android.R.id.text1, listItem
-            )
+            val adapter = object : ArrayAdapter<String>(
+                this, R.layout.spinner_item, android.R.id.text1, listItem
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                    val v = super.getView(position, convertView, parent)
+                    val tv = v.findViewById<TextView>(android.R.id.text1)
+                    val textColor = android.graphics.Color.parseColor(if (isDarkCallStatus) "#E8EDF5" else "#1F2933")
+                    tv?.setTextColor(textColor)
+                    tv?.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(textColor)
+                    return v
+                }
+            }
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
                 val value = adapter.getItem(position)
                 edt_txt_callstatus.setText(value)
-                if (position == 0) {
-                    strCallStatus = "0"
-                    strCallStatusname = "All"
-                }
-                if (position == 1) {
-                    strCallStatus = "1"
-                    strCallStatusname = "Attended"
-                }
-                if (position == 2) {
-                    strCallStatus = "2"
-                    strCallStatusname = "Not connected"
-                }
-                if (position == 3) {
-                    strCallStatus = "3"
-                    strCallStatusname = "Not Attended"
+                when (listItem.indexOf(value)) {
+                    0 -> {
+                        strCallStatus = "0"
+                        strCallStatusname = "All"
+                    }
+                    1 -> {
+                        strCallStatus = "1"
+                        strCallStatusname = "Attended"
+                    }
+                    2 -> {
+                        strCallStatus = "2"
+                        strCallStatusname = "Not connected"
+                    }
+                    3 -> {
+                        strCallStatus = "3"
+                        strCallStatusname = "Not Attended"
+                    }
                 }
                 alertDialog.dismiss()
             })
             alertDialog.show()
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyAgentNotePopup(layout, isDarkCallStatus, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -470,37 +486,53 @@ class FilterActivity : BaseActivity() , View.OnClickListener {
             val inflater1 = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
             val layout = inflater1.inflate(R.layout.riskstatus_popup, null)
             val listView  = layout.findViewById<ListView>(R.id.listView)
+            val ivClose = layout.findViewById<android.widget.ImageView>(R.id.ivClose)
+            listView.emptyView = layout.findViewById(R.id.tv_no_data)
             builder.setView(layout)
             val alertDialog = builder.create()
+            ivClose?.setOnClickListener { alertDialog.dismiss() }
+            val isDarkRisk = ThemeManager.isDarkMode(this)
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyAgentNotePopup(layout, isDarkRisk)
             val listItem = resources.getStringArray(R.array.risktype)
-            val adapter = ArrayAdapter(
-                    this,
-                    R.layout.spinner_item, android.R.id.text1, listItem
-            )
+            val adapter = object : ArrayAdapter<String>(
+                this, R.layout.spinner_item, android.R.id.text1, listItem
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                    val v = super.getView(position, convertView, parent)
+                    val tv = v.findViewById<TextView>(android.R.id.text1)
+                    val textColor = android.graphics.Color.parseColor(if (isDarkRisk) "#E8EDF5" else "#1F2933")
+                    tv?.setTextColor(textColor)
+                    tv?.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(textColor)
+                    return v
+                }
+            }
             listView.setAdapter(adapter)
             listView.setOnItemClickListener(AdapterView.OnItemClickListener { adapterView, view, position, l ->
                 // TODO Auto-generated method stub
                 val value = adapter.getItem(position)
                 edt_txt_risktype.setText(value)
-                if (position == 0) {
-                    strRisktype = "0"
-                    strRiskname = "All"
-                }
-                if (position == 1) {
-                    strRisktype = "1"
-                    strRiskname = "High"
-                }
-                if (position == 2) {
-                    strRisktype = "2"
-                    strRiskname = "Medium"
-                }
-                if (position == 3) {
-                    strRisktype = "3"
-                    strRiskname = "Low"
+                when (listItem.indexOf(value)) {
+                    0 -> {
+                        strRisktype = "0"
+                        strRiskname = "All"
+                    }
+                    1 -> {
+                        strRisktype = "1"
+                        strRiskname = "High"
+                    }
+                    2 -> {
+                        strRisktype = "2"
+                        strRiskname = "Medium"
+                    }
+                    3 -> {
+                        strRisktype = "3"
+                        strRiskname = "Low"
+                    }
                 }
                 alertDialog.dismiss()
             })
             alertDialog.show()
+            com.perfect.scoreconnect.Helper.PopupThemeHelper.applyAgentNotePopup(layout, isDarkRisk, alertDialog.window)
         } catch (e: Exception) {
             e.printStackTrace()
         }

@@ -3,12 +3,15 @@
     android:id="@+id/rl_main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
     android:background="@android:color/transparent">
 
     <LinearLayout
         android:id="@+id/popup_body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
         android:orientation="vertical">
 
         <!-- Header: blue gradient, icon, title, close -->
@@ -77,69 +80,89 @@
                 android:tint="#FFFFFF" />
         </RelativeLayout>
 
-        <!-- Search bar -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginStart="12dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_contact_field"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_agentnote_popup_content"
+            android:orientation="vertical">
 
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+            <!-- Search bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
                 android:layout_marginStart="12dp"
-                android:src="@drawable/ic_search"
-                android:tint="#9AA3AE" />
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_contact_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/etsearch"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@android:color/transparent"
-                android:hint="Search for agent note"
-                android:imeOptions="actionSearch"
-                android:inputType="textPersonName"
-                android:lines="1"
-                android:maxLines="1"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:scrollHorizontally="true"
-                android:textColor="#1F2933"
-                android:textColorHint="#9AA3AE"
-                android:textSize="14sp" />
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="12dp"
+                    android:src="@drawable/ic_search"
+                    android:tint="#9AA3AE" />
+
+                <EditText
+                    android:id="@+id/etsearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="Search for agent note"
+                    android:imeOptions="actionSearch"
+                    android:inputType="textPersonName"
+                    android:lines="1"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:scrollHorizontally="true"
+                    android:textColor="#1F2933"
+                    android:textColorHint="#9AA3AE"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Section label -->
+            <TextView
+                android:id="@+id/tv_section_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="4dp"
+                android:letterSpacing="0.1"
+                android:text="NOTES"
+                android:textColor="#9AA3AE"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <!-- List -->
+            <ListView
+                android:id="@+id/list_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="14dp"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/tv_no_data"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="14dp"
+                android:gravity="center"
+                android:text="No data found"
+                android:textColor="#9AA3AE"
+                android:textSize="14sp"
+                android:visibility="gone" />
         </LinearLayout>
-
-        <!-- Section label -->
-        <TextView
-            android:id="@+id/tv_section_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="4dp"
-            android:letterSpacing="0.1"
-            android:text="NOTES"
-            android:textColor="#9AA3AE"
-            android:textSize="10sp"
-            android:textStyle="bold" />
-
-        <!-- List -->
-        <ListView
-            android:id="@+id/list_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="14dp"
-            android:divider="@null"
-            android:dividerHeight="0dp"
-            android:scrollbars="none" />
 
     </LinearLayout>
 </RelativeLayout>
